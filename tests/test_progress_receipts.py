@@ -33,6 +33,11 @@ class ProgressReceiptTest(unittest.TestCase):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / rel, dest)
         self.scope = json.loads((self.root / "docs/progress/rebuild-scope-v1.json").read_text())
+        # Each test supplies its own approvals for these existing scope items.
+        self.scope["work"]["2"][1] = self.scope["work"]["2"][1][:1]
+        self.scope["work"]["26"][2] = self.scope["work"]["26"][2][:1]
+        self.scope.pop("acceptedScopeItems", None)
+        self.write("docs/progress/rebuild-scope-v1.json", self.scope)
         # The test repository has no access to operational legacy receipts.
         script = self.root / "scripts/build-progress-manifest.py"
         script.write_text(script.read_text().replace("/srv/pinuyumayan-integration-handoff", str(self.root / "legacy")))

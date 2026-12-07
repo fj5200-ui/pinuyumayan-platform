@@ -38,7 +38,7 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
   const r=await fetch(corpusUrl(item),{method:head?"HEAD":"GET",headers,cache:"no-store",redirect:"error",signal:AbortSignal.any([req.signal,AbortSignal.timeout(10000)])});
   if(r.status===404)return error(404);
   if(r.headers.get("etag")!==etag||r.headers.get("x-pinu-audio-sha256")!==item.sha256||r.headers.get("accept-ranges")!=="bytes")return error(503);
-  const common={...baseHeaders,"content-type":item.mime,"accept-ranges":"bytes","etag":etag,"x-pinu-audio-sha256":item.sha256};
+  const common={...baseHeaders,"content-type":item.mime,"accept-ranges":"bytes","etag":etag,"x-pinu-audio-sha256":item.sha256,"x-pinu-audio-bytes":String(item.bytes)};
   if(!range&&r.status===304&&headers["if-none-match"]===etag)return new Response(null,{status:304,headers:common});
   const expected=range?206:200,n=range?range.end-range.start+1:item.bytes,cr=range?"bytes "+range.start+"-"+range.end+"/"+item.bytes:null;
   if(r.status!==expected||r.headers.get("content-type")!==item.mime||r.headers.get("content-length")!==String(n)||(cr&&r.headers.get("content-range")!==cr)||r.headers.get("content-encoding"))return error(503);

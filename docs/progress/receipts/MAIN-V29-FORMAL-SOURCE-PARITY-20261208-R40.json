@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-FORMAL-SOURCE-PARITY-20261208-R40",
+  "verifiedAt": "2026-12-08T07:42:16+08:00",
+  "sourceCommit": "d68ce4931f73d7f83ce15037625ce7f4a6c22301",
+  "evidenceCommit": "d3b064a16c3062437b5ffece05267f5c3b800d1e",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r40-source-parity/plan-source-parity.json": "7d3901c39c7c3aeaa52744bee77dc1b31e221acc4aab0d60f1fc90d66d7a6427"
+  }
+}

@@ -9,6 +9,11 @@ export type HeritageItem={id:string;kind:HeritageKind;title:string;indigenousTit
 export type HeritageResult={schemaVersion:"1.0.0";generation:typeof GENERATION;kind:HeritageKind;total:number;page:number;limit:number;items:HeritageItem[]};
 export type HeritageBounds=[west:number,south:number,east:number,north:number];
 export type HeritageQuery={q:string;category:string;page:number;limit:number;bbox?:HeritageBounds};
+export const HERITAGE_MAP_GRIDS=[4,8,16] as const;
+type MapGrid=(typeof HERITAGE_MAP_GRIDS)[number];
+export type HeritageClusterQuery={q:string;category:string;bbox:HeritageBounds;grid:MapGrid};
+export type HeritageCluster={column:number;row:number;center:[number,number];count:number;placeId:string|null};
+export type HeritageClusterResult={schemaVersion:typeof HERITAGE_VERSION;generation:typeof GENERATION;bbox:HeritageBounds;grid:MapGrid;total:number;clusters:HeritageCluster[]};
 const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,ks:string[])=>Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
 const int=(x:unknown,min:number,max:number):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=min&&x<=max;
@@ -41,6 +46,39 @@ export function parseHeritageQuery(kind:HeritageKind,x:unknown):HeritageQuery|nu
  if(kind!=="places")return null;
  const bbox=parseHeritageBounds(x.bbox);
  return bbox?{...query,bbox}:null;
+}
+
+export function parseHeritageClusterQuery(value:unknown):HeritageClusterQuery|null{
+ if(!rec(value)||Object.keys(value).some(key=>!["q","category","bbox","grid"].includes(key)))return null;
+ const {grid:rawGrid="8",...filters}=value;
+ const grid=HERITAGE_MAP_GRIDS.find(size=>String(size)===rawGrid);
+ const query=parseHeritageQuery("places",filters);
+ return grid&&query?.bbox?{q:query.q,category:query.category,bbox:query.bbox,grid}:null;
+}
+
+export function matchesHeritageClusters(value:unknown,q:HeritageClusterQuery):value is HeritageClusterResult{
+ if(!rec(value)||!exact(value,["schemaVersion","generation","bbox","grid","total","clusters"])||
+  value.schemaVersion!==HERITAGE_VERSION||value.generation!==GENERATION||value.grid!==q.grid||
+  !Array.isArray(value.bbox)||value.bbox.length!==4||value.bbox.some((bound,index)=>bound!==q.bbox[index])||
+  !int(value.total,0,10000000)||!Array.isArray(value.clusters)||value.clusters.length>q.grid*q.grid)return false;
+ let prior=-1,total=0;
+ const singletonIds=new Set<string>();
+ for(const cluster of value.clusters){
+  if(!rec(cluster)||!exact(cluster,["column","row","center","count","placeId"])||
+   !int(cluster.column,0,q.grid-1)||!int(cluster.row,0,q.grid-1)||!int(cluster.count,1,10000000)||
+   !Array.isArray(cluster.center)||cluster.center.length!==2||
+   !cluster.center.every(v=>typeof v==="number"&&Number.isFinite(v))||
+   !isPointWithinHeritageBounds([cluster.center[0],cluster.center[1]],q.bbox))return false;
+  if(cluster.count===1){
+   if(!isId(cluster.placeId)||singletonIds.has(cluster.placeId))return false;
+   singletonIds.add(cluster.placeId);
+  }else if(cluster.placeId!==null)return false;
+  const cell=cluster.row*q.grid+cluster.column;
+  if(cell<=prior)return false;
+  prior=cell;
+  total+=cluster.count;
+ }
+ return total===value.total;
 }
 export function heritageQueryString(q:HeritageQuery):string{
  const params=new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit)});

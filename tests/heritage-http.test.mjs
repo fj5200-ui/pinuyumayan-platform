@@ -93,3 +93,36 @@ test("bounds survive pagination and out-of-bounds database rows fail closed",asy
   });
  }
 });
+
+const clusterUrl="/api/v1/heritage/places/clusters";
+const cells=[
+ {column:2,row:2,center:[121.12,22.86],count:2,placeId:null},
+ {column:0,row:3,center:[120.8,23.1],count:1,placeId:place.id},
+];
+
+test("cluster query uses the indexed viewport and groups all filtered rows rather than one list page",async()=>serve(
+ [{total:3,clusters:cells}],
+ async(app,calls)=>{
+  const query=new URLSearchParams({bbox,grid:"4",q:"Ma\u0301",category:"facility"});
+  const response=await app.inject(clusterUrl+"?"+query);
+  assert.equal(response.statusCode,200);
+  assert.equal(response.headers["cache-control"],"no-store");
+  assert.deepEqual(response.json().clusters,cells);
+  assert.deepEqual(calls[0][1],["places","Má","facility",120.8,22.6,121.3,23.1,4]);
+  assert.match(calls[0][0],/public_places_in_viewport\(\$4,\$5,\$6,\$7\)/);
+  assert.doesNotMatch(calls[0][0],/\bLIMIT\b/);
+ },
+));
+
+test("cluster query validates its bounded grid and treats invalid aggregates as unavailable",async()=>{
+ await serve([],async(app,calls)=>{
+  for(const q of ["","?grid=4",`?bbox=${bbox}&grid=5`,`?bbox=${bbox}&grid=8&grid=16`,`?bbox=${bbox}&page=2`,`?bbox=${bbox}&category=history`]){
+   assert.equal((await app.inject(clusterUrl+q)).statusCode,400,q);
+  }
+  assert.equal(calls.length,0);
+ });
+ for(const clusters of [[cells[0],cells[0]],[{...cells[0],center:[121.31,22.86]},cells[1]],[{...cells[0],placeId:place.id},cells[1]],
+  [cells[0],{...cells[1],placeId:null}],[cells[0],{...cells[1],row:4}],cells.slice(1)]){
+  await serve([{total:3,clusters}],async(app)=>assert.equal((await app.inject(`${clusterUrl}?bbox=${bbox}&grid=4`)).statusCode,503));
+ }
+});

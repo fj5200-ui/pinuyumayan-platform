@@ -1219,6 +1219,88 @@
         }
       }
     },
+    "/api/v1/heritage/places/clusters": {
+      "get": {
+        "operationId": "clusterPublishedHeritagePlaces",
+        "summary": "Group approved precise public places in a bounded WGS84 viewport grid",
+        "description": "Rows run south to north and columns west to east, both zero-based. Return one center and count per occupied cell. placeId is present only for a single visible place; aggregate centers are not place coordinates.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "bbox",
+            "required": true,
+            "description": "Comma-separated WGS84 west,south,east,north. Boundary points are included. West must be less than east and south less than north.",
+            "schema": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,16})?(?:,-?(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,16})?){3}(?![\\s\\S])"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grid",
+            "description": "Cells along each axis",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                4,
+                8,
+                16
+              ],
+              "default": 8
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "all",
+                "village",
+                "landmark",
+                "historic",
+                "landscape",
+                "facility"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeritageClusterResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/heritage/{kind}/{id}": {
       "get": {
         "operationId": "getPublishedHeritage",
@@ -11692,6 +11774,125 @@
             "maxItems": 50,
             "items": {
               "$ref": "#/components/schemas/HeritageItem"
+            }
+          }
+        }
+      },
+      "HeritageClusterResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "bbox",
+          "grid",
+          "total",
+          "clusters"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              }
+            ]
+          },
+          "grid": {
+            "enum": [
+              4,
+              8,
+              16
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "clusters": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "column",
+                "row",
+                "center",
+                "count",
+                "placeId"
+              ],
+              "properties": {
+                "column": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "center": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "placeId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
             }
           }
         }

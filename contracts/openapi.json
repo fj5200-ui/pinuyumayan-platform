@@ -368,6 +368,93 @@
         }
       }
     },
+    "/api/v1/identity/home-workflow/revisions": {
+      "get": {
+        "operationId": "listHomeRevisions",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paged previously published configuration snapshots and current session context"
+          },
+          "400": {
+            "description": "Invalid revision cursor"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "restoreHomeRevisionAsDraft",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeRestoreInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Draft receipt for independent review"
+          },
+          "400": {
+            "description": "Invalid restoration input"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Source revision unavailable"
+          },
+          "409": {
+            "description": "Session, active version or request conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/media/validation": {
       "get": {
         "operationId": "getMediaValidationCatalog",
@@ -3581,6 +3668,42 @@
                 "type": "boolean"
               }
             }
+          }
+        }
+      },
+      "HomeRestoreInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "context",
+          "id",
+          "activeRevision",
+          "sourceRevision",
+          "note"
+        ],
+        "properties": {
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "activeRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "sourceRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
           }
         }
       },

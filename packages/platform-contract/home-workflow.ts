@@ -10,10 +10,36 @@ export type HomeMutation={context:string;action:DraftAction;id:string;expectedVe
 export type HomeDraft={id:string;authorId:string;reviewerId:string|null;state:DraftState;version:number;baseRevision:number;publishedRevision:number|null;config:HomeConfig;note:string;updatedAt:string};
 export type WorkflowSnapshot={context:string;identity:Identity;activeRevision:number;activeConfig:HomeConfig;drafts:HomeDraft[]};
 export type MutationReceipt={id:string;version:number;state:DraftState;publishedRevision:number|null};
+export type HomeRestoreInput={context:string;id:string;activeRevision:number;sourceRevision:number;note:string};
+export type HomeRevision={revision:number;config:HomeConfig;publishedAt:string};
+export type HomeRevisionPage={context:string;activeRevision:number;items:HomeRevision[];nextBefore:number|null};
 const record=(v:unknown):v is Record<string,unknown>=>typeof v==="object"&&v!==null&&!Array.isArray(v);
 const exact=(v:Record<string,unknown>,k:string[])=>Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const integer=(x:unknown,min=1):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=min;
 const plain=(x:unknown,max:number,empty=false):x is string=>typeof x==="string"&&x.length<=max&&(empty||x.trim().length>0)&&x===x.trim()&&!/[<>&\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(x);
+export function parseHomeRevisionQuery(value:unknown):{before:number|null}|null{
+ if(!record(value))return null;
+ if(Object.keys(value).length===0)return {before:null};
+ if(!exact(value,["before"])||typeof value.before!=="string"||!/^[1-9][0-9]{0,15}$/.test(value.before))return null;
+ const before=Number(value.before);
+ return integer(before)&&String(before)===value.before?{before}:null;
+}
+export function isHomeRestoreInput(value:unknown):value is HomeRestoreInput{
+ return record(value)&&exact(value,["context","id","activeRevision","sourceRevision","note"])
+  &&isContext(value.context)&&isUuid(value.id)&&integer(value.activeRevision)
+  &&integer(value.sourceRevision)&&value.sourceRevision<value.activeRevision&&plain(value.note,240);
+}
+export function isHomeRevisionPage(value:unknown):value is HomeRevisionPage{
+ if(!record(value)||!exact(value,["context","activeRevision","items","nextBefore"])
+  ||!isContext(value.context)||!integer(value.activeRevision)||!Array.isArray(value.items)||value.items.length>10)return false;
+ let prior=value.activeRevision;
+ for(const item of value.items){
+  if(!record(item)||!exact(item,["revision","config","publishedAt"])||!integer(item.revision)||item.revision>=prior
+   ||!isHomeConfig(item.config)||typeof item.publishedAt!=="string"||!Number.isFinite(Date.parse(item.publishedAt)))return false;
+  prior=item.revision;
+ }
+ return value.nextBefore===null||(value.items.length===10&&value.nextBefore===prior);
+}
 export function homeEdit(config:HomeConfig):HomeEdit{return {title:config.title,summary:config.summary,todayEnabled:config.sections.some(x=>x.id==="today"&&x.enabled),servicesEnabled:config.sections.some(x=>x.id==="services"&&x.enabled)};}
 export function isHomeEdit(v:unknown):v is HomeEdit{return record(v)&&exact(v,["title","summary","todayEnabled","servicesEnabled"])&&plain(v.title,80)&&plain(v.summary,240)&&typeof v.todayEnabled==="boolean"&&typeof v.servicesEnabled==="boolean"&&isHomeConfig({...SAFE_HOME,title:v.title,summary:v.summary});}
 export function isHomeMutation(v:unknown):v is HomeMutation{
@@ -35,3 +61,9 @@ export function permittedActions(identity:Identity,draft:HomeDraft):DraftAction[
  return out;
 }
 export const homeMutationSchema={type:"object",additionalProperties:false,required:["context","action","id","expectedVersion","note"],properties:{context:{type:"string",pattern:"^[a-f0-9]{64}$"},action:{enum:[...ACTIONS]},id:{type:"string",format:"uuid"},expectedVersion:{type:"integer",minimum:0,maximum:Number.MAX_SAFE_INTEGER},note:{type:"string",maxLength:240},edit:{type:"object",additionalProperties:false,required:["title","summary","todayEnabled","servicesEnabled"],properties:{title:{type:"string",minLength:1,maxLength:80},summary:{type:"string",minLength:1,maxLength:240},todayEnabled:{type:"boolean"},servicesEnabled:{type:"boolean"}}}}} as const;
+const revisionSchema={type:"integer",minimum:1,maximum:Number.MAX_SAFE_INTEGER} as const;
+export const homeRestoreInputSchema={type:"object",additionalProperties:false,
+ required:["context","id","activeRevision","sourceRevision","note"],
+ properties:{context:homeMutationSchema.properties.context,id:homeMutationSchema.properties.id,
+  activeRevision:revisionSchema,sourceRevision:revisionSchema,note:{type:"string",minLength:1,maxLength:240}},
+} as const;

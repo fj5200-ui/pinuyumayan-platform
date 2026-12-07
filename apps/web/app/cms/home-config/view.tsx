@@ -1,11 +1,13 @@
 "use client";
-import {useState,useEffect} from "react";
+import {useState,useEffect,useRef} from "react";
 import Link from "next/link";
-import {homeEdit,isWorkflowSnapshot,isMutationReceipt,permittedActions,type HomeMutation,type HomeEdit,type DraftAction,type WorkflowSnapshot} from "../../../../../packages/platform-contract/home-workflow.ts";
+import {homeEdit,isWorkflowSnapshot,isMutationReceipt,permittedActions,type HomeMutation,type HomeEdit,type HomeRestoreInput,type DraftAction,type WorkflowSnapshot} from "../../../../../packages/platform-contract/home-workflow.ts";
+import {HomeRevisionHistory} from "./revision-history";
 const labels:Record<string,string>={draft:"草稿",submitted:"待審核",returned:"退回修正",approved:"已核准",published:"已發布",archived:"已封存",create:"建立草稿",save:"儲存草稿",submit:"提交審核",return:"退回修正",approve:"核准",publish:"立即發布",archive:"封存草稿"};
 export function HomeWorkflowView({initial}:{initial:WorkflowSnapshot}){
  const [data,setData]=useState(initial),[selected,setSelected]=useState(initial.drafts[0]?.id??""),[edit,setEdit]=useState<HomeEdit>(homeEdit(initial.drafts[0]?.config??initial.activeConfig)),[note,setNote]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[dirty,setDirty]=useState(false);
  const [sessionChanged,setSessionChanged]=useState(false);
+ const restoreAttempt=useRef<HomeRestoreInput|null>(null);
  const draft=data.drafts.find(d=>d.id===selected);
  const actions=draft?permittedActions(data.identity,draft):[];
  const editor=data.identity.level!=="password"&&data.identity.grants.some(g=>g.role==="content-editor"&&g.scope==="home");
@@ -52,6 +54,33 @@ export function HomeWorkflowView({initial}:{initial:WorkflowSnapshot}){
    if(await refresh(id))setMessage(action==="publish"?"隔離首頁已發布版本 "+receipt.publishedRevision:labels[action]+"成功，版本 "+receipt.version);
   }catch{setMessage("無法確認操作結果，請重新整理核對伺服器狀態。");}finally{setBusy(false);}
  }
+ async function restoreRevision(sourceRevision:number,note:string){
+  if(busy||dirty||sessionChanged||!editor)return false;
+  const prior=restoreAttempt.current;
+  const id=prior?.sourceRevision===sourceRevision&&prior.note===note&&prior.activeRevision===data.activeRevision?prior.id:crypto.randomUUID();
+  const input={id,context:data.context,activeRevision:data.activeRevision,sourceRevision,note};
+  restoreAttempt.current=input;
+  setBusy(true);setMessage("");
+  try{
+   const r=await fetch("/api/cms/home-workflow/revisions",{
+    method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(input),cache:"no-store",
+   });
+   const payload=await r.json();
+   if(r.status===401||payload?.code==="SESSION_CHANGED"){invalidateSession();return false;}
+   if(!r.ok){
+    if(r.status===403&&payload?.code==="WORKFLOW_FORBIDDEN"){await refresh();setMessage("目前權限無法建立還原草稿。");}
+    else if(r.status===409){setMessage("目前版本或還原草稿狀態已變更，請重新整理核對。");}
+    else {setMessage("無法建立還原草稿，請檢查還原原因及版本。");}
+    return false;
+   }
+   if(!isMutationReceipt(payload)||payload.id!==id||payload.state!=="draft"||payload.version!==1)throw Error();
+   if(!await refresh(id))return false;
+   restoreAttempt.current=null;
+   setMessage("已建立版本 "+sourceRevision+" 的還原草稿，可提交審核。");
+   return true;
+  }catch{setMessage("無法確認還原草稿是否建立，請重新整理核對。");return false;}
+  finally{setBusy(false);}
+ }
  const update=(value:Partial<HomeEdit>)=>{setEdit({...edit,...value});setDirty(true);};
  if(sessionChanged)return <main id="main" className="content workflow-page"><h1>首頁配置與審核</h1><p role="status">登入身分或工作區權限已變更，請重新開啟首頁配置。</p><button type="button" className="auth-primary" onClick={()=>location.reload()}>重新開啟</button></main>;
  return <main id="main" className="content workflow-page"><div className="heading"><div><nav className="crumb" aria-label="目前位置"><Link href="/member">會員中心</Link> / CMS</nav><h1>首頁配置與審核</h1><p>目前生效版本 {data.activeRevision} · 私有測試環境</p></div>{editor&&<button className="auth-primary" disabled={busy||dirty} onClick={()=>void mutate("create")}>建立草稿</button>}</div>
@@ -66,5 +95,8 @@ export function HomeWorkflowView({initial}:{initial:WorkflowSnapshot}){
  <div className="workflow-actions">{actions.map(a=><button key={a} className={a==="publish"||a==="submit"||a==="save"?"auth-primary":"auth-secondary"} disabled={busy} onClick={()=>void mutate(a)}>{labels[a]}</button>)}</div>
  {dirty&&<p role="status">尚有未儲存修改</p>}{message&&<p role="status">{message}</p>}
  <p className="auth-note">編輯者、審核者及發布者必須分離。發布前檢查基線版本；原有媒體權利閘門不受配置修改影響。未開放正式營運發布。</p>
- </section></div></main>;
+ </section></div>
+ <HomeRevisionHistory context={data.context} activeRevision={data.activeRevision} active={data.activeConfig}
+  editor={editor} busy={busy} dirty={dirty} onInvalidSession={invalidateSession} onRestore={restoreRevision}/>
+ </main>;
 }

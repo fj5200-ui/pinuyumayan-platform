@@ -15,7 +15,7 @@ import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-con
 import {publishedConfigSchema} from "../packages/platform-contract/config.ts";
 import {homeSnapshotSchema} from "../packages/platform-contract/home.ts";
 import {identitySchema} from "../packages/platform-contract/identity.ts";
-import {homeMutationSchema} from "../packages/platform-contract/home-workflow.ts";
+import {homeMutationSchema,homeRestoreInputSchema} from "../packages/platform-contract/home-workflow.ts";
 import {mediaCatalogSchema,mediaUploadIntentSchema,mediaRightsRecordSchema} from "../packages/platform-contract/media.ts";
 import {contentSchemas} from "../packages/platform-contract/content-schema.ts";
 import {apiErrorSchema as error} from "../packages/platform-contract/errors.ts";
@@ -31,8 +31,17 @@ for(const [suffix,method,operationId,description] of [["login","post","loginMemb
  Object.assign(doc.paths,{["/api/v1/identity/"+suffix]:{[method]:op}});
 }
 Object.assign(doc.components,{securitySchemes:{InternalBff:{type:"apiKey",in:"header",name:"X-Pinu-Bff-Key"},MemberSession:{type:"http",scheme:"bearer"}}});
-Object.assign(doc.components.schemas,{HomeMutation:homeMutationSchema});
+Object.assign(doc.components.schemas,{HomeMutation:homeMutationSchema,HomeRestoreInput:homeRestoreInputSchema});
 Object.assign(doc.paths,{"/api/v1/identity/home-workflow":{get:{operationId:"listHomeWorkflow",summary:"Read scoped private drafts and active presentation",security:[{InternalBff:[],MemberSession:[]}],responses:{"200":{description:"Scoped workflow snapshot including the current session context"},...authResponses}},post:{operationId:"applyHomeWorkflow",summary:"Apply versioned independent review workflow with the current session context",security:[{InternalBff:[],MemberSession:[]}],requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/HomeMutation"}}}},responses:{"200":{description:"Committed draft version and publication receipt"},"400":{description:"Invalid input"},"409":{description:"SESSION_CHANGED or VERSION_OR_STATE_CONFLICT",content:{"application/json":{schema:{$ref:"#/components/schemas/ApiError"}}}},...authResponses}}}});
+Object.assign(doc.paths,{"/api/v1/identity/home-workflow/revisions":{
+ get:{operationId:"listHomeRevisions",security:[{InternalBff:[],MemberSession:[]}],
+  parameters:[{in:"query",name:"before",schema:{type:"integer",minimum:1,maximum:Number.MAX_SAFE_INTEGER}}],
+  responses:{"200":{description:"Paged previously published configuration snapshots and current session context"},"400":{description:"Invalid revision cursor"},...authResponses}},
+ post:{operationId:"restoreHomeRevisionAsDraft",security:[{InternalBff:[],MemberSession:[]}],
+  requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/HomeRestoreInput"}}}},
+  responses:{"200":{description:"Draft receipt for independent review"},"400":{description:"Invalid restoration input"},
+   "404":{description:"Source revision unavailable"},"409":{description:"Session, active version or request conflict"},...authResponses}},
+}});
 Object.assign(doc.components.schemas,{MediaValidationCatalog:mediaCatalogSchema,MediaUploadIntent:mediaUploadIntentSchema,MediaRightsRecord:mediaRightsRecordSchema});
 Object.assign(doc.paths,{"/api/v1/media/validation":{get:{operationId:"getMediaValidationCatalog",summary:"Private validation-only hash-pinned existing S3 corpus samples",responses:{"200":{description:"Validated media manifest",content:{"application/json":{schema:{$ref:"#/components/schemas/MediaValidationCatalog"}}}},"404":{description:"Validation route disabled"},"503":{description:"Catalog unavailable"}}}}});
 const languageEntry={type:"object",additionalProperties:false,required:["id","dialect","source","sourceRecordId","sourcePath","sourceSha256","sourceCommit","original","standard","originalPhonetic","standardPhonetic","zh","en","citation","declaredLicense","sourceRights","cultureState","audioReferences"],properties:{id:{type:"string",pattern:"^[a-f0-9]{64}$"},dialect:{enum:["Nanwang","Zhiben","Jianhe","Xiqun"]},source:{enum:["ilrdf","epark"]},sourceRecordId:{type:"string"},sourcePath:{type:"string"},sourceSha256:{type:"string",pattern:"^[a-f0-9]{64}$"},sourceCommit:{type:"string",pattern:"^[a-f0-9]{40}$"},original:{type:"string"},standard:{type:"string"},originalPhonetic:{type:["string","null"]},standardPhonetic:{type:["string","null"]},zh:{type:"array",items:{type:"string"}},en:{type:"array",items:{type:"string"}},citation:{type:"string"},declaredLicense:{enum:["CC BY-NC 4.0","CC BY-NC-SA 4.0"]},sourceRights:{enum:["review-required","approved"]},cultureState:{enum:["pending","approved"]},audioReferences:{type:"integer",minimum:0}}};

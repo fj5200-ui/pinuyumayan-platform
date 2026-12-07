@@ -1,0 +1,33 @@
+{
+  "scope": "Disposable Chromium/Web/BFF/API/PostgreSQL homepage session lifecycle after ordinary logout and account login.",
+  "sourceCommit": "3fdf0646038c38b9eb09a2c7dc8d6ab0f632a8af",
+  "recordedAt": "2026-12-07T14:40:34.960Z",
+  "checks": [
+    {
+      "name": "Two tabs show the same authenticated editor workspace",
+      "passed": true
+    },
+    {
+      "name": "Refreshing another open tab after ordinary logout hides the previous editor workspace",
+      "passed": true
+    },
+    {
+      "name": "Refreshing a previous tab after a different scoped account logs in requires reopening",
+      "passed": true
+    },
+    {
+      "name": "Reopening loads the current publisher workspace through the normal route",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "checks": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}

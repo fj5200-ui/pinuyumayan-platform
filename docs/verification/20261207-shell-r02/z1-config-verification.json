@@ -1,0 +1,57 @@
+{
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "30a45162bb200239a5e52e663b5cdde7ea55145c",
+  "activeRevision": 3,
+  "history": [
+    "1|",
+    "2|1",
+    "3|2"
+  ],
+  "restoreMatchesInitial": true,
+  "result": "PASS",
+  "verifiedAt": "2026-12-07T08:52:25.441235+08:00",
+  "apiHealth": "healthy",
+  "rolePermissions": {
+    "selectPublicActive": true,
+    "selectVersions": false,
+    "insertVersions": false,
+    "updateActiveRevision": false
+  },
+  "configContractSha256": "3381236a9540092f7f48516153099bf9b93949a6ea4622a220285eec4bd650a7",
+  "openapiSha256": "643ba94d6b82d95415a1f78c78093cfd006041e81ed89addb71a3b36a5dec146",
+  "sourceArchiveSha256": "81f03bf6659cbb129e8c49ae60f221edc25017be5646c1ffbf04f39bc6aa52e4",
+  "preMigrationBackupSha256": "7e14bdcd06ab0d546ae52885443d6720213498cf9233478bb382cba6d0ccba01",
+  "activeConfig": {
+    "schemaVersion": "1.0.0",
+    "generation": "rebuild-20261206-1820",
+    "revision": 3,
+    "publishedAt": "2026-12-07T00:51:31.523Z",
+    "config": {
+      "brand": {
+        "name": "卑南族文化綜合平台",
+        "logo": "pds-logo"
+      },
+      "navigation": [
+        {
+          "routeId": "web-service-status",
+          "label": "服務狀態"
+        },
+        {
+          "routeId": "web-appearance",
+          "label": "外觀與閱讀"
+        }
+      ],
+      "defaults": {
+        "theme": "system",
+        "textScale": 100,
+        "lineHeight": 1.65,
+        "density": "standard",
+        "motion": "system",
+        "enhancedLinks": false
+      }
+    }
+  },
+  "staleRevisionRejected": true,
+  "immutableVersionUpdateRejected": true,
+  "scope": "isolated validation only"
+}

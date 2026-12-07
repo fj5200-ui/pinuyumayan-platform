@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "receiptId": "MAIN-V29-SHELL-20261207-R02",
+  "verifiedAt": "2026-12-07T08:53:03.881335+08:00",
+  "sourceCommit": "30a45162bb200239a5e52e663b5cdde7ea55145c",
+  "apiRuntimeSourceCommit": "30a45162bb200239a5e52e663b5cdde7ea55145c",
+  "contractVersion": "1.0.0",
+  "configRevision": 3,
+  "configRevisionChain": [
+    "1|",
+    "2|1",
+    "3|2"
+  ],
+  "configContractSha256": "3381236a9540092f7f48516153099bf9b93949a6ea4622a220285eec4bd650a7",
+  "openapiSha256": "643ba94d6b82d95415a1f78c78093cfd006041e81ed89addb71a3b36a5dec146",
+  "webBuildId": "CZv7_KjE44Iy2rsAs0wic",
+  "webHealth": "healthy",
+  "apiHealth": "healthy",
+  "testCounts": {
+    "unitPassed": 17,
+    "unitTotal": 17,
+    "browserPassed": 28,
+    "browserTotal": 28,
+    "responsiveCases": 16,
+    "axeCases": 4,
+    "browserRuntimeErrors": 0,
+    "liveConfigChangeAndRestore": 2
+  },
+  "evidenceFiles": {
+    "config-revision-2-web.json": "d0015429574f26631470860389b7f806f49a25eb5d30b3e7f363d6566f807011",
+    "browser-results.json": "334a5091c8b46de78fa7bc868f0688256f5ce30dec01156bfc21b9acb0dd1328",
+    "z1-config-verification.json": "991c9df1390ba0a4cbe7c89b8616fe82eb16c75c4b6d4b8345aaaa285c6a357b",
+    "README.md": "534840c8b0aeaa9fb30db03f69292b62bb5c95bf2463a7b8fc5f9b28581b53a7",
+    "initial-public-config.json": "9fb5743646772c80cf786aeba51d032c450fd36f3d45b43f0b1688a6ca58402f",
+    "unit-tests.txt": "be35306f355b1ae3d1ffcfbd7df983c51376db82293a312922c9d8bca7dc4d2c",
+    "unit-tests-initial-fail.txt": "4265112ef99c14b7a10c44fc3e9269467c397ce6ab216d45ebcf2ff65d47ef3e",
+    "config-revision-3-web.json": "b64bf533e31ba170df732a75ef2ee7d0b6e91778410104743125342b354e998d",
+    "web-build.txt": "1882db3dfb628f23dbe62350cd161d52d11385ed8d24d9b481c635d3e61c34f6",
+    "browser-results-initial-fail.json": "5e9e7fea73a9ba27e076607bf278e0740f29f33c376ca7a41924e5c084fb2519"
+  },
+  "deployment": "PRIVATE VALIDATION ONLY",
+  "previewLinkId": "4de2b705-ba49-4bd0-be7d-521e946851f8",
+  "remaining": [
+    "full homepage WebGL and rights-verified content",
+    "shared search/auth/notification/media/navigation business modules",
+    "CMS RBAC and draft/review/scheduled publish workflow",
+    "member preferences sync, full i18n, S3 and Android integrations",
+    "full production acceptance and source publication audit"
+  ],
+  "progressPolicy": "No full module completion or production percentage claimed."
+}

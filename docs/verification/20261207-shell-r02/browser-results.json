@@ -1,0 +1,176 @@
+[
+  {
+    "test": "published config and R01 regression",
+    "result": "PASS"
+  },
+  {
+    "test": "shared layout and active route",
+    "result": "PASS"
+  },
+  {
+    "test": "guest preference persistence and SSR initialization",
+    "result": "PASS",
+    "settings": 6
+  },
+  {
+    "test": "same preferences across routes",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 320,
+    "theme": "light",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 320,
+    "theme": "light",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 320,
+    "theme": "dark",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 320,
+    "theme": "dark",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 390,
+    "theme": "light",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 390,
+    "theme": "light",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 390,
+    "theme": "dark",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 390,
+    "theme": "dark",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 768,
+    "theme": "light",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 768,
+    "theme": "light",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 768,
+    "theme": "dark",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 768,
+    "theme": "dark",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 1440,
+    "theme": "light",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 1440,
+    "theme": "light",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 1440,
+    "theme": "dark",
+    "path": "/support/status",
+    "result": "PASS"
+  },
+  {
+    "test": "responsive at 130% text scale",
+    "width": 1440,
+    "theme": "dark",
+    "path": "/preferences/appearance",
+    "result": "PASS"
+  },
+  {
+    "test": "mobile menu keyboard Escape, focus restoration and routing",
+    "result": "PASS"
+  },
+  {
+    "test": "restore published platform defaults",
+    "result": "PASS"
+  },
+  {
+    "test": "OS reduced-motion always respected",
+    "result": "PASS"
+  },
+  {
+    "test": "axe automated WCAG",
+    "path": "/preferences/appearance",
+    "theme": "light",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "axe automated WCAG",
+    "path": "/preferences/appearance",
+    "theme": "dark",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "axe automated WCAG",
+    "path": "/support/status",
+    "theme": "light",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "axe automated WCAG",
+    "path": "/support/status",
+    "theme": "dark",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "browser runtime errors",
+    "result": "PASS",
+    "errors": 0
+  }
+]

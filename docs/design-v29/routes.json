@@ -3599,13 +3599,19 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getPublicConfig",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "defaults": "published presentation preference defaults",
+      "localGuestPreferences": "validated device cookie"
+    },
+    "permissionAndPublication": "public presentation config; guest local device preferences only; no account sync",
+    "operationAndErrorEvidence": "R02 real database published config, persistent guest appearance, shared layout, keyboard drawer, responsive and axe scans",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SHELL-20261207-R02",
+      "docs/verification/20261207-shell-r02/browser-results.json"
+    ]
   },
   {
     "id": "web-accessibility",

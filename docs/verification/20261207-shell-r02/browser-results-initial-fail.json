@@ -1,0 +1,15 @@
+[
+  {
+    "test": "published config and R01 regression",
+    "result": "PASS"
+  },
+  {
+    "test": "shared layout and active route",
+    "result": "PASS"
+  },
+  {
+    "test": "browser run",
+    "result": "FAIL",
+    "message": "locator.selectOption: Error: strict mode violation: getByLabel('外觀設定') resolved to 2 elements:\n    1) <select aria-label=\"外觀設定\">…</select> aka getByRole('banner').getByLabel('外觀設定')\n    2) <section class=\"prefs-panel\" aria-labelledby=\"appearance-title\">…</section> aka getByRole('region', { name: '外觀設定' })\n\nCall log:\n  - waiting for getByLabel('外觀設定')\n\n    at /shell-browser.cjs:22:29"
+  }
+]

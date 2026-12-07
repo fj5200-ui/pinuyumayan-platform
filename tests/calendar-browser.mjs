@@ -1,0 +1,69 @@
+import {spawn} from "node:child_process";
+import {createServer} from "node:http";
+import assert from "node:assert/strict";
+import {writeFile} from "node:fs/promises";
+import {blankPayload} from "../packages/platform-contract/content.ts";
+const delay=ms=>new Promise(r=>setTimeout(r,ms)),checks=[],errors=[];
+const stamp="2026-12-07T00:00:00Z",generation="rebuild-20261206-1820";
+function event(id,slug,title,category,startsAt,endsAt){
+ const payload=blankPayload("events");
+ return {id,kind:"events",slug,revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...payload,title,summary:"隔離工程測試",blocks:[{type:"paragraph",text:"非文化資料"}],category,publisher:"測試",sourceName:"測試",license:"工程測試限定",event:{...payload.event,dateState:"confirmed",allDay:true,startsAt,endsAt,organizer:"測試"}},featuredActive:false,announcementActive:false,eventState:"upcoming",registrationState:"unconfigured"};
+}
+const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z")];
+const overlap=(e,from,to)=>Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00")&&Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000;
+const fixture=createServer((req,res)=>{
+ const u=new URL(req.url,"http://127.0.0.1:19301"),p=u.searchParams;res.setHeader("content-type","application/json");res.setHeader("cache-control","no-store");
+ if(u.pathname==="/api/v1/events/calendar"){
+  const month=p.get("month");if(month==="2027-02"){res.statusCode=503;return res.end("{}");}
+  const n=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate();
+  return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,month,timezone:"Asia/Taipei",days:Array.from({length:n},(_,i)=>{const date=month+"-"+String(i+1).padStart(2,"0");return{date,count:items.filter(e=>overlap(e,date,date)).length};})}));
+ }
+ if(u.pathname==="/api/v1/content/events"){
+  if(p.get("q")==="故障測試"){res.statusCode=503;return res.end("{}");}
+  const a=items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&(!p.get("q")||e.payload.title.includes(p.get("q")))&&(p.get("category")==="all"||e.payload.category===p.get("category"))&&(p.get("state")==="all"||e.eventState===p.get("state")));
+  const page=Number(p.get("page")),limit=Number(p.get("limit"));
+  return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,kind:"events",total:a.length,page,limit,items:a.slice((page-1)*limit,page*limit)}));
+ }
+ res.statusCode=503;res.end("{}");
+});
+let web,chrome,ws;const pending=new Map();let seq=0;
+const check=(name,value)=>{checks.push({name,passed:!!value});assert.ok(value,name);console.log("PASS "+name);};
+const path="/events/calendar?view=week&day=2027-01-01";
+try{
+ await new Promise((r,j)=>{fixture.once("error",j);fixture.listen(19301,"127.0.0.1",r);});
+ web=spawn(process.execPath,["/work/node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","19302"],{cwd:"/work/apps/web",env:{...process.env,STATUS_API_ORIGIN:"http://127.0.0.1:19301",NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","inherit","inherit"]});
+ let ready=false;for(let n=0;n<100;n++){try{if((await fetch("http://127.0.0.1:19302"+path)).ok){ready=true;break;}}catch{}await delay(250);}assert.ok(ready);
+ chrome=spawn("/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",["--headless","--no-sandbox","--disable-dev-shm-usage","--remote-debugging-port=19303","--user-data-dir=/tmp/r23-calendar-chrome","about:blank"],{stdio:"ignore"});
+ let targets;for(let n=0;n<60;n++){try{targets=await(await fetch("http://127.0.0.1:19303/json/list")).json();if(targets?.length)break;}catch{}await delay(150);}assert.ok(targets?.length);
+ ws=new WebSocket(targets.find(x=>x.type==="page").webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==="Runtime.exceptionThrown")errors.push(m.params.exceptionDetails.text);};
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+ const ev=async expression=>{const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+ const until=async expr=>{for(let n=0;n<100;n++){try{if(await ev(expr))return true;}catch{}await delay(100);}return false;};
+ const nav=async p=>{await send("Page.navigate",{url:"http://127.0.0.1:19302"+p});assert.ok(await until("document.readyState==='complete' && !!document.querySelector('main') && location.pathname+location.search==="+JSON.stringify(p)));await delay(350);};
+ await send("Page.enable");await send("Runtime.enable");
+ for(const [w,theme] of [[320,"light"],[390,"dark"],[768,"light"],[1440,"dark"]]){
+  await send("Emulation.setDeviceMetricsOverride",{width:w,height:900,deviceScaleFactor:1,mobile:false});
+  await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-color-scheme",value:theme}]});
+  await nav(path);
+  check(w+"px "+theme+" no overflow",await ev("document.documentElement.scrollWidth<=innerWidth+1"));
+  check(w+"px seven date cells",await ev("document.querySelectorAll('.calendar-grid>a').length===7"));
+ }
+ check("cross-year week and both published fixture rows",await ev("document.querySelector('.calendar-head h2').textContent==='2026-12-27 至 2027-01-02'&&document.querySelectorAll('.content-list-row').length===2"));
+ check("cross-month calendar counts are real fixture responses",await ev("[...document.querySelectorAll('.calendar-grid>a')].filter(a=>a.textContent.includes('1 項')).length===3"));
+ await ev("document.querySelector('.content-filter input[name=q]').value='跨年';document.querySelector('.content-filter select[name=category]').value='culture';document.querySelector('form.content-filter').requestSubmit();true");
+ check("shared filter actually submits and reduces results",await until("location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('.content-list-row').textContent.includes('跨年測試活動')"));
+ check("navigation retains filter",await ev("new URL(document.querySelector('.calendar-head a:nth-of-type(2)').href).searchParams.get('category')==='culture'"));
+ await ev("[...document.querySelectorAll('.calendar-views a')].find(a=>a.textContent==='議程').click();true");
+ check("agenda view uses week period without date grid",await until("location.search.includes('view=agenda')&&!document.querySelector('.calendar-grid')&&document.querySelectorAll('.content-list-row').length===1"));
+ await nav("/events/calendar?view=month&day=2027-01-01");
+ check("month view has January days and selected daily agenda",await ev("document.querySelectorAll('.calendar-grid>a').length===31&&document.querySelectorAll('.content-list-row').length===1"));
+ await nav("/events/calendar?view=week&day=2027-02-02");
+ check("calendar outage is unknown rather than zero",await ev("document.querySelector('.event-calendar').textContent.includes('暫時無法取得')&&[...document.querySelectorAll('.calendar-grid>a')].some(a=>a.textContent.includes('未知'))"));
+ await nav("/events/calendar?view=week&day=2027-01-01&q="+encodeURIComponent("故障測試"));
+ check("agenda outage not mistaken for empty data",await ev("document.querySelector('main').textContent.includes('無法取得選定期間的活動')"));
+ await nav("/events/calendar?day=2026-02-30");
+ check("invalid date is rejected",await ev("document.querySelector('[role=alert]')?.textContent==='日期或篩選條件無效。'"));
+ check("no uncaught browser exceptions",errors.length===0);
+}catch(e){console.error(e);process.exitCode=1;}
+finally{ws?.close();chrome?.kill();web?.kill();fixture.close();await writeFile("/out/calendar-browser-results.json",JSON.stringify({scope:"actual candidate browser against isolated synthetic loopback fixture; not real publication",checks,errors},null,2));}

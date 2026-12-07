@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "5896ac45ddaccfd98aa5ded82b1cc4d1d8f16d9e",
+  "verifiedAt": "2026-12-07T23:00:45.102356+08:00",
+  "environment": "Two isolated production-mode Next servers bound to loopback",
+  "configuredAlternateLinks": {
+    "application/rss+xml": "https://pinuyumayan.tw/news/rss.xml",
+    "application/atom+xml": "https://pinuyumayan.tw/news/atom.xml"
+  },
+  "unconfiguredAlternateLinks": {},
+  "nodeTests": {
+    "passed": 185,
+    "total": 185
+  },
+  "pythonTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "webOptimizedBuild": "passed"
+}

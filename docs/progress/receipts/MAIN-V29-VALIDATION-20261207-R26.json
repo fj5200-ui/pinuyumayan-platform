@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261207-R26",
+  "verifiedAt": "2026-12-07T21:37:34+08:00",
+  "sourceCommit": "d12c8ef41529b5b5537dd890b95e7af7bf1dcf92",
+  "evidenceCommit": "d12c8ef41529b5b5537dd890b95e7af7bf1dcf92",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r25-browser/browser-results.json": "83882e701eb743444f6b6d7f965ced3649d4fcbc6ca11657bc58156d7436c730",
+    "docs/verification/20261207-r26-parallel-validation/android-runtime.json": "adac009fd214f1d1a8a08816601478a55c8eb3bfa137be1990899b7dc96cf2ff",
+    "docs/verification/20261207-r26-parallel-validation/z1-api-db.json": "95c4e2a5cd94d044ae7ccaf920b4df263092d97b5320b84b587af62c672562e7",
+    "docs/verification/20261207-r26-parallel-validation/w1-web-pair.json": "6b2967814d5535d66b8596e87f3ca97a5f59ed5bc04826f4b4f0af21ca976f57",
+    "docs/verification/20261207-r26-parallel-validation/build-tests.json": "f06c6220c006301a51f69ef698820d0c107b0dc977f0e472e4eaeab3e550bf37"
+  },
+  "testCounts": {
+    "unitPassed": 170,
+    "unitTotal": 170,
+    "browserPassed": 122,
+    "browserTotal": 122
+  }
+}

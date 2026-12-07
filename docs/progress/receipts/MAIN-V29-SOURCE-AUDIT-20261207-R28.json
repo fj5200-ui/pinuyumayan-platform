@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-SOURCE-AUDIT-20261207-R28",
+  "verifiedAt": "2026-12-07T22:08:55+08:00",
+  "sourceCommit": "0a372b173d23408e834a972389d47c20a4716788",
+  "evidenceCommit": "626287e2b8ecfd59a4bf3b3b921fb71792ecfe9f",
+  "completedWorkItems": [
+    "eng-26-03"
+  ],
+  "evidenceFiles": {
+    "docs/verification/20261207-r28-main-source-audit/official-source.json": "8f9c89377fcfdab2cc941376d09bd88bba7b079ef9c5a798d03fb6dcd60cb744",
+    "docs/verification/20261207-r28-main-source-audit/w1-main-readback.json": "7d73852dd4d8cfc3dc9b0a1579f3677f93ba59cb9487c0b7b0dbef46057bd040"
+  }
+}

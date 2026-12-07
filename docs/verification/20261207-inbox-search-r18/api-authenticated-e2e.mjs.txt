@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {randomUUID} from "node:crypto";
+import pg from "pg";
+import {passwordHash,newToken} from "./apps/api/src/identity-crypto.ts";
+const read=async p=>(await readFile("/fixture-secrets/"+p,"utf8")).trim();
+const bff=await read("bff"),owner=await read("owner");
+const db=new pg.Client({host:"status-db",database:"pinu_status",user:"pinu_owner",password:owner});
+const base="http://r18-api:4281/api/v1/identity";
+let checked=0;
+const pass=name=>{checked++;console.log("PASS "+name);};
+async function req(path,{method="GET",token,body,expected=200,key=bff}={}){
+ const h={"x-pinu-bff-key":key,accept:"application/json"};
+ if(token)h.authorization="Bearer "+token;
+ if(body!==undefined)h["content-type"]="application/json";
+ const r=await fetch(base+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(12000)});
+ assert.equal(r.status,expected,path);
+ assert.match(r.headers.get("cache-control")??"",/private.*no-store/);
+ return r.json();
+}
+async function auth(a){let r=await req("/login",{method:"POST",body:{identifier:a.identifier,password:a.password}});assert.equal(r.identity.id,a.id);assert.equal(r.identity.level,"password");assert.equal(r.identity.validationOnly,true);assert.equal(typeof r.token,"string");a.token=r.token;}
+async function readView(a,q){return req("/member/communication?"+q,{token:a.token});}
+async function change(a,v,expected=200){return req("/member/communication",{method:"POST",token:a.token,body:{...v,context:a.context},expected});}
+try{
+ await db.connect();
+ const accounts=[];
+ for(const key of ["a","b","c"]){
+  const identifier="r18-fixture-"+key+"@validation.invalid",password=newToken(),handle="r18-peer-"+key;
+  const r=await db.query("INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES($1,$2,$3) RETURNING id",[identifier,"R18 test "+key,await passwordHash(password)]);
+  const id=r.rows[0].id;
+  await db.query("INSERT INTO identity.grants(account_id,role,scope) VALUES($1,'member','self')",[id]);
+  await db.query("INSERT INTO platform_member.profiles(account_id,handle,version) VALUES($1,$2,1)",[id,handle]);
+  accounts.push({id,identifier,password,handle});
+ }
+ await db.end();
+ const [a,b,c]=accounts;
+ await req("/member/communication?view=inbox&q=peer",{expected:401});pass("guest search denied by actual API");
+ await req("/member/communication?view=inbox&q=peer",{key:"0".repeat(64),expected:403});pass("invalid BFF key rejected");
+ for(const x of accounts){await auth(x);const v=await readView(x,"view=settings");x.context=v.context;assert.equal(v.scope,"self");assert.equal(v.data.version,0);await change(x,{action:"preferences",expectedVersion:0,preferences:{discoverable:true,mode:"invite",shareRead:false}});}
+ pass("three normal validation-only password logins and actual contact consent");
+ const ab=(await change(a,{action:"start",handle:b.handle})).conversationId;
+ let v=await readView(b,"view=inbox&filter=requests&q=peer-a");
+ assert.equal(v.data.items.length,1);assert.equal(v.data.items[0].id,ab);assert.equal(v.data.items[0].canSend,false);
+ v=await readView(b,"view=inbox&filter=requests&q=peer-c");assert.equal(v.data.items.length,0);pass("incoming request search with literal substring");
+ await change(a,{action:"send",id:ab,clientId:randomUUID(),text:"fixture message"},403);pass("pending invite cannot send");
+ await change(b,{action:"decide",id:ab,accept:true});
+ const send={action:"send",id:ab,clientId:randomUUID(),text:"fixture message only"};
+ const first=await change(a,send),again=await change(a,send);assert.equal(first.messageSeq,again.messageSeq);assert.equal(first.changed,true);assert.equal(again.changed,false);
+ v=await readView(b,"view=thread&id="+ab);assert.equal(v.data.items[0].text,send.text);pass("actual saved text and idempotent retry across two authenticated members");
+ const bc=(await change(b,{action:"start",handle:c.handle})).conversationId;
+ v=await readView(b,"view=inbox&q=peer-c&limit=1");assert.equal(v.data.items[0].id,bc);assert.equal(v.data.nextCursor,null);
+ v=await readView(a,"view=inbox&q=peer-c");assert.equal(v.data.items.length,0);
+ v=await readView(a,"view=inbox&q=fixture");assert.equal(v.data.items.length,0);pass("own peer search before pagination; no global directory or message-body search");
+ v=await readView(b,"view=inbox&q=peer&limit=1");assert.equal(v.data.items.length,1);assert.ok(v.data.nextCursor);
+ const page2=await readView(b,"view=inbox&q=peer&limit=1&cursor="+encodeURIComponent(v.data.nextCursor));assert.equal(page2.data.items.length,1);assert.notEqual(page2.data.items[0].id,v.data.items[0].id);pass("authenticated cursor pagination preserves filtered result");
+ await req("/member/communication?view=inbox&q=peer&q=other",{token:a.token,expected:400});
+ await req("/member/communication?view=inbox&q=%25",{token:a.token,expected:400});
+ await change(a,{action:"relationship",handle:b.handle,operation:["follow"]},400);pass("duplicates, wildcard and coerced relationship operation rejected");
+ await req("/member/communication?view=thread&id="+bc,{token:a.token,expected:404});pass("third-party thread access rejected");
+ await req("/logout",{method:"POST",token:a.token,body:{}});await req("/member/communication?view=inbox&q=peer",{token:a.token,expected:401});pass("real logout revokes private search access");
+ console.log("TOTAL "+checked+"/"+checked);
+}catch(e){console.error("FAIL "+(e instanceof Error?e.message:"unknown"));process.exitCode=1;try{await db.end()}catch{}}

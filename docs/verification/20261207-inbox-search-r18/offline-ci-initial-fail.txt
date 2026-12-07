@@ -1,0 +1,5 @@
+v24.23.0
+11.21.3
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/node/.npm/_logs/2026-12-07T08_39_53_305Z-debug-0.log

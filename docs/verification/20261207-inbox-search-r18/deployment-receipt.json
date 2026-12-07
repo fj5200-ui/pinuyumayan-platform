@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-INBOX-SEARCH-20261207-R18",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T16:51:42.039406+08:00",
+  "baseCommit": "08c88e91bae51224aae9d1a7700cd4497e2cba39",
+  "sourceCommit": "4e483ea511ca26b90938881b7fc8b5d2be5e3d0e",
+  "worklineSourceCommits": {
+    "W1": "8aa15b7af292e9239cc9ed4cf35adc6b835f70e6",
+    "Z1": "d7b8dff12c3b28a54815d8337d59dfe9548da4b3"
+  },
+  "worklines": {
+    "W1": "Actual member inbox search control with PDS search icon; submit/clear, own peer-only search, filter/cursor state and logout/aborted request safety",
+    "Z1": "Optional inbox q query, SQL migration 015, literal peer filter before paging, strict operation types, real API isolated login/CRUD tests",
+    "release": "Two local immutable candidates, offline build, raw scan and SBOM"
+  },
+  "tests": {
+    "unitPassed": 88,
+    "unitTotal": 88,
+    "databasePassed": 20,
+    "databaseTotal": 20,
+    "freshMigrationsPassed": 15,
+    "freshMigrationsTotal": 15,
+    "authenticatedIsolatedApiHttpPassed": 11,
+    "authenticatedIsolatedApiHttpTotal": 11,
+    "webGuestHttpPassed": 10,
+    "webGuestHttpTotal": 10,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "webBuildId": "2WolREYGGa7uyIx0rYkNN",
+    "authenticatedWebBrowser": "NOT VERIFIED",
+    "android": "NOT TESTED",
+    "runtimeReplacement": "NOT EXECUTED"
+  },
+  "images": {
+    "web": {
+      "tag": "pinu-main-product-web:20261207-r18",
+      "id": "sha256:357115face04a4d88608b1db2946bc9cddb7775b683fb89e295790f22411451c",
+      "sourceCommit": "4e483ea511ca26b90938881b7fc8b5d2be5e3d0e",
+      "sbomComponents": 130,
+      "rawCounts": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "36774e75693b6d4456d184bdd7a32bdc7df36f4648c8efbf2068a5a85b1f2397",
+      "rawSbomSha256": "829de771d1aab44b0672b2d5bbe15c31bd111904d7c0f9835af5571e7e555fef",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:28.711970097Z"
+      }
+    },
+    "api": {
+      "tag": "pinu-main-product-api:20261207-r18",
+      "id": "sha256:8e30977c38e6101a94d08a80051019c1e47f59783bc5c45476b73001fc8a2c3d",
+      "sourceCommit": "4e483ea511ca26b90938881b7fc8b5d2be5e3d0e",
+      "sbomComponents": 165,
+      "rawCounts": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "8e657a06518a4958d0aa083dd096559535bbc0fbac3b66e53e080358dc33f808",
+      "rawSbomSha256": "b335fe16313fe79d082e13f5afb6d33bac2fc9e45c7ff507b815cef0ce62a526",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:02.103149387Z"
+      }
+    }
+  },
+  "remaining": [
+    "Runtime replacement restriction; supported deployment path and independent security clearance required; no retry of denied operation",
+    "16 HIGH and 1 CRITICAL raw findings per image retained",
+    "Actual login Web/browser and native integration, production account/OTP/passkey verification by user",
+    "Formal original 2026-12-03 chapter not retrieved; scope mapped using V2.9 atlas and R17 reference"
+  ],
+  "productionWrites": 0,
+  "progressPolicy": "In-progress only; no completed scope weight without full acceptance",
+  "evidenceFiles": {
+    "README.md": "7620ce834ff7e2958bd68ea93d64bd04e3f4b79e4646d2cee73621b5662c2118",
+    "api-authenticated-e2e.mjs.txt": "cab50b0fbd76b70af0cc06fb0023172be1ea6ccefc605bb5c4d52b8f7df30098",
+    "api-authenticated-e2e.txt": "03652a20e3762ae11f82bfdfa9d443237bb01dd035926328d644670e10194dd7",
+    "api-image-build.txt": "5009d5b7e66be52244ff7f683481d605c3970172a4e8d838f80c9bdde8e745d6",
+    "api-image-id.txt": "a7d56a9f4c87065c07ad38dd8f6c29c428ad577f435ef0a72fa43843df38bb5d",
+    "api-sbom.txt": "b9eb670460da9d09456d89d6e5be848909e55fb1a15834538f2fea6541347348",
+    "api-scan-summary.json": "52e2670e4477b6198837833a59fa2a4e275a6784b9bbb86c1b942dcd91835419",
+    "api-scan.txt": "1fb29b38b3817769af64a78bc703a859afd0610ad21a92fab2754b9e6877a1b1",
+    "api-scanner-db.json": "3a9be451a4f8e391bde0cd8a601ee8dc74a56f4ff394a3017f428dcf42c9fac2",
+    "api-scanner-sha256.txt": "1724d54b676635c929c02d0f05706fece08b1c28a5c2935c88e164794724ae45",
+    "api-source-sha256.txt": "06a47ba590f31e14553f2d3f1869e45ee6946f123a666d98a3b7ac3a959a1d0b",
+    "api-source-verify.txt": "8016c7390d177e33cb82791638dd748a7f0390e9b518cfee52d5fde4a966bd8c",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "6d3b52bd769353f533323728eb0ef35521c5746afadef4cae5ad3d7c822aaaa1",
+    "db-migration.txt": "39dc2ea223bc9019292c85f2316b646b24206d8821fb87f7735cbfbdbeaaab1c",
+    "e2e-migration.txt": "39dc2ea223bc9019292c85f2316b646b24206d8821fb87f7735cbfbdbeaaab1c",
+    "migration-sha256.txt": "9b212490da5462410efa001c704d44b04224e5c8e908a8254c74dffc2ccbb608",
+    "offline-ci-initial-fail.txt": "df5d278f69464efe5a3e07fcb3bf0b9c4e4f279c6e9bc9502ca95b8c85e140f4",
+    "offline-ci.txt": "f1f8886326e9fd60cc71ea75e3c58b05e99fabfdf704390fbcb22c5dc496ac81",
+    "postgis-version.txt": "b5ee8dea19eb6f8db657c25a2e8ea0a6d0e5bf31528e7ea2a1ee934a14402159",
+    "unit-tests.txt": "a9f0b7b177a19b00746fad15d79721e212fc72ab0f1c2c63b6ca5c6407c42dbe",
+    "w1-db-postgis-initial-fail.txt": "5bdef64f78a04ea3ed1b7f8b58d29f6c7caf9b72ccdd885f205829ce6280d5e8",
+    "web-build-id.txt": "d99f32e6915572750ecaeed9210c0d44b213fda68595d48cafc10659a2a7faaf",
+    "web-build.txt": "8fb164f1f33c35cbc80009eafb20a7363e18745e2aadc4d5508cd62dff8e6a25",
+    "web-guest-http-smoke-initial-fail.txt": "3490a8e00deef542aef513c0eef48ce8b4ece65825c2bb04899f615a9f21de41",
+    "web-guest-http-smoke.txt": "782d6b9ced588afc433035c79f8788abf6746e934d15a09295dcd41f7d50f584",
+    "web-guest-results.json": "d96e55d23418ff12d200b145953401f0704aa958032537c26f042b9bb908ba6b",
+    "web-image-build.txt": "9f3291c404119c3a8db44d513f4c5b31461652ee36221bd7235bb15917dd8d82",
+    "web-image-id.txt": "cd5d6d8bb98c343c1f2657273a6230252a9afe8624cad21e71c58182fdc6ea65",
+    "web-image-smoke.mjs.txt": "32ce2ee1abec24263e911b238527f0e826c3b622d272ba7463aced171782290f",
+    "web-sbom.txt": "8c63ef272a293ec07d5a33e93e5a148b9bc4368fb330d986d1ddd9c21857d71a",
+    "web-scan-summary.json": "3342cf0578f960a485e1200eb9ff052dd2800c6c5de206fbfd23e74bec3cba3a",
+    "web-scan.txt": "f2f0906a1d25ce81af3d5486606d01fa51d03eb1f96779d40062cff3a907a05b",
+    "web-scanner-db.json": "4937e7f3190ad20486d9934d2323d2f8277dfea3a13224a2ccb27afa9263306a",
+    "web-scanner-sha256.txt": "1724d54b676635c929c02d0f05706fece08b1c28a5c2935c88e164794724ae45"
+  }
+}

@@ -1,0 +1,60 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.web
+#1 transferring dockerfile: 1.23kB done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG $RELEASE_BASE results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/pinu-main-clean-base:20261207-r16-final
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/pinu-main-clean-base:20261207-r16-final@sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448
+#4 resolve docker.io/library/pinu-main-clean-base:20261207-r16-final@sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.60MB 0.7s done
+#5 DONE 0.7s
+
+#6 [2/9] WORKDIR /opt/pinu
+#6 CACHED
+
+#7 [3/9] COPY --chown=0:0 package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/9] COPY --chown=0:0 node_modules/ ./node_modules/
+#8 CACHED
+
+#9 [5/9] COPY --chown=0:0 apps/web/ ./apps/web/
+#9 DONE 0.5s
+
+#10 [6/9] COPY --chown=0:0 apps/api/package.json ./apps/api/package.json
+#10 DONE 0.1s
+
+#11 [7/9] RUN test -d /usr/local/lib/node_modules/npm && rm -rf /usr/local/lib/node_modules/npm && rm -f /usr/local/bin/npm /usr/local/bin/npx && test ! -e /usr/local/lib/node_modules/npm && test ! -e /usr/local/bin/npm && test ! -e /usr/local/bin/npx
+#11 DONE 0.2s
+
+#12 [8/9] RUN find /usr -xdev -type f -perm /6000 -exec chmod a-s {} + && test -z "$(find /usr -xdev -type f -perm /6000 -print -quit)" && chmod -R go-w /opt/pinu
+#12 DONE 13.0s
+
+#13 [9/9] WORKDIR /opt/pinu/apps/web
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.7s done
+#14 exporting manifest sha256:d88b81212f02cd60bd53550c99c8831ffe63f338b190b6a9aa3a4303d2278298 done
+#14 exporting config sha256:a7e32fa5482b14019ed35714f73f5afbaf00081b8eed208d24f66097867a76e5 done
+#14 exporting attestation manifest sha256:caf852a3613d3b18d7a83d67334a5e42758031a55b7c24a63cb97ac019a0ac30 0.0s done
+#14 exporting manifest list sha256:357115face04a4d88608b1db2946bc9cddb7775b683fb89e295790f22411451c done
+#14 naming to docker.io/library/pinu-main-product-web:20261207-r18 done
+#14 unpacking to docker.io/library/pinu-main-product-web:20261207-r18
+#14 unpacking to docker.io/library/pinu-main-product-web:20261207-r18 0.2s done
+#14 DONE 1.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG $RELEASE_BASE results in empty or invalid base image name (line 2)

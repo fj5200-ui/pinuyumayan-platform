@@ -37,9 +37,10 @@ fun parseSearchTerms(raw:String):List<String>{
 }
 data class SearchQuery(val q:String="",val kind:SearchKind?=null,val dialect:SearchDialect?=null,val sort:SearchSort=SearchSort.RELEVANCE,val page:Int=1,val limit:Int=20){
  init{parseSearchTerms(q);require(page in 1..2000&&limit in 1..50);require(dialect==null||kind==null||kind==SearchKind.language)}
- fun path():String{
+ fun path():String="/api/v1/search/public?"+queryString()
+ internal fun queryString():String{
   fun e(x:String)=URLEncoder.encode(x,"UTF-8")
-  return "/api/v1/search/public?"+listOf("q" to normalized(q),"kind" to (kind?.name?:"all"),"dialect" to (dialect?.name?:"all"),"sort" to sort.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){e(it.first)+"="+e(it.second)}
+  return listOf("q" to normalized(q),"kind" to (kind?.name?:"all"),"dialect" to (dialect?.name?:"all"),"sort" to sort.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){e(it.first)+"="+e(it.second)}
  }
 }
 /** A validated native navigation target, never an arbitrary external URL or private endpoint. */

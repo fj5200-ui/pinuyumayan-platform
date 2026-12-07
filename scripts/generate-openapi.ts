@@ -1,3 +1,4 @@
+import {communicationSchemas} from "../packages/platform-contract/communication-schema.ts";
 import {notificationSchemas} from "../packages/platform-contract/notification-schema.ts";
 import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
 import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
@@ -70,4 +71,6 @@ const attentionPrefs={type:"object",additionalProperties:false,required:["editor
 const attentionVersion={type:"integer",minimum:0,maximum:2147483647};
 Object.assign(doc.components.schemas,{AttentionPreferences:attentionPrefs,AttentionUpdate:{type:"object",additionalProperties:false,required:["expectedVersion","preferences"],properties:{expectedVersion:attentionVersion,preferences:{$ref:"#/components/schemas/AttentionPreferences"}}},AttentionSnapshot:{type:"object",additionalProperties:false,required:["schemaVersion","generation","scope","version","preferences"],properties:{schemaVersion:{const:"1.0.0"},generation:{const:GENERATION},scope:{const:"self"},version:attentionVersion,preferences:{$ref:"#/components/schemas/AttentionPreferences"}}}});
 Object.assign(doc.paths,{"/api/v1/identity/member/notification-preferences":{get:memberGet("getNotificationPreferences","AttentionSnapshot"),post:memberPost("saveNotificationPreferences","AttentionUpdate","AttentionSnapshot")}});
+Object.assign(doc.components.schemas,communicationSchemas);
+Object.assign(doc.paths,{"/api/v1/identity/member/communication":{get:memberGet("readPrivateCommunication","CommunicationEnvelope",[{in:"query",name:"view",required:true,schema:{enum:["settings","people","lookup","inbox","thread"]}},{in:"query",name:"handle",schema:{type:"string",maxLength:32}},{in:"query",name:"filter",schema:{enum:["all","requests","unread"]}},{in:"query",name:"id",schema:{type:"string",format:"uuid"}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:30}},{in:"query",name:"cursor",schema:{type:"string",maxLength:61}},{in:"query",name:"before",schema:{type:"string",maxLength:19}}]),post:memberPost("mutatePrivateCommunication","CommunicationMutation","CommunicationReceipt")}});
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

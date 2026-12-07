@@ -1,15 +1,16 @@
 import "server-only";
+import {communicationQueryString,type CommunicationQuery} from "../../../packages/platform-contract/communication.ts";
 import type {NotificationQuery} from "../../../packages/platform-contract/notifications.ts";
 import type {BookmarkQuery,BookmarkTarget} from "../../../packages/platform-contract/member.ts";
 import {readFile} from "node:fs/promises";
 import {cookies} from "next/headers";
 import {isIdentity,isToken,isCmsOverview,type Identity,type CmsOverview} from "../../../packages/platform-contract/identity.ts";
 export const SESSION_COOKIE="__Host-pinu_session";
-const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system",homeWorkflow:"/home-workflow",newsContent:"/content/news",eventsContent:"/content/events",memberProfile:"/member/profile",memberPreview:"/member/preview",memberBookmarks:"/member/bookmarks",memberBookmark:"/member/bookmark",memberNotifications:"/member/notifications",notificationPreferences:"/member/notification-preferences"} as const;
+const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system",homeWorkflow:"/home-workflow",newsContent:"/content/news",eventsContent:"/content/events",memberProfile:"/member/profile",memberPreview:"/member/preview",memberBookmarks:"/member/bookmarks",memberBookmark:"/member/bookmark",memberNotifications:"/member/notifications",notificationPreferences:"/member/notification-preferences",communication:"/member/communication"} as const;
 export type IdentityOperation=keyof typeof paths;
 let keyPromise:Promise<string>|null=null;
 async function key(){if(!keyPromise){keyPromise=readFile(process.env.IDENTITY_BFF_KEY_FILE??"/run/secrets/identity-bff-key","utf8").then(s=>{const k=s.trim();if(!/^[a-f0-9]{64}$/.test(k))throw Error("invalid identity connection");return k;}).catch(e=>{keyPromise=null;throw e;});}return keyPromise;}
-export async function identityRequest(operation:IdentityOperation,token?:string,body?:unknown,query?:{page:number;limit:number;id:string|null}|BookmarkQuery|BookmarkTarget|NotificationQuery){
+export async function identityRequest(operation:IdentityOperation,token?:string,body?:unknown,query?:{page:number;limit:number;id:string|null}|BookmarkQuery|BookmarkTarget|NotificationQuery|CommunicationQuery){
  const base=new URL(process.env.STATUS_API_ORIGIN??"");
  if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
  const headers:Record<string,string>={accept:"application/json","x-pinu-bff-key":await key()};
@@ -20,8 +21,9 @@ export async function identityRequest(operation:IdentityOperation,token?:string,
  if(query&&"sort" in query&&operation==="memberBookmarks"){for(const [k,v] of Object.entries(query))if(v!==null)endpoint.searchParams.set(k,String(v));}
  if(query&&"kind" in query&&"id" in query&&operation==="memberBookmark"){endpoint.searchParams.set("kind",query.kind);endpoint.searchParams.set("id",query.id);}
  if(query&&"filter" in query&&operation==="memberNotifications"){endpoint.searchParams.set("filter",query.filter);endpoint.searchParams.set("limit",String(query.limit));if(query.cursor)endpoint.searchParams.set("cursor",query.cursor);}
+ if(query&&"view" in query&&operation==="communication"){endpoint.search=communicationQueryString(query);}
  const r=await fetch(endpoint,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
- const raw=await r.text();if(raw.length>65536)throw Error("invalid response");
+ const raw=await r.text();if(raw.length>(operation==="communication"?262144:65536))throw Error("invalid response");
  return {status:r.status,value:JSON.parse(raw) as unknown,requestId:r.headers.get("x-request-id")};
 }
 export async function sessionToken(){const v=(await cookies()).get(SESSION_COOKIE)?.value;return isToken(v)?v:undefined;}

@@ -1911,6 +1911,170 @@
           }
         }
       }
+    },
+    "/api/v1/identity/member/communication": {
+      "get": {
+        "operationId": "readPrivateCommunication",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": true,
+            "schema": {
+              "enum": [
+                "settings",
+                "people",
+                "lookup",
+                "inbox",
+                "thread"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "handle",
+            "schema": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "enum": [
+                "all",
+                "requests",
+                "unread"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 61
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "type": "string",
+              "maxLength": 19
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunicationEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutatePrivateCommunication",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunicationMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunicationReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7443,6 +7607,670 @@
           },
           "preferences": {
             "$ref": "#/components/schemas/AttentionPreferences"
+          }
+        }
+      },
+      "ContactPreferences": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "discoverable",
+          "mode",
+          "shareRead"
+        ],
+        "properties": {
+          "discoverable": {
+            "type": "boolean"
+          },
+          "mode": {
+            "enum": [
+              "invite",
+              "direct",
+              "mutual",
+              "closed"
+            ]
+          },
+          "shareRead": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ContactSettings": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "preferences",
+          "ownHandle"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/ContactPreferences"
+          },
+          "ownHandle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "peer",
+          "state",
+          "direction",
+          "updatedAt",
+          "unread",
+          "canSend",
+          "blockedBySelf"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "peer": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32,
+            "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "active",
+              "declined",
+              "closed"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "incoming",
+              "outgoing"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "unread": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "canSend": {
+            "type": "boolean"
+          },
+          "blockedBySelf": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PrivateMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "clientId",
+          "own",
+          "text",
+          "sentAt",
+          "status"
+        ],
+        "properties": {
+          "seq": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "own": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "saved",
+              "read",
+              null
+            ]
+          }
+        }
+      },
+      "CommunicationEnvelope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "generation",
+              "scope",
+              "context",
+              "view",
+              "data"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "generation": {
+                "const": "rebuild-20261206-1820"
+              },
+              "scope": {
+                "const": "self"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "settings"
+              },
+              "data": {
+                "$ref": "#/components/schemas/ContactSettings"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "generation",
+              "scope",
+              "context",
+              "view",
+              "data"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "generation": {
+                "const": "rebuild-20261206-1820"
+              },
+              "scope": {
+                "const": "self"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "people"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "following",
+                  "blocked"
+                ],
+                "properties": {
+                  "following": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 32,
+                      "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+                    }
+                  },
+                  "blocked": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 32,
+                      "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "generation",
+              "scope",
+              "context",
+              "view",
+              "data"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "generation": {
+                "const": "rebuild-20261206-1820"
+              },
+              "scope": {
+                "const": "self"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "lookup"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "handle",
+                  "following",
+                  "blocked"
+                ],
+                "properties": {
+                  "handle": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 32,
+                    "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+                  },
+                  "following": {
+                    "type": "boolean"
+                  },
+                  "blocked": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "generation",
+              "scope",
+              "context",
+              "view",
+              "data"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "generation": {
+                "const": "rebuild-20261206-1820"
+              },
+              "scope": {
+                "const": "self"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "inbox"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "items",
+                  "nextCursor"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "maxItems": 30,
+                    "items": {
+                      "$ref": "#/components/schemas/Conversation"
+                    }
+                  },
+                  "nextCursor": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 61,
+                        "maxLength": 61
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "generation",
+              "scope",
+              "context",
+              "view",
+              "data"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0.0"
+              },
+              "generation": {
+                "const": "rebuild-20261206-1820"
+              },
+              "scope": {
+                "const": "self"
+              },
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "thread"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "conversation",
+                  "items",
+                  "nextBefore"
+                ],
+                "properties": {
+                  "conversation": {
+                    "$ref": "#/components/schemas/Conversation"
+                  },
+                  "items": {
+                    "type": "array",
+                    "maxItems": 30,
+                    "items": {
+                      "$ref": "#/components/schemas/PrivateMessage"
+                    }
+                  },
+                  "nextBefore": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,18}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CommunicationMutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "expectedVersion",
+              "preferences"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "preferences"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "preferences": {
+                "$ref": "#/components/schemas/ContactPreferences"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "handle",
+              "operation"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "relationship"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+              },
+              "operation": {
+                "enum": [
+                  "follow",
+                  "unfollow",
+                  "block",
+                  "unblock"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "handle"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "start"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "accept"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "decide"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "accept": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "clientId",
+              "text"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "send"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "clientId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "through"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "read"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "through": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            }
+          }
+        ]
+      },
+      "CommunicationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "action",
+          "changed",
+          "conversationId",
+          "messageSeq"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "action": {
+            "enum": [
+              "preferences",
+              "relationship",
+              "start",
+              "decide",
+              "send",
+              "read"
+            ]
+          },
+          "changed": {
+            "type": "boolean"
+          },
+          "conversationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "messageSeq": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       }

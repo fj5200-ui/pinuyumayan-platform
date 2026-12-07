@@ -3,3 +3,5 @@ Fresh cached official Node source ID sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e4
 R16 TLS root cause: cached official slim base lacks system CA bundle; install Debian-signed ca-certificates. Verify actual CA file and keep TLS verification enabled.
 
 R16 image scan remediation: patch libzstd1 CVE-2026-124851 with Debian 1.5.4+dfsg2-5+deb12u1; keep npm only in build image, remove npm/npx from final runtime filesystem (unused, vulnerable bundled tar). Debian CVE-2023-45853 bookworm source tracker notes contrib/minizip not built; retain raw finding, verify actual binary inventory before applicability disposition. No scanner exceptions or ignore flags.
+
+R17 candidate hardening: strip privilege bits from regular files under /usr in the isolated final image, preserve package contents; root-owned application files with no group/other write. Runtime must still use nonroot, read-only filesystem, cap-drop ALL and no-new-privileges. This reduces local escalation surface, not a substitute for distro CVE fixes.

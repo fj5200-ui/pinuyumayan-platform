@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "b0ebdcc286053e929c96082c801e53a6e2991eb2",
+  "verifiedAt": "2026-12-07T22:38:39+08:00",
+  "scope": "R29 combined MAIN checkout and generated contract",
+  "runtime": {
+    "node": "24.22.3",
+    "npm": "11.21.3",
+    "python": "3.12.16",
+    "next": "16.4.6"
+  },
+  "checks": {
+    "node": { "passed": 178, "total": 178 },
+    "progressPython": { "passed": 7, "total": 7 },
+    "apiTypecheck": "passed",
+    "webOptimizedBuild": "passed",
+    "openApiRegenerationClean": true,
+    "sourceDiffCheck": "passed"
+  }
+}

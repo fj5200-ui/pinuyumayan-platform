@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "moduleId": "03",
+  "sourceCommit": "365c7e5feda2017b8f207c080269eb7840484a89",
+  "baseCommit": "93b5c7468aa404f17b192ed7709b9ddf6061864b",
+  "completedWorkItems": [],
+  "validationBuild": {
+    "buildIdFileUpdatedAt": "2026-12-07T22:34:30+08:00",
+    "nodeVersion": "24.22.3",
+    "nextVersion": "16.4.6",
+    "dependencyInstallNpmVersion": "11.21.3",
+    "buildNpmVersion": "11.19.1",
+    "productionWebpackBuildPassed": true,
+    "typescriptPassed": true
+  },
+  "repositoryTests": {
+    "verifiedAt": "2026-12-07T22:39:35+08:00",
+    "npmVersion": "11.21.3",
+    "passed": 174,
+    "total": 174,
+    "regressionOnBase": {
+      "expectedStatus": 503,
+      "observedStatus": 206,
+      "case": "corruption outside requested range"
+    }
+  },
+  "httpFixtureVerification": {
+    "verifiedAt": "2026-12-07T22:39:39+08:00",
+    "environment": "isolated built Next.js loopback route",
+    "generatedPcmWavBytes": 236,
+    "cases": [
+      {
+        "method": "GET",
+        "case": "exact verified range and matching If-Range",
+        "status": 206,
+        "bodyBytes": 44,
+        "contentRange": "bytes 0-43/236",
+        "exactBodyBytes": true,
+        "etagMatched": true,
+        "cacheControl": "private, no-store",
+        "sizeHeaderBytes": 236
+      },
+      {
+        "method": "GET",
+        "case": "full representation corrupted outside requested range",
+        "status": 503,
+        "bodyBytes": 0
+      },
+      {
+        "method": "HEAD",
+        "case": "two-byte suffix range",
+        "status": 206,
+        "bodyBytes": 0,
+        "contentRange": "bytes 234-235/236"
+      },
+      {
+        "method": "GET",
+        "case": "matching If-None-Match",
+        "status": 304,
+        "etagMatched": true
+      },
+      {
+        "method": "GET",
+        "case": "unsatisfiable range",
+        "status": 416,
+        "contentRange": "bytes */236"
+      }
+    ]
+  },
+  "s3ReadOnlyVerification": {
+    "curlVersion": "8.5.0",
+    "method": "HEAD",
+    "verifiedHttps": true,
+    "verifiedAt": "2026-12-07T22:38:56+08:00",
+    "catalogDigestSha256": "bff32dfbe28cde45836113c632dbe893a4824f30f16edab89515a37f2f766f48",
+    "catalogEntryCount": 4,
+    "catalogMinBytes": 7564,
+    "catalogMaxBytes": 13388,
+    "catalogTotalBytes": 41008,
+    "preservationPressureBefore": {
+      "observedAt": "2026-12-07T22:38:25+08:00",
+      "load1m": 0.44,
+      "cpuCount": 2,
+      "ioPsiSomeAvg10": 0,
+      "ioPsiFullAvg10": 0,
+      "availableRamKiB": 7032804,
+      "rootDiskUsedPercent": 3,
+      "matchingNamedLocksObserved": 0,
+      "healthyStorageContainers": 4
+    },
+    "sequentialRequests": 4,
+    "curlSuccess": 4,
+    "responseBodyBytes": 0,
+    "httpStatusCounts": {
+      "200": 4
+    },
+    "matchingHeaders": {
+      "contentLength": 4,
+      "contentType": 4,
+      "etag": 4,
+      "sha256": 4,
+      "acceptRanges": 4,
+      "all": 4
+    },
+    "retention": "aggregate response metadata only",
+    "objectBodyRequests": 0,
+    "serviceChanges": 0,
+    "objectWrites": 0
+  },
+  "publication": {
+    "productionDeployed": false,
+    "changedAssetPublication": false,
+    "changedRightsApproval": false
+  }
+}

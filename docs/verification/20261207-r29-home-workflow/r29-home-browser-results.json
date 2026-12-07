@@ -1,0 +1,81 @@
+{
+  "scope": "Disposable Chromium/Web/BFF/API/PostgreSQL homepage configuration workflow.",
+  "sourceCommit": "3fdf0646038c38b9eb09a2c7dc8d6ab0f632a8af",
+  "recordedAt": "2026-12-07T14:39:02.257Z",
+  "checks": [
+    {
+      "name": "Anonymous CMS entry uses the existing login and return path",
+      "passed": true
+    },
+    {
+      "name": "Anonymous workflow BFF returns authentication required",
+      "passed": true
+    },
+    {
+      "name": "Regular member signs in through the real form and has no CMS access",
+      "passed": true
+    },
+    {
+      "name": "Three distinct scoped CMS roles establish genuine TOTP sessions",
+      "passed": true
+    },
+    {
+      "name": "Private workflow reads are session-bound and share the same baseline revision",
+      "passed": true
+    },
+    {
+      "name": "CMS paints the workflow heading and keyboard-focusable create control at 390 px",
+      "passed": true
+    },
+    {
+      "name": "Editor creates draft from actual active homepage revision",
+      "passed": true
+    },
+    {
+      "name": "Reviewer sees no unsubmitted drafts",
+      "passed": true
+    },
+    {
+      "name": "Four editable fields persist with the CMS draft",
+      "passed": true
+    },
+    {
+      "name": "Public homepage continues to render previous revision during a draft",
+      "passed": true
+    },
+    {
+      "name": "Only the independent reviewer sees return and approve controls",
+      "passed": true
+    },
+    {
+      "name": "Returned draft is editable by its originating editor",
+      "passed": true
+    },
+    {
+      "name": "Independent reviewer is recorded and cannot publish from review workspace",
+      "passed": true
+    },
+    {
+      "name": "Independent publisher atomically advances active revision",
+      "passed": true
+    },
+    {
+      "name": "Public homepage paint reflects the published title, summary and both enabled sections",
+      "passed": true
+    },
+    {
+      "name": "Archiving a new draft leaves the published revision active",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "checks": 17,
+    "passed": 17,
+    "failed": 0
+  }
+}

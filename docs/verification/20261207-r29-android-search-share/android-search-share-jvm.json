@@ -1,0 +1,51 @@
+{
+  "releaseRound": "R29",
+  "recordedAt": "2026-12-07T22:39:05+08:00",
+  "implementationBase": "93b5c7468aa404f17b192ed7709b9ddf6061864b",
+  "implementationCommit": "0a5d482afa469e026fa4d28b39bc7d6e489b01d7",
+  "trackedInputsHashMatched": 23,
+  "trackedInputsManifestSha256": "9b265526d420ccc5822f1b7664d74804fbcd699ed32f6d63f45a20014b7a2595",
+  "changedSources": {
+    "apps/android/language-core/SEARCH.md": "51e2d57b38aa5349e389f431d79eb4b5ccbcec331361628965402c2a1b27f63d",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/KnowledgeWebNavigation.kt": "dd0c3bf45fc6afcaf92b2432872bfb5884d52e1eb8257c3224049c21083a9666",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearch.kt": "1188fe6bfd2c3006c0e8b6d03d566bf6b7fdd55003913a06c339103c020dc0ab",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearchScreen.kt": "7287cf054222778b1ce9957202a9c324b9e03cade773c91af6d089ae0ec9272c",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/SearchWebLink.kt": "adcef5b98a04674e53f09cf22a22bd9200af5589f5f63ed62b4e89c6f6fb62f4",
+    "apps/android/language-core/src/test/kotlin/tw/pinuyumayan/search/SearchWebLinkTest.kt": "20056d612684dd9ece9f654f9a0563710b3e50e879d3b6872c63617ef288d758"
+  },
+  "jvm": {
+    "debug": {
+      "passed": 38,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "Opt-in public endpoint probe was disabled.",
+      "searchWebLinkChecks": [
+        "shareLinkPreservesCategoryBrowseWithNoKeyword",
+        "shareLinkRejectsOriginsThatCouldLeakQueryParameters",
+        "shareLinkPreservesThePublicWebQueryAndEncodesSpecialCharacters"
+      ]
+    },
+    "release": {
+      "passed": 37,
+      "skipped": 0,
+      "failed": 0,
+      "searchWebLinkChecks": [
+        "shareLinkPreservesCategoryBrowseWithNoKeyword",
+        "shareLinkRejectsOriginsThatCouldLeakQueryParameters",
+        "shareLinkPreservesThePublicWebQueryAndEncodesSpecialCharacters"
+      ]
+    }
+  },
+  "webQueryContract": {
+    "parserAndEncoderRoundTripPassed": 2
+  },
+  "build": {
+    "offline": true,
+    "gradleWorkItemsFromCache": 48,
+    "labDebugApkAssembled": true,
+    "labDeclaresInternetPermission": false,
+    "apkSha256": "85df8e48cda43f71837212b74e0455b61cea0c71f63cb41dec6e2e27e85618ad"
+  },
+  "publicEndpointVerification": false,
+  "formalProductAcceptance": false
+}

@@ -37,7 +37,7 @@ test("support attention is independent of editorial attention, quiet hours and i
 test("versioned attention contract requires support choice and rejects legacy write shapes",()=>{
  const {supportAttention,...legacy}=DEFAULT_ATTENTION;
  assert.equal(ATTENTION_VERSION,"1.1.0");assert.equal(isAttentionPreferences(legacy),false);assert.equal(isAttentionUpdate({expectedVersion:0,preferences:legacy}),false);
- const current={schemaVersion:ATTENTION_VERSION,generation:"rebuild-20261206-1820",scope:"self",version:0,preferences:DEFAULT_ATTENTION};
+ const current={context:"a".repeat(64),schemaVersion:ATTENTION_VERSION,generation:"rebuild-20261206-1820",scope:"self",version:0,preferences:DEFAULT_ATTENTION};
  assert.ok(isAttentionSnapshot(current));assert.equal(isAttentionSnapshot({...current,schemaVersion:"1.0.0"}),false);assert.equal(isAttentionSnapshot({...current,preferences:{...DEFAULT_ATTENTION,supportAttention:false}}),false);
 });
 test("HTTP support inbox binds authenticated actor and cannot expose invalid event projection",async()=>{

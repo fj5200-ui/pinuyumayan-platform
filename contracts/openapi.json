@@ -8100,10 +8100,15 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "context",
           "expectedVersion",
           "preferences"
         ],
         "properties": {
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
           "expectedVersion": {
             "type": "integer",
             "minimum": 0,
@@ -8121,6 +8126,7 @@
           "schemaVersion",
           "generation",
           "scope",
+          "context",
           "version",
           "preferences"
         ],
@@ -8133,6 +8139,10 @@
           },
           "scope": {
             "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
           },
           "version": {
             "type": "integer",

@@ -1,0 +1,4 @@
+{
+  "originalSha256": "3919d1b268511b647ef70bc3e11a240f88978091fe2d994f3817ec4483a07f9f",
+  "utf8": "error TS5033: Could not write file '/work/apps/api/tsconfig.tsbuildinfo': EACCES: permission denied, open '/work/apps/api/tsconfig.tsbuildinfo'.\napps/api/src/request-boundary.ts(19,14): error TS18046: 'err' is of type 'unknown'.\n"
+}

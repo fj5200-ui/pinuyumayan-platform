@@ -1,13 +1,30 @@
 import type {FastifyInstance} from "fastify";
 import type pg from "pg";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
-import {isKind,isSlug,isPublicItem,isPublicResult,parsePublicQuery,isDay} from "../../../packages/platform-contract/content.ts";
+import {isKind,isSlug,isPublicItem,isPublicResult,parsePublicQuery} from "../../../packages/platform-contract/content.ts";
+import {isEventCalendarMonth,isCalendarDays,parseEventCalendarQuery} from "../../../packages/platform-contract/calendar.ts";
 const fields='id,kind,slug,revision,platform_content.utc(published_at) AS "publishedAt",platform_content.utc(updated_at) AS "updatedAt",payload,featured_active AS "featuredActive",announcement_active AS "announcementActive",event_state AS "eventState",registration_state AS "registrationState"';
-const where=`kind=$1 AND ($2='' OR strpos(lower(concat_ws(' ',payload->>'title',payload->>'indigenousTitle',payload->>'summary',payload->>'villageLabel',payload->>'publisher',payload->'event'->>'organizer',payload->'event'->>'place',payload->'tags'::text,payload->'blocks'::text)),lower($2))>0) AND ($3='all' OR payload->>'category'=$3) AND ($4='all' OR event_state=$4) AND (
+const contentFilters=`($2='' OR strpos(lower(concat_ws(' ',payload->>'title',payload->>'indigenousTitle',payload->>'summary',payload->>'villageLabel',payload->>'publisher',payload->'event'->>'organizer',payload->'event'->>'place',payload->'tags'::text,payload->'blocks'::text)),lower($2))>0) AND ($3='all' OR payload->>'category'=$3) AND ($4='all' OR event_state=$4)`;
+const where=`kind=$1 AND ${contentFilters} AND (
  ($1='news' AND ($5::date IS NULL OR published_at>=($5::date::timestamp AT TIME ZONE 'Asia/Taipei')) AND ($6::date IS NULL OR published_at<(($6::date+1)::timestamp AT TIME ZONE 'Asia/Taipei')))
  OR
  ($1='events' AND (($5::date IS NULL AND $6::date IS NULL) OR (event_start IS NOT NULL AND event_end IS NOT NULL AND event_state<>'postponed' AND ($5::date IS NULL OR event_end>($5::date::timestamp AT TIME ZONE 'Asia/Taipei')) AND ($6::date IS NULL OR event_start<(($6::date+1)::timestamp AT TIME ZONE 'Asia/Taipei')))))
  )`;
+const calendarCounts=`WITH bounds AS (
+ SELECT $1::date AS start_day,($1::date+interval '1 month')::date AS end_day
+), days AS (
+ SELECT start_day+day_offset AS day FROM bounds
+ CROSS JOIN LATERAL generate_series(0,end_day-start_day-1) AS offsets(day_offset)
+), events AS MATERIALIZED (
+ SELECT id,event_start,event_end FROM platform_content.public_items CROSS JOIN bounds
+ WHERE kind='events' AND ${contentFilters} AND event_state<>'postponed'
+  AND event_start<(end_day::timestamp AT TIME ZONE 'Asia/Taipei')
+  AND event_end>(start_day::timestamp AT TIME ZONE 'Asia/Taipei')
+)
+SELECT to_char(d.day,'YYYY-MM-DD') AS date,count(e.id)::integer AS count
+FROM days d LEFT JOIN events e ON e.event_start<((d.day+1)::timestamp AT TIME ZONE 'Asia/Taipei')
+ AND e.event_end>(d.day::timestamp AT TIME ZONE 'Asia/Taipei')
+GROUP BY d.day ORDER BY d.day`;
 export function registerContentPublic(app:FastifyInstance,pool:pg.Pool){
  app.get("/api/v1/content/:kind",async(req,reply)=>{
   reply.header("cache-control","no-store");
@@ -32,10 +49,14 @@ export function registerContentPublic(app:FastifyInstance,pool:pg.Pool){
  });
  app.get("/api/v1/events/calendar",async(req,reply)=>{
   reply.header("cache-control","no-store");
-  const q=req.query as Record<string,unknown>;const month=q.month;
-  if(Object.keys(q).length!==1||typeof month!=="string"||!/^\d{4}-\d{2}$/.test(month)||!isDay(month+"-01"))return reply.code(400).send({code:"INVALID_MONTH",requestId:req.id});
+  const raw=req.query as Record<string,unknown>;
+  if(!isEventCalendarMonth(raw.month))return reply.code(400).send({code:"INVALID_MONTH",requestId:req.id});
+  const query=parseEventCalendarQuery(raw);
+  if(!query)return reply.code(400).send({code:"INVALID_QUERY",requestId:req.id});
+  const {month,filter}=query;
   try{
-   const r=await pool.query("WITH days AS (SELECT x::date AS day FROM generate_series($1::date,($1::date+interval '1 month'-interval '1 day')::date,interval '1 day') x) SELECT to_char(d.day,'YYYY-MM-DD') AS date,count(p.id)::integer AS count FROM days d LEFT JOIN platform_content.public_items p ON p.kind='events' AND p.event_state<>'postponed' AND p.event_start<((d.day+1)::timestamp AT TIME ZONE 'Asia/Taipei') AND p.event_end>(d.day::timestamp AT TIME ZONE 'Asia/Taipei') GROUP BY d.day ORDER BY d.day",[month+"-01"]);
+   const r=await pool.query(calendarCounts,[month+"-01",filter.q,filter.category,filter.state]);
+   if(!isCalendarDays(month,r.rows))throw Error("calendar count contract mismatch");
    return {schemaVersion:"1.0.0",generation:GENERATION,month,timezone:"Asia/Taipei",days:r.rows};
   }catch{return reply.code(503).send({code:"CALENDAR_UNAVAILABLE",requestId:req.id});}
  });

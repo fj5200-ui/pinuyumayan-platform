@@ -903,6 +903,7 @@
     "/api/v1/events/calendar": {
       "get": {
         "operationId": "getEventCalendar",
+        "summary": "Count filtered published events on each Taipei calendar day",
         "parameters": [
           {
             "in": "query",
@@ -910,7 +911,44 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^\\d{4}-\\d{2}$"
+              "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "all",
+                "ritual",
+                "culture",
+                "course",
+                "performance"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "description": "Unscheduled and postponed events are not assigned to calendar dates.",
+            "schema": {
+              "enum": [
+                "all",
+                "pending",
+                "upcoming",
+                "ongoing",
+                "ended",
+                "postponed",
+                "cancelled"
+              ]
             }
           }
         ],

@@ -27,9 +27,23 @@ export function calendarHref(q:CalendarQuery,view:CalendarView=q.view,day=q.day)
 }
 export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"?[q.month]:q.view==="week"?[...new Set(q.week.map(d=>d.slice(0,7)))]:[];}
 
+export const isEventCalendarMonth=(value:unknown):value is string=>
+ typeof value==="string"&&/^\d{4}-\d{2}$/.test(value)&&!value.startsWith("0000")&&isDay(value+"-01");
+
+export type EventCalendarFilters=Pick<PublicQuery,"q"|"category"|"state">;
+export function parseEventCalendarQuery(raw:unknown):{month:string;filter:EventCalendarFilters}|null{
+ if(typeof raw!=="object"||raw===null||Array.isArray(raw))return null;
+ const {month,...filters}=raw as Record<string,unknown>;
+ if(!isEventCalendarMonth(month)||Object.entries(filters).some(([key,value])=>
+  !["q","category","state"].includes(key)||typeof value!=="string"))return null;
+ const filter=parsePublicQuery("events",filters);
+ return filter?{month,filter:{q:filter.q,category:filter.category,state:filter.state}}:null;
+}
+
 export function isCalendarDays(month:string,value:unknown):value is {date:string;count:number}[]{
- if(!/^\d{4}-\d{2}$/.test(month)||!isDay(month+"-01")||!Array.isArray(value))return false;
- const next=shiftCalendarMonth(month,1)+"-01";
- const end=Number(shiftCalendarDay(next,-1).slice(8));
+ if(!isEventCalendarMonth(month)||!Array.isArray(value))return false;
+ const lastDay=new Date(month+"-01T00:00:00Z");
+ lastDay.setUTCMonth(lastDay.getUTCMonth()+1,0);
+ const end=lastDay.getUTCDate();
  return value.length===end&&value.every((x,i)=>typeof x==="object"&&x!==null&&Object.keys(x).length===2&&x.date===month+"-"+String(i+1).padStart(2,"0")&&Number.isSafeInteger(x.count)&&x.count>=0);
 }

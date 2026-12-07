@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "verifiedAt": "2026-12-07T22:08:38+08:00",
+  "repository": "https://github.com/fj5200-ui/pinuyumayan-platform.git",
+  "defaultBranch": "main",
+  "sourceCommit": "0a372b173d23408e834a972389d47c20a4716788",
+  "sourceTree": "2de62b84c7278b07936fd5cb004b4aa1f8657cb1",
+  "earlierCommitsVerified": [
+    "4ab233d80080d39d2672e7fd405710c47bc5243a",
+    "651a11428a5693ca1d63fb6683c436bb421a211e",
+    "d12c8ef41529b5b5537dd890b95e7af7bf1dcf92"
+  ],
+  "trackedFiles": 799,
+  "reachableObjectsByType": {
+    "blob": 1083,
+    "commit": 135,
+    "tree": 1168
+  },
+  "gitFsckStrictPassed": true,
+  "possibleKeyPathsOnTip": 0,
+  "limitedCredentialPatternFindingsByRule": {
+    "pem_private_key": 0,
+    "github_classic_token": 0,
+    "github_fine_grained_token": 0,
+    "aws_access_key_id": 0,
+    "stripe_live_secret": 0
+  },
+  "sourceArtifactSha256": {
+    "README.md": "db25bbd5f25815c3bb64818c053827446e9f5b0aa3e06cb50c00fc7eafd65c8a",
+    "package.json": "58a2528eafdad5b162c6efa8a743437f5794767b918f88094a0488d47bb9e334",
+    "package-lock.json": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+    "contracts/openapi.json": "bc0207cd4f0308f4137a867b5f85899e562296607a289f0905bd90d4a787e28b",
+    "docs/design-v29/source-lock.json": "9e75e09f7ce71eaaa51e22c7598ddeb3d6457d571966a9e38e1c5059430dde62",
+    "docs/design-v29/routes.json": "2f0d0f02501bfed8d9c47828afbc156aee7ddab2afad7f8093766aa7c241b482",
+    "docs/design-v29/components.json": "a7305b187d4dbb7fced9b804235e792d3907dea6644e8c9b0e75a2249095d849",
+    "docs/progress/rebuild-scope-v1.json": "cc8e99ac132974a312df03628a5992a4798687abb4aeb2d552515c9523cea222"
+  }
+}

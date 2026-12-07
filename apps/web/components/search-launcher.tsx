@@ -174,7 +174,13 @@ export function SearchLauncher() {
                 setComposing(false);
               }}
               onKeyDown={event => {
-                if (event.nativeEvent.isComposing || composition.current || !items.length) return;
+                if (event.nativeEvent.isComposing || composition.current) return;
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  close();
+                  return;
+                }
+                if (!items.length) return;
                 if (event.key === "ArrowDown") {
                   event.preventDefault();
                   setActive(index => (index + 1) % items.length);

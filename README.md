@@ -19,3 +19,5 @@ PINU_TEST_SHARD=2/2 npm run test:shard
 ```
 
 `npm test` 仍會執行完整套件。API 型別檢查用 `npm run typecheck --workspace apps/api`，Web 建置用 `npm run build:web`。若需要冷啟驗證，在新的 worktree 執行同一命令即可。
+
+開發中可執行 `npm run verify:changed -- <Git 基準>`。指令納入工作區與分支的變更，並行執行完整 Node 及進度 Python 測試，依來源範圍啟動 API 型別檢查或 Web 建置。共用契約、依賴鎖定檔、資料庫遷移及其他未分類的變更會執行兩項。加上 `--plan` 可查看判定。Android 照常在原生驗證環境執行。合併與發布仍走完整驗證。

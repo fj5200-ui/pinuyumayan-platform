@@ -2,8 +2,9 @@ import type {FastifyInstance} from "fastify";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {isMediaCatalog,mediaValidationEnabled,mediaCatalogSchema} from "../../../packages/platform-contract/media.ts";
+import {apiErrorSchema} from "../../../packages/platform-contract/errors.ts";
 export function registerMediaValidation(app:FastifyInstance){
- app.get("/api/v1/media/validation",{schema:{response:{200:mediaCatalogSchema}}},async(req,reply)=>{
+ app.get("/api/v1/media/validation",{schema:{response:{200:mediaCatalogSchema,404:apiErrorSchema,503:apiErrorSchema}}},async(req,reply)=>{
   reply.header("cache-control","private, no-store");
   if(!mediaValidationEnabled(process.env.MEDIA_VALIDATION_GENERATION))return reply.code(404).send({code:"NOT_FOUND",requestId:req.id});
   try{

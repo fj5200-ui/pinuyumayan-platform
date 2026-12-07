@@ -1,0 +1,16 @@
+
+> @pinuyumayan/api@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+src/media-validation.ts(8,89): error TS2345: Argument of type '404' is not assignable to parameter of type '200'.
+src/media-validation.ts(15,28): error TS2345: Argument of type '503' is not assignable to parameter of type '200'.
+src/server.ts(54,97): error TS2345: Argument of type '304' is not assignable to parameter of type '200'.
+src/server.ts(56,62): error TS2345: Argument of type '503' is not assignable to parameter of type '200'.
+src/server.ts(67,27): error TS2345: Argument of type '503' is not assignable to parameter of type '200'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /work/apps/api
+npm error workspace @pinuyumayan/api@0.1.0
+npm error location /work/apps/api
+npm error command failed
+npm error command sh -c tsc --noEmit -p tsconfig.json

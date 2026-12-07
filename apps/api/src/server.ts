@@ -9,6 +9,7 @@ import {installIdentity} from "./identity.ts";
 import {registerMediaValidation} from "./media-validation.ts";
 import {registerLanguage} from "./language.ts";
 import {registerContentPublic} from "./content-public.ts";
+import {apiErrorSchema} from "../../../packages/platform-contract/errors.ts";
 const app=Fastify({logger:false,genReqId:()=>randomUUID(),requestIdHeader:false,bodyLimit:65536});
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
@@ -39,11 +40,11 @@ app.get("/healthz",async(_req,reply)=>{
  try{await pool.query("SELECT 1");return {ready:true,generation:GENERATION,service:"status-api",contractVersion:CONTRACT_VERSION};}
  catch{return reply.code(503).send({ready:false,generation:GENERATION,service:"status-api",contractVersion:CONTRACT_VERSION});}
 });
-app.get("/api/v1/service-status",{schema:{response:{200:statusSchema}}},async()=>{
+app.get("/api/v1/service-status",{schema:{response:{200:statusSchema,503:apiErrorSchema}}},async()=>{
  const r=await pool.query('SELECT DISTINCT ON (service_id) service_id AS id,state,checked_at AS "checkedAt",detail FROM monitoring.service_observations ORDER BY service_id,checked_at DESC,observation_id DESC');
  return snapshotFromRows(r.rows);
 });
-app.get("/api/v1/config/public",{schema:{response:{200:publishedConfigSchema}}},async(req,reply)=>{
+app.get("/api/v1/config/public",{schema:{response:{200:publishedConfigSchema,304:{type:"null"},503:apiErrorSchema}}},async(req,reply)=>{
  try{
   const r=await pool.query("SELECT revision,config,published_at FROM platform_config.public_active");
   if(r.rowCount!==1)throw Error("no active configuration");
@@ -55,7 +56,7 @@ app.get("/api/v1/config/public",{schema:{response:{200:publishedConfigSchema}}},
   return {schemaVersion:CONFIG_VERSION,generation:GENERATION,revision,publishedAt:row.published_at.toISOString(),config:row.config};
  }catch{return reply.header("cache-control","no-store").code(503).send({code:"CONFIG_UNAVAILABLE",requestId:req.id});}
 });
-app.get("/api/v1/home/public",{schema:{response:{200:homeSnapshotSchema}}},async(req,reply)=>{
+app.get("/api/v1/home/public",{schema:{response:{200:homeSnapshotSchema,503:apiErrorSchema}}},async(req,reply)=>{
  try{
   const r=await pool.query("SELECT revision,config,published_at FROM platform_home.public_active");
   if(r.rowCount!==1)throw Error("no active home configuration");

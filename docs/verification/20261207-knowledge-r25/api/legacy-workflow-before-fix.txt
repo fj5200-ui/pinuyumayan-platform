@@ -1,0 +1,7 @@
+ERROR:  column reference "note" is ambiguous
+LINE 1: ...evidence,culture_evidence=d.culture_evidence,note=note,updat...
+                                                             ^
+DETAIL:  It could refer to either a PL/pgSQL variable or a table column.
+QUERY:  UPDATE platform_content.documents SET state=d.state,version=version+1,revision=d.revision,reviewer_id=d.reviewer_id,rights_evidence=d.rights_evidence,culture_evidence=d.culture_evidence,note=note,updated_at=at_time WHERE id=target RETURNING *
+CONTEXT:  PL/pgSQL function platform_content.apply_document(uuid,uuid,text,uuid,integer,text,jsonb,text) line 54 at SQL statement
+PL/pgSQL function pg_temp_24.act(integer,text,integer,text,jsonb) line 1 at RETURN

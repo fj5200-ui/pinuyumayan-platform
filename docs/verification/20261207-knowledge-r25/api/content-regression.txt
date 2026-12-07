@@ -1,0 +1,16 @@
+PASS strict payload and source link boundaries
+PASS expired announcement retains article; independent feature window
+PASS scheduled future publication hidden
+PASS old publication retained during future revision
+PASS cancelled schedule leaves prior publication
+PASS newest effective version selected
+PASS withdrawal does not resurrect older version
+PASS content snapshots, audit and publication history immutable
+PASS pending dates stay unknown and outside dated calendar
+PASS restricted participation and private location excluded
+PASS multi-day Taipei calendar, cancellation and end-time states
+PASS external registration availability independent of event publication
+PASS real PostgreSQL list/detail composite projections
+PASS role and procedure-only mutation privileges; no new account grants
+PASS actual application role can read only eligible test view
+PASS all synthetic test records rolled back; live content remains empty

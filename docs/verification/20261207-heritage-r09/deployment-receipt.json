@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-HERITAGE-20261207-R09",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T11:41:32.762000+08:00",
+  "sourceCommit": "218b04b4b5cad182453f8668377a1b0ea9a06a1d",
+  "sourceArchiveSha256": "0020e8045febcb948473e8400c20f0be975661f4fe72e83579c84d8a3098e7e6",
+  "contractVersion": "1.0.0",
+  "rightsContractSha256": "b0a8b5fa7b1a33e49bd14d10fabd004819f3cdd7aee9765317e68293eda50493",
+  "heritageContractSha256": "ba31a0bea872bd41ac35d07f1fa5ec7a75ad49e5a03ac1772459bc05764a6a6a",
+  "openapiSha256": "0a2cc7d49bd9cad60ef7006c81ae6eb59eb2ea5fc24ab96b3cd511876e567566",
+  "migrationSha256": "ee5844388e0a9b37f7393af103732b576031464799b018f3d7617dad2fcf9f68",
+  "backupSha256": "929c76203472aa80585b82cef8ff066baa33b80805a1237b31d39cde56a88aad",
+  "webBuildId": "i-AvVnA_d46hf-fjCDQ18",
+  "adoption": {
+    "gis": {
+      "sources": 40,
+      "rightsRecords": 3589,
+      "sqliteSha256": "14d82975bf311673329d2e2e656fbbada22ca4a25215255db64f7a457f8e18ec",
+      "commit": "b1a59b0b319977f3ab3c047e3977133a4e05eb06",
+      "sourceLicenses": {
+        "OGDL-1.0": 35,
+        "UNKNOWN": 4,
+        "ODbL-1.0": 1
+      },
+      "r33DumpSha256": "88b9bf8e927ced015e75cd2fbe85397b8c6cba06b02ead9047f914ecb7b8da67",
+      "candidateGeometries": 10,
+      "crsConfirmed": 0,
+      "geometryImported": 0
+    },
+    "culture": {
+      "records": 7,
+      "assetRightsRecords": 9,
+      "componentCC0Reported": 6,
+      "historical3TwReported": 1,
+      "sha256": "53e2c3c4ade0536524835d7024cc1f53bd75b888fa62cb4b313cce9e15b0a220",
+      "commit": "c208c07373201539a2f46e8256002d34e31d8303",
+      "blob": "72f845352f51a5bd6ea43ca730d1265a74537a27"
+    },
+    "sourcesTotal": 47,
+    "rightsRowsTotal": 3605,
+    "approved": 0,
+    "publicItems": 0
+  },
+  "databaseVerification": {
+    "status": "PASS",
+    "checks": [
+      "3605 adopted rights records remain pending and isolated",
+      "source label and culture evidence cannot be substituted for approval",
+      "precise projection returns explicitly approved PostGIS point, not private geometry",
+      "approximate and content-only projection withholds coordinates and private area",
+      "restricted/private/pending/future records excluded",
+      "public projection excludes raw payload, private geometry and approval evidence",
+      "precise coordinates require separate spatial evidence",
+      "withdrawn latest version never restores older public record",
+      "immutable imported source and publication versions",
+      "least privilege: public read only, no direct private rights or geometry access",
+      "actual application role reads only permitted public projection",
+      "cultural revocation immediately removes all linked public records",
+      "rollback removes all synthetic records; actual publication count zero"
+    ],
+    "passed": 13,
+    "total": 13,
+    "scope": "isolated PostgreSQL/PostGIS transaction, source records pending; synthetic publication/precision fixtures rolled back; no HTTP/browser/authenticated workflow acceptance",
+    "publicAfterRollback": 0,
+    "approvedRights": 0,
+    "rawGeometryImported": 0
+  },
+  "tests": {
+    "unitPassed": 46,
+    "unitTotal": 46,
+    "databasePassed": 13,
+    "databaseTotal": 13,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "apiDeployment": "NOT DEPLOYED; prior R06 restriction retained",
+    "webDeployment": "NOT DEPLOYED; preserve healthy R05",
+    "browserAcceptance": "NOT VERIFIED",
+    "officialMarkerLocalDownload": "BLOCKED 403; official URLs verified, no image enabled"
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthy": true,
+    "apiObservedAt": "2026-12-07T11:40:14+08:00"
+  },
+  "decisions": [
+    "adopt R35 exact source and rights/quality metadata, not R33 unconfirmed raw geometry",
+    "culture R46 record and component evidence pending; no copied source media or approved public content",
+    "exact license text and links, no badge if local bytes unavailable",
+    "approximate visibility exposes area text only, not derived coordinates",
+    "initial culture/place catalog/detail only; interactive map and CMS rights approval not implemented"
+  ],
+  "productionWrites": 0,
+  "publicApproved": 0,
+  "progressPolicy": "only metadata/rights/quality evidence intake completed; no complete module or public release claim",
+  "remaining": [
+    "R06-R09 runtime deployment and browser acceptance",
+    "CMS scoped rights review/version publishing and real culture content approval",
+    "R33 GIS CRS and source safety confirmation; actual coordinate intake, vector layers, tiles and map UI",
+    "verified CC marker file download and native Android rights display integration",
+    "source-specific legal/cultural approvals, independent acceptance and main remote publication"
+  ],
+  "evidenceFiles": {
+    "database-receipt.json": "bcc4650fa651e997f6d85d6477f2bf8ca8a55dc73fe1b4ab71b8e82a4f19443b",
+    "README.md": "d0b1439704cc510acc07d7a2ea48c33bab0b04dfe6eabcacedc26fbcae2f2bf8",
+    "unit-tests.txt": "b15d94a6636e7f7311a3b2ca5b3bac9d64fdd82b4dc2f2a67cd93d10dad51b8f",
+    "marker-status.json": "012e1a96c6159009260d7eae6c74db39067e7da05f4a52c3f27ae445eab5ebfd",
+    "offline-unit-tests.txt": "12a04d89440f61198ec0a405b85b67c1685650124b477f1c1ef69eb0f97645f8",
+    "offline-ci.txt": "4a4c417c7fccf4ab78256862fb50fd292d307e9892c6ddff89cea08e23e7be65",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "13320994c4b0703a3b0aa07496da82b56ceae476acf639d0d65cefd087094de9",
+    "web-build.txt": "b890661ceae5858d52d584a000ece13e323d53724330adb1150bc405d4e17cf6",
+    "import-receipt.json": "68715c7da072b33bbc0c15c1ac1f72416a70f9eb97d9e79b27b69dcffd91c48b"
+  }
+}

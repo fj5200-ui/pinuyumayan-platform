@@ -107,13 +107,20 @@
       "ui:card-image"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedHeritage",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "per-record verified rights notice; immutable source and publication version",
+      "location": "explicitly approved PostGIS public point; approximate administrative area only; private geometry excluded",
+      "content": "approved title, category, summary, text, tribe references; no raw research payload"
+    },
+    "permissionAndPublication": "all real intake held pending; public view empty; no approval inferred from source license",
+    "operationAndErrorEvidence": "R09 adopted R35/R46 metadata, 13 rolled-back SQL checks, complete API typecheck and Web build; map list only, no interactive map/tiles; API/Web not deployed",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-HERITAGE-20261207-R09",
+      "docs/verification/20261207-heritage-r09/database-receipt.json"
+    ]
   },
   {
     "id": "web-culture-browse",
@@ -239,13 +246,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getPublishedHeritage",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "per-record verified rights notice; immutable source and publication version",
+      "location": "explicitly approved PostGIS public point; approximate administrative area only; private geometry excluded",
+      "content": "approved title, category, summary, text, tribe references; no raw research payload"
+    },
+    "permissionAndPublication": "all real intake held pending; public view empty; no approval inferred from source license",
+    "operationAndErrorEvidence": "R09 adopted R35/R46 metadata, 13 rolled-back SQL checks, complete API typecheck and Web build; map list only, no interactive map/tiles; API/Web not deployed",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-HERITAGE-20261207-R09",
+      "docs/verification/20261207-heritage-r09/database-receipt.json"
+    ]
   },
   {
     "id": "web-culture-topics",
@@ -453,13 +467,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedHeritage",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "per-record verified rights notice; immutable source and publication version",
+      "location": "explicitly approved PostGIS public point; approximate administrative area only; private geometry excluded",
+      "content": "approved title, category, summary, text, tribe references; no raw research payload"
+    },
+    "permissionAndPublication": "all real intake held pending; public view empty; no approval inferred from source license",
+    "operationAndErrorEvidence": "R09 adopted R35/R46 metadata, 13 rolled-back SQL checks, complete API typecheck and Web build; map list only, no interactive map/tiles; API/Web not deployed",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-HERITAGE-20261207-R09",
+      "docs/verification/20261207-heritage-r09/database-receipt.json"
+    ]
   },
   {
     "id": "web-villages",

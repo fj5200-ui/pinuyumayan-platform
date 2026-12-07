@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    "3605 adopted rights records remain pending and isolated",
+    "source label and culture evidence cannot be substituted for approval",
+    "precise projection returns explicitly approved PostGIS point, not private geometry",
+    "approximate and content-only projection withholds coordinates and private area",
+    "restricted/private/pending/future records excluded",
+    "public projection excludes raw payload, private geometry and approval evidence",
+    "precise coordinates require separate spatial evidence",
+    "withdrawn latest version never restores older public record",
+    "immutable imported source and publication versions",
+    "least privilege: public read only, no direct private rights or geometry access",
+    "actual application role reads only permitted public projection",
+    "cultural revocation immediately removes all linked public records",
+    "rollback removes all synthetic records; actual publication count zero"
+  ],
+  "passed": 13,
+  "total": 13,
+  "scope": "isolated PostgreSQL/PostGIS transaction, source records pending; synthetic publication/precision fixtures rolled back; no HTTP/browser/authenticated workflow acceptance",
+  "publicAfterRollback": 0,
+  "approvedRights": 0,
+  "rawGeometryImported": 0
+}

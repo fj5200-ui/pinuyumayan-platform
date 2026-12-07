@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Existing manager progress schema; no deployment or scheduling side effects."""
 import json,pathlib,datetime,subprocess,re,hashlib,sys,collections
+from progress_receipts import read_git_receipts
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE=json.loads((ROOT/'docs/progress/rebuild-scope-v1.json').read_text())
 G='rebuild-20261206-1820'
@@ -12,6 +13,10 @@ head=git('rev-parse','HEAD')
 assert not git('status','--porcelain'),'uncommitted source must not be counted'
 now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
 source=pathlib.Path('/srv/pinuyumayan-integration-handoff')
+git_receipts=read_git_receipts(ROOT,head,datetime.datetime.fromisoformat(now))
+git_receipt_work_items=collections.defaultdict(set)
+for receipt_id in git_receipts:
+ if (source/(receipt_id+'.json')).exists():raise ValueError(f'receipt exists in both sources: {receipt_id}')
 modules={i+1:{'id':i+1,'name':name,'items':[]} for i,name in enumerate(BASE['names'])}
 assert len(modules)==30
 assert sum(n for _,_,groups in BASE['sourceRows'] for _,n in groups)==634
@@ -70,6 +75,12 @@ for mid,rows in BASE['work'].items():
   title=row[0];ev=row[1] if len(row)>1 else None
   item={'id':f'eng-{int(mid):02}-{i:02}','title':title,'weight':1,'status':'pending'}
   if ev=='in_progress':item['status']='in_progress'
+  elif ev in git_receipts:
+   git_receipt=git_receipts[ev]
+   if item['id'] not in git_receipt['completed_work_items']:
+    raise ValueError(f'Git receipt {ev} does not cover {item["id"]}')
+   git_receipt_work_items[ev].add(item['id'])
+   item.update(status='completed',completedAt=git_receipt['activity']['verifiedAt'],evidence=[ev])
   elif ev:
    try:stamp=receipt(ev)
    except Exception as exc:
@@ -77,6 +88,9 @@ for mid,rows in BASE['work'].items():
     item['status']='in_progress'
    else:item.update(status='completed',completedAt=stamp,evidence=[ev])
   modules[int(mid)]['items'].append(item)
+for receipt_id,git_receipt in git_receipts.items():
+ if git_receipt['completed_work_items']!=git_receipt_work_items[receipt_id]:
+  raise ValueError(f'Git receipt {receipt_id} contains work without the matching approved scope entry')
 # R08 adopts a complete baseline accounting scope only, not a formal release decision.
 result={'schema':2,'project':'pinuyumayan-next','generation':G,'resetAt':RESET,'updatedAt':now,'sourceAvailable':True,'scopeConfirmed':True,'sourceCommit':head,'modules':list(modules.values())}
 items=[x for m in result['modules'] for x in m['items']]

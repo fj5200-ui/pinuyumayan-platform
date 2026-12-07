@@ -1,0 +1,13 @@
+✔ V2.9 700px container boundary (3.348403ms)
+✔ V2.9 timing (0.3145ms)
+✔ contrast sampled across RGB cube and all neutral tones (22.789534ms)
+✔ nav ends on actual theme backgrounds and stays legible (40.219173ms)
+✔ palette interpolation and input guards (0.600486ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2058.948807

@@ -1,0 +1,289 @@
+[
+  {
+    "route": "cms-culture-editor",
+    "step": "1",
+    "label": "基本資料",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-culture-editor",
+    "step": "2",
+    "label": "撰寫文章",
+    "schema_group_indices": "1,2",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-culture-editor",
+    "step": "3",
+    "label": "封面與素材",
+    "schema_group_indices": "3",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-culture-editor",
+    "step": "4",
+    "label": "來源與文化審閱",
+    "schema_group_indices": "4,5,6",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-culture-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "7,8,9",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-tribe-editor",
+    "step": "1",
+    "label": "部落基本資料",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-tribe-editor",
+    "step": "2",
+    "label": "地理與公開精度",
+    "schema_group_indices": "1,2",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-tribe-editor",
+    "step": "3",
+    "label": "圖庫與內容關聯",
+    "schema_group_indices": "3,4",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-tribe-editor",
+    "step": "4",
+    "label": "來源與文化審閱",
+    "schema_group_indices": "5,6",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-tribe-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "7",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-archive-editor",
+    "step": "1",
+    "label": "典藏基本資料",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-archive-editor",
+    "step": "2",
+    "label": "著錄與媒體",
+    "schema_group_indices": "1,2",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-archive-editor",
+    "step": "3",
+    "label": "封面與策展",
+    "schema_group_indices": "3,4,5",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-archive-editor",
+    "step": "4",
+    "label": "來源與授權",
+    "schema_group_indices": "6",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-archive-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "7",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-language-editor",
+    "step": "1",
+    "label": "方言與詞彙",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-language-editor",
+    "step": "2",
+    "label": "例句與關聯",
+    "schema_group_indices": "1",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-language-editor",
+    "step": "3",
+    "label": "發音與音文",
+    "schema_group_indices": "2",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-language-editor",
+    "step": "4",
+    "label": "來源與人工查核",
+    "schema_group_indices": "3,4",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-language-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "5",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-course-editor",
+    "step": "1",
+    "label": "課程基本資料",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-course-editor",
+    "step": "2",
+    "label": "章節與教材",
+    "schema_group_indices": "1",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-course-editor",
+    "step": "3",
+    "label": "會話與練習",
+    "schema_group_indices": "2",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-course-editor",
+    "step": "4",
+    "label": "展示與審核",
+    "schema_group_indices": "3",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-event-editor",
+    "step": "1",
+    "label": "活動基本資料",
+    "schema_group_indices": "0,1",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-event-editor",
+    "step": "2",
+    "label": "地點與內容",
+    "schema_group_indices": "2,4",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-event-editor",
+    "step": "3",
+    "label": "媒體與相關內容",
+    "schema_group_indices": "3,7,8",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-event-editor",
+    "step": "4",
+    "label": "參與及報名規則",
+    "schema_group_indices": "5,6",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-event-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "9,10",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-news-editor",
+    "step": "1",
+    "label": "消息基本資料",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-news-editor",
+    "step": "2",
+    "label": "撰寫消息",
+    "schema_group_indices": "1",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-news-editor",
+    "step": "3",
+    "label": "封面與延伸資料",
+    "schema_group_indices": "2,5",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-news-editor",
+    "step": "4",
+    "label": "來源與關聯",
+    "schema_group_indices": "3",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-news-editor",
+    "step": "5",
+    "label": "發布與預覽",
+    "schema_group_indices": "4,6",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-curation",
+    "step": "1",
+    "label": "專題與收錄",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-curation",
+    "step": "2",
+    "label": "視覺與展示",
+    "schema_group_indices": "1,2",
+    "optional_step": "true"
+  },
+  {
+    "route": "cms-curation",
+    "step": "3",
+    "label": "來源與授權",
+    "schema_group_indices": "3",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-curation",
+    "step": "4",
+    "label": "發布與預覽",
+    "schema_group_indices": "4",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-upload",
+    "step": "1",
+    "label": "選擇素材",
+    "schema_group_indices": "0",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-upload",
+    "step": "2",
+    "label": "來源與授權",
+    "schema_group_indices": "1",
+    "optional_step": "false"
+  },
+  {
+    "route": "cms-upload",
+    "step": "3",
+    "label": "上傳與處理預覽",
+    "schema_group_indices": "2",
+    "optional_step": "false"
+  }
+]

@@ -1,3 +1,5 @@
+import {socialSchemas} from "../packages/platform-contract/social-schema.ts";
+import {TOPICS} from "../packages/platform-contract/social.ts";
 import {communicationSchemas} from "../packages/platform-contract/communication-schema.ts";
 import {notificationSchemas} from "../packages/platform-contract/notification-schema.ts";
 import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
@@ -73,4 +75,6 @@ Object.assign(doc.components.schemas,{AttentionPreferences:attentionPrefs,Attent
 Object.assign(doc.paths,{"/api/v1/identity/member/notification-preferences":{get:memberGet("getNotificationPreferences","AttentionSnapshot"),post:memberPost("saveNotificationPreferences","AttentionUpdate","AttentionSnapshot")}});
 Object.assign(doc.components.schemas,communicationSchemas);
 Object.assign(doc.paths,{"/api/v1/identity/member/communication":{get:memberGet("readPrivateCommunication","CommunicationEnvelope",[{in:"query",name:"view",required:true,schema:{enum:["settings","people","lookup","inbox","thread"]}},{in:"query",name:"handle",schema:{type:"string",maxLength:32}},{in:"query",name:"filter",schema:{enum:["all","requests","unread"]}}, {in:"query",name:"q",description:"Optional literal lowercase substring of a peer handle within the authenticated member’s own inbox; never searches other members or message contents.",schema:{type:"string",minLength:1,maxLength:32,pattern:"^[a-z0-9-]{1,32}$"}},{in:"query",name:"id",schema:{type:"string",format:"uuid"}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:30}},{in:"query",name:"cursor",schema:{type:"string",maxLength:61}},{in:"query",name:"before",schema:{type:"string",maxLength:19}}]),post:memberPost("mutatePrivateCommunication","CommunicationMutation","CommunicationReceipt")}});
+Object.assign(doc.components.schemas,socialSchemas);
+Object.assign(doc.paths,{"/api/v1/identity/member/social":{get:memberGet("readSocialContent","SocialEnvelope",[{in:"query",name:"view",required:true,schema:{enum:["feed","thread","review"]}},{in:"query",name:"filter",schema:{enum:["latest","following","mine"]}},{in:"query",name:"topic",schema:{enum:["all",...Object.keys(TOPICS)]}},{in:"query",name:"id",schema:{type:"string",format:"uuid"}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:30}},{in:"query",name:"cursor",schema:{type:"string",maxLength:61}}]),post:memberPost("mutateSocialContent","SocialMutation","SocialReceipt")}});
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

@@ -2086,6 +2086,169 @@
           }
         }
       }
+    },
+    "/api/v1/identity/member/social": {
+      "get": {
+        "operationId": "readSocialContent",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": true,
+            "schema": {
+              "enum": [
+                "feed",
+                "thread",
+                "review"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "enum": [
+                "latest",
+                "following",
+                "mine"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "topic",
+            "schema": {
+              "enum": [
+                "all",
+                "culture",
+                "history",
+                "language",
+                "songs",
+                "ritual",
+                "clothing",
+                "life",
+                "general"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 61
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutateSocialContent",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2527,6 +2690,7 @@
                     "home",
                     "news",
                     "events",
+                    "social",
                     "system"
                   ]
                 }
@@ -8282,6 +8446,591 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "SocialPostInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "body",
+          "topic",
+          "audience",
+          "commentsEnabled"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "topic": {
+            "enum": [
+              "culture",
+              "history",
+              "language",
+              "songs",
+              "ritual",
+              "clothing",
+              "life",
+              "general"
+            ]
+          },
+          "audience": {
+            "enum": [
+              "private",
+              "followers",
+              "public"
+            ]
+          },
+          "commentsEnabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SocialEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "parentId",
+          "author",
+          "own",
+          "body",
+          "topic",
+          "audience",
+          "commentsEnabled",
+          "state",
+          "version",
+          "updatedAt",
+          "publishedAt",
+          "reviewReason",
+          "reviewContext",
+          "likes",
+          "liked",
+          "commentCount",
+          "canComment",
+          "canReact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "author": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32
+          },
+          "own": {
+            "type": "boolean"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "enum": [
+                  "culture",
+                  "history",
+                  "language",
+                  "songs",
+                  "ritual",
+                  "clothing",
+                  "life",
+                  "general"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audience": {
+            "enum": [
+              "private",
+              "followers",
+              "public",
+              "inherit"
+            ]
+          },
+          "commentsEnabled": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "draft",
+              "pending",
+              "returned",
+              "published",
+              "withdrawn"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "publishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewContext": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "likes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "liked": {
+            "type": "boolean"
+          },
+          "commentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "canComment": {
+            "type": "boolean"
+          },
+          "canReact": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SocialEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "view",
+          "data"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "view": {
+            "enum": [
+              "feed",
+              "thread",
+              "review"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "post",
+              "items",
+              "nextCursor"
+            ],
+            "properties": {
+              "post": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SocialEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "items": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/components/schemas/SocialEntry"
+                }
+              },
+              "nextCursor": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 61,
+                    "maxLength": 61
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SocialMutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "post"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "createPost"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "post": {
+                "$ref": "#/components/schemas/SocialPostInput"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "parentId",
+              "body"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "createComment"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "parentId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "post"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "savePost"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "post": {
+                "$ref": "#/components/schemas/SocialPostInput"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "body"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "saveComment"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "submit"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "withdraw"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "decision",
+              "reason"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "review"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "decision": {
+                "enum": [
+                  "approve",
+                  "return"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "liked"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "react"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "liked": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "SocialReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "action",
+          "id",
+          "version",
+          "state",
+          "changed"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "action": {
+            "enum": [
+              "createPost",
+              "createComment",
+              "savePost",
+              "saveComment",
+              "submit",
+              "withdraw",
+              "review",
+              "react"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "state": {
+            "enum": [
+              "draft",
+              "pending",
+              "returned",
+              "published",
+              "withdrawn"
+            ]
+          },
+          "changed": {
+            "type": "boolean"
           }
         }
       }

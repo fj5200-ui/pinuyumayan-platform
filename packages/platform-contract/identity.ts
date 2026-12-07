@@ -2,7 +2,7 @@ export const AUTH_VERSION="1.0.0";
 export const ROLES=["member","content-editor","content-reviewer","content-publisher","system-operator"] as const;
 export type Role=typeof ROLES[number];
 export type Level="password"|"totp"|"passkey";
-export type Grant={role:Role;scope:"self"|"home"|"news"|"events"|"system"};
+export type Grant={role:Role;scope:"self"|"home"|"news"|"events"|"social"|"system"};
 export type Permission="member.read"|"cms.collaboration.read"|"cms.system.read";
 export type Identity={id:string;displayName:string;level:Level;grants:Grant[];expiresAt:string;validationOnly:true};
 export type SessionItem={id:string;current:boolean;createdAt:string;lastSeenAt:string;expiresAt:string;level:Level};
@@ -12,17 +12,18 @@ export const isUuid=(s:unknown):s is string=>typeof s==="string"&&/^[0-9a-f]{8}-
 export const isToken=(s:unknown):s is string=>typeof s==="string"&&/^[A-Za-z0-9_-]{43}$/.test(s);
 const iso=(s:unknown):s is string=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(s)&&Number.isFinite(Date.parse(s));
 const levels:Level[]=["password","totp","passkey"];
-export function isGrant(x:unknown):x is Grant{return rec(x)&&exact(x,["role","scope"])&&((x.role==="member"&&x.scope==="self")||(["content-editor","content-reviewer","content-publisher"].includes(String(x.role))&&["home","news","events"].includes(String(x.scope)))||(x.role==="system-operator"&&x.scope==="system"));}
+export function isGrant(x:unknown):x is Grant{return rec(x)&&exact(x,["role","scope"])&&((x.role==="member"&&x.scope==="self")||(typeof x.role==="string"&&typeof x.scope==="string"&&["content-editor","content-reviewer","content-publisher"].includes(x.role)&&["home","news","events"].includes(x.scope))||(x.role==="content-reviewer"&&x.scope==="social")||(x.role==="system-operator"&&x.scope==="system"));}
 export function allows(grants:Grant[],level:Level,permission:Permission,scope:string):boolean{
  if(permission==="member.read")return scope==="self"&&grants.some(g=>g.role==="member"&&g.scope==="self");
  if(level!=="totp"&&level!=="passkey")return false;
+ if(permission==="cms.collaboration.read"&&scope==="social")return grants.some(g=>g.role==="content-reviewer"&&g.scope==="social");
  if(permission==="cms.collaboration.read")return ["home","news","events"].includes(scope)&&grants.some(g=>g.scope===scope&&(g.role==="content-editor"||g.role==="content-reviewer"||g.role==="content-publisher"));
  if(permission==="cms.system.read")return scope==="system"&&grants.some(g=>g.scope===scope&&g.role==="system-operator");
  return false;
 }
 export function isIdentity(x:unknown):x is Identity{return rec(x)&&exact(x,["id","displayName","level","grants","expiresAt","validationOnly"])&&isUuid(x.id)&&typeof x.displayName==="string"&&x.displayName.length>0&&x.displayName.length<=80&&levels.includes(x.level as Level)&&Array.isArray(x.grants)&&x.grants.length<=16&&x.grants.every(isGrant)&&iso(x.expiresAt)&&x.validationOnly===true;}
 export function isSessionItems(x:unknown):x is SessionItem[]{return Array.isArray(x)&&x.length<=20&&x.every(v=>rec(v)&&exact(v,["id","current","createdAt","lastSeenAt","expiresAt","level"])&&isUuid(v.id)&&typeof v.current==="boolean"&&iso(v.createdAt)&&iso(v.lastSeenAt)&&iso(v.expiresAt)&&levels.includes(v.level as Level));}
-export const RETURN_ROUTES=["/","/member","/member/devices","/member/profile","/member/profile/preview","/member/privacy","/member/collections","/notifications","/cms/collaboration","/cms/system","/cms/home-config","/cms/news","/cms/events","/support/status","/preferences/appearance","/preferences/notifications","/messages","/messages/requests","/community/mine","/member/blocked","/preferences/messages"] as const;
+export const RETURN_ROUTES=["/","/member","/member/devices","/member/profile","/member/profile/preview","/member/privacy","/member/collections","/notifications","/cms/collaboration","/cms/system","/cms/home-config","/cms/news","/cms/events","/support/status","/preferences/appearance","/preferences/notifications","/messages","/messages/requests","/community/mine","/member/blocked","/preferences/messages","/community","/cms/community"] as const;
 export const safeReturnTo=(s:unknown)=>typeof s==="string"&&(RETURN_ROUTES as readonly string[]).includes(s)?s:"/member";
 export type LoginInput={identifier:string;password:string;otp?:string};
 export function isLoginInput(v:unknown):v is LoginInput{
@@ -32,4 +33,4 @@ export function isLoginInput(v:unknown):v is LoginInput{
 export const isRevokeInput=(v:unknown):v is {sessionId:string}=>rec(v)&&exact(v,["sessionId"])&&isUuid(v.sessionId);
 export type CmsOverview={space:"collaboration"|"system";identity:Identity;records:{name:string;value:number}[];configurationRevision:number;homeRevision:number};
 export function isCmsOverview(v:unknown):v is CmsOverview{return rec(v)&&exact(v,["space","identity","records","configurationRevision","homeRevision"])&&["collaboration","system"].includes(String(v.space))&&isIdentity(v.identity)&&typeof v.configurationRevision==="number"&&Number.isSafeInteger(v.configurationRevision)&&v.configurationRevision>0&&typeof v.homeRevision==="number"&&Number.isSafeInteger(v.homeRevision)&&v.homeRevision>0&&Array.isArray(v.records)&&v.records.length<=10&&v.records.every(r=>rec(r)&&exact(r,["name","value"])&&typeof r.name==="string"&&r.name.length<=80&&typeof r.value==="number"&&Number.isSafeInteger(r.value)&&r.value>=0);}
-export const identitySchema={type:"object",additionalProperties:false,required:["id","displayName","level","grants","expiresAt","validationOnly"],properties:{id:{type:"string",format:"uuid"},displayName:{type:"string",maxLength:80},level:{enum:levels},grants:{type:"array",maxItems:16,items:{type:"object",additionalProperties:false,required:["role","scope"],properties:{role:{enum:[...ROLES]},scope:{enum:["self","home","news","events","system"]}}}},expiresAt:{type:"string",format:"date-time"},validationOnly:{const:true}}} as const;
+export const identitySchema={type:"object",additionalProperties:false,required:["id","displayName","level","grants","expiresAt","validationOnly"],properties:{id:{type:"string",format:"uuid"},displayName:{type:"string",maxLength:80},level:{enum:levels},grants:{type:"array",maxItems:16,items:{type:"object",additionalProperties:false,required:["role","scope"],properties:{role:{enum:[...ROLES]},scope:{enum:["self","home","news","events","social","system"]}}}},expiresAt:{type:"string",format:"date-time"},validationOnly:{const:true}}} as const;

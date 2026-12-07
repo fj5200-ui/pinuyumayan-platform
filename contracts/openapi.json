@@ -1957,6 +1957,17 @@
           },
           {
             "in": "query",
+            "name": "q",
+            "description": "Optional literal lowercase substring of a peer handle within the authenticated member’s own inbox; never searches other members or message contents.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z0-9-]{1,32}$"
+            }
+          },
+          {
+            "in": "query",
             "name": "id",
             "schema": {
               "type": "string",

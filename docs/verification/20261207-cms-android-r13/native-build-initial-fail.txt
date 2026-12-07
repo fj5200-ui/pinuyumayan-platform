@@ -1,0 +1,67 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :language-core:preBuild UP-TO-DATE
+> Task :language-core:preDebugBuild UP-TO-DATE
+> Task :pds-native:preBuild UP-TO-DATE
+> Task :pds-native:preDebugBuild UP-TO-DATE
+> Task :pds-native:writeDebugAarMetadata
+> Task :language-core:mergeDebugJniLibFolders
+> Task :language-core:mergeDebugNativeLibs NO-SOURCE
+> Task :language-core:stripDebugDebugSymbols NO-SOURCE
+> Task :language-core:copyDebugJniLibsProjectAndLocalJars
+> Task :language-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :language-core:generateDebugResValues
+> Task :language-core:generateDebugResources
+> Task :language-core:checkDebugAarMetadata
+> Task :language-core:packageDebugResources
+> Task :language-core:processDebugNavigationResources
+> Task :pds-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:generateDebugResValues
+> Task :pds-native:generateDebugResources
+> Task :language-core:parseDebugLocalResources
+> Task :pds-native:packageDebugResources
+> Task :pds-native:processDebugNavigationResources
+> Task :language-core:generateDebugRFile
+> Task :pds-native:javaPreCompileDebug
+> Task :language-core:extractDeepLinksForAarDebug
+> Task :language-core:mergeDebugShaders
+> Task :language-core:compileDebugShaders NO-SOURCE
+> Task :language-core:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugAssets
+> Task :language-core:javaPreCompileDebug
+> Task :language-core:prepareDebugArtProfile
+> Task :language-core:prepareLintJarForPublish
+> Task :pds-native:parseDebugLocalResources
+> Task :pds-native:generateDebugRFile
+> Task :language-core:processDebugManifest
+> Task :language-core:writeDebugAarMetadata
+> Task :language-core:preDebugUnitTestBuild UP-TO-DATE
+> Task :language-core:generateDebugUnitTestStubRFile
+> Task :language-core:javaPreCompileDebugUnitTest
+> Task :pds-native:compileDebugKotlin
+> Task :pds-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibRuntimeToJarDebug
+> Task :pds-native:bundleLibCompileToJarDebug
+> Task :pds-native:processDebugJavaRes
+> Task :language-core:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':language-core:compileDebugKotlin'.
+> Error while evaluating property 'friendPathsSet$kotlin_gradle_plugin_common' of task ':language-core:compileDebugKotlin'.
+   > Could not resolve all files for configuration ':language-core:debugCompileClasspath'.
+      > Failed to transform error_prone_annotations-2.27.0.jar (com.google.errorprone:error_prone_annotations:2.27.0) to match attributes {artifactType=android-classes-jar, org.gradle.category=library, org.gradle.libraryelements=jar, org.gradle.status=release, org.gradle.usage=java-api}.
+         > Could not find error_prone_annotations-2.27.0.jar (com.google.errorprone:error_prone_annotations:2.27.0).
+           Searched in the following locations:
+               file:/srv/pinuyumayan-android-rd/20261205-media-core-r5/.local-maven/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 22s
+32 actionable tasks: 32 executed

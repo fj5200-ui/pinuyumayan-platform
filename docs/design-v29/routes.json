@@ -10612,11 +10612,13 @@
       "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
     },
     "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
-    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance; R13 five-step navigation, first invalid field focus, optional-step skip, existing payload, confirmation gate, shared body preview and public event search selector; offline build and 5 new contract tests. No authenticated acceptance.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-CONTENT-20261207-R07",
-      "docs/verification/20261207-content-r07/database-receipt.json"
+      "docs/verification/20261207-content-r07/database-receipt.json",
+      "MAIN-V29-CMS-ANDROID-20261207-R13",
+      "docs/verification/20261207-cms-android-r13/unit-tests.txt"
     ]
   },
   {
@@ -11237,11 +11239,13 @@
       "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
     },
     "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
-    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance; R13 five-step navigation, first invalid field focus, optional-step skip, existing payload, confirmation gate, shared body preview and public event search selector; offline build and 5 new contract tests. No authenticated acceptance.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-CONTENT-20261207-R07",
-      "docs/verification/20261207-content-r07/database-receipt.json"
+      "docs/verification/20261207-content-r07/database-receipt.json",
+      "MAIN-V29-CMS-ANDROID-20261207-R13",
+      "docs/verification/20261207-cms-android-r13/unit-tests.txt"
     ]
   },
   {
@@ -20910,13 +20914,18 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "public language list / word detail",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "native": "Kotlin Compose PDS R2 feature; dialect, source, audio-index filter, search, paging and published word detail"
+    },
+    "permissionAndPublication": "Published scope and approved record only; no private fallback; no audio playback without verified asset mapping",
+    "operationAndErrorEvidence": "R13 Android AAR build and 5 JVM contract fixtures PASS. Host app navigation, live API, full V2.9 PDS and emulator acceptance pending.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CMS-ANDROID-20261207-R13",
+      "docs/verification/20261207-cms-android-r13/native-receipt.json"
+    ]
   },
   {
     "id": "app-word",
@@ -20941,13 +20950,18 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "public language list / word detail",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "native": "Kotlin Compose PDS R2 feature; dialect, source, audio-index filter, search, paging and published word detail"
+    },
+    "permissionAndPublication": "Published scope and approved record only; no private fallback; no audio playback without verified asset mapping",
+    "operationAndErrorEvidence": "R13 Android AAR build and 5 JVM contract fixtures PASS. Host app navigation, live API, full V2.9 PDS and emulator acceptance pending.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CMS-ANDROID-20261207-R13",
+      "docs/verification/20261207-cms-android-r13/native-receipt.json"
+    ]
   },
   {
     "id": "app-courses",

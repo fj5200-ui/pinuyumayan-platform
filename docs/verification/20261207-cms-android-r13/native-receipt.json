@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tests": 5,
+  "failures": 0,
+  "sourceCommit": "c6e52e06265f71d2d1921085b2c17469e164117a",
+  "pdsProofCommit": "c5521506cbc0c8825b1588c5c3e2ad6cfb9bba23",
+  "sourceArchiveSha256": "d99c438c4548c808e3f1f05f36376c9f1a34b13ffc485045cd2256e753dd6d26",
+  "artifact": "language-core-debug.aar",
+  "artifactBytes": 79075,
+  "artifactSha256": "a0b613e121ae0a8ab8dc8be4a8e10fe6e6a6edd2d2f37dd41c28d01c20cf03db",
+  "scope": "Android native library Compose compilation and JVM contract fixtures; no live API/host app/emulator acceptance"
+}

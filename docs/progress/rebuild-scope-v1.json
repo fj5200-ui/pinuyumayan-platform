@@ -848,7 +848,8 @@
         "共用管理選單、搜尋、列表及批次操作"
       ],
       [
-        "九個引導流程及欄位、預覽與素材選取"
+        "九個引導流程及欄位、預覽與素材選取",
+        "in_progress"
       ]
     ],
     "20": [
@@ -861,13 +862,15 @@
         "MAIN-V29-CONTENT-20261207-R07"
       ],
       [
-        "已登入草稿、審核、發布、回復完整驗收"
+        "已登入草稿、審核、發布、回復完整驗收",
+        "in_progress"
       ],
       [
         "所有內容模組 CRUD、版本及匯入匯出"
       ],
       [
-        "文化治理、媒體選取、完整操作稽核"
+        "文化治理、媒體選取、完整操作稽核",
+        "in_progress"
       ]
     ],
     "21": [
@@ -1010,10 +1013,12 @@
         "MAIN-V29-MEDIA-20261207-R05"
       ],
       [
-        "Kotlin Compose 原生 PDS 與學習社群介面"
+        "Kotlin Compose 原生 PDS 與學習社群介面",
+        "in_progress"
       ],
       [
-        "原生 API、SSO、Passkey 與 Keystore"
+        "原生 API、SSO、Passkey 與 Keystore",
+        "in_progress"
       ],
       [
         "Media3 原生背景播放、Range、續播與離線權限"
@@ -1029,7 +1034,8 @@
         "Emulator、KVM、原生實機效能及操作"
       ],
       [
-        "可重現 APK／AAB、簽署、發布與回滾"
+        "可重現 APK／AAB、簽署、發布與回滾",
+        "in_progress"
       ]
     ],
     "30": [

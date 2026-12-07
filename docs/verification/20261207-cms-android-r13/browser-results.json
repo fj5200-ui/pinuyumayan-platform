@@ -1,0 +1,71 @@
+{
+  "scope": "actual editor component, network-isolated fixture props only, no authentication or write operation",
+  "checks": [
+    {
+      "name": "news five steps",
+      "result": "PASS"
+    },
+    {
+      "name": "first missing title focus",
+      "result": "PASS"
+    },
+    {
+      "name": "missing summary focus",
+      "result": "PASS"
+    },
+    {
+      "name": "body missing focus",
+      "result": "PASS"
+    },
+    {
+      "name": "empty optional step supports skip",
+      "result": "PASS"
+    },
+    {
+      "name": "filled optional step uses next",
+      "result": "PASS"
+    },
+    {
+      "name": "source step focuses missing publisher",
+      "result": "PASS"
+    },
+    {
+      "name": "final review actual body and action",
+      "result": "PASS"
+    },
+    {
+      "name": "earlier edit blocks final jump",
+      "result": "PASS"
+    },
+    {
+      "name": "320px light no page overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "390px dark no page overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "768px light no page overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "1440px dark no page overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "confirmed event needs actual start",
+      "result": "PASS"
+    },
+    {
+      "name": "pending date not invented",
+      "result": "PASS"
+    },
+    {
+      "name": "no authenticated writes and runtime exceptions",
+      "result": "PASS"
+    }
+  ],
+  "writes": 0,
+  "errors": []
+}

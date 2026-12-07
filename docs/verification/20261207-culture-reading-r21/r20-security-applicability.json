@@ -1,0 +1,17 @@
+{
+  "scope": "R20 candidate image inventory recheck; not R21 image scan",
+  "critical": "CVE-2023-45853",
+  "vendor": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+  "vendorBookwormNote": "contrib/minizip not built from zlib source; ignored",
+  "web": {
+    "image": "360b52bd7dce",
+    "zlib1g": "1:1.2.13.dfsg-1+deb12u1",
+    "minizipNameMatchesInUsrOptPinu": 0
+  },
+  "api": {
+    "image": "24483cea813b",
+    "zlib1g": "1:1.2.13.dfsg-1+deb12u1",
+    "minizipNameMatchesInUsrOptPinu": 0
+  },
+  "disposition": "candidate evidence for independent applicability review only; raw scan unchanged; no CVE exception or release approval"
+}

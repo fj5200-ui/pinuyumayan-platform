@@ -3,8 +3,8 @@ SET LOCAL statement_timeout='12s';
 SET LOCAL lock_timeout='3s';
 DO $$
 DECLARE a uuid;b uuid;sa uuid:=gen_random_uuid();sb uuid:=gen_random_uuid(); v jsonb; denied boolean;
- defaults jsonb:='{"editorialAttention":true,"quietEnabled":false,"quietStart":null,"quietEnd":null}';
- q jsonb:='{"editorialAttention":false,"quietEnabled":true,"quietStart":"22:00","quietEnd":"07:00"}';
+ defaults jsonb:='{"editorialAttention":true,"supportAttention":true,"quietEnabled":false,"quietStart":null,"quietEnd":null}';
+ q jsonb:='{"editorialAttention":false,"supportAttention":true,"quietEnabled":true,"quietStart":"22:00","quietEnd":"07:00"}';
 BEGIN
  SELECT id INTO STRICT a FROM identity.accounts WHERE identifier='reader@validation.invalid' AND validation_only;
  SELECT id INTO STRICT b FROM identity.accounts WHERE identifier='editor@validation.invalid' AND validation_only;

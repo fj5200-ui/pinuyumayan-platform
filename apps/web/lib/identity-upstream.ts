@@ -1,0 +1,28 @@
+import "server-only";
+import {readFile} from "node:fs/promises";
+import {cookies} from "next/headers";
+import {isIdentity,isToken,isCmsOverview,type Identity,type CmsOverview} from "../../../packages/platform-contract/identity.ts";
+export const SESSION_COOKIE="__Host-pinu_session";
+const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system"} as const;
+export type IdentityOperation=keyof typeof paths;
+let keyPromise:Promise<string>|null=null;
+async function key(){if(!keyPromise){keyPromise=readFile(process.env.IDENTITY_BFF_KEY_FILE??"/run/secrets/identity-bff-key","utf8").then(s=>{const k=s.trim();if(!/^[a-f0-9]{64}$/.test(k))throw Error("invalid identity connection");return k;}).catch(e=>{keyPromise=null;throw e;});}return keyPromise;}
+export async function identityRequest(operation:IdentityOperation,token?:string,body?:unknown){
+ const base=new URL(process.env.STATUS_API_ORIGIN??"");
+ if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
+ const headers:Record<string,string>={accept:"application/json","x-pinu-bff-key":await key()};
+ if(token&&isToken(token))headers.authorization="Bearer "+token;
+ const method=body===undefined?"GET":"POST";if(method==="POST")headers["content-type"]="application/json";
+ const r=await fetch(new URL("/api/v1/identity"+paths[operation],base),{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
+ const raw=await r.text();if(raw.length>65536)throw Error("invalid response");
+ return {status:r.status,value:JSON.parse(raw) as unknown,requestId:r.headers.get("x-request-id")};
+}
+export async function sessionToken(){const v=(await cookies()).get(SESSION_COOKIE)?.value;return isToken(v)?v:undefined;}
+export async function readIdentity():Promise<{status:number;identity:Identity|null}>{
+ const token=await sessionToken();if(!token)return {status:401,identity:null};
+ try{const r=await identityRequest("me",token);return {status:r.status,identity:r.status===200&&isIdentity(r.value)?r.value:null};}catch{return {status:503,identity:null};}
+}
+export async function readCms(space:"collaboration"|"system"):Promise<{status:number;overview:CmsOverview|null}>{
+ const token=await sessionToken();if(!token)return {status:401,overview:null};
+ try{const r=await identityRequest(space,token);return {status:r.status,overview:r.status===200&&isCmsOverview(r.value)?r.value:null};}catch{return {status:503,overview:null};}
+}

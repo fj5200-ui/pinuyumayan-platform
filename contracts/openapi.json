@@ -115,6 +115,179 @@
           }
         }
       }
+    },
+    "/api/v1/identity/login": {
+      "post": {
+        "operationId": "loginMember",
+        "summary": "Verify isolated password/TOTP; internal BFF only",
+        "security": [
+          {
+            "InternalBff": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/me": {
+      "get": {
+        "operationId": "getMemberIdentity",
+        "summary": "Read live scoped grants and session",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/sessions": {
+      "get": {
+        "operationId": "listMemberSessions",
+        "summary": "List own active sessions",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/logout": {
+      "post": {
+        "operationId": "logoutMember",
+        "summary": "Revoke current session",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/sessions/revoke": {
+      "post": {
+        "operationId": "revokeMemberSession",
+        "summary": "Revoke own other session",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/cms/{space}": {
+      "get": {
+        "operationId": "getCmsWorkspace",
+        "summary": "Strong auth and exact workspace scope required",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -502,6 +675,82 @@
             }
           }
         }
+      },
+      "Identity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "displayName",
+          "level",
+          "grants",
+          "expiresAt",
+          "validationOnly"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "level": {
+            "enum": [
+              "password",
+              "totp",
+              "passkey"
+            ]
+          },
+          "grants": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "scope"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "member",
+                    "content-editor",
+                    "content-reviewer",
+                    "system-operator"
+                  ]
+                },
+                "scope": {
+                  "enum": [
+                    "self",
+                    "home",
+                    "system"
+                  ]
+                }
+              }
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationOnly": {
+            "const": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "InternalBff": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Pinu-Bff-Key"
+      },
+      "MemberSession": {
+        "type": "http",
+        "scheme": "bearer"
       }
     }
   }

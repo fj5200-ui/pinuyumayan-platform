@@ -1,0 +1,1 @@
+import {CmsWorkspace} from "../../../components/cms-workspace";export const dynamic="force-dynamic";export default function Page(){return <CmsWorkspace space="collaboration"/>;}

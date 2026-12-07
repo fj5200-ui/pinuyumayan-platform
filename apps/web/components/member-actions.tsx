@@ -1,0 +1,11 @@
+"use client";
+import {useEffect,useState} from "react";
+import {isSessionItems,type SessionItem} from "../../../packages/platform-contract/identity.ts";
+export function LogoutButton(){const [busy,setBusy]=useState(false),[error,setError]=useState("");return <><button className="auth-secondary" disabled={busy} onClick={async()=>{setBusy(true);setError("");try{const r=await fetch("/api/identity/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(r.ok||r.status===401){location.replace("/login");return;}setError("登出未完成，請重試。");}catch{setError("連線失敗，請重試。");}finally{setBusy(false);}}}>{busy?"處理中…":"登出"}</button>{error&&<p role="status">{error}</p>}</>;}
+export function SessionList(){const [data,setData]=useState<SessionItem[]|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState<string|null>(null);
+ async function refresh(){setError("");try{const r=await fetch("/api/identity/sessions",{cache:"no-store"});if(r.status===401){location.replace("/login?next=/member/devices");return;}const d:unknown=await r.json();if(!r.ok||!isSessionItems(d))throw Error();setData(d);}catch{setData(null);setError("無法取得登入裝置。");}}
+ useEffect(()=>{void refresh();},[]);
+ async function revoke(id:string){if(busy||!confirm("確定要撤銷這個工作階段？"))return;setBusy(id);setError("");try{const r=await fetch("/api/identity/revoke",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sessionId:id})});if(!r.ok)throw Error();await refresh();}catch{setError("撤銷失敗，請重新整理。");}finally{setBusy(null);}}
+ const date=(s:string)=>new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",dateStyle:"short",timeStyle:"short"}).format(new Date(s));
+ return <section className="auth-card session-panel"><h2>登入裝置與工作階段</h2><p>有效的登入工作階段，不蒐集精確位置或侵入式裝置指紋。</p>{error&&<p role="status">{error}</p>}{data===null&&!error&&<p role="status">正在取得工作階段…</p>}{data?.map(s=><article className="session-row" key={s.id}><div><h3>{s.current?"目前工作階段":"其他工作階段"}</h3><p>驗證方式：{s.level==="totp"?"密碼與動態驗證碼":s.level==="passkey"?"Passkey":"密碼"}</p><small>最近活動：{date(s.lastSeenAt)}</small></div>{!s.current&&<button className="auth-secondary" disabled={busy!==null} onClick={()=>void revoke(s.id)}>撤銷</button>}</article>)}<button className="auth-secondary" onClick={()=>void refresh()}>重新整理</button></section>;
+}

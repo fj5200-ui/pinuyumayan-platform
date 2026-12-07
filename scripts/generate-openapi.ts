@@ -1,3 +1,4 @@
+import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
 import {writeFileSync} from "node:fs";
 import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-contract/status.ts";
 import {publishedConfigSchema} from "../packages/platform-contract/config.ts";
@@ -36,5 +37,11 @@ Object.assign(doc.paths,{
 "/api/v1/content/{kind}/{slug}":{get:{operationId:"getPublishedContent",parameters:[contentKind,{in:"path",name:"slug",required:true,schema:{type:"string"}}],responses:{"200":contentResponse("PublicContentItem"),...contentErrors}}},
 "/api/v1/events/calendar":{get:{operationId:"getEventCalendar",parameters:[{in:"query",name:"month",required:true,schema:{type:"string",pattern:"^\\d{4}-\\d{2}$"}}],responses:{"200":contentResponse("EventCalendar"),...contentErrors}}},
 "/api/v1/identity/content/{kind}":{get:{operationId:"listContentWorkflow",parameters:[contentKind,...pageParams,{in:"query",name:"id",schema:{type:"string",format:"uuid"}}],security:[{InternalBff:[],MemberSession:[]}],responses:{"200":contentResponse("ContentWorkflowResult"),...contentErrors,...authResponses}},post:{operationId:"mutateContentWorkflow",parameters:[contentKind],security:[{InternalBff:[],MemberSession:[]}],requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/ContentMutation"}}}},responses:{"200":contentResponse("ContentMutationReceipt"),...contentErrors,...authResponses}}}
+});
+Object.assign(doc.components.schemas,heritageSchemas);
+const heritageKind={in:"path",name:"kind",required:true,schema:{enum:["culture","places"]}};
+Object.assign(doc.paths,{
+"/api/v1/heritage/{kind}":{get:{operationId:"listPublishedHeritage",parameters:[heritageKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}}],responses:{"200":contentResponse("HeritageResult"),...contentErrors}}},
+"/api/v1/heritage/{kind}/{id}":{get:{operationId:"getPublishedHeritage",parameters:[heritageKind,{in:"path",name:"id",required:true,schema:{type:"string",pattern:"^[a-f0-9]{64}$"}}],responses:{"200":contentResponse("HeritageItem"),...contentErrors}}}
 });
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

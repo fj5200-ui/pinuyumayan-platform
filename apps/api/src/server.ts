@@ -10,6 +10,7 @@ import {registerMediaValidation} from "./media-validation.ts";
 import {registerLanguage} from "./language.ts";
 import {registerContentPublic} from "./content-public.ts";
 import {apiErrorSchema} from "../../../packages/platform-contract/errors.ts";
+import {registerHeritage} from "./heritage.ts";
 const app=Fastify({logger:false,genReqId:()=>randomUUID(),requestIdHeader:false,bodyLimit:65536});
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
@@ -70,6 +71,7 @@ app.get("/api/v1/home/public",{schema:{response:{200:homeSnapshotSchema,503:apiE
 registerMediaValidation(app);
 registerLanguage(app,pool);
 registerContentPublic(app,pool);
+registerHeritage(app,pool);
 await installIdentity(app,pool);
 await pool.query("SELECT 1");
 await app.listen({host:"0.0.0.0",port:4281});

@@ -1,0 +1,1 @@
+import {HeritageDetail} from "../../../../components/heritage-pages";import "../../../editorial.css";import "../../../heritage.css";export const dynamic="force-dynamic";export default async function Page({params}:{params:Promise<{id:string}>}){return <HeritageDetail kind="culture" id={(await params).id}/>;}

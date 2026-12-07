@@ -994,6 +994,138 @@
           }
         }
       }
+    },
+    "/api/v1/heritage/{kind}": {
+      "get": {
+        "operationId": "listPublishedHeritage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "culture",
+                "places"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeritageResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/heritage/{kind}/{id}": {
+      "get": {
+        "operationId": "getPublishedHeritage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "culture",
+                "places"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeritageItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5144,6 +5276,378 @@
                   "minimum": 0
                 }
               }
+            }
+          }
+        }
+      },
+      "RightsNotice": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "rawLabel",
+          "version",
+          "officialUri",
+          "labelState",
+          "sourceTitle",
+          "sourceUri",
+          "provider",
+          "creator",
+          "rightsHolder",
+          "attribution",
+          "sourceVersion",
+          "adaptation",
+          "modificationNote",
+          "rightsState",
+          "cultureState",
+          "sourceChecked",
+          "conditionsChecked",
+          "markerVerified"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "OGDL-1.0",
+              "ODbL-1.0",
+              "CC-BY-4.0",
+              "CC-BY-SA-4.0",
+              "CC-BY-NC-4.0",
+              "CC-BY-ND-4.0",
+              "CC-BY-NC-SA-4.0",
+              "CC-BY-NC-ND-4.0",
+              "CC0-1.0",
+              "CC-BY-NC-SA-3.0-TW",
+              "UNKNOWN"
+            ]
+          },
+          "rawLabel": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 300
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "officialUri": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labelState": {
+            "enum": [
+              "unknown",
+              "reported",
+              "verified"
+            ]
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "sourceUri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rightsHolder": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1600
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceVersion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "adaptation": {
+            "enum": [
+              "none",
+              "modified",
+              "unknown"
+            ]
+          },
+          "modificationNote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rightsState": {
+            "enum": [
+              "pending",
+              "approved",
+              "denied"
+            ]
+          },
+          "cultureState": {
+            "enum": [
+              "pending",
+              "approved",
+              "denied"
+            ]
+          },
+          "sourceChecked": {
+            "type": "boolean"
+          },
+          "conditionsChecked": {
+            "type": "boolean"
+          },
+          "markerVerified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HeritageItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "indigenousTitle",
+          "category",
+          "summary",
+          "body",
+          "tribes",
+          "area",
+          "visibility",
+          "point",
+          "rights",
+          "publishedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "culture",
+              "places"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "indigenousTitle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "enum": [
+              "history",
+              "villages",
+              "ritual",
+              "myth",
+              "society",
+              "clothing",
+              "songs",
+              "craft",
+              "architecture",
+              "food",
+              "life",
+              "people",
+              "contemporary",
+              "village",
+              "landmark",
+              "historic",
+              "landscape",
+              "facility"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "body": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "tribes": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "precise",
+              "approximate",
+              "content"
+            ]
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rights": {
+            "$ref": "#/components/schemas/RightsNotice"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HeritageResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "kind",
+          "total",
+          "page",
+          "limit",
+          "items"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "kind": {
+            "enum": [
+              "culture",
+              "places"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/HeritageItem"
             }
           }
         }

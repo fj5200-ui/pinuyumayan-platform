@@ -56,6 +56,10 @@ try{
  check("navigation retains filter",await ev("new URL(document.querySelector('.calendar-head a:nth-of-type(2)').href).searchParams.get('category')==='culture'"));
  await ev("[...document.querySelectorAll('.calendar-views a')].find(a=>a.textContent==='議程').click();true");
  check("agenda view uses week period without date grid",await until("location.search.includes('view=agenda')&&!document.querySelector('.calendar-grid')&&document.querySelectorAll('.content-list-row').length===1"));
+ await ev("document.querySelector('form[aria-label=\"跳至指定日期\"] input[name=day]').value='2027-01-01';document.querySelector('form[aria-label=\"跳至指定日期\"]').requestSubmit();true");
+ check("date jump keeps agenda and active filters",await until("location.search.includes('day=2027-01-01')&&location.search.includes('view=agenda')&&location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1"));
+ await nav("/events/calendar?view=month&day=1901-01-01");
+ check("calendar lower navigation bound disabled",await ev("!!document.querySelector('.calendar-head [aria-disabled=true]')"));
  await nav("/events/calendar?view=month&day=2027-01-01");
  check("month view has January days and selected daily agenda",await ev("document.querySelectorAll('.calendar-grid>a').length===31&&document.querySelectorAll('.content-list-row').length===1"));
  await nav("/events/calendar?view=week&day=2027-02-02");

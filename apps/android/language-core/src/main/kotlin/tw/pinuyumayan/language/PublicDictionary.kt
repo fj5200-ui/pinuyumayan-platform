@@ -72,6 +72,8 @@ object PublicDictionaryParser{
   val counts=o.arr("counts",8).map{val c=it.asJsonObject;c.exact("dialect","source","count");DictionaryCount(Dialect.valueOf(c.str("dialect",16)),src(c.str("source",16)),c.num("count",0,10000000))}
   require(counts.distinctBy{it.dialect to it.source}.size==counts.size)
   require(total<=counts.filter{(q.dialect==null||it.dialect==q.dialect)&&(q.source==null||it.source==q.source)}.sumOf{it.count.toLong()})
+  val bySource=counts.associate { (it.dialect to it.source) to it.count }
+  require(items.groupingBy { it.dialect to it.source }.eachCount().all { (key,n)-> n <= (bySource[key] ?: 0) })
   return DictionaryResult(total,page,limit,items,counts)
  }
  fun detail(body:String,id:String):DictionaryWord{require(idPattern.matches(id));return word(obj(body)).also{require(it.id==id)}}

@@ -1,0 +1,99 @@
+[
+  {
+    "test": "actual PCM catalog, four rows and one shared audio element",
+    "result": "PASS"
+  },
+  {
+    "test": "real browser decode and complete playback",
+    "result": "PASS",
+    "dialect": "Jianhe",
+    "expectedDurationMs": 235,
+    "observedDurationMs": 235,
+    "rate": 0.75
+  },
+  {
+    "test": "real browser decode and complete playback",
+    "result": "PASS",
+    "dialect": "Nanwang",
+    "expectedDurationMs": 312,
+    "observedDurationMs": 312,
+    "rate": 0.75
+  },
+  {
+    "test": "real browser decode and complete playback",
+    "result": "PASS",
+    "dialect": "Xiqun",
+    "expectedDurationMs": 312,
+    "observedDurationMs": 312,
+    "rate": 0.75
+  },
+  {
+    "test": "real browser decode and complete playback",
+    "result": "PASS",
+    "dialect": "Zhiben",
+    "expectedDurationMs": 417,
+    "observedDurationMs": 417,
+    "rate": 0.75
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 320,
+    "theme": "light"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 320,
+    "theme": "dark"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 390,
+    "theme": "light"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 390,
+    "theme": "dark"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 768,
+    "theme": "light"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 768,
+    "theme": "dark"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 1440,
+    "theme": "light"
+  },
+  {
+    "test": "media layout",
+    "result": "PASS",
+    "width": 1440,
+    "theme": "dark"
+  },
+  {
+    "test": "speed control reaches HTMLAudioElement",
+    "result": "PASS"
+  },
+  {
+    "test": "real homepage entry routes to media",
+    "result": "PASS"
+  },
+  {
+    "test": "browser runtime errors",
+    "result": "PASS",
+    "errors": 0
+  }
+]

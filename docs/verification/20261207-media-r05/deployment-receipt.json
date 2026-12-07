@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-MEDIA-20261207-R05",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T10:13:04.690861+08:00",
+  "sourceCommit": "92ad45b7aa6367dde61a2ee98250dacd8931df07",
+  "webRuntimeSourceCommit": "166113c5f840691b52efbc1f612455bc0d181d0a",
+  "apiRuntimeSourceCommit": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+  "webBuildId": "-xDmAHujZaoJUB4eR1wIP",
+  "contractVersion": "1.0.0",
+  "contractSha256": "5531f80479e2ac0cf2bc7180c4a167ee5193e710349b6ce830b1f8d3abe10790",
+  "openapiSha256": "fae49b23077ba86603dc89b02d07da956219af2fddc5f6c5eb44252cfa8a4c13",
+  "handoffContractSha256": "3a7504ce913d9f00a08410c31dd974157d463136145b1bc01f6cad732bdc2a82",
+  "catalogSha256": "bff32dfbe28cde45836113c632dbe893a4824f30f16edab89515a37f2f766f48",
+  "webHealth": "healthy",
+  "apiHealth": "healthy at Z1 observation 2026-12-07 10:08:14+08:00",
+  "tests": {
+    "unitPassed": 30,
+    "unitTotal": 30,
+    "s3OriginPassed": 30,
+    "s3OriginTotal": 30,
+    "w1DeliveryPassed": 26,
+    "w1DeliveryTotal": 26,
+    "browserPassed": 16,
+    "browserTotal": 16,
+    "browserActualPlaybackSamples": 4,
+    "nativeJvmPassed": 3,
+    "nativeJvmTotal": 3,
+    "nativeEmulatorPlayback": "NOT VERIFIED",
+    "androidDirectHttps": "BLOCKED 403"
+  },
+  "preservationCheckpoint": {
+    "verified": 40957,
+    "bytes": 5700250413,
+    "total": 49535
+  },
+  "sourceRights": "mixed-source license, source-specific approval required",
+  "newPublicAssets": 0,
+  "productionWrites": 0,
+  "handoffContractTransferredAndHashVerified": [
+    "S3",
+    "Android"
+  ],
+  "activeHomeRevision": 1,
+  "remaining": [
+    "Android direct HTTPS 403 and real-device media playback",
+    "source-specific rights, complete corpus/dictionary/transcript mapping",
+    "quarantine upload, scan, authorization, rights review and real CRUD",
+    "video, native Compose integration and offline authorization",
+    "R04B authenticated workflow acceptance remains blocked",
+    "audited GitHub publication and independent manager acceptance"
+  ],
+  "evidenceFiles": {
+    "browser-results.json": "e071b55623e3566e1cd60c424d10c541ca68d68f3b8ae684a5a12d004d28a325",
+    "media-validation-catalog.json": "bff32dfbe28cde45836113c632dbe893a4824f30f16edab89515a37f2f766f48",
+    "README.md": "43d2ba4bbfd36732b87c456f1b285859112b3345ec8f3e401b72997c5ece733b",
+    "android-native-build-test.txt": "2947719d7fefff885469b5c4e927d3e778b627182213c5d5e51f03132b0bfbe7",
+    "android-direct-https-status.json": "895c2996222e1b9c865a6704654930f432b1fe97b3fd62c94358813b0c41f66a",
+    "android-native-test-receipt.json": "8d57f6d5fc0368738821eab1fea0895603013609a893d4b911e8cf675e8802e7",
+    "unit-tests.txt": "2a77ae143cb476a4147bbb813cb6a9e011848824fec65cb7320699d8215431d9",
+    "web-build-fixed.txt": "e7c089cdb4192a33ed6abaee9737909b417c5f2f539dfdf66bb5d32ec1e21c58",
+    "media-handoff-contract.json": "3a7504ce913d9f00a08410c31dd974157d463136145b1bc01f6cad732bdc2a82",
+    "s3-delivery-receipt.json": "ec4f2f0970b27934fee721823a0243f073d5edfe9f97e0bd0046d78d1bed7afa",
+    "http-media-results.json": "abbc7a00b6ea672b7ed08c9f147575809c42cbd1128fc412f608775c6c77fb4f",
+    "web-build.txt": "0c628f344b75e7f7e97fb4f79a6aad291c74b0204299915f5b9d21e3e051020d"
+  },
+  "progressPolicy": "No formal module completion or full-platform percentage claimed."
+}

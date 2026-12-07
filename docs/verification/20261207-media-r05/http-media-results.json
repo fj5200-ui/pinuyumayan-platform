@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "dialect": "Jianhe",
+      "bytes": 7564,
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "dialect": "Nanwang",
+      "bytes": 10028,
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "dialect": "Xiqun",
+      "bytes": 10028,
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "dialect": "Zhiben",
+      "bytes": 13388,
+      "checks": 6,
+      "status": "PASS"
+    }
+  ],
+  "checks": 26,
+  "scope": "real W1 -> Z1 manifest -> S3 version-pinned transport; validation-only",
+  "headMetadata": "X-Pinu-Audio-Bytes; upstream Content-Length independently verified",
+  "verifiedAt": "2026-12-07T10:03:55.115487+08:00"
+}

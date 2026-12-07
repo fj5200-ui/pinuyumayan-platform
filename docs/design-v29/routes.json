@@ -674,13 +674,21 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getMediaValidationCatalog",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "dialect": "S3 readiness evidence",
+      "durationMs": "PCM frame duration",
+      "waveform": "48 actual PCM amplitude bins",
+      "sha256": "existing version-pinned object delivery digest"
+    },
+    "permissionAndPublication": "isolated validation of existing delivery rows; source-specific review pending; no new public publication",
+    "operationAndErrorEvidence": "real W1 SSR + Z1 catalog + S3 version-pinned GET/HEAD/Range, four actual browser playback completions, unknown ID rejection; full archive NOT VERIFIED",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEDIA-20261207-R05",
+      "docs/verification/20261207-media-r05/browser-results.json"
+    ]
   },
   {
     "id": "web-media-browse",

@@ -1,0 +1,35 @@
+{
+  "releaseRound": "R28",
+  "recordedAt": "2026-12-07T22:17:27+08:00",
+  "implementationBase": "0a372b173d23408e834a972389d47c20a4716788",
+  "implementationCommit": "3d13bb247df6f1baa8c605048cd73826425d878b",
+  "trackedInputsHashMatched": 21,
+  "changedSources": {
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearchScreen.kt": "fc0fc3dd6ebba7c4563fa86ed7755e24416158d326f16557347a84f15765c673",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/SearchState.kt": "547e833e3f25a63a86778cdbd541c1230236bf7117c461b7df781ef21dd6c9b1",
+    "apps/android/language-core/src/test/kotlin/tw/pinuyumayan/search/SearchStateTest.kt": "91be9ef9aec622d8d0c0fe6e53310fbc7363145c032654f25e7182854f1e65d1"
+  },
+  "jvm": {
+    "debug": {
+      "passed": 35,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "Opt-in public endpoint probe was disabled."
+    },
+    "release": {
+      "passed": 34,
+      "skipped": 0,
+      "failed": 0
+    },
+    "newRegressionTests": [
+      "filtersKeepAppliedKeywordAndLimitButResetPage",
+      "firstFilterCanRunWithoutSubmittingAnyDraft"
+    ]
+  },
+  "build": {
+    "offline": true,
+    "labDebugApkAssembled": true,
+    "labDeclaresInternetPermission": false
+  },
+  "publicEndpointVerification": false
+}

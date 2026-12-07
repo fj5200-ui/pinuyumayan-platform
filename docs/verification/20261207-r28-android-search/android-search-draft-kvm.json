@@ -1,0 +1,74 @@
+{
+  "releaseRound": "R28",
+  "implementationBase": "0a372b173d23408e834a972389d47c20a4716788",
+  "implementationCommit": "3d13bb247df6f1baa8c605048cd73826425d878b",
+  "trackedInputsHashMatched": 21,
+  "changedSources": {
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearchScreen.kt": "fc0fc3dd6ebba7c4563fa86ed7755e24416158d326f16557347a84f15765c673",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/SearchState.kt": "547e833e3f25a63a86778cdbd541c1230236bf7117c461b7df781ef21dd6c9b1",
+    "apps/android/language-core/src/test/kotlin/tw/pinuyumayan/search/SearchStateTest.kt": "91be9ef9aec622d8d0c0fe6e53310fbc7363145c032654f25e7182854f1e65d1"
+  },
+  "jvm": {
+    "debug": {
+      "passed": 35,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "Opt-in public endpoint probe was disabled."
+    },
+    "release": {
+      "passed": 34,
+      "skipped": 0,
+      "failed": 0
+    },
+    "newRegressionTests": [
+      "filtersKeepAppliedKeywordAndLimitButResetPage",
+      "firstFilterCanRunWithoutSubmittingAnyDraft"
+    ]
+  },
+  "build": {
+    "offline": true,
+    "labDebugApkAssembled": true,
+    "labDeclaresInternetPermission": false
+  },
+  "publicEndpointVerification": false,
+  "verifiedAt": "2026-12-07T22:25:54+08:00",
+  "device": {
+    "apiLevel": 36,
+    "acceleration": "KVM",
+    "virtualCpus": 3,
+    "memoryMiB": 4096,
+    "bootSeconds": 104,
+    "transport": "In-process synthetic public search contract in a loopback-only network namespace",
+    "apkDeclaresInternetPermission": false,
+    "apkSha256": "0bb56cff040045a327626687b1e4eb4cf41eb42136ab2afa80eef0906121262a",
+    "apkInstalledSha256Matched": true
+  },
+  "composeInstrumentation": {
+    "passed": 4,
+    "failed": 0,
+    "shellExit": 0,
+    "androidResultCode": -1,
+    "checks": [
+      "Initial category browse uses a blank keyword without submitting or clearing the draft",
+      "Changing category reapplies the last submitted keyword while leaving a new draft unsent",
+      "Repeated category changes keep the draft unsent until explicit search submits it",
+      "An invalid explicit submission blocks the delayed stale result and filters reuse the prior valid keyword"
+    ],
+    "dialectAndSortFilterSemanticsVerifiedBy": "JVM unit tests",
+    "harnessSha256": {
+      "AndroidManifest.xml": "3df405827f279a8f2ae4a1ec8802184d6fcb9a80adc42f3e8ae98ac615c2b7c4",
+      "NativeSearchProofRunner.kt": "195673641e513a64f4d5f868888695ad1db7e3de7859cfe4341fdb060504c262",
+      "SearchProofActivity.kt": "5960772523e5212f0c33413a885634a78bfb3358675ba7b10dd887a322fc8c8c",
+      "emulator-r28-search.sh": "94b6652486624afcd73effa47580fc11917f96e3973498606ac93cafe15f9d48"
+    }
+  },
+  "verificationRecovery": [
+    "A copied checkout used older Markdown provenance files; using the exact Git files restored all hash checks.",
+    "The existing debug lab manifest registered a prior instrumentation class; correcting the test-only manifest allowed execution.",
+    "An exploratory emulator run passed two category checks before its accessibility lookup could not resolve a separate dropdown. The final Android runner tests category/filter request, explicit submission and cancellation through working physical controls; the JVM cases independently cover dialect and sort selection logic."
+  ],
+  "isolatedGuestAndTemporaryAvdCleanedUp": true,
+  "remainingEmulatorProcesses": 0,
+  "productionDeploymentChanged": false,
+  "formalWorkPackageCreditClaimed": false
+}

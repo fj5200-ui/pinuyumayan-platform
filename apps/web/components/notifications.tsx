@@ -1,6 +1,8 @@
 "use client";
 import {useCallback,useEffect,useRef,useState,type PointerEvent as ReactPointerEvent,type MouseEvent as ReactMouseEvent} from "react";
 import Link from "next/link";
+import {fetchAttention} from "./notification-preferences";
+import {shouldRing} from "../../../packages/platform-contract/notification-preferences.ts";
 import {usePathname,useRouter} from "next/navigation";
 import {EVENT_LABELS,FILTERS,notificationHref,notificationQueryString,isNotificationInbox,isNotificationReceipt,type Filter,type NotificationInbox,type NotificationItem,type NotificationMutation,type NotificationQuery} from "../../../packages/platform-contract/notifications.ts";
 const filterNames:Record<Filter,string>={all:"全部",unread:"未讀",security:"帳號安全",system:"系統／內容協作",hidden:"已隱藏"};
@@ -58,7 +60,7 @@ function NotificationPanel({compact=false,guest=false}:{compact?:boolean;guest?:
  function changeFilter(f:Filter){if(busy||filter===f)return;setFilter(f);setCursor(null);setMessage("");}
  const today=dateFmt.format(new Date());let previous="";
  return <section className={"notice-panel"+(compact?" notice-compact":"")} aria-label={compact?"近期通知":"通知清單"}>
- <div className="notice-toolbar"><p role="status">{displayed?displayed.unread+" 則未讀":state==="loading"?"查詢通知中…":""}</p><div className="notice-toolbar-actions">{displayed&&displayed.unread>0&&displayed.latest&&<button className="auth-secondary" disabled={busy} onClick={()=>{const through=displayed.latest;if(through&&confirm("將本次已取得的通知全部標為已讀？之後新到的通知不受影響。"))void act({action:"readAll",through});}}><Icon kind="check"/>全部標已讀</button>}<button className="auth-secondary" disabled={busy||state==="loading"} onClick={()=>void reload()}>重新整理</button></div></div>
+ <div className="notice-toolbar"><p role="status">{displayed?displayed.unread+" 則未讀":state==="loading"?"查詢通知中…":""}</p><div className="notice-toolbar-actions"><Link href="/preferences/notifications">通知偏好</Link>{displayed&&displayed.unread>0&&displayed.latest&&<button className="auth-secondary" disabled={busy} onClick={()=>{const through=displayed.latest;if(through&&confirm("將本次已取得的通知全部標為已讀？之後新到的通知不受影響。"))void act({action:"readAll",through});}}><Icon kind="check"/>全部標已讀</button>}<button className="auth-secondary" disabled={busy||state==="loading"} onClick={()=>void reload()}>重新整理</button></div></div>
  {!guest&&<nav className="notice-tabs" aria-label="通知分類">{FILTERS.map(f=><button key={f} type="button" aria-pressed={filter===f} disabled={busy} onClick={()=>changeFilter(f)}>{filterNames[f]}</button>)}</nav>}
  {state==="auth"?<div className="notice-empty"><h3>登入後查看通知</h3><p>通知僅提供給本人，未登入不會顯示任何帳號事件。</p><Link href="/login?next=/notifications">前往登入</Link></div>:state==="error"?<div className="notice-empty" role="status"><h3>目前無法取得通知</h3><p>未取得有效通知時，不會顯示零未讀或修改已讀狀態。</p></div>:state==="loading"||!displayed?<div className="notice-skeleton" role="status" aria-label="讀取通知"><span/><span/><span/></div>:displayed.items.length===0?<div className="notice-empty"><h3>{cursor?"此頁沒有通知":filter==="unread"?"目前沒有未讀通知":"目前沒有符合條件的通知"}</h3><p>以帳號的實際通知記錄為準。</p>{cursor&&<button className="auth-secondary" onClick={()=>setCursor(null)}>回第一頁</button>}</div>:<div className="notice-list">{displayed.items.map(item=>{const day=dateFmt.format(new Date(item.occurredAt)),first=day!==previous;previous=day;return <div key={item.id}>{first&&<h3 className="notice-date">{day===today?"今天":day}</h3>}<NoticeRow item={item} busy={busy} act={act} open={open}/></div>;})}</div>}
  <p role="status" className="notice-message">{message}</p>
@@ -76,8 +78,8 @@ export function NotificationLauncher({hasSession}:{hasSession:boolean}){
   setCount(null);last.current=null;setRing(false);if(!hasSession)return;
   let live=true,controller:AbortController|null=null,timer:ReturnType<typeof setTimeout>|null=null;
   async function poll(){if(document.visibilityState!=="visible"){controller?.abort();setCount(null);return;}controller?.abort();const c=new AbortController();controller=c;
-   try{const v=await getInbox({filter:"all",limit:1,cursor:null},c.signal);if(!live||c.signal.aborted)return;
-    setCount(v.unread);if(last.current!==null&&v.latest!==null&&v.latest>last.current&&v.unread>0){setRing(true);if(timer)clearTimeout(timer);timer=setTimeout(()=>setRing(false),420);}last.current=v.latest;
+   try{const [v,p]=await Promise.all([getInbox({filter:"all",limit:1,cursor:null},c.signal),fetchAttention(c.signal).catch(()=>null)]);if(!live||c.signal.aborted)return;
+    setCount(v.unread);if(shouldRing(last.current,v,p?.preferences??null,Date.now())){setRing(true);if(timer)clearTimeout(timer);timer=setTimeout(()=>setRing(false),420);}last.current=v.latest;
    }catch{if(live&&!c.signal.aborted){setCount(null);last.current=null;}}}
   void poll();const id=setInterval(()=>void poll(),45000);const refresh=()=>void poll();document.addEventListener("visibilitychange",refresh);window.addEventListener("focus",refresh);const unsubscribe=subscribe(refresh);
   return()=>{live=false;controller?.abort();clearInterval(id);if(timer)clearTimeout(timer);document.removeEventListener("visibilitychange",refresh);window.removeEventListener("focus",refresh);unsubscribe();};

@@ -8,6 +8,7 @@ import {registerHomeWorkflow} from "./home-workflow.ts";
 import {registerContentWorkflow} from "./content-workflow.ts";
 import {registerMember} from "./member.ts";
 import {registerNotifications} from "./notifications.ts";
+import {registerNotificationPreferences} from "./notification-preferences.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -44,6 +45,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerContentWorkflow(a,pool,actor,fail);
   registerMember(a,pool,actor,fail);
   registerNotifications(a,pool,actor,fail);
+  registerNotificationPreferences(a,pool,actor,fail);
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();

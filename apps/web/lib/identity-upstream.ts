@@ -5,7 +5,7 @@ import {readFile} from "node:fs/promises";
 import {cookies} from "next/headers";
 import {isIdentity,isToken,isCmsOverview,type Identity,type CmsOverview} from "../../../packages/platform-contract/identity.ts";
 export const SESSION_COOKIE="__Host-pinu_session";
-const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system",homeWorkflow:"/home-workflow",newsContent:"/content/news",eventsContent:"/content/events",memberProfile:"/member/profile",memberPreview:"/member/preview",memberBookmarks:"/member/bookmarks",memberBookmark:"/member/bookmark",memberNotifications:"/member/notifications"} as const;
+const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system",homeWorkflow:"/home-workflow",newsContent:"/content/news",eventsContent:"/content/events",memberProfile:"/member/profile",memberPreview:"/member/preview",memberBookmarks:"/member/bookmarks",memberBookmark:"/member/bookmark",memberNotifications:"/member/notifications",notificationPreferences:"/member/notification-preferences"} as const;
 export type IdentityOperation=keyof typeof paths;
 let keyPromise:Promise<string>|null=null;
 async function key(){if(!keyPromise){keyPromise=readFile(process.env.IDENTITY_BFF_KEY_FILE??"/run/secrets/identity-bff-key","utf8").then(s=>{const k=s.trim();if(!/^[a-f0-9]{64}$/.test(k))throw Error("invalid identity connection");return k;}).catch(e=>{keyPromise=null;throw e;});}return keyPromise;}

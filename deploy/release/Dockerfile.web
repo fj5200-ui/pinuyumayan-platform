@@ -4,15 +4,15 @@ ARG SOURCE_COMMIT
 LABEL org.opencontainers.image.revision=$SOURCE_COMMIT pinu.generation="rebuild-20261206-1820" pinu.role="web" pinu.release.scope="candidate"
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 WORKDIR /opt/pinu
-COPY --chown=0:0 package.json package-lock.json ./
-COPY --chown=0:0 node_modules/ ./node_modules/
-COPY --chown=0:0 apps/web/ ./apps/web/
-COPY --chown=0:0 apps/api/package.json ./apps/api/package.json
+COPY --chown=0:1000 package.json package-lock.json ./
+COPY --chown=0:1000 node_modules/ ./node_modules/
+COPY --chown=0:1000 apps/web/ ./apps/web/
+COPY --chown=0:1000 apps/api/package.json ./apps/api/package.json
 USER root
 # npm is required only by build stage; production starts directly with node.
 RUN test -d /usr/local/lib/node_modules/npm && rm -rf /usr/local/lib/node_modules/npm && rm -f /usr/local/bin/npm /usr/local/bin/npx && test ! -e /usr/local/lib/node_modules/npm && test ! -e /usr/local/bin/npm && test ! -e /usr/local/bin/npx
 # Runtime never needs setuid/setgid tools or writable application source.
-RUN find /usr -xdev -type f -perm /6000 -exec chmod a-s {} + && test -z "$(find /usr -xdev -type f -perm /6000 -print -quit)" && chmod -R go-w /opt/pinu
+RUN find /usr -xdev -type f -perm /6000 -exec chmod a-s {} + && test -z "$(find /usr -xdev -type f -perm /6000 -print -quit)" && chmod -R g+rX,go-w /opt/pinu
 USER node
 WORKDIR /opt/pinu/apps/web
 EXPOSE 3281

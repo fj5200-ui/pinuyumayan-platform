@@ -2249,6 +2249,172 @@
           }
         }
       }
+    },
+    "/api/v1/identity/member/social-reports": {
+      "get": {
+        "operationId": "readSocialReports",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": true,
+            "schema": {
+              "enum": [
+                "mine",
+                "received",
+                "review"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "enum": [
+                "all",
+                "pending",
+                "investigating",
+                "dismissed",
+                "restricted",
+                "appealed",
+                "restored",
+                "upheld"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "risk",
+            "schema": {
+              "enum": [
+                "all",
+                "general",
+                "important",
+                "urgent"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "enum": [
+                "all",
+                "post",
+                "comment"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 61
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutateSocialReport",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -9027,6 +9193,492 @@
               "returned",
               "published",
               "withdrawn"
+            ]
+          },
+          "changed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReportItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "targetId",
+          "targetKind",
+          "targetVersion",
+          "version",
+          "category",
+          "risk",
+          "state",
+          "updatedAt",
+          "detail",
+          "evidence",
+          "decisionReason",
+          "appealReason",
+          "finalReason",
+          "canClaim",
+          "canClassify",
+          "canDecide",
+          "canRestrict",
+          "canAppeal"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetKind": {
+            "enum": [
+              "post",
+              "comment"
+            ]
+          },
+          "targetVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "category": {
+            "enum": [
+              "culture",
+              "rights",
+              "privacy",
+              "harassment",
+              "spam",
+              "other"
+            ]
+          },
+          "risk": {
+            "enum": [
+              "general",
+              "important",
+              "urgent"
+            ]
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "investigating",
+              "dismissed",
+              "restricted",
+              "appealed",
+              "restored",
+              "upheld"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decisionReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "appealReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finalReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "canClaim": {
+            "type": "boolean"
+          },
+          "canClassify": {
+            "type": "boolean"
+          },
+          "canDecide": {
+            "type": "boolean"
+          },
+          "canRestrict": {
+            "type": "boolean"
+          },
+          "canAppeal": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReportEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "view",
+          "data"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "view": {
+            "enum": [
+              "mine",
+              "received",
+              "review"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items",
+              "nextCursor"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/components/schemas/ReportItem"
+                }
+              },
+              "nextCursor": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 61,
+                    "maxLength": 61
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ReportMutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "targetId",
+              "targetVersion",
+              "category",
+              "detail"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "create"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "targetId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "targetVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "category": {
+                "enum": [
+                  "culture",
+                  "rights",
+                  "privacy",
+                  "harassment",
+                  "spam",
+                  "other"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "risk"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "claim"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "risk": {
+                "enum": [
+                  "general",
+                  "important",
+                  "urgent"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "risk"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "classify"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "risk": {
+                "enum": [
+                  "general",
+                  "important",
+                  "urgent"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "decision",
+              "reason"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "decide"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "decision": {
+                "enum": [
+                  "dismiss",
+                  "restrict",
+                  "restore",
+                  "uphold"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "action",
+              "id",
+              "expectedVersion",
+              "reason"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "action": {
+                "const": "appeal"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483646
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        ]
+      },
+      "ReportReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "action",
+          "id",
+          "version",
+          "state",
+          "changed"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "action": {
+            "enum": [
+              "create",
+              "claim",
+              "classify",
+              "decide",
+              "appeal"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "investigating",
+              "dismissed",
+              "restricted",
+              "appealed",
+              "restored",
+              "upheld"
             ]
           },
           "changed": {

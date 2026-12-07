@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import {TOPICS,isPostInput,isSocialText,type Topic,type Audience,type PostInput,type SocialEntry,type SocialPage,type SocialCommand,type SocialQuery,type SocialReceipt} from "../../../packages/platform-contract/social.ts";
+import {ReportControl} from "./moderation-workspace";
 import {useSocial,socialMessage} from "./social-client";
 const states={draft:"草稿",pending:"待審",returned:"退回修正",published:"已核准",withdrawn:"已撤下"};
 const audiences={private:"僅自己",followers:"追蹤者",public:"公開範圍",inherit:"沿用原貼文"};
@@ -51,6 +52,7 @@ function EntryCard({item,apply,reload,review=false,detail=false,disabled=false}:
  {item.reviewReason&&<p className="editorial-notice">退回原因：{item.reviewReason}</p>}
  <p className="social-disclaimer">會員交流內容，不代表正式文化紀錄。</p>
  {review?<fieldset className="social-fields" disabled={busy}><legend>審查與文化條件</legend><label>核定／退回依據 <span aria-hidden="true" className="social-required">☆</span><textarea rows={3} maxLength={500} value={reason} onChange={e=>setReason(e.target.value)}/></label><div className="member-actions">{(["approve","return"] as const).map(decision=><button key={decision} className={decision==="approve"?"auth-primary":"auth-secondary"} disabled={busy||!reason.trim()} onClick={()=>{if(confirm(decision==="approve"?"確認已核對來源、權利與文化公開條件？":"確認退回作者修正？"))void run({action:"review",id:item.id,expectedVersion:item.version,decision,reason:reason.trim()});}}>{decision==="approve"?"核准交流內容":"退回修正"}</button>)}</div></fieldset>:<div className="social-actions">
+ {!item.own&&item.state==="published"&&<ReportControl targetId={item.id} targetVersion={item.version} disabled={busy||disabled}/>}
  {item.canReact&&<button type="button" aria-pressed={liked} className="auth-secondary social-reaction" disabled={busy} onClick={()=>void run({action:"react",id:item.id,liked:!liked})}><span className="social-heart" aria-hidden="true"/>{liked?"已反應":"反應"} {likes}</button>}
  {item.parentId===null&&!detail&&<Link className="auth-secondary" href={"/community/post/"+item.id}>查看討論（{item.commentCount}）</Link>}
  {item.parentId&&<Link href={"/community/post/"+item.parentId}>原貼文</Link>}

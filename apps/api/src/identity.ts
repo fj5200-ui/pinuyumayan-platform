@@ -11,6 +11,7 @@ import {registerNotifications} from "./notifications.ts";
 import {registerNotificationPreferences} from "./notification-preferences.ts";
 import {registerCommunication} from "./communication.ts";
 import {registerSocial} from "./social.ts";
+import {registerModeration} from "./moderation.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -50,6 +51,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerNotificationPreferences(a,pool,actor,fail);
   registerCommunication(a,pool,actor,fail);
   registerSocial(a,pool,actor,fail);
+  registerModeration(a,pool,actor,fail);
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();

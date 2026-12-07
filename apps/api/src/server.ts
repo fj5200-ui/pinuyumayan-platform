@@ -6,6 +6,7 @@ import {GENERATION,CONTRACT_VERSION,statusSchema,snapshotFromRows,type ServiceSt
 import {CONFIG_VERSION,isPublicConfig,configETag,publishedConfigSchema} from "../../../packages/platform-contract/config.ts";
 import {HOME_VERSION,isHomeConfig,isPublicHeroAsset,homeSnapshotSchema} from "../../../packages/platform-contract/home.ts";
 import {installIdentity} from "./identity.ts";
+import {registerMediaValidation} from "./media-validation.ts";
 const app=Fastify({logger:false,genReqId:()=>randomUUID(),requestIdHeader:false,bodyLimit:65536});
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
@@ -63,6 +64,7 @@ app.get("/api/v1/home/public",{schema:{response:{200:homeSnapshotSchema}}},async
   return {schemaVersion:HOME_VERSION,generation:GENERATION,revision,publishedAt:row.published_at.toISOString(),config:row.config,assets:a.rows};
  }catch{return reply.code(503).send({code:"HOME_UNAVAILABLE",requestId:req.id});}
 });
+registerMediaValidation(app);
 await installIdentity(app,pool);
 await pool.query("SELECT 1");
 await app.listen({host:"0.0.0.0",port:4281});

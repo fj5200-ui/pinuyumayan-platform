@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {isMediaCatalog,isMediaItem,corpusUrl,parseSingleRange,mediaValidationEnabled} from "../packages/platform-contract/media.ts";
+const c=JSON.parse(readFileSync(new URL("../docs/verification/20261207-media-r05/media-validation-catalog.json",import.meta.url)));
+test("S3 verified four dialects, PCM waveform and source-specific rights pending",()=>{assert.ok(isMediaCatalog(c));assert.equal(new Set(c.items.map(x=>x.dialect)).size,4);assert.ok(c.items.every(i=>i.rightsState==="source-review-required"));});
+test("no externally supplied URL, private storage identifier or implied publication",()=>{const item=c.items[0];assert.ok(isMediaItem(item));assert.equal(isMediaItem({...item,url:"https://untrusted.invalid"}),false);assert.equal(isMediaItem({...item,id:"../private"}),false);assert.equal(isMediaCatalog({...c,scope:"public"}),false);assert.equal(isMediaItem({...item,rightsState:"approved"}),false);assert.ok(corpusUrl(item).startsWith("https://s3.pinuyumayan.tw/__pinu_corpus_audio/v1/"));});
+test("bounded single range, suffix and open range validation",()=>{assert.equal(parseSingleRange(null,100),null);assert.deepEqual(parseSingleRange("bytes=0-63",100),{start:0,end:63});assert.deepEqual(parseSingleRange("bytes=-5",100),{start:95,end:99});assert.deepEqual(parseSingleRange("bytes=95-",100),{start:95,end:99});assert.equal(parseSingleRange("bytes=0-3,5-9",100),"invalid");assert.equal(parseSingleRange("bytes=100-",100),"invalid");assert.equal(parseSingleRange("bytes=-0",100),"invalid");assert.equal(parseSingleRange("bytes=9-3",100),"invalid");});
+test("media preview disabled unless exact generation is enabled",()=>{assert.equal(mediaValidationEnabled(undefined),false);assert.equal(mediaValidationEnabled("old"),false);assert.equal(mediaValidationEnabled("rebuild-20261206-1820"),true);});

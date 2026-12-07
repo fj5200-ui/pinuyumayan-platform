@@ -6,7 +6,7 @@ export type {Filter,NotificationQuery} from "./notification-query.ts";
 export const NOTIFICATION_VERSION="1.1.0";
 export const EVENTS=["login_success","session_revoked","return","approve","publish","schedule","withdraw","cancelSchedule","support_reply","support_waiting","support_resolved","support_closed","support_member_reply","support_member_closed","support_reopened","support_withdrawn"] as const;
 export type NotificationEvent=typeof EVENTS[number];
-export type NotificationItem={id:string;event:NotificationEvent;category:"security"|"system"|"support";occurredAt:string;read:boolean;hidden:boolean;target:{kind:"devices";id:null}|{kind:"news"|"events"|"support-case"|"support-queue";id:string}};
+export type NotificationItem={id:string;event:NotificationEvent;category:"security"|"system"|"support";occurredAt:string;read:boolean;hidden:boolean;target:{kind:"devices";id:null}|{kind:"news"|"events"|"knowledge"|"support-case"|"support-queue";id:string}};
 export type NotificationInbox={schemaVersion:"1.1.0";generation:typeof GENERATION;scope:"self";total:number;unread:number;latest:string|null;nextCursor:string|null;query:NotificationQuery;items:NotificationItem[]};
 export type NotificationMutation={action:"read"|"unread"|"hide"|"restore";ids:string[]}|{action:"readAll";through:string};
 export type NotificationReceipt={changed:number};
@@ -22,7 +22,7 @@ export function isNotificationItem(x:unknown):x is NotificationItem{
   const owner=["support_reply","support_waiting","support_resolved","support_closed"].includes(String(x.event));
   return x.category==="support"&&x.id.startsWith("h:")&&x.target.kind===(owner?"support-case":"support-queue")&&isUuid(x.target.id)&&x.target.id===x.id.split(":")[1];
  }
- return x.category==="system"&&x.id.startsWith("c:")&&(x.target.kind==="news"||x.target.kind==="events")&&isUuid(x.target.id);
+ return x.category==="system"&&x.id.startsWith("c:")&&(x.target.kind==="news"||x.target.kind==="events"||x.target.kind==="knowledge")&&isUuid(x.target.id);
 }
 export const notificationCursor=(x:NotificationItem)=>x.occurredAt+"~"+x.id;
 export function isNotificationInbox(x:unknown,q?:NotificationQuery):x is NotificationInbox{

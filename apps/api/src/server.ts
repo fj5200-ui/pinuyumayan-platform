@@ -1,3 +1,4 @@
+import {registerKnowledgePublic} from "./knowledge.ts";
 import Fastify from "fastify";
 import pg from "pg";
 import {readFile} from "node:fs/promises";
@@ -73,6 +74,7 @@ app.get("/api/v1/home/public",{schema:{response:{200:homeSnapshotSchema,503:apiE
 registerMediaValidation(app);
 registerLanguage(app,pool);
 registerContentPublic(app,pool);
+registerKnowledgePublic(app,pool);
 registerHeritage(app,pool);
 registerSearch(app,pool);
 registerPublicProfiles(app,pool);

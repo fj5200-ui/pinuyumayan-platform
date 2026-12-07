@@ -1,0 +1,11 @@
+export const KNOWLEDGE_CATEGORIES={platform:"平台使用",account:"會員與帳號",culture:"文化探索",map:"部落地圖",media:"影音典藏",language:"族語學習",events:"活動與消息",community:"社群服務",communication:"通知與訊息",privacy:"安全與隱私",android:"Android App",accessibility:"無障礙使用"} as const;
+export const KNOWLEDGE_FUNCTIONS={navigation:"導覽",search:"搜尋",login:"登入與驗證",profile:"個人資料",collections:"收藏",culture:"文化探索",map:"部落地圖",playback:"影音播放",dictionary:"族語辭典",events:"活動與消息",community:"社群",notifications:"通知",messages:"私人訊息",preferences:"偏好設定",support:"服務與支援",android:"Android App",accessibility:"無障礙"} as const;
+export const KNOWLEDGE_PROBLEM_TYPES={"how-to":"操作方法",troubleshooting:"問題排除",requirements:"使用條件",rights:"權利與授權","account-security":"帳號安全",other:"其他"} as const;
+export type KnowledgeMetadata={format:"guide"|"faq";functions:(keyof typeof KNOWLEDGE_FUNCTIONS)[];problemTypes:(keyof typeof KNOWLEDGE_PROBLEM_TYPES)[];keywords:string[];synonyms:string[];appliesToVersion:string;relatedIds:string[];sectionIds:string[]};
+const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
+const text=(x:unknown,max:number):x is string=>typeof x==="string"&&x.length>0&&x.length<=max&&x===x.trim()&&x===x.normalize("NFC")&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(x);
+const list=(x:unknown,max:number,test:(v:unknown)=>boolean)=>Array.isArray(x)&&x.length<=max&&new Set(x).size===x.length&&x.every(test);
+export const isSectionId=(v:unknown):v is string=>typeof v==="string"&&/^section-[a-z0-9][a-z0-9-]{0,79}$/.test(v);
+export function isKnowledgeMetadata(x:unknown,blocks:number):x is KnowledgeMetadata{
+ return rec(x)&&Object.keys(x).length===8&&["format","functions","problemTypes","keywords","synonyms","appliesToVersion","relatedIds","sectionIds"].every(k=>Object.hasOwn(x,k))&&(x.format==="guide"||x.format==="faq")&&list(x.functions,17,v=>typeof v==="string"&&Object.hasOwn(KNOWLEDGE_FUNCTIONS,v))&&list(x.problemTypes,6,v=>typeof v==="string"&&Object.hasOwn(KNOWLEDGE_PROBLEM_TYPES,v))&&list(x.keywords,20,v=>text(v,60))&&list(x.synonyms,20,v=>text(v,60))&&text(x.appliesToVersion,80)&&list(x.relatedIds,8,v=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v))&&list(x.sectionIds,30,isSectionId)&&Array.isArray(x.sectionIds)&&x.sectionIds.length===blocks;
+}

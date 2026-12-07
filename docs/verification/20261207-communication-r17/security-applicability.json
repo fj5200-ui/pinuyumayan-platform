@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-07T15:55:48.044312+08:00",
+  "scope": "R17 candidate image applicability; keep raw Trivy findings, not a production release approval",
+  "findings": [
+    {
+      "id": "CVE-2023-45853",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "vendor": "Bookworm src:zlib finding retained; contrib/minizip not built",
+      "local": "MiniZip files absent in candidate images",
+      "disposition": "candidate non-applicability for binary package; independent confirmation pending"
+    },
+    {
+      "id": "CVE-2026-16742",
+      "source": "https://security-tracker.debian.org/tracker/source-package/systemd",
+      "vendor": "Bookworm no DSA/postponed; affected systemd-homed functionality",
+      "local": "systemd-homed and homectl absent; unrelated mkhomedir PAM helper not evidence of homed",
+      "disposition": "candidate affected feature absent; independent confirmation pending"
+    },
+    {
+      "id": "CVE-2026-53613",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-53613",
+      "vendor": "Bookworm no fixed version listed; trixie has fix",
+      "local": "11 privilege-bit files per prior image reduced to 0; tested effective/bounding capabilities zero, NoNewPrivs=1, read-only, no fstab user entries",
+      "disposition": "tested runtime mitigations; not patched"
+    },
+    {
+      "id": "CVE-2026-54369",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "vendor": "Bookworm postponed",
+      "local": "nonroot, no privilege bits, read-only application filesystem",
+      "disposition": "mitigation evidence only; privileged caller applicability remains to verify"
+    },
+    {
+      "id": "CVE-2026-41992",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+      "vendor": "Bookworm postponed",
+      "local": "gzip present",
+      "disposition": "unresolved package finding; do not ignore"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "vendor": "Bookworm no DSA",
+      "local": "infocmp present",
+      "disposition": "unresolved package finding; do not ignore"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "vendor": "Bookworm postponed",
+      "local": "Archive/Tar.pm absent in tested /usr filesystem",
+      "disposition": "candidate feature absence; independent confirmation pending"
+    }
+  ]
+}

@@ -3593,13 +3593,20 @@
       "ui:search-box"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readPrivateCommunication / mutatePrivateCommunication",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "membership": "existing member-only exact handle consent, follow/block, contact modes, invitation and private participant thread",
+      "messages": "client UUID idempotence, server sequence, saved receipt, opt-in read receipt, history cursor",
+      "ui": "actual member-only controls, desktop two-column/mobile list/thread, error feedback outside hidden panel, no unsupported media controls"
+    },
+    "permissionAndPublication": "validation-only member identity, own live session+grant, actor session context, two-party membership, private no-store, shared block policy and rate limit; no public private messages or member directory",
+    "operationAndErrorEvidence": "R17 database 17/17, cumulative unit/HTTP 85/85, final Web guest HTTP 10/10, candidate public API read-only 14/14. No authenticated E2E, full community feed, group/media, realtime or Android acceptance.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-COMMUNICATION-RELEASE-20261207-R17",
+      "docs/verification/20261207-communication-r17/database-tests.txt"
+    ]
   },
   {
     "id": "web-preferences",
@@ -4129,13 +4136,20 @@
       "ui:empty-state"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readPrivateCommunication / mutatePrivateCommunication",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "membership": "existing member-only exact handle consent, follow/block, contact modes, invitation and private participant thread",
+      "messages": "client UUID idempotence, server sequence, saved receipt, opt-in read receipt, history cursor",
+      "ui": "actual member-only controls, desktop two-column/mobile list/thread, error feedback outside hidden panel, no unsupported media controls"
+    },
+    "permissionAndPublication": "validation-only member identity, own live session+grant, actor session context, two-party membership, private no-store, shared block policy and rate limit; no public private messages or member directory",
+    "operationAndErrorEvidence": "R17 database 17/17, cumulative unit/HTTP 85/85, final Web guest HTTP 10/10, candidate public API read-only 14/14. No authenticated E2E, full community feed, group/media, realtime or Android acceptance.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-COMMUNICATION-RELEASE-20261207-R17",
+      "docs/verification/20261207-communication-r17/database-tests.txt"
+    ]
   },
   {
     "id": "web-cookie-settings",
@@ -4343,13 +4357,20 @@
       "ui:tabs-underline"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readPrivateCommunication / mutatePrivateCommunication",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "membership": "existing member-only exact handle consent, follow/block, contact modes, invitation and private participant thread",
+      "messages": "client UUID idempotence, server sequence, saved receipt, opt-in read receipt, history cursor",
+      "ui": "actual member-only controls, desktop two-column/mobile list/thread, error feedback outside hidden panel, no unsupported media controls"
+    },
+    "permissionAndPublication": "validation-only member identity, own live session+grant, actor session context, two-party membership, private no-store, shared block policy and rate limit; no public private messages or member directory",
+    "operationAndErrorEvidence": "R17 database 17/17, cumulative unit/HTTP 85/85, final Web guest HTTP 10/10, candidate public API read-only 14/14. No authenticated E2E, full community feed, group/media, realtime or Android acceptance.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-COMMUNICATION-RELEASE-20261207-R17",
+      "docs/verification/20261207-communication-r17/database-tests.txt"
+    ]
   },
   {
     "id": "web-conversation",
@@ -4429,13 +4450,20 @@
       "ui:tabs-underline"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readPrivateCommunication / mutatePrivateCommunication",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "membership": "existing member-only exact handle consent, follow/block, contact modes, invitation and private participant thread",
+      "messages": "client UUID idempotence, server sequence, saved receipt, opt-in read receipt, history cursor",
+      "ui": "actual member-only controls, desktop two-column/mobile list/thread, error feedback outside hidden panel, no unsupported media controls"
+    },
+    "permissionAndPublication": "validation-only member identity, own live session+grant, actor session context, two-party membership, private no-store, shared block policy and rate limit; no public private messages or member directory",
+    "operationAndErrorEvidence": "R17 database 17/17, cumulative unit/HTTP 85/85, final Web guest HTTP 10/10, candidate public API read-only 14/14. No authenticated E2E, full community feed, group/media, realtime or Android acceptance.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-COMMUNICATION-RELEASE-20261207-R17",
+      "docs/verification/20261207-communication-r17/database-tests.txt"
+    ]
   },
   {
     "id": "web-support",

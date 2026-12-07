@@ -1,0 +1,28 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS missing session rejected
+NOTICE:  PASS private default and existing profile prerequisite
+NOTICE:  PASS consent-based exact handle lookup, private profile separation and version conflict
+NOTICE:  PASS foreign session cannot read or mutate another member
+NOTICE:  PASS shared following edge persists once with private list
+NOTICE:  PASS invitation pair deduplication, recipient-only consent and no text before acceptance
+NOTICE:  PASS third party cannot read or send by guessing conversation UUID
+NOTICE:  PASS real saved message, same client UUID retry is idempotent and payload conflicts fail
+NOTICE:  PASS recipient sees actual content and sender read receipt only after explicit consent
+NOTICE:  PASS stable server sequence, keyset history and monotonic read watermark
+NOTICE:  PASS mutual, closed and direct contact modes enforce target consent
+NOTICE:  PASS block closes chat and both follow edges; own history remains; unblock does not silently reopen
+NOTICE:  PASS rejection remains closed to repeated invitation spam
+NOTICE:  PASS per-sender message rate limit rejects flooding
+NOTICE:  PASS public role and direct private-table writes forbidden; own procedure only
+DO
+SET
+NOTICE:  PASS actual identity runtime role queries own private procedure
+DO
+RESET
+ROLLBACK
+BEGIN
+NOTICE:  PASS all test sessions, profiles, relationships, invitations and messages rolled back
+DO
+ROLLBACK

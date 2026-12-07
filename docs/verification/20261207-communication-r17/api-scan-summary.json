@@ -1,0 +1,29 @@
+{
+  "scope": "R17 candidate full image raw Trivy scan; no ignored findings, no production replacement",
+  "imageId": "sha256:0d510f58861f4d55e7efb7949a828ea89611115fb12c75202afe75dc86cbadd8",
+  "counts": {
+    "LOW": 107,
+    "HIGH": 16,
+    "MEDIUM": 116,
+    "UNKNOWN": 10,
+    "CRITICAL": 1
+  },
+  "highCriticalIds": [
+    "CVE-2023-45853",
+    "CVE-2025-69720",
+    "CVE-2026-16742",
+    "CVE-2026-41992",
+    "CVE-2026-53613",
+    "CVE-2026-54369",
+    "CVE-2026-9538"
+  ],
+  "sbomComponents": 165,
+  "scanSha256": "cfe1d6f442cd91889c4c09fc93c497d39893242289954a01687c0e41039b7728",
+  "sbomSha256": "87856d011808ea75bf5a66b8671276e8a890f5718d290ef3d955c983d2bf650e",
+  "dbMetadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+    "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+    "DownloadedAt": "2026-12-07T07:19:02.103149387Z"
+  }
+}

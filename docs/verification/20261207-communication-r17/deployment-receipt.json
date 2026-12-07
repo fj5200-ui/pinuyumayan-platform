@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-COMMUNICATION-RELEASE-20261207-R17",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T15:55:48.087877+08:00",
+  "baseCommit": "65471d6f4de573bc50dcd76458373b6d7b9bcf1c",
+  "sourceCommit": "379cc03d2a403c694d71b313672365ac95107f74",
+  "apiCompiledSource": "e09526340b0d517eb96eebbf6fc5ad495be8a06c",
+  "sourceArchiveSha256": "00f600d7a3851d9d23dd87a7fc5fa69f9573b7beba76462dfe4fd50f414bfdfc",
+  "migrationSha256": "001064db45dd95869d8ea04f75b90113487b399ea6f5dcd8f2639ee892c32fa8",
+  "contractSha256": "7ccace5d73d4a7e279f1f1567eefc3549462b199f389998d5634627740fe482e",
+  "openapiSha256": "fa006d352581063b615c255f8a73771c374123a12c25f69cd7efc6c9725ac4a6",
+  "backupSha256": "50733f5c67f8b3bc2dcd4a501b1bd2335c778320788a32ab55f42d8903102212",
+  "webBuildId": "UuvbnXWxVcjfJZRoGTS-C",
+  "tests": {
+    "unitPassed": 85,
+    "unitTotal": 85,
+    "newUnitHttpTests": 6,
+    "databasePassed": 17,
+    "databaseTotal": 17,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "finalWebGuestHttpPassed": 10,
+    "finalWebGuestHttpTotal": 10,
+    "finalPublicApiReadOnlyPassed": 14,
+    "finalPublicApiReadOnlyTotal": 14,
+    "authenticatedE2E": "NOT VERIFIED",
+    "actualRuntimeReplacement": "NOT EXECUTED"
+  },
+  "databaseChecks": [
+    "missing session rejected",
+    "private default and existing profile prerequisite",
+    "consent-based exact handle lookup, private profile separation and version conflict",
+    "foreign session cannot read or mutate another member",
+    "shared following edge persists once with private list",
+    "invitation pair deduplication, recipient-only consent and no text before acceptance",
+    "third party cannot read or send by guessing conversation UUID",
+    "real saved message, same client UUID retry is idempotent and payload conflicts fail",
+    "recipient sees actual content and sender read receipt only after explicit consent",
+    "stable server sequence, keyset history and monotonic read watermark",
+    "mutual, closed and direct contact modes enforce target consent",
+    "block closes chat and both follow edges; own history remains; unblock does not silently reopen",
+    "rejection remains closed to repeated invitation spam",
+    "per-sender message rate limit rejects flooding",
+    "public role and direct private-table writes forbidden; own procedure only",
+    "actual identity runtime role queries own private procedure",
+    "all test sessions, profiles, relationships, invitations and messages rolled back"
+  ],
+  "worklines": {
+    "W1": "member relation and contact preference pages, one-to-one text inbox/invitations/history, fixed mobile list error feedback and actual PDS message glyph",
+    "Z1": "existing member session/grant auth, explicit contact discovery, versioned preferences, follow/block/pair locks, real text storage, idempotency, cursor, own read watermark, consent-based read receipts and rate limits",
+    "release": "new product candidates from patched R16 base, root-owned read-only app, 11 privilege-bit files reduced to 0, full image scan and SBOM, vendor applicability evidence"
+  },
+  "images": {
+    "web": {
+      "tag": "pinu-main-product-web:20261207-r17-mobile",
+      "id": "sha256:26b3b2411711627f53cadaa30fcf38afb47f2a40ee1cdd5002260768695d9dc1",
+      "sourceCommit": "379cc03d2a403c694d71b313672365ac95107f74",
+      "runtimeNpmComponents": 23,
+      "imageSbomComponents": 130,
+      "rawCounts": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "cf5318b062f06441ac579844294fe1868e9efe22c9196d44ba560f5d7cf7c63a",
+      "rawSbomSha256": "a72e06c4b727fdf747dce7a12daf2db4f7d793c9b8e7762cec420592f2626984",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:28.711970097Z"
+      }
+    },
+    "api": {
+      "tag": "pinu-main-product-api:20261207-r17",
+      "id": "sha256:0d510f58861f4d55e7efb7949a828ea89611115fb12c75202afe75dc86cbadd8",
+      "sourceCommit": "e09526340b0d517eb96eebbf6fc5ad495be8a06c",
+      "runtimeNpmComponents": 63,
+      "imageSbomComponents": 165,
+      "rawCounts": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "cfe1d6f442cd91889c4c09fc93c497d39893242289954a01687c0e41039b7728",
+      "rawSbomSha256": "87856d011808ea75bf5a66b8671276e8a890f5718d290ef3d955c983d2bf650e",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:02.103149387Z"
+      }
+    }
+  },
+  "decisions": [
+    "Default contact discovery off, invitation mode, read-share off; no public validation directory",
+    "Mutual mode requires both follow relationships; decline/closed pair cannot be silently reopened",
+    "Block closes active/pending conversations and removes both follow edges; prior own history retained",
+    "No group, media, reported-message evidence or full community posting/feed yet; initial polling only, no fake delivery or typing state",
+    "Fixed initial TypeScript narrowing, PDS glyph source name and mobile failure message layout",
+    "Manual MAIN schedule temporarily paused for this actual turn; independent schedules unchanged"
+  ],
+  "remaining": [
+    "Full authenticated live API/Web acceptance and real native Android messaging",
+    "Community posts/comments/reactions/stories/topics/tribal governance, group/attachments, moderation/reporting and realtime/offline synchronization",
+    "16 HIGH and 1 CRITICAL raw findings per image preserved; independent vendor applicability, remaining platform security and supported release needed",
+    "Existing runtime replacement restriction not bypassed; no live deployment or remote source push"
+  ],
+  "productionWrites": 0,
+  "progressPolicy": "In-progress only; no completed scope weight without full acceptance",
+  "evidenceFiles": {
+    "web-scan-summary.json": "d33566f783c999dceca58bfd9abf02aa03db5baf3a45ce297fe1d2ab494b1976",
+    "web-guest-regression.json": "a7ba4ebe389455f7a189734dcadc7c7761a6056bd328e761069d35b1f6815365",
+    "web-runtime-inventory.json": "4ff784fc95629d0a117a691d75a5c11b7d83963ae3dfac2ee67d9da3534e0034",
+    "README.md": "94b47f74ef614cd5b53fe401bda0a8d33a331cc91632626291e5dec22705bf23",
+    "api-runtime-applicability.txt": "5e76868346f9594b11fbbfa9c711af045214767148f3d09986b899d37d901dfe",
+    "web-image-smoke.mjs.txt": "e98556a5c1181a6966502a15b1297c29489ccb878be978e2316862c77d784be9",
+    "api-typecheck-initial-fail.txt": "bebdc2596da9018e42c97843d197d71b2bfe0db6008c2eb2eb2951c78116a3e5",
+    "api-public-regression.txt": "c2edcc28465d22e4a076fe8d1866eebef50ed5d78df9946b45298860066abd8d",
+    "design-adoption.json": "fab2c6cceab8a39d0ae05788ce5f6bd5bb3f53815e490b4552645dc90ef2b21f",
+    "web-scanner-vulns.txt": "96cb477b7811345bf39d39d87c207757c608d7af1e561b99ffe129592414c659",
+    "unit-tests.txt": "3d70d2daad1f694442a5aba683202ef0afd75559330c093233909b653b519422",
+    "security-applicability.json": "c0cadb2de80a2e9bfa4fe51cf49f3d621ca1c91fa21f244e64994164b01e42fd",
+    "web-scanner-sbom.txt": "b6404ef4473a74a6565e516739bc5774100d499f42676df84b58acc8c89517dc",
+    "api-runtime-inventory.json": "4ce408c4c6a8f5902e1a7699daa6fea0ad44e79e5b2f6744ce1d1dfbcaf78e41",
+    "web-runtime-applicability.txt": "f00bea0efb3ff5685303ee7035ebee929bface0bd8c693d4b541efce75cba5b8",
+    "api-image-id.txt": "b313f39c8a444a4e4275f89d5ecaf24b0a02b23936015353b906de2805426492",
+    "web-image-id.txt": "3c897cd526adfac59df0f44ea9adc7ce5aa2fa1137b2c521a2919ac2ce8227d3",
+    "web-guest-http-smoke.txt": "dad82274d16da2759309ec7bed1dc4847a0d6f056d86f8ad2860d7d675a59ada",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "api-image-smoke.txt": "893be74490c1b5e4ea115785a8c476bec967c74a0549da941107860e283f1710",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "523c01b124fd30154160d9a6cb093fb831fb1d4428720d8b284d23eecec814c0",
+    "api-public-regression.json": "4e74ba747848d73d2723ec8a8d386f2a3fb729ff98c85b9c85956f2ee1c71d4e",
+    "web-image-smoke.txt": "0e1537ff35debee3461b2df67257a1cc63a7669b660edc72a1bced6abf8dd8a8",
+    "web-build.txt": "789cf4f1bf8f7683f2376ac62c1c07d28bc5db5722f9cb68c26452f20e0c6022",
+    "api-scan-summary.json": "a778c04b870e6c67cfe7f25226095865d6d634c3d25466d188dd7bb267719c0b"
+  }
+}

@@ -1,0 +1,12 @@
+SUID_COUNT=0
+USER_MOUNT_COUNT=0
+File presence: *minizip*
+File presence: systemd-homed
+File presence: homectl
+File presence: Tar.pm
+infocmp PRESENT
+gzip PRESENT
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+PASS inspected candidate runtime

@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "1918dd1e7b08615e9cbeaa2b1a1f4ddcd6aaa906",
+  "sourceBase": "5f429a504d2f8d378112940e4ae17f719c2db25e",
+  "verifiedAtAsiaTaipei": "2026-12-07T22:52:44+08:00",
+  "host": "z1.pinuyumayan.tw",
+  "jobId": "5ltu0nk7az",
+  "jobExitCode": 0,
+  "scope": "Isolated PostGIS and Fastify with synthetic public and restricted test records",
+  "sourceSha256": {
+    "apps/api/src/heritage.ts": "4f54659de84f169f658463663dc7bf3fb763bce8b616e5d68293c3b433b384ab",
+    "apps/api/migrations/022-heritage-viewport.sql": "7c24ff45e1549a466db39018f8b87153ec63101ea020105b15cab8dbfd81775b",
+    "packages/platform-contract/heritage.ts": "065d584795f2fd8061d9436d68aea66ec92bbe8c14d1f91aa8797dac2bac9661",
+    "packages/platform-contract/rights.ts": "b0a8b5fa7b1a33e49bd14d10fabd004819f3cdd7aee9765317e68293eda50493",
+    "packages/platform-contract/status.ts": "1f70d7e663574c7d6d3e324ba1ff46c0de7748bed141f75736a41e6d6a4235f7",
+    "tests/heritage-viewport-database.mjs": "6d63a8f5772deb95bcd2cfb73ae50d7b366322d4eccc14f344985413cbc563d2"
+  },
+  "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r30-heritage-gist.Bl2DLGw2",
+  "remoteEvidenceSha256": {
+    "result.json": "29f001a23a9e215d15def78eaa8fa96cb586772f39a7e43e7ee788f92f7b676d",
+    "sources.sha256": "319b03295451c10c6210ba31a5c00ce2eabed6544ac02398c14ee34c011867a3",
+    "source-head.txt": "c00c53af36678bc7115d841c931d07b230541cc478da6a83f6ca8444ae8fa979",
+    "isolation.txt": "564f7a0e826145786cf744023e6d8e7250f19f518170d45dd4ac655524b4fbdc"
+  },
+  "runtime": {
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "postgis": "3.7.0",
+    "postgresImageId": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+    "nodeDependencyImageId": "sha256:fb729e79c9b80ff25c38208151b9054760141ac01b29289e1d1446b4a473950a",
+    "internalNetwork": true,
+    "publishedPorts": [],
+    "databaseStorage": "tmpfs",
+    "ephemeralContainersAndNetworkRemoved": true,
+    "ephemeralPasswordRemoved": true
+  },
+  "results": {
+    "apiRole": "status_reader_writer",
+    "roleCanReadPrivatePublicationTable": false,
+    "functionNotExecutableByPublicOrIdentityRole": true,
+    "preMigrationQueryPassed": true,
+    "viewportCounts": [2, 2, 2, 0],
+    "includesApprovedPublicBoundaryPoint": true,
+    "excludesPrivateApproximatePendingFutureAndWithdrawnRecords": true,
+    "checksCurrentRevisionAfterSpatialCandidateSelection": true,
+    "retainsApproximateAreaInUnboundedList": true,
+    "cultureRevocationRemovesViewportResults": true,
+    "fixtureRollbackVerified": true,
+    "localNodeTestsPassed": 180,
+    "localApiTypecheckPassed": true
+  },
+  "spatialQueryPlan": {
+    "syntheticOutsideRows": 12000,
+    "indexes": ["heritage_public_geom", "heritage_versions_effective", "rights_records_pkey"],
+    "oneFixtureExecutionMs": 0.567,
+    "sharedHitBlocks": 35
+  },
+  "progress": {
+    "workPackage": "eng-07-02",
+    "totalWeightedProgressChange": 0,
+    "remaining": ["Approved public place and layer data", "Interactive basemap and markers", "Production-scale acceptance and deployment"]
+  }
+}

@@ -6,9 +6,13 @@ import {heritageQueryString,parseHeritageQuery} from "../packages/platform-contr
 import {LICENSES} from "../packages/platform-contract/rights.ts";
 const id="a".repeat(64);
 const item={id,kind:"culture",title:"Fixture",indigenousTitle:null,category:"history",summary:"Fixture only",body:["Fixture"],tribes:[],area:null,visibility:"content",point:null,publishedAt:"2026-12-07T03:00:00Z",rights:{code:"CC-BY-4.0",rawLabel:"CC-BY-4.0",version:LICENSES["CC-BY-4.0"].version,officialUri:LICENSES["CC-BY-4.0"].uri,labelState:"verified",sourceTitle:"Test source",sourceUri:"https://example.com/source",provider:"Test",creator:"Test author",rightsHolder:null,attribution:"Test attribution",sourceVersion:"test-v1",adaptation:"none",modificationNote:null,rightsState:"approved",cultureState:"approved",sourceChecked:true,conditionsChecked:true,markerVerified:true}};
-async function serve(data,fn){
+async function serve(data,fn,firstError){
  const app=Fastify({logger:false}),calls=[];
- registerHeritage(app,{query:async(...args)=>{calls.push(args);return {rows:data,rowCount:data.length};}});
+ registerHeritage(app,{query:async(...args)=>{
+  calls.push(args);
+  if(firstError&&calls.length===1)throw firstError;
+  return {rows:data,rowCount:data.length};
+ }});
  try{await app.ready();await fn(app,calls);}finally{await app.close();}
 }
 test("one statement snapshot, bounded filters and no-store",async()=>serve([{total:1,items:[item]}],async(app,calls)=>{
@@ -39,10 +43,34 @@ test("places viewport combines coordinates, existing filters and an atomic page"
  assert.equal(response.statusCode,200);
  assert.equal(response.headers["cache-control"],"no-store");
  assert.equal(calls.length,1);
+ assert.match(calls[0][0],/platform_heritage\.public_places_in_viewport\(\$6,\$7,\$8,\$9\)/);
  assert.deepEqual(calls[0][1],["places","Fixture","facility",1,1,120.8,22.6,121.3,23.1]);
  assert.deepEqual(response.json().items,[place]);
  assert.equal(response.json().total,2);
 }));
+
+test("viewport retains the same public view on the pre-migration database",async()=>serve(
+ [{total:1,items:[place]}],
+ async(app,calls)=>{
+  const response=await app.inject(`/api/v1/heritage/places?bbox=${bbox}`);
+  assert.equal(response.statusCode,200);
+  assert.deepEqual(response.json().items,[place]);
+  assert.equal(calls.length,2);
+  assert.match(calls[1][0],/FROM platform_heritage\.public_items WHERE/);
+  assert.deepEqual(calls[1][1],calls[0][1]);
+ },
+ {code:"42883"},
+));
+
+test("viewport does not retry an indexed query refused for other reasons",async()=>serve(
+ [],
+ async(app,calls)=>{
+  const response=await app.inject(`/api/v1/heritage/places?bbox=${bbox}`);
+  assert.equal(response.statusCode,503);
+  assert.equal(calls.length,1);
+ },
+ {code:"42501"},
+));
 
 test("invalid or inapplicable viewport is rejected without a database query",async()=>serve([],async(app,calls)=>{
  for(const invalid of ["","120,20,121","120,20,181,21","120,-91,121,21","120,22,121,21","120,21,120,22","179,20,-179,22","0x78,20,121,22","1e2,20,121,22","NaN,20,121,22","120,20,121,22\n"]){

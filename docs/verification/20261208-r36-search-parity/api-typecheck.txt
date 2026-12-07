@@ -1,0 +1,1 @@
+API TypeScript --noEmit --incremental false: PASS (retry exit 0; initial readonly tsbuildinfo issue)

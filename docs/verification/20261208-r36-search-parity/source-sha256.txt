@@ -1,0 +1,7 @@
+4f252d510a98c584de66c7f3de1ee9d8f30fab784a68e46c51a162e12c49238b  packages/platform-contract/search.ts
+739f839f85c7b4649f6c3075dfb2f12215c79a13e6a6c300ef60615e8656a367  tests/search-contract.test.mjs
+c0a284e22d383c10093d2576c1a3a2cb0cd38b8f86207859a4feb0fdcd387f68  tests/search-http.test.mjs
+a528bd9ad6695ca38ed95b6499692a73b2ac254e6289e5dec3a53b1950fdc508  tests/search-cms-boundary.test.mjs
+d7a93557b66388667fc65b2af9ec2f7d59b4d78ed856ad7827aefd3110e8798b  apps/api/src/search.ts
+5f43c470b2972ba8325065942e506bc36c178a39125359aeb6510b8f0b9193bc  apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearch.kt
+70f44b92e93dcef3feed30a6e76b950ab07ea140e628c666c5d7d93ba810e8a7  apps/android/language-core/src/test/kotlin/tw/pinuyumayan/search/PublicSearchTest.kt

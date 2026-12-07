@@ -1,0 +1,26 @@
+{
+  "phase": "backup-restored-before-migration",
+  "time": "2026-12-07T12:46:18Z",
+  "sourceId": "fcef59e50090c64e74e9e737efd93ee812ee49bacec1bb81ddf64858d4b6b871",
+  "image": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+  "target": "pinu-rebuild-db-r25",
+  "databaseDumpSha256": "b5b1a2f0764c5001e4b8cbe2f5ee20b4ff24fc0243a46c49101d8a8c4ef5870c",
+  "databaseDumpBytes": 1716685,
+  "counts": {
+    "pinu-rebuild-status-db-r01": {
+      "accounts": 5,
+      "documents": 0,
+      "support": 0,
+      "notifications": 0,
+      "publication": 0
+    },
+    "pinu-rebuild-db-r25": {
+      "accounts": 5,
+      "documents": 0,
+      "support": 0,
+      "notifications": 0,
+      "publication": 0
+    }
+  },
+  "sourceDatabaseModified": false
+}

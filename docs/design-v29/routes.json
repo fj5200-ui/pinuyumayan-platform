@@ -2294,20 +2294,23 @@
     ],
     "cmsDesignFieldPositions": [],
     "apiOperation": "searchPublishedContent / listPublishedRelatedContent",
-    "contractVersion": "1.0.0",
+    "contractVersion": "1.1.0",
     "fieldMapping": {
       "query": "bounded literal normalized terms; public five-source facets; deterministic ranking/pagination",
       "relation": "explicit editorial and reviewed edges only; both endpoints public",
-      "discovery": "recent public content, no personal data"
+      "discovery": "recent public content, no personal data",
+      "knowledge": "sixth public kind; published guide/FAQ; safe /support/help/{slug} target",
+      "versionCompatibility": "Android explicitly accepts legacy 1.0.0 five-kind or 1.1.0 six-kind payloads"
     },
-    "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
-    "operationAndErrorEvidence": "R12 candidate Web browser 14/14: four width/theme combinations, filter and dialect compatibility, actual query serialization, empty and unavailable distinct; Fastify injection 5 tests, isolated Z1 live public role read-only query; no deployed endpoint/browser acceptance",
+    "permissionAndPublication": "live published sources only; same public projection for search and bookmarks; R25 JVM real origin responses were production404/beta502/privateR05 404; not successful API acceptance",
+    "operationAndErrorEvidence": "R12 candidate Web browser 14/14: four width/theme combinations, filter and dialect compatibility, actual query serialization, empty and unavailable distinct; Fastify injection 5 tests, isolated Z1 live public role read-only query; no deployed endpoint/browser acceptance R25: integrated 170 tests and Web build PASS; Android debug33/release32 JVM PASS; new browser/Emulator/live successful API acceptance UNRUN.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-SEARCH-20261207-R10",
       "docs/verification/20261207-search-r10/database-receipt.json",
       "MAIN-V29-SEARCH-UX-20261207-R12",
-      "docs/verification/20261207-search-r12/browser-results.json"
+      "docs/verification/20261207-search-r12/browser-results.json",
+      "docs/verification/20261207-r25-closeout/README.md"
     ]
   },
   {
@@ -4530,13 +4533,19 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "GET /api/v1/content/knowledge; GET /api/v1/knowledge/suggestions; GET /api/v1/knowledge/{slug}/related; GET/POST /api/v1/identity/member/knowledge-feedback",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "routes": "/support",
+      "model": "one versioned content kind=knowledge; guide/faq share 12 categories, functions, problemTypes, keywords, synonyms, appliesToVersion, relatedIds, persisted sectionIds",
+      "cms": "existing ContentEditor via /cms/knowledge; no separate content engine"
+    },
+    "permissionAndPublication": "public projection only; three-person strong-session workflow; private session-bound member feedback and CMS snapshots",
+    "operationAndErrorEvidence": "R25 implementation and final Web build PASS; API/SQL evidence retained; new browser and V2.9 visual acceptance UNRUN at user closeout.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r25-closeout/README.md"
+    ]
   },
   {
     "id": "web-help",
@@ -4568,13 +4577,19 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "GET /api/v1/content/knowledge; GET /api/v1/knowledge/suggestions; GET /api/v1/knowledge/{slug}/related; GET/POST /api/v1/identity/member/knowledge-feedback",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "routes": "/support/help",
+      "model": "one versioned content kind=knowledge; guide/faq share 12 categories, functions, problemTypes, keywords, synonyms, appliesToVersion, relatedIds, persisted sectionIds",
+      "cms": "existing ContentEditor via /cms/knowledge; no separate content engine"
+    },
+    "permissionAndPublication": "public projection only; three-person strong-session workflow; private session-bound member feedback and CMS snapshots",
+    "operationAndErrorEvidence": "R25 implementation and final Web build PASS; API/SQL evidence retained; new browser and V2.9 visual acceptance UNRUN at user closeout.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r25-closeout/README.md"
+    ]
   },
   {
     "id": "web-faq",
@@ -4606,13 +4621,19 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "GET /api/v1/content/knowledge; GET /api/v1/knowledge/suggestions; GET /api/v1/knowledge/{slug}/related; GET/POST /api/v1/identity/member/knowledge-feedback",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "routes": "/support/faq",
+      "model": "one versioned content kind=knowledge; guide/faq share 12 categories, functions, problemTypes, keywords, synonyms, appliesToVersion, relatedIds, persisted sectionIds",
+      "cms": "existing ContentEditor via /cms/knowledge; no separate content engine"
+    },
+    "permissionAndPublication": "public projection only; three-person strong-session workflow; private session-bound member feedback and CMS snapshots",
+    "operationAndErrorEvidence": "R25 implementation and final Web build PASS; API/SQL evidence retained; new browser and V2.9 visual acceptance UNRUN at user closeout.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r25-closeout/README.md"
+    ]
   },
   {
     "id": "web-help-article",
@@ -4645,13 +4666,19 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "GET /api/v1/content/knowledge; GET /api/v1/knowledge/suggestions; GET /api/v1/knowledge/{slug}/related; GET/POST /api/v1/identity/member/knowledge-feedback",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "routes": "/support/help/[slug]",
+      "model": "one versioned content kind=knowledge; guide/faq share 12 categories, functions, problemTypes, keywords, synonyms, appliesToVersion, relatedIds, persisted sectionIds",
+      "cms": "existing ContentEditor via /cms/knowledge; no separate content engine"
+    },
+    "permissionAndPublication": "public projection only; three-person strong-session workflow; private session-bound member feedback and CMS snapshots",
+    "operationAndErrorEvidence": "R25 implementation and final Web build PASS; API/SQL evidence retained; new browser and V2.9 visual acceptance UNRUN at user closeout.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r25-closeout/README.md"
+    ]
   },
   {
     "id": "web-contact",
@@ -13533,11 +13560,15 @@
     ],
     "apiOperation": null,
     "contractVersion": null,
-    "fieldMapping": null,
+    "fieldMapping": {
+      "knowledgeEntry": "/cms/knowledge; reuses CMS20 ContentEditor with separate knowledge grants; existing support case controls preserved"
+    },
     "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "operationAndErrorEvidence": "R25 knowledge subworkspace implemented and builds; full new browser workflow UNRUN. Existing case scope remains separate.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r25-closeout/README.md"
+    ]
   },
   {
     "id": "cms-notifications",
@@ -21224,18 +21255,21 @@
     ],
     "cmsDesignFieldPositions": [],
     "apiOperation": "public search list / public dictionary detail",
-    "contractVersion": "1.0.0",
+    "contractVersion": "1.1.0",
     "fieldMapping": {
       "query": "submitted keyword/type/dialect/sort/page separate from unsent draft",
       "navigation": "saved list index/offset; existing dictionary details and system Back",
-      "history": "device-only explicit opt-in, max 10, 30-day expiry on read/update, delete one/all/disable; no result or identity storage"
+      "history": "device-only explicit opt-in, max 10, 30-day expiry on read/update, delete one/all/disable; no result or identity storage",
+      "knowledge": "sixth public kind; published guide/FAQ; safe /support/help/{slug} target",
+      "versionCompatibility": "Android explicitly accepts legacy 1.0.0 five-kind or 1.1.0 six-kind payloads"
     },
-    "permissionAndPublication": "strict public response parsing; local history excluded from device backup; isolated synthetic transport for Emulator checks; actual public origin probes returned 403",
-    "operationAndErrorEvidence": "R24: 21/21 JVM, 13/13 API36 KVM Emulator checks; installed APK and 11 source-input hashes verified. Functional search/navigation/history validated in existing PDS lab. Real external API, full product host and full V2.9 native visual acceptance remain pending.",
+    "permissionAndPublication": "live published sources only; same public projection for search and bookmarks; R25 JVM real origin responses were production404/beta502/privateR05 404; not successful API acceptance",
+    "operationAndErrorEvidence": "R24: 21/21 JVM, 13/13 API36 KVM Emulator checks; installed APK and 11 source-input hashes verified. Functional search/navigation/history validated in existing PDS lab. Real external API, full product host and full V2.9 native visual acceptance remain pending. R25: integrated 170 tests and Web build PASS; Android debug33/release32 JVM PASS; new browser/Emulator/live successful API acceptance UNRUN.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "docs/verification/20261207-r24-integration/README.md",
-      "docs/verification/20261207-native-search-r24/native-receipt.json"
+      "docs/verification/20261207-native-search-r24/native-receipt.json",
+      "docs/verification/20261207-r25-closeout/README.md"
     ]
   },
   {

@@ -1,0 +1,27 @@
+
+> pinuyumayan-platform@0.1.0 build:web
+> npm --workspace apps/web run build
+
+
+> @pinuyumayan/web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 28ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 20.2s
+  Running TypeScript ...
+lib/identity-upstream.ts(32,94): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+Failed to type check.
+
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /work/apps/web
+npm error workspace @pinuyumayan/web@0.1.0
+npm error location /work/apps/web
+npm error command failed
+npm error command sh -c next build --webpack

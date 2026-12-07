@@ -1,0 +1,9 @@
+{
+  "candidate": "pinu-rebuild-db-r25",
+  "stopped": true,
+  "promoted": false,
+  "reason": "user requested round closeout before validation switch",
+  "time": "2026-12-07T12:52:45Z",
+  "originalDatabase": "pinu-rebuild-status-db-r01",
+  "backupAndRestoredCopyRetained": true
+}

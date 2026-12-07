@@ -74,18 +74,31 @@ export function isSearchResultForQuery(x:unknown,q:SearchQuery):x is SearchResul
  const expected=x.facets.filter(f=>q.kind==="all"||f.kind===q.kind).reduce((n,f)=>n+f.count,0);
  return Number.isSafeInteger(expected)&&x.total===expected&&
    x.items.length===Math.max(0,Math.min(q.limit,x.total-(q.page-1)*q.limit))&&
+   x.facets.every(f=>x.items.filter(h=>h.kind===f.kind).length<=f.count)&&
    !(q.dialect!=="all"&&x.facets.some(f=>f.kind!=="language"&&f.count>0));
 }
 export function isRelatedResult(x:unknown):x is RelatedResult{
  return obj(x)&&exact(x,["schemaVersion","generation","scope","sourceKind","sourceId","items"])&&x.schemaVersion===SEARCH_VERSION&&x.generation===GENERATION&&x.scope==="public"&&isSearchKind(x.sourceKind)&&isSearchId(x.sourceKind,x.sourceId)&&Array.isArray(x.items)&&x.items.length<=8&&x.items.every(r=>obj(r)&&exact(r,["item","reason"])&&isSearchHit(r.item)&&(r.reason==="editorial-event"||r.reason==="reviewed")&&!(r.item.kind===x.sourceKind&&r.item.id===x.sourceId))&&new Set(x.items.map(r=>r.item.kind+":"+r.item.id)).size===x.items.length;
 }
-// Highlight original displayed substrings, never inject HTML or rewrite the source.
+// Match canonically equivalent spelling while retaining the exact displayed source.
+// Mapping at grapheme boundaries keeps combining marks and supplementary characters intact.
 export function highlightParts(value:string,terms:readonly string[]):{text:string;matched:boolean}[]{
- const keys=[...new Set(terms.filter(t=>t.length>0&&t.length<=80))].slice(0,8).sort((a,b)=>b.length-a.length);
- if(!keys.length)return [{text:value,matched:false}];
- const escaped=keys.map(t=>t.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&"));
- const re=new RegExp(escaped.join("|"),"giu"),out:{text:string;matched:boolean}[]=[];let end=0;
- for(const match of value.matchAll(re)){const i=match.index!;if(i>end)out.push({text:value.slice(end,i),matched:false});out.push({text:match[0],matched:true});end=i+match[0].length;}
+ const keys=[...new Set(terms.filter(t=>t.length>0&&t.length<=80).map(t=>t.normalize("NFC")))].slice(0,8).sort((a,b)=>b.length-a.length);
+ if(!keys.length||!value)return [{text:value,matched:false}];
+ const segments=new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(value);
+ const offsets:number[]=[],ends:number[]=[];let normalized="";
+ for(const {segment,index} of segments){
+  const part=segment.normalize("NFC");normalized+=part;
+  for(let i=0;i<part.length;i++){offsets.push(index);ends.push(index+segment.length);}
+ }
+ const escaped=keys.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+ const re=new RegExp(escaped.join("|"),"giu"),ranges:{start:number;end:number}[]=[];
+ for(const match of normalized.matchAll(re)){
+  const i=match.index!,start=offsets[i],end=ends[i+match[0].length-1],prev=ranges.at(-1);
+  if(prev&&start<prev.end)prev.end=Math.max(prev.end,end);else ranges.push({start,end});
+ }
+ const out:{text:string;matched:boolean}[]=[];let end=0;
+ for(const r of ranges){if(r.start>end)out.push({text:value.slice(end,r.start),matched:false});out.push({text:value.slice(r.start,r.end),matched:true});end=r.end;}
  if(end<value.length)out.push({text:value.slice(end),matched:false});
  return out.length?out:[{text:value,matched:false}];
 }

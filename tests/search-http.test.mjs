@@ -28,3 +28,9 @@ test("database failure and unavailable relation have no stale public response",a
  await serve(Error("internal detail"),async(app)=>{const r=await app.inject("/api/v1/search/public");assert.equal(r.statusCode,503);assert.equal(r.body.includes("internal detail"),false);});
  await serve(null,async(app)=>{const r=await app.inject("/api/v1/search/related/culture/"+"b".repeat(64));assert.equal(r.statusCode,404);assert.equal(r.headers["cache-control"],"no-store");});
 });
+
+test("cross-kind facet inconsistency fails closed at the public HTTP boundary",async()=>{
+ const second={...hit,id:"b".repeat(64),routeKey:"b".repeat(64)};
+ const data=make([hit,second],2);data.facets.find(f=>f.kind==="culture").count=1;
+ await serve(data,async(app)=>{const r=await app.inject("/api/v1/search/public");assert.equal(r.statusCode,503);assert.equal(r.headers["cache-control"],"no-store");assert.equal(r.json().items,undefined);});
+});

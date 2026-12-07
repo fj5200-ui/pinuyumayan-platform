@@ -12,15 +12,18 @@ export function HomeWorkflowView({initial}:{initial:WorkflowSnapshot}){
  useEffect(()=>{const handler=(e:BeforeUnloadEvent)=>{if(dirty){e.preventDefault();e.returnValue="";}};window.addEventListener("beforeunload",handler);return()=>window.removeEventListener("beforeunload",handler);},[dirty]);
  function select(id:string,snapshot=data){setSelected(id);setEdit(homeEdit(snapshot.drafts.find(d=>d.id===id)?.config??snapshot.activeConfig));setDirty(false);setNote("");}
  function invalidateSession(){setDirty(false);setSessionChanged(true);}
- async function refresh(id=selected){
+ async function refresh(id=selected,retainEdits=false){
   const r=await fetch("/api/cms/home-workflow",{cache:"no-store"});
   if(r.status===401||r.status===403){invalidateSession();return false;}
   if(!r.ok)throw Error();
   const value:unknown=await r.json();
   if(!isWorkflowSnapshot(value))throw Error();
   if(value.context!==data.context||value.identity.id!==data.identity.id){invalidateSession();return false;}
+  const currentDraft=value.drafts.find(d=>d.id===id);
   setData(value);
-  select(value.drafts.some(d=>d.id===id)?id:value.drafts[0]?.id??"",value);
+  if(!(retainEdits&&dirty&&currentDraft&&currentDraft.version===draft?.version&&permittedActions(value.identity,currentDraft).includes("save"))){
+   select(currentDraft?.id??value.drafts[0]?.id??"",value);
+  }
   return true;
  }
  async function mutate(action:DraftAction){
@@ -36,6 +39,12 @@ export function HomeWorkflowView({initial}:{initial:WorkflowSnapshot}){
    if(!r.ok){
     const error=await r.json().catch(()=>null);
     if(r.status===401||error?.code==="SESSION_CHANGED"){invalidateSession();return;}
+    if(r.status===403&&error?.code==="WORKFLOW_FORBIDDEN"){
+     try{
+      if(await refresh(selected,true))setMessage("權限不足或強驗證已逾時，請重新登入。");
+     }catch{invalidateSession();}
+     return;
+    }
     setMessage(r.status===409?"版本或發布基線已變更，請重新整理後確認。":r.status===403?"權限不足或強驗證已逾時，請重新登入。":"操作未完成，請檢查欄位與目前狀態。");return;
    }
    const receipt:unknown=await r.json();if(!isMutationReceipt(receipt))throw Error();

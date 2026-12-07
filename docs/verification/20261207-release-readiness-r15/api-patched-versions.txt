@@ -1,0 +1,7 @@
+v24.23.0
+libpam0g 1.5.2-6+deb12u3
+libpam-modules 1.5.2-6+deb12u3
+libpam-modules-bin 1.5.2-6+deb12u3
+libpam-runtime 1.5.2-6+deb12u3
+zlib1g:amd64	1:1.2.13.dfsg-1+deb12u1
+Node OpenSSL 3.5.9

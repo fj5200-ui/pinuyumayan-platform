@@ -57,13 +57,19 @@
       "ui:tabs-underline"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getPublicHome",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "configuration": "published title, summary, eight entry IDs and thirteen section configuration records",
+      "assets": "public rights-approved, culture-approved, verified delivery view; actual approved count zero"
+    },
+    "permissionAndPublication": "private preview assets generation-gated; public-mode HTTP tests reject pending originals; no formal publication",
+    "operationAndErrorEvidence": "R03 original image WebGL2 depth, 2D fallback and GPU disposal, controls, responsive layout, actual database gate",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-HOME-20261207-R03",
+      "docs/verification/20261207-home-r03/browser-results.json"
+    ]
   },
   {
     "id": "web-culture",

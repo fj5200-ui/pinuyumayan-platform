@@ -1,0 +1,164 @@
+[
+  {
+    "test": "published homepage SSR, eight entries and honest private preview scope",
+    "result": "PASS"
+  },
+  {
+    "test": "actual WebGL2 depth rendering of original photos",
+    "result": "PASS",
+    "created": 1,
+    "draws": 12,
+    "textures": 4,
+    "deletedTextures": 0,
+    "deletedPrograms": 0,
+    "depth": true,
+    "width": 1440,
+    "height": 510,
+    "visiblePixels": 497613,
+    "renderer": "Chromium software WebGL; not physical-device FPS"
+  },
+  {
+    "test": "carousel arrows, indicators and keyboard navigation",
+    "result": "PASS"
+  },
+  {
+    "test": "single options dialog and Escape focus restoration",
+    "result": "PASS"
+  },
+  {
+    "test": "2D fallback releases GPU resources",
+    "result": "PASS",
+    "deletedTextures": 4,
+    "deletedPrograms": 1
+  },
+  {
+    "test": "3D reentry and original aspect-ratio lightbox",
+    "result": "PASS",
+    "width": 1440,
+    "height": 811,
+    "fit": "contain"
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 320,
+    "theme": "light",
+    "result": "PASS",
+    "scroll": 320,
+    "footer": 320,
+    "client": 320,
+    "contrast": 10.735
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 320,
+    "theme": "dark",
+    "result": "PASS",
+    "scroll": 320,
+    "footer": 320,
+    "client": 320,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 390,
+    "theme": "light",
+    "result": "PASS",
+    "scroll": 390,
+    "footer": 390,
+    "client": 390,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 390,
+    "theme": "dark",
+    "result": "PASS",
+    "scroll": 390,
+    "footer": 390,
+    "client": 390,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 768,
+    "theme": "light",
+    "result": "PASS",
+    "scroll": 768,
+    "footer": 768,
+    "client": 768,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 768,
+    "theme": "dark",
+    "result": "PASS",
+    "scroll": 768,
+    "footer": 768,
+    "client": 768,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 1440,
+    "theme": "light",
+    "result": "PASS",
+    "scroll": 1440,
+    "footer": 1120,
+    "client": 1120,
+    "contrast": 8.654
+  },
+  {
+    "test": "responsive and navigation contrast",
+    "width": 1440,
+    "theme": "dark",
+    "result": "PASS",
+    "scroll": 1440,
+    "footer": 1120,
+    "client": 1120,
+    "contrast": 8.654
+  },
+  {
+    "test": "mobile-width horizontal pointer swipe",
+    "result": "PASS"
+  },
+  {
+    "test": "mobile bottom sheet",
+    "result": "PASS"
+  },
+  {
+    "test": "offscreen renderer stops frame work",
+    "result": "PASS",
+    "drawsWhileIdle": 0
+  },
+  {
+    "test": "system reduced-motion settles without continuous frames",
+    "result": "PASS"
+  },
+  {
+    "test": "homepage automated WCAG scan",
+    "theme": "light",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "homepage automated WCAG scan",
+    "theme": "dark",
+    "result": "PASS",
+    "violations": []
+  },
+  {
+    "test": "route exit frees gallery resources and old routes still work",
+    "result": "PASS",
+    "deletedTextures": 8
+  },
+  {
+    "test": "browser runtime errors",
+    "result": "PASS",
+    "errors": 0
+  },
+  {
+    "test": "simulated GPU-unavailable fallback remains operable",
+    "result": "PASS"
+  }
+]

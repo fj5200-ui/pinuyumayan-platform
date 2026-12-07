@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "receiptId": "MAIN-V29-HOME-20261207-R03",
+  "verifiedAt": "2026-12-07T09:13:38.670759+08:00",
+  "sourceCommit": "923e8a6d7b95e3bcf645fbae617882936e8563cf",
+  "apiRuntimeSourceCommit": "be75974f819002e90e0c5ae3f2e956cb73525424",
+  "contractVersion": "1.0.0",
+  "homeConfigRevision": 1,
+  "homeContractSha256": "4c3ed03163b3aa682aea2bc6f5c37818d075c30f50e6d0805019aa294c716af7",
+  "openapiSha256": "007093122a5860413b1c4f0c32e9eecdd26ef2aaee2af592c933d31ff7bf1062",
+  "webBuildId": "RqwxdrIc1UpvNYQBP1N_D",
+  "webHealth": "healthy",
+  "apiHealth": "healthy",
+  "testCounts": {
+    "unitPassed": 20,
+    "unitTotal": 20,
+    "browserPassed": 23,
+    "browserTotal": 23,
+    "responsiveCases": 8,
+    "axeCases": 2,
+    "browserRuntimeErrors": 0
+  },
+  "gallery": {
+    "privateOriginals": 4,
+    "publicApprovedImages": 0,
+    "renderer": "actual Chromium software WebGL2, depth enabled; no physical device FPS claim",
+    "gpuTexturesDeletedOnFallback": 4,
+    "minimumNavigationContrastObserved": 8.654,
+    "publicModeAssetDenial": "PASS"
+  },
+  "security": {
+    "advisory": "DLA-4951-1",
+    "generation": "rebuild-20261206-1820",
+    "verifiedAt": "2026-12-07T09:13:38.670759+08:00",
+    "status": "VALIDATION_RUNTIME_PATCHED",
+    "webImageId": "sha256:d99ad03511473116f42647becd3bac640b59c189acff2ce8f0fcb484f79afe7b",
+    "apiImageId": "sha256:0fb0c2670c0ff22434cddf90bac13774c9499084b9761b02c38a07fa82645267",
+    "zlib1g": "1:1.2.13.dfsg-1+deb12u1",
+    "webSourceCommit": "923e8a6d7b95e3bcf645fbae617882936e8563cf",
+    "apiSourceCommit": "be75974f819002e90e0c5ae3f2e956cb73525424",
+    "fullSbomAndCveRescan": "NOT VERIFIED",
+    "formalProduction": "NOT MODIFIED",
+    "remaining": "Build and independently verify approved formal-runtime replacements; retain production health and rollback."
+  },
+  "evidenceFiles": {
+    "browser-results.json": "257de6cadd8aff9165f846b2f3714d5e2fc92c42b0ddf669701fb30d9d6e4923",
+    "README.md": "eae2a8d7bb81fc1bd4e9524769ba7d54d3231a28bb1d8eea03eaf2c49bb2f671",
+    "initial-home-config.json": "c6fed4ecdb233a744a42bd73531e32017999abc25f06e4beb9b5561ddc55a7f0",
+    "web-build-initial-fail.txt": "683ee200e38df30cfa4c2bd541b3e483f4f2a5827b8b8db47544006ae2a87217",
+    "design-adoption.json": "12a515f3032b2270568d6e56014af49c68a5a28ab3ea9f8f66339494ab213d89",
+    "unit-tests.txt": "28d087cd8a1834e9da961dbaae2ad81db10298ff0e7a89ec2b0c1bfe3143f22d",
+    "web-build-fixed.txt": "759e80fa7e1a3840540e161107cf879a21b786fbc5b3f1514d9272d858645c8a",
+    "z1-home-verification.json": "13cdb0bff76f74f467d5e0e5801556d279e0d2bc99bfacf4536a332e2e4479c3",
+    "security-patch-receipt.json": "b7cf5f6bfbf1207b47f82cb20909c6e210103bdf5f0374d36943a670dc8d0bac",
+    "public-mode-gate.json": "281e5803ad80a11a52e4a782183cb614a4f7b11a87164d6b0b0217e921290035"
+  },
+  "deployment": "PRIVATE VALIDATION ONLY",
+  "remaining": [
+    "S3 approved-media intake and actual delivery wiring; four illustrations pending rights and culture approval",
+    "eight business routes are not connected; remaining editorial sections, announcement schedule, dynamic ordering and personalization not complete",
+    "CMS RBAC/approval workflow, Android, full manual WCAG and physical GPU FPS, dependency lock, audited remote source publication",
+    "formal production patch and whole-image SBOM/CVE rescan; manager independent verification"
+  ],
+  "progressPolicy": "No formal module completion or percentage claimed."
+}

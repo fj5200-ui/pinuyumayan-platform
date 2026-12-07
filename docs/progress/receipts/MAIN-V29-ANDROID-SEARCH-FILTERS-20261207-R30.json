@@ -2,13 +2,14 @@
   "schema": 1,
   "generation": "rebuild-20261206-1820",
   "receiptId": "MAIN-V29-ANDROID-SEARCH-FILTERS-20261207-R30",
-  "verifiedAt": "2026-12-07T22:54:04+08:00",
+  "verifiedAt": "2026-12-07T23:03:07+08:00",
   "sourceCommit": "0b7b38a9cf0aa4feca9e0c25177a16bcac63b945",
-  "evidenceCommit": "c72a00712e9850f9c8777d0c0d86674706d51e62",
+  "evidenceCommit": "c21facf9d0652e17a4f8d25f116b37cacd7f4689",
   "completedWorkItems": [],
   "evidenceFiles": {
     "docs/verification/20261207-r30-native-filters/android-search-filters-build.json": "9ef9dfe43e7a34e24ac713cc6a69333aeb6a3bbd9929d4a168a777a567ba8e64",
-    "docs/verification/20261207-r30-native-filters/android-search-filters-jvm.json": "125cd710fc27c87eb45901c6247d16fe87aed2baf522074e91346b396cfb9f8f"
+    "docs/verification/20261207-r30-native-filters/android-search-filters-jvm.json": "125cd710fc27c87eb45901c6247d16fe87aed2baf522074e91346b396cfb9f8f",
+    "docs/verification/20261207-r30-native-filters/android-search-filters-runtime.json": "3c010bb13280894410529e80bab401169d91d9686dbcaba16f037f356bb18a31"
   },
   "testCounts": {
     "nativeJvmPassed": 77,

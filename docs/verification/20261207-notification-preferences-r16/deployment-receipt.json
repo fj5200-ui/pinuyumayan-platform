@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-PREFERENCES-RELEASE-20261207-R16",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T15:26:54.014003+08:00",
+  "baseCommit": "99288bb49ce5446e338ae99134012d223338b480",
+  "sourceCommit": "02ddecaf0f88398199e8189de99207e17ce70de3",
+  "compiledProductSource": "95a7cb1abb4d3a8b3a4740329f28f6d318550df1",
+  "sourceArchiveSha256": "42414f0a7feb32363a63f4a861997c8c53640d1dbd0a3695618a02871f1afe7b",
+  "hardeningArchiveSha256": "2268d2b9bd0c418ad7b426843e442d5b82981fa703871ba185c5dd9475d09840",
+  "contractSha256": "5521f968bfeb9b671d58d5fcd00146ff98cd0e3c9248c4d020df9a3e75b889dd",
+  "migrationSha256": "385909f64c23197d405876a3e36d35219effefe2d20f02c9823d300f0331f8ca",
+  "openapiSha256": "bd21cd23c10133440a7e0c69d5761c25fd3b5d36038e3d2966d60b067514f5e7",
+  "backupSha256": "605764b82d4ec33d27c189f443bd2c490af206c1e62903576bd371c74311ec8c",
+  "webBuildId": "G9n2JEpw9I2BIkgJ5iYLt",
+  "worklines": {
+    "W1": "Notification preference UI, cross-device authoritative setting read, quiet hours, correct ring and guest route protection",
+    "Z1": "Private versioned notification preference schema, own-session procedures, actual migration",
+    "Release": "Clean pinned official Node base, production-only workspace deps, final images, complete Trivy candidate scan, actual security fixes and rescan"
+  },
+  "tests": {
+    "unitPassed": 79,
+    "unitTotal": 79,
+    "newUnitHttpTests": 6,
+    "databasePassed": 10,
+    "databaseTotal": 10,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "finalWebGuestHttpPassed": 7,
+    "finalWebGuestHttpTotal": 7,
+    "finalPublicApiReadOnlyPassed": 14,
+    "finalPublicApiReadOnlyTotal": 14,
+    "authenticatedBrowserAcceptance": "NOT VERIFIED",
+    "actualRuntimeReplacement": "NOT EXECUTED"
+  },
+  "databaseChecks": [
+    "missing session denied",
+    "actual default query is private, version zero and no fabricated time interval",
+    "cross-account query and save denied",
+    "versioned persistence and independent account settings",
+    "stale version does not overwrite newer setting",
+    "invalid ranges and unsupported delivery fields rejected",
+    "user can disable and clear quiet period with revision receipt",
+    "no public/direct private settings access",
+    "actual runtime identity role can query own preferences only",
+    "fixtures rolled back, no real preference rows changed"
+  ],
+  "images": {
+    "web": {
+      "tag": "pinu-main-product-web:20261207-r16-final",
+      "id": "sha256:fa4eaf5e8db57d0b709122dc2c74f1ce2b87a9f4544d3702b7bb2d8dfccf7eee",
+      "cleanBaseId": "sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448",
+      "runtimeNpmComponents": 23,
+      "imageSbomComponents": 130,
+      "scanBefore": {
+        "LOW": 107,
+        "HIGH": 37,
+        "MEDIUM": 122,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "scanAfter": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "63227207b65397727d7cf7f36faffc06a68524ab56feeff807d34fb5bd38afc8",
+      "rawSbomSha256": "ad52060874f55f4ff84a3eb6fc7f8fddb7b09f93d88f735ce9d8ec59aaba6c53",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:28.711970097Z"
+      }
+    },
+    "api": {
+      "tag": "pinu-main-product-api:20261207-r16-final",
+      "id": "sha256:76808fc467010c640edd7c8e09b16f9190bc68c22ceca0a4ba42f685b51991b0",
+      "cleanBaseId": "sha256:23af1ff2c6cd69203d0c72b53d038a1fb9c82f0a26aba363576ba894b8310063",
+      "runtimeNpmComponents": 63,
+      "imageSbomComponents": 165,
+      "scanBefore": {
+        "LOW": 107,
+        "HIGH": 37,
+        "MEDIUM": 122,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "scanAfter": {
+        "LOW": 107,
+        "HIGH": 16,
+        "MEDIUM": 116,
+        "UNKNOWN": 10,
+        "CRITICAL": 1
+      },
+      "rawScanSha256": "7ce183a3bde4dfad98bb905b8c79ee7fc5c699467124a7f86b93842a29c99511",
+      "rawSbomSha256": "359e1eac4e8026ad41772fef5aa0ce70c070282d33e27c4504c8d1721d0e10c4",
+      "dbMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+        "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+        "DownloadedAt": "2026-12-07T07:19:02.103149387Z"
+      }
+    }
+  },
+  "scanner": {
+    "version": "0.76.2",
+    "officialRelease": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2",
+    "checksumsSha256": "802e4ac1418ed967cd3c4b901f4f71ca00b7363ede67778665a22d9f13f58c83",
+    "dbRepo": "ghcr.io/aquasecurity/trivy-db:2",
+    "rawOutputsOnRespectiveHosts": "/srv/pinuyumayan-validation/main-rebuild-20261207-v29-release-r16/scan/out/{vulns-final.json,image-sbom-final.json}",
+    "findingScope": "two new candidate images; retained old/DB/S3 images not covered"
+  },
+  "resolved": [
+    "R15 API inherited old /app, replaced with clean official upstream base",
+    "missing system CA caused Trivy DB TLS failure; signed CA bundle installed, TLS verification retained",
+    "libzstd1 CVE-2026-124851 patched and disappeared on rescan",
+    "20 HIGH bundled tar findings removed with build-only npm/npx excluded from final runtime",
+    "R14 false bell animation corrected; invalid/old settings rejected"
+  ],
+  "remaining": [
+    "16 raw HIGH package findings per image, no fixed version in current scanner data; assess supported distro fixes and runtime reachability",
+    "1 raw CRITICAL CVE-2023-45853: Debian official bookworm note says MiniZip not built; executable/shared object absent, preserve raw record pending independent applicability confirmation",
+    "Previous runtime replacement denial is not bypassed; new verified artifacts ready for supported deployment with quality/rollback checks",
+    "Full browser authenticated notification settings, actual push, categories, private messages and Android integration pending",
+    "Other retained images, formal deployment and remote publication not verified"
+  ],
+  "decisions": [
+    "Ordinary editorial reminder motion only; preserve all mandatory security notifications and unread count; no fictional push controls or unconfirmed default interval",
+    "npm sbom workspace omit-dev bug replaced by exact installed inventory plus full Trivy CycloneDX and CVE scan",
+    "No paid tool, no credential transfer, no running production container modified"
+  ],
+  "productionWrites": 0,
+  "progressPolicy": "Keep incomplete formal obligations in progress; no new completed weight",
+  "evidenceFiles": {
+    "web-final-image-smoke.txt": "fea7fcbf4dfeff6c0fa526afadce89a18cc9a77ea0c1561b9373604d70b6f55a",
+    "web-scanner-db-download-ca.txt": "72ff879e63d5878975233a02b83335e21d68ad5f5aa8ca1b25b1d322565da0c2",
+    "api-scanner-binary-sha256.txt": "b31e6bb41b449216e72978dc85c609bffcc0039831fadc92690a1d26cc8e3cc0",
+    "web-scanner-db-download-initial-tls-fail.txt": "51133081375344a6c16e8f671ffd1fe0ae791e0fc4228bef6aa135462aaf86f8",
+    "api-scan-before.json": "dfef68b25435e8d7144a46659571b73d98f26cbb6c78a35d51eed70b31e79081",
+    "web-runtime-inventory.json": "4ff784fc95629d0a117a691d75a5c11b7d83963ae3dfac2ee67d9da3534e0034",
+    "web-final-image-id.txt": "f83ed3ac2065a7ffe956f5627752775aeef53120c75c7b8b3c801abf33b03aa1",
+    "web-final-os-inventory.tsv": "fd801671053ca8d83c0d3c92f13e91ac8a01b9e43f325077bc67bf58e189ad02",
+    "README.md": "b48af85f7e889e9e83cb42fdd62323d5b61e9f01ba85b8f84df5d095e8ac8b52",
+    "api-tls-failure.txt": "23b73a8e5b07e56aafbe044ab38f3e42dcce5dce22ef98093426b614bd30b10d",
+    "api-db-download-ca.txt": "357861b498a70eb2d1ac92422a0ba7a569a194fd3aa8f7b95c77d205ee78ca4b",
+    "web-image-smoke.mjs.txt": "eba465b1146a422e7b9ebbb8803e9588e063a468074515276ef275a4e5a2553a",
+    "api-final-base-image.txt": "81f35b9dcfaa9aaf6d3161da85a4bee758beb1fe10bbe6de2c1a23f5f4736788",
+    "web-final-scanner-sbom.txt": "2ea431f5223436054abd49387728ad6dd4406214caf89e5332ea654c0b67ba8a",
+    "web-scan-before.json": "c2a3f957e142a039721c359c7a41c978c8c2d42a781e97f8f3193aee1d1085f4",
+    "api-final-regression.txt": "c2edcc28465d22e4a076fe8d1866eebef50ed5d78df9946b45298860066abd8d",
+    "api-scan-after.json": "8831f180b39546f5430d1f3e9d95c1ae4c986f350d8edb898eba93b418b18817",
+    "api-final-regression.json": "527edc783f7a083b65c2a607291bbca8a3b7ac819dfe5d29a16f4e7f42aeb21a",
+    "unit-tests.txt": "3c4541bc25e1aac8c8217041e65f9d109c08544e3364b679bf0504f86ef461d8",
+    "web-final-regression.json": "ff2a230e92a0c705538470f6759e153660a60c31d72be864f5f338d4da4b9a95",
+    "api-final-scan-log.txt": "8d63748e242f2a6f199d1a3bee3496d37135ded1a3b79c98b5c03486808f75db",
+    "web-final-base-image.txt": "7cea294f89e42007077671aefbd3d336ae3bd2eb4148abd1d37d0ecaa1672457",
+    "api-final-image-smoke.txt": "fea7fcbf4dfeff6c0fa526afadce89a18cc9a77ea0c1561b9373604d70b6f55a",
+    "web-final-regression.txt": "c5b77f1990ba4ff2369e2a234ddb2eea906eee42957ad47d26f3648cbbaba1e5",
+    "api-runtime-inventory.json": "4ce408c4c6a8f5902e1a7699daa6fea0ad44e79e5b2f6744ce1d1dfbcaf78e41",
+    "api-final-os-inventory.tsv": "fd801671053ca8d83c0d3c92f13e91ac8a01b9e43f325077bc67bf58e189ad02",
+    "runtime-inventory.py.txt": "d4d5d2d97d4447617c48c13124e07dc9774368f67132cf84cfded4c486402ade",
+    "api-final-image-id.txt": "29061f7be9d5c02e8e5657e0b9f86417866c01cf1624627b3642fee355cde4cc",
+    "web-final-scanner-vulns.txt": "c52a02624452fc4a91932e8ab25cbcce44e524822d3de3dcb0698f72898513ee",
+    "offline-ci.txt": "a213882e923e29ca72e137574e6bece206f4faef8fb371aa5bae438801817a9c",
+    "api-final-sbom-log.txt": "6a9edbd9922ba959236999f195d74e4a3292f6ba2e4cc75cf144072886a348e3",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "40b51912f88b129b6569bf4fbd8f999d0fbd211f683ccb1b8ea2c6b42c4dc06a",
+    "web-scanner-binary-sha256.txt": "b31e6bb41b449216e72978dc85c609bffcc0039831fadc92690a1d26cc8e3cc0",
+    "web-build.txt": "b21cb30999e48ecf4d1b8aabac4881b32e0958182b36c0cd5066f26ba58463e7",
+    "web-scan-after.json": "45afe6eead0be4a871fb2740ddca6e6b13bf6d56a17b97742348fd420d2b14a3"
+  }
+}

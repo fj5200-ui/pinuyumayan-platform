@@ -1,0 +1,21 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS missing session denied
+NOTICE:  PASS actual default query is private, version zero and no fabricated time interval
+NOTICE:  PASS cross-account query and save denied
+NOTICE:  PASS versioned persistence and independent account settings
+NOTICE:  PASS stale version does not overwrite newer setting
+NOTICE:  PASS invalid ranges and unsupported delivery fields rejected
+NOTICE:  PASS user can disable and clear quiet period with revision receipt
+NOTICE:  PASS no public/direct private settings access
+DO
+SET
+DO
+NOTICE:  PASS actual runtime identity role can query own preferences only
+RESET
+ROLLBACK
+BEGIN
+NOTICE:  PASS fixtures rolled back, no real preference rows changed
+DO
+ROLLBACK

@@ -3877,13 +3877,20 @@
       "ui:switch"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getNotificationPreferences / saveNotificationPreferences",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "scope": "current authenticated member",
+      "settings": "versioned editorial attention and Taipei quiet hours, no default time invented",
+      "behavior": "notification bell actual new unread item, ordinary motion suppressed when preference disallows; security notification/inbox/counts retained"
+    },
+    "permissionAndPublication": "private no-store, own session, version conflict guard, no external permission or fake delivery",
+    "operationAndErrorEvidence": "R16 migration, 10 rollback database checks, 79 cumulative unit/HTTP tests, offline build, hardened Web guest HTTP 7/7. Authenticated end-to-end and other planned categories/channels remain pending.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-PREFERENCES-RELEASE-20261207-R16",
+      "docs/verification/20261207-notification-preferences-r16/database-tests.txt"
+    ]
   },
   {
     "id": "web-security",
@@ -4294,7 +4301,7 @@
       "controls": "shared PDS bell, count, filter, cursor, read/unread, nonsecurity hide/restore, touch gestures and keyboard/button alternatives"
     },
     "permissionAndPublication": "existing BFF identity and active own session; strong session/current editor scope for editorial; no raw session/account/request IDs; no public inbox; no idle-session extension on notification polling",
-    "operationAndErrorEvidence": "R14 migration and 13/13 rollback database checks; 73/73 cumulative unit/HTTP tests; complete API typecheck and offline Web build. Browser/live authenticated and external push acceptance not verified.",
+    "operationAndErrorEvidence": "R14 migration and 13/13 rollback database checks; 73/73 cumulative unit/HTTP tests; complete API typecheck and offline Web build. Browser/live authenticated and external push acceptance not verified.; R16 latest actual unread event ring regression corrected, versioned editorial attention and Taipei quiet period applied.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-NOTIFICATIONS-20261207-R14",

@@ -1,0 +1,288 @@
+{
+  "scope": "full image scan by Trivy official tool; findings require adjudication; no running service or secret scan",
+  "imageId": "sha256:870d32d5ba2ffa671b7e789089508c0d589d3280331c30384d2090d7840c5397",
+  "vulnerabilitiesBySeverity": {
+    "LOW": 107,
+    "HIGH": 37,
+    "MEDIUM": 122,
+    "UNKNOWN": 10,
+    "CRITICAL": 1
+  },
+  "highCritical": [
+    {
+      "package": "bsdutils",
+      "installed": "1:2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "gzip",
+      "installed": "1.12-1",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-41992"
+    },
+    {
+      "package": "libacl1",
+      "installed": "2.3.1-3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-54369"
+    },
+    {
+      "package": "libblkid1",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "libmount1",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "libsmartcols1",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "libsystemd0",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-16742"
+    },
+    {
+      "package": "libtinfo6",
+      "installed": "6.4-4",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2025-69720"
+    },
+    {
+      "package": "libudev1",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-16742"
+    },
+    {
+      "package": "libuuid1",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "libzstd1",
+      "installed": "1.5.4+dfsg2-5",
+      "fixed": "1.5.4+dfsg2-5+deb12u1",
+      "severity": "HIGH",
+      "id": "CVE-2026-124851"
+    },
+    {
+      "package": "mount",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "ncurses-base",
+      "installed": "6.4-4",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2025-69720"
+    },
+    {
+      "package": "ncurses-bin",
+      "installed": "6.4-4",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2025-69720"
+    },
+    {
+      "package": "perl-base",
+      "installed": "5.36.0-7+deb12u4",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-9538"
+    },
+    {
+      "package": "util-linux",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "util-linux-extra",
+      "installed": "2.38.1-5+deb12u3",
+      "fixed": null,
+      "severity": "HIGH",
+      "id": "CVE-2026-53613"
+    },
+    {
+      "package": "zlib1g",
+      "installed": "1:1.2.13.dfsg-1+deb12u1",
+      "fixed": null,
+      "severity": "CRITICAL",
+      "id": "CVE-2023-45853"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140229"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140230"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140231"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140234"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140235"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140236"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140238"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140239"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.2",
+      "severity": "HIGH",
+      "id": "CVE-2026-140240"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140241"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "7.5.24",
+      "severity": "HIGH",
+      "id": "CVE-2026-140242"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140244"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140245"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140246"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140247"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140248"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140249"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140250"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140251"
+    },
+    {
+      "package": "tar",
+      "installed": "7.5.22",
+      "fixed": "8.0.0",
+      "severity": "HIGH",
+      "id": "CVE-2026-140252"
+    }
+  ],
+  "sbomComponents": 274,
+  "scanSha256": "f40cf26f6ffa5c05b514486bd80b81be944ed398919c8850050575a5f889ff42",
+  "sbomSha256": "269e0aa5904f1d1006d42f0c42a5b05d313c5cfae6c3e0bbb70fbe4d1e1a2fc5",
+  "dbMetadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-08T07:04:39.731363155Z",
+    "UpdatedAt": "2026-12-07T07:04:39.731363656Z",
+    "DownloadedAt": "2026-12-07T07:19:28.711970097Z"
+  }
+}

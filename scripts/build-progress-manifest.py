@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Existing manager progress schema; no deployment or scheduling side effects."""
 import json,pathlib,datetime,subprocess,re,hashlib,sys,collections
-from progress_receipts import read_git_receipts
+from progress_receipts import load_unique_json,read_git_receipts
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-BASE=json.loads((ROOT/'docs/progress/rebuild-scope-v1.json').read_text())
+BASE=load_unique_json((ROOT/'docs/progress/rebuild-scope-v1.json').read_text())
 G='rebuild-20261206-1820'
 RESET='2026-12-06T18:20:00+08:00'
 def read(p):return json.loads(p.read_text())
@@ -35,6 +35,28 @@ for r in routes:
  modules[mid]['items'].append({'id':'view-'+r['id'],'title':r['surface'].upper()+'｜'+r['title']+'：實際接線及驗收','weight':1,'status':state})
 for i,title in enumerate(BASE['pai'],1):modules[28]['items'].append({'id':f'PAI-V2-{i:02}','title':'PAI 規劃保留｜'+title,'weight':1,'status':'pending'})
 assert len(BASE['pai'])==34
+
+def complete_with_git(item,receipt_id):
+ if not isinstance(receipt_id,str) or receipt_id not in git_receipts:
+  raise ValueError(f'item {item["id"]} requires a committed Git receipt')
+ git_receipt=git_receipts[receipt_id]
+ if item['id'] not in git_receipt['completed_work_items']:
+  raise ValueError(f'Git receipt {receipt_id} does not cover {item["id"]}')
+ git_receipt_work_items[receipt_id].add(item['id'])
+ item.update(status='completed',completedAt=git_receipt['activity']['verifiedAt'],evidence=[receipt_id])
+
+# An explicit source approval can complete only an existing non-engineering row.
+# A plan group's pre-existing weight represents the entire group, so its approval
+# and exact evidence must cover the whole group rather than an individual check.
+approval_by_scope_id=BASE.get('acceptedScopeItems',{})
+if not isinstance(approval_by_scope_id,dict):raise ValueError('scope approvals must be an object')
+scope_rows=[row for module in modules.values() for row in module['items']]
+scope_by_id={row['id']:row for row in scope_rows}
+if len(scope_by_id)!=len(scope_rows):raise ValueError('duplicate existing scope item ID')
+for scope_id,receipt_id in approval_by_scope_id.items():
+ if scope_id not in scope_by_id:raise ValueError(f'unknown non-engineering scope item: {scope_id}')
+ complete_with_git(scope_by_id[scope_id],receipt_id)
+
 receipts={}
 def receipt(e):
  if e in receipts:return receipts[e]
@@ -75,12 +97,7 @@ for mid,rows in BASE['work'].items():
   title=row[0];ev=row[1] if len(row)>1 else None
   item={'id':f'eng-{int(mid):02}-{i:02}','title':title,'weight':1,'status':'pending'}
   if ev=='in_progress':item['status']='in_progress'
-  elif ev in git_receipts:
-   git_receipt=git_receipts[ev]
-   if item['id'] not in git_receipt['completed_work_items']:
-    raise ValueError(f'Git receipt {ev} does not cover {item["id"]}')
-   git_receipt_work_items[ev].add(item['id'])
-   item.update(status='completed',completedAt=git_receipt['activity']['verifiedAt'],evidence=[ev])
+  elif ev in git_receipts:complete_with_git(item,ev)
   elif ev:
    try:stamp=receipt(ev)
    except Exception as exc:

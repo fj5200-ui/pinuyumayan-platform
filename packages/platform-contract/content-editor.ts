@@ -71,3 +71,8 @@ export function firstEditorIssue(kind:Kind,p:DocumentPayload,slug:string,creatin
  return isPayload(p,kind)?null:{step:5,field:"review",message:"資料仍不符合 Z1 內容契約，請核對活動限制與欄位。"};
 }
 export function optionalStepEmpty(kind:Kind,p:DocumentPayload){return p.tags.length===0&&(kind==="news"||p.featured===null);}
+
+export function moveEditorBlock<T>(blocks:readonly T[],index:number,direction:-1|1):T[]{
+ const next=index+direction;if(!Number.isInteger(index)||index<0||index>=blocks.length||(direction!==-1&&direction!==1)||next<0||next>=blocks.length)return [...blocks];
+ const result=[...blocks];[result[index],result[next]]=[result[next],result[index]];return result;
+}

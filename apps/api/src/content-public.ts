@@ -10,24 +10,28 @@ const where=`kind=$1 AND ($2='' OR strpos(lower(concat_ws(' ',payload->>'title',
  )`;
 export function registerContentPublic(app:FastifyInstance,pool:pg.Pool){
  app.get("/api/v1/content/:kind",async(req,reply)=>{
+  reply.header("cache-control","no-store");
   const {kind}=req.params as {kind:string};if(!isKind(kind))return reply.code(404).send({code:"NOT_FOUND",requestId:req.id});
   const q=parsePublicQuery(kind,req.query);if(!q)return reply.code(400).send({code:"INVALID_QUERY",requestId:req.id});
   try{
    const args=[kind,q.q,q.category,q.state,q.from,q.to];
    const order=q.sort==="oldest"?"published_at ASC,id ASC":q.sort==="upcoming"?"CASE event_state WHEN 'ongoing' THEN 0 WHEN 'upcoming' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END,event_start ASC NULLS LAST,published_at DESC,id ASC":"announcement_active DESC,CASE WHEN announcement_active THEN (payload->'announcement'->>'rank')::integer ELSE 0 END DESC,featured_active DESC,CASE WHEN featured_active THEN (payload->'featured'->>'rank')::integer ELSE 0 END DESC,published_at DESC,id ASC";
-   const count=await pool.query("SELECT count(*)::integer AS total FROM platform_content.public_items WHERE "+where,args);
-   const rows=await pool.query("SELECT "+fields+" FROM platform_content.public_items WHERE "+where+" ORDER BY "+order+" LIMIT $7 OFFSET $8",[...args,q.limit,(q.page-1)*q.limit]);
-   const value={schemaVersion:"1.0.0",generation:GENERATION,kind,total:count.rows[0].total,page:q.page,limit:q.limit,items:rows.rows};
-   if(!isPublicResult(value))throw Error("content contract mismatch");
+   // Count and rows share one statement snapshot, including empty pages.
+   const offset=(q.page-1)*q.limit;
+   const result=await pool.query(`WITH filtered AS MATERIALIZED (SELECT * FROM platform_content.public_items WHERE ${where}), page AS (SELECT ${fields},row_number() OVER (ORDER BY ${order}) AS ordinal FROM filtered ORDER BY ${order} LIMIT $7 OFFSET $8) SELECT (SELECT count(*)::integer FROM filtered) AS total, COALESCE((SELECT jsonb_agg(to_jsonb(p)-'ordinal' ORDER BY p.ordinal) FROM page p),'[]'::jsonb) AS items`,[...args,q.limit,offset]);
+   const value={schemaVersion:"1.0.0",generation:GENERATION,kind,total:result.rows[0]?.total,page:q.page,limit:q.limit,items:result.rows[0]?.items};
+   if(!isPublicResult(value)||value.items.length!==Math.min(q.limit,Math.max(0,value.total-offset))||value.items.some(i=>q.category!=="all"&&i.payload.category!==q.category||q.state!=="all"&&i.eventState!==q.state))throw Error("content contract mismatch");
    return value;
   }catch{return reply.code(503).send({code:"CONTENT_UNAVAILABLE",requestId:req.id});}
  });
  app.get("/api/v1/content/:kind/:slug",async(req,reply)=>{
+  reply.header("cache-control","no-store");
   const {kind,slug}=req.params as {kind:string;slug:string};
   if(!isKind(kind)||!isSlug(slug))return reply.code(404).send({code:"NOT_FOUND",requestId:req.id});
-  try{const r=await pool.query("SELECT "+fields+" FROM platform_content.public_items WHERE kind=$1 AND slug=$2",[kind,slug]);if(!r.rowCount)return reply.code(404).send({code:"NOT_FOUND",requestId:req.id});if(!isPublicItem(r.rows[0]))throw Error("invalid content");return r.rows[0];}catch{return reply.code(503).send({code:"CONTENT_UNAVAILABLE",requestId:req.id});}
+  try{const r=await pool.query("SELECT "+fields+" FROM platform_content.public_items WHERE kind=$1 AND slug=$2",[kind,slug]);if(!r.rowCount)return reply.code(404).send({code:"NOT_FOUND",requestId:req.id});if(!isPublicItem(r.rows[0])||r.rows[0].kind!==kind||r.rows[0].slug!==slug)throw Error("invalid content");return r.rows[0];}catch{return reply.code(503).send({code:"CONTENT_UNAVAILABLE",requestId:req.id});}
  });
  app.get("/api/v1/events/calendar",async(req,reply)=>{
+  reply.header("cache-control","no-store");
   const q=req.query as Record<string,unknown>;const month=q.month;
   if(Object.keys(q).length!==1||typeof month!=="string"||!/^\d{4}-\d{2}$/.test(month)||!isDay(month+"-01"))return reply.code(400).send({code:"INVALID_MONTH",requestId:req.id});
   try{

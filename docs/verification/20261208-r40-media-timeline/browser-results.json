@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "f052e108177b24bb434857aef1d898b987c63dcf",
+  "checkedAt": "2026-12-07T23:42:51.116Z",
+  "scope": "W1 disposable Chromium, mounted Node and synthetic PCM via Next /media and real validation media route, no network egress",
+  "runtime": "v24.23.0",
+  "tests": [
+    {
+      "name": "One shared audio element and waveform controls in the 390 px page",
+      "passed": true
+    },
+    {
+      "name": "Before decode there is no playback time or percentage",
+      "passed": true
+    },
+    {
+      "name": "A temporary audio delivery failure leaves the original waveform available to retry",
+      "passed": true
+    },
+    {
+      "name": "Retry on the same waveform reloads and decodes verified audio",
+      "passed": true
+    },
+    {
+      "name": "Actual buffered and played bars, time bounds and accessibility-tree progress on the active recording",
+      "passed": true
+    },
+    {
+      "name": "Pausing preserves the actual progress bar and readback position",
+      "passed": true
+    },
+    {
+      "name": "Speed reaches the audio element, and Space pauses and resumes its existing position",
+      "passed": true
+    },
+    {
+      "name": "Clicking the loading waveform cancels its request with no later playback or stale notice",
+      "passed": true
+    },
+    {
+      "name": "Canceled loading leaves no progress or buffered state from the previous source",
+      "passed": true
+    },
+    {
+      "name": "A late response from the old source does not replace the active clip or status",
+      "passed": true
+    },
+    {
+      "name": "Natural completion uses the decoded duration and completes only the active waveform",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

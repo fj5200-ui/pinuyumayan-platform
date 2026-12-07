@@ -13,3 +13,29 @@ test("pending, closed and request filters cannot advertise send or another threa
 async function serve(data,fn,logged=true){const app=Fastify();const calls=[],touches=[];registerCommunication(app,{query:async(...args)=>{calls.push(args);if(data instanceof Error)throw data;return {rows:[{result:data}]};}},async(_r,touch)=>{touches.push(touch);return logged?{identity:{id:a},sessionId:s}:null;},(q,r,status,code)=>r.code(status).send({code,requestId:q.id}));try{await app.ready();await fn(app,calls,touches);}finally{await app.close();}}
 test("GET actor and no-store, no idle extension, wrong result fails closed",async()=>{await serve({version:0,ownHandle:null,preferences:prefs},async(app,calls,touches)=>{const r=await app.inject("/member/communication?view=settings");assert.equal(r.statusCode,200);assert.equal(r.headers["cache-control"],"private, no-store");assert.deepEqual(touches,[false]);assert.deepEqual(calls[0][1],[a,s,JSON.stringify(q)]);assert.ok(isCommunicationEnvelope(r.json(),q));});await serve({},async(app)=>assert.equal((await app.inject("/member/communication?view=settings")).statusCode,503));});
 test("POST old-session context rejected before DB mutation; matching context exact idempotence receipt",async()=>{const b={context,action:"send",id,clientId:a,text:"測試"};await serve({changed:true,conversationId:id,messageSeq:"12"},async(app,calls,touches)=>{assert.equal((await app.inject({method:"POST",url:"/member/communication",payload:{...b,context:"b".repeat(64)}})).statusCode,409);assert.equal(calls.length,0);const r=await app.inject({method:"POST",url:"/member/communication",payload:b});assert.equal(r.statusCode,200);assert.ok(isCommunicationReceipt(r.json(),b));assert.equal(calls.length,1);assert.equal(touches.every(Boolean),true);assert.deepEqual(JSON.parse(calls[0][1][2]),{action:"send",id,clientId:a,text:"測試"});});await serve({},async(app,calls)=>{assert.equal((await app.inject("/member/communication?view=settings")).statusCode,401);assert.equal(calls.length,0);},false);});
+
+test("inbox search is literal, bounded, optional and checked against every response item",()=>{
+ const q=parseCommunicationQuery({view:"inbox",filter:"all",q:"peer"});
+ assert.deepEqual(q,{view:"inbox",filter:"all",limit:20,cursor:null,q:"peer"});
+ assert.equal(parseCommunicationQuery({view:"inbox",q:"%"}),null);
+ assert.equal(parseCommunicationQuery({view:"inbox",q:"a".repeat(33)}),null);
+ assert.equal(parseCommunicationQuery({view:"inbox",q:["peer"]}),null);
+ assert.equal(parseCommunicationQuery({view:"thread",id,q:"peer"}),null);
+ assert.ok(isCommunicationEnvelope(env("inbox",{items:[conv],nextCursor:null}),q));
+ assert.equal(isCommunicationEnvelope(env("inbox",{items:[{...conv,peer:"other-member"}],nextCursor:null}),q),false);
+});
+test("inbox search passes only the authenticated actor and literal query to the DB",async()=>{
+ await serve({items:[conv],nextCursor:null},async(app,calls)=>{
+  const r=await app.inject("/member/communication?view=inbox&q=peer");
+  assert.equal(r.statusCode,200);
+  assert.deepEqual(calls[0][1],[a,s,JSON.stringify(parseCommunicationQuery({view:"inbox",q:"peer"}))]);
+  assert.equal((await app.inject("/member/communication?view=inbox&q=peer&q=other")).statusCode,400);
+  assert.equal((await app.inject("/member/communication?view=inbox&q=%25")).statusCode,400);
+  assert.equal(calls.length,1);
+ });
+});
+test("relationship command does not coerce non-string operation values",()=>{
+ assert.ok(isCommunicationMutation({context,action:"relationship",handle:"test-peer",operation:"follow"}));
+ for(const operation of [["follow"],{toString:()=>"follow"},null,1])
+  assert.equal(isCommunicationMutation({context,action:"relationship",handle:"test-peer",operation}),false);
+});

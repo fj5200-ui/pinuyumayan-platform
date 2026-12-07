@@ -13,7 +13,7 @@ export type Conversation={id:string;peer:string;state:ConversationState;directio
 export type Message={seq:string;clientId:string;own:boolean;text:string;sentAt:string;status:"saved"|"read"|null};
 export type Inbox={items:Conversation[];nextCursor:string|null};
 export type Thread={conversation:Conversation;items:Message[];nextBefore:string|null};
-export type CommunicationQuery={view:"settings"|"people"}|{view:"lookup";handle:string}|{view:"inbox";filter:"all"|"requests"|"unread";limit:number;cursor:string|null}|{view:"thread";id:string;limit:number;before:string|null};
+export type CommunicationQuery={view:"settings"|"people"}|{view:"lookup";handle:string}|{view:"inbox";filter:"all"|"requests"|"unread";limit:number;cursor:string|null;q?:string}|{view:"thread";id:string;limit:number;before:string|null};
 export type CommunicationView=CommunicationQuery["view"];
 export type CommunicationEnvelope={schemaVersion:"1.0.0";generation:typeof GENERATION;scope:"self";context:string;view:CommunicationView;data:ContactSettings|People|Person|Inbox|Thread};
 export type CommunicationMutation={context:string}&({action:"preferences";expectedVersion:number;preferences:ContactPreferences}|{action:"relationship";handle:string;operation:"follow"|"unfollow"|"block"|"unblock"}|{action:"start";handle:string}|{action:"decide";id:string;accept:boolean}|{action:"send";id:string;clientId:string;text:string}|{action:"read";id:string;through:string});
@@ -22,6 +22,7 @@ const rec=(v:unknown):v is Record<string,unknown>=>typeof v==="object"&&v!==null
 const exact=(v:Record<string,unknown>,keys:readonly string[])=>Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const n=(v:unknown,min:number,max=2147483647):v is number=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=min&&v<=max;
 const iso=(x:unknown):x is string=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+export const isInboxSearch=(v:unknown):v is string=>typeof v==="string"&&/^[a-z0-9-]{1,32}$/.test(v);
 export const isContext=(v:unknown):v is string=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
 export const isSeq=(v:unknown):v is string=>typeof v==="string"&&/^[1-9]\d{0,18}$/.test(v)&&BigInt(v)<=9223372036854775807n;
 export const isMessageText=(v:unknown):v is string=>typeof v==="string"&&v.length>=1&&v.length<=2000&&v===v.trim()&&!/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v);
@@ -33,9 +34,10 @@ export function parseCommunicationQuery(x:unknown):CommunicationQuery|null{
  if(x.view==="lookup")return exact(x,["view","handle"])&&isHandle(x.handle)?{view:"lookup",handle:x.handle}:null;
  const limit=x.limit===undefined?20:typeof x.limit==="string"&&/^[1-9]\d?$/.test(x.limit)?Number(x.limit):0;if(!n(limit,1,30))return null;
  if(x.view==="inbox"){
-  if(Object.keys(x).some(k=>!["view","filter","limit","cursor"].includes(k)))return null;
+  if(Object.keys(x).some(k=>!["view","filter","limit","cursor","q"].includes(k)))return null;
   const f=x.filter??"all",c=x.cursor??null;if(!(f==="all"||f==="requests"||f==="unread")||!(c===null||parseConversationCursor(c)))return null;
-  return {view:"inbox",filter:f,limit,cursor:c as string|null};
+  if(x.q!==undefined&&!isInboxSearch(x.q))return null;
+  return {view:"inbox",filter:f,limit,cursor:c as string|null,...(x.q===undefined?{}:{q:x.q})};
  }
  if(x.view==="thread"){
   if(Object.keys(x).some(k=>!["view","id","limit","before"].includes(k))||!isUuid(x.id))return null;
@@ -58,7 +60,7 @@ export function isCommunicationEnvelope(x:unknown,q:CommunicationQuery):x is Com
   if(!exact(d,["items","nextCursor"])||!Array.isArray(d.items)||d.items.length>q.limit||!d.items.every(isConversation)||new Set(d.items.map(i=>i.id)).size!==d.items.length||!(d.nextCursor===null||parseConversationCursor(d.nextCursor)))return false;
   const items=d.items as Conversation[];
   const key=(i:Conversation)=>i.updatedAt+"~"+i.id;
-  if(items.some((i,j)=>j>0&&key(items[j-1])<=key(i)||q.cursor!==null&&key(i)>=q.cursor||q.filter==="unread"&&i.unread===0||q.filter==="requests"&&(i.state!=="pending"||i.direction!=="incoming")))return false;
+  if(items.some((i,j)=>j>0&&key(items[j-1])<=key(i)||q.cursor!==null&&key(i)>=q.cursor||q.q!==undefined&&!i.peer.includes(q.q)||q.filter==="unread"&&i.unread===0||q.filter==="requests"&&(i.state!=="pending"||i.direction!=="incoming")))return false;
   return d.nextCursor===null||items.length===q.limit&&d.nextCursor===key(items[items.length-1]);
  }
  if(q.view!=="thread"||!exact(d,["conversation","items","nextBefore"])||!isConversation(d.conversation)||d.conversation.id!==q.id||!Array.isArray(d.items)||d.items.length>q.limit||!d.items.every(isMessage)||!(d.nextBefore===null||isSeq(d.nextBefore)))return false;
@@ -71,7 +73,7 @@ export function isCommunicationMutation(v:unknown):v is CommunicationMutation{
  const key=["context","action"];
  switch(v.action){
  case "preferences":return exact(v,[...key,"expectedVersion","preferences"])&&n(v.expectedVersion,0,2147483646)&&isContactPreferences(v.preferences);
- case "relationship":return exact(v,[...key,"handle","operation"])&&isHandle(v.handle)&&["follow","unfollow","block","unblock"].includes(String(v.operation));
+ case "relationship":return exact(v,[...key,"handle","operation"])&&isHandle(v.handle)&&typeof v.operation==="string"&&["follow","unfollow","block","unblock"].includes(v.operation);
  case "start":return exact(v,[...key,"handle"])&&isHandle(v.handle);
  case "decide":return exact(v,[...key,"id","accept"])&&isUuid(v.id)&&typeof v.accept==="boolean";
  case "send":return exact(v,[...key,"id","clientId","text"])&&isUuid(v.id)&&isUuid(v.clientId)&&isMessageText(v.text);

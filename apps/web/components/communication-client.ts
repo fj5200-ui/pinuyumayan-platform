@@ -11,6 +11,7 @@ export function useCommunication(){
  const read=useCallback(async(q:CommunicationQuery,signal?:AbortSignal)=>{
   if(invalid.current)throw new CommunicationError(409,"SESSION_CHANGED");
   const r=await fetch("/api/communication?"+communicationQueryString(q),{cache:"no-store",signal:signal?AbortSignal.any([signal,AbortSignal.timeout(8500)]):AbortSignal.timeout(8500)});
+  if(signal?.aborted)throw new DOMException("Request aborted","AbortError");
   if(r.status===401)expire();if(!r.ok)throw new CommunicationError(r.status,r.status===401?"AUTH_REQUIRED":"UNAVAILABLE");
   const v:unknown=await r.json();if(signal?.aborted)throw new DOMException("Request aborted","AbortError");if(!isCommunicationEnvelope(v,q))throw new CommunicationError(502,"CONTRACT");
   if(invalid.current||context.current!==null&&context.current!==v.context){expire();throw new CommunicationError(409,"SESSION_CHANGED");}

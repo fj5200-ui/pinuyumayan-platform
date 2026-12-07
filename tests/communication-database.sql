@@ -56,6 +56,12 @@ BEGIN
  denied:=false;BEGIN PERFORM platform_communication.mutate(a,sa,jsonb_build_object('action','decide','id',ab,'accept',true));EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;
  IF NOT denied THEN RAISE EXCEPTION 'sender accepted own invite';END IF;
  RAISE NOTICE 'PASS invitation pair deduplication, recipient-only consent and no text before acceptance';
+ r:=platform_communication.read(b,sb,'{"view":"inbox","filter":"requests","limit":1,"cursor":null,"q":"member-a"}');
+ IF jsonb_array_length(r->'items')<>1 OR r->'items'->0->>'id'<>ab::text OR r->'nextCursor'<>'null'::jsonb THEN RAISE EXCEPTION 'request search mismatch';END IF;
+ r:=platform_communication.read(b,sb,'{"view":"inbox","filter":"requests","limit":1,"cursor":null,"q":"member-c"}');
+ IF jsonb_array_length(r->'items')<>0 THEN RAISE EXCEPTION 'request search false positive';END IF;
+ RAISE NOTICE 'PASS request search applies only to member invitations';
+
  denied:=false;BEGIN PERFORM platform_communication.read(c,sc,jsonb_build_object('view','thread','id',ab,'limit',20,'before',NULL));EXCEPTION WHEN no_data_found THEN denied:=true;END;
  IF NOT denied THEN RAISE EXCEPTION 'third party read';END IF;
  denied:=false;BEGIN PERFORM platform_communication.mutate(c,sc,jsonb_build_object('action','send','id',ab,'clientId',mid,'text','third party'));EXCEPTION WHEN no_data_found THEN denied:=true;END;
@@ -113,6 +119,23 @@ BEGIN
  PERFORM platform_communication.mutate(c,sc,jsonb_build_object('action','decide','id',bc,'accept',false));
  IF platform_communication.mutate(b,sb,'{"action":"start","handle":"r17-member-c"}')->>'conversationId'<>bc::text OR (SELECT state FROM platform_communication.conversations WHERE id=bc)<>'declined' THEN RAISE EXCEPTION 'declined invitation could be spammed';END IF;
  RAISE NOTICE 'PASS rejection remains closed to repeated invitation spam';
+ r:=platform_communication.read(a,sa,'{"view":"inbox","filter":"all","limit":1,"cursor":null,"q":"member-c"}');
+ IF jsonb_array_length(r->'items')<>1 OR r->'items'->0->>'id'<>ac::text OR r->'nextCursor'<>'null'::jsonb THEN RAISE EXCEPTION 'filter must apply before pagination';END IF;
+ r:=platform_communication.read(b,sb,'{"view":"inbox","filter":"all","limit":20,"cursor":null,"q":"member-d"}');
+ IF jsonb_array_length(r->'items')<>0 THEN RAISE EXCEPTION 'foreign conversation search leaked';END IF;
+ r:=platform_communication.read(a,sa,'{"view":"inbox","filter":"all","limit":20,"cursor":null,"q":"fixture"}');
+ IF jsonb_array_length(r->'items')<>0 THEN RAISE EXCEPTION 'body unexpectedly searchable';END IF;
+ r:=platform_communication.read(a,sa,'{"view":"inbox","filter":"all","limit":1,"cursor":null,"q":"r17-member-"}');
+ IF jsonb_array_length(r->'items')<>1 OR r->'nextCursor'='null'::jsonb THEN RAISE EXCEPTION 'search pagination missing';END IF;
+ v:=platform_communication.read(a,sa,jsonb_build_object('view','inbox','filter','all','limit',1,'cursor',r->>'nextCursor','q','r17-member-'));
+ IF jsonb_array_length(v->'items')<>1 OR v->'items'->0->>'id'=r->'items'->0->>'id' THEN RAISE EXCEPTION 'search cursor duplicate';END IF;
+ RAISE NOTICE 'PASS own inbox search before cursor pagination, no foreign conversation or body search';
+ denied:=false;BEGIN PERFORM platform_communication.read(a,sa,'{"view":"inbox","filter":"all","limit":20,"cursor":null,"q":"%"}');EXCEPTION WHEN invalid_parameter_value THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'wildcard accepted';END IF;
+ denied:=false;BEGIN PERFORM platform_communication.read(a,sa,'{"view":"inbox","filter":"all","limit":20,"cursor":null,"q":null}');EXCEPTION WHEN invalid_parameter_value THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'null query accepted';END IF;
+ RAISE NOTICE 'PASS direct DB query rejects wildcard and non-string search';
+
  INSERT INTO platform_communication.messages(conversation_id,sender_id,client_id,body) SELECT ac,c,gen_random_uuid(),'rate fixture' FROM generate_series(1,30);
  denied:=false;BEGIN PERFORM platform_communication.mutate(c,sc,jsonb_build_object('action','send','id',ac,'clientId',gen_random_uuid(),'text','too many'));EXCEPTION WHEN program_limit_exceeded THEN denied:=true;END;
  IF NOT denied THEN RAISE EXCEPTION 'rate limit absent';END IF;

@@ -28,7 +28,7 @@ fun parseSearchTerms(raw:String):List<String>{
   if(p==s.length)break
   val term=if(s[p]=='"'){val end=s.indexOf('"',p+1);require(end>=0);val v=s.substring(p+1,end).trim(::space);p=end+1;require(p==s.length||space(s[p]));v}
   else{val start=p;while(p<s.length&&!space(s[p]))p++;s.substring(start,p).also{require('"' !in it)}}
-  require(term.isNotEmpty()&&term.length<=80)
+  require(term.isNotEmpty()&&term.length<=80&&term.none{it.code<=31||it.code==127})
   val lower=Normalizer.normalize(term,Normalizer.Form.NFC).lowercase(Locale.ROOT)
   if(lower !in terms)terms.add(lower)
   require(terms.size<=8)
@@ -93,6 +93,7 @@ object PublicSearchParser {
   require(items.all{it.target.kind in supportedKinds})
   require(items.size.toLong()==minOf(limit.toLong(),maxOf(0,total-(page-1L)*limit)))
   require(items.distinctBy{it.target.kind to it.target.id}.size==items.size&&items.all{(q.kind==null||it.target.kind==q.kind)&&(q.dialect==null||it.dialect==q.dialect)})
+  require(facets.all{f->items.count{it.target.kind==f.kind}.toLong()<=f.count})
   return PublicSearchResult(total,page,limit,facets,items,version)
  }
 }

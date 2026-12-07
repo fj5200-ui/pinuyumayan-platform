@@ -20,3 +20,10 @@ test("reject cross-kind page hits exceeding their corresponding public facet",()
  const r={schemaVersion:"1.1.0",generation:"rebuild-20261206-1820",scope:"public",total:2,page:1,limit:20,facets,items:[hit,second]};
  assert.ok(isSearchResult(r));assert.equal(isSearchResultForQuery(r,q),false);
 });
+
+test("quoted control characters fail before reaching the database; separators still work",()=>{
+ assert.equal(parseTerms('"a\tb"'),null);
+ assert.equal(parseSearchQuery({q:'"a\tb"'}),null);
+ assert.deepEqual(parseTerms('a\tb'),["a","b"]);
+ assert.deepEqual(parseTerms('"a b"'),["a b"]);
+});

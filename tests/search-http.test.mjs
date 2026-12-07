@@ -34,3 +34,8 @@ test("cross-kind facet inconsistency fails closed at the public HTTP boundary",a
  const data=make([hit,second],2);data.facets.find(f=>f.kind==="culture").count=1;
  await serve(data,async(app)=>{const r=await app.inject("/api/v1/search/public");assert.equal(r.statusCode,503);assert.equal(r.headers["cache-control"],"no-store");assert.equal(r.json().items,undefined);});
 });
+
+test("quoted control characters produce 400 without a database call",async()=>serve(make(),async(app,calls)=>{
+ const r=await app.inject("/api/v1/search/public?q="+encodeURIComponent('"a\tb"'));
+ assert.equal(r.statusCode,400);assert.equal(r.headers["cache-control"],"no-store");assert.equal(calls.length,0);
+}));

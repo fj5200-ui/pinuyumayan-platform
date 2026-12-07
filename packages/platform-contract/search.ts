@@ -35,7 +35,7 @@ export function parseTerms(raw:string):string[]|null{
    const start=pos;while(pos<s.length&&!/\s/u.test(s[pos]))pos++;
    value=s.slice(start,pos);if(value.includes('"'))return null;
   }
-  if(!value||value.length>80)return null;
+  if(!value||value.length>80||/[\u0000-\u001f\u007f]/u.test(value))return null;
   const normalized=value.normalize("NFC").toLowerCase();
   if(!parts.includes(normalized))parts.push(normalized);
   if(parts.length>8)return null;

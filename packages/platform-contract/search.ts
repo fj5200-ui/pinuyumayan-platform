@@ -67,6 +67,15 @@ export function hitHref(h:SearchHit):string{
 export function isSearchResult(x:unknown):x is SearchResult{
  return obj(x)&&exact(x,["schemaVersion","generation","scope","total","page","limit","facets","items"])&&x.schemaVersion===SEARCH_VERSION&&x.generation===GENERATION&&x.scope==="public"&&integer(x.total,0)&&integer(x.page,1,2000)&&integer(x.limit,1,50)&&Array.isArray(x.facets)&&x.facets.length===6&&x.facets.every(f=>obj(f)&&exact(f,["kind","count"])&&isSearchKind(f.kind)&&integer(f.count,0))&&new Set(x.facets.map(f=>f.kind)).size===6&&Array.isArray(x.items)&&x.items.length<=x.limit&&x.items.length<=x.total&&x.items.every(isSearchHit)&&new Set(x.items.map(h=>h.kind+":"+h.id)).size===x.items.length;
 }
+// Bind the public envelope to the exact requested filters and page at both trust boundaries.
+export function isSearchResultForQuery(x:unknown,q:SearchQuery):x is SearchResult{
+ if(!isSearchResult(x)||x.page!==q.page||x.limit!==q.limit||
+   x.items.some(h=>(q.kind!=="all"&&h.kind!==q.kind)||(q.dialect!=="all"&&h.dialect!==q.dialect)))return false;
+ const expected=x.facets.filter(f=>q.kind==="all"||f.kind===q.kind).reduce((n,f)=>n+f.count,0);
+ return Number.isSafeInteger(expected)&&x.total===expected&&
+   x.items.length===Math.max(0,Math.min(q.limit,x.total-(q.page-1)*q.limit))&&
+   !(q.dialect!=="all"&&x.facets.some(f=>f.kind!=="language"&&f.count>0));
+}
 export function isRelatedResult(x:unknown):x is RelatedResult{
  return obj(x)&&exact(x,["schemaVersion","generation","scope","sourceKind","sourceId","items"])&&x.schemaVersion===SEARCH_VERSION&&x.generation===GENERATION&&x.scope==="public"&&isSearchKind(x.sourceKind)&&isSearchId(x.sourceKind,x.sourceId)&&Array.isArray(x.items)&&x.items.length<=8&&x.items.every(r=>obj(r)&&exact(r,["item","reason"])&&isSearchHit(r.item)&&(r.reason==="editorial-event"||r.reason==="reviewed")&&!(r.item.kind===x.sourceKind&&r.item.id===x.sourceId))&&new Set(x.items.map(r=>r.item.kind+":"+r.item.id)).size===x.items.length;
 }

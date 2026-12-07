@@ -51,4 +51,13 @@ export function isLoginInput(v:unknown):v is LoginInput{
 export const isRevokeInput=(v:unknown):v is {sessionId:string}=>rec(v)&&exact(v,["sessionId"])&&isUuid(v.sessionId);
 export type CmsOverview={space:"collaboration"|"system";identity:Identity;records:{name:string;value:number}[];configurationRevision:number;homeRevision:number};
 export function isCmsOverview(v:unknown):v is CmsOverview{return rec(v)&&exact(v,["space","identity","records","configurationRevision","homeRevision"])&&["collaboration","system"].includes(String(v.space))&&isIdentity(v.identity)&&typeof v.configurationRevision==="number"&&Number.isSafeInteger(v.configurationRevision)&&v.configurationRevision>0&&typeof v.homeRevision==="number"&&Number.isSafeInteger(v.homeRevision)&&v.homeRevision>0&&Array.isArray(v.records)&&v.records.length<=10&&v.records.every(r=>rec(r)&&exact(r,["name","value"])&&typeof r.name==="string"&&r.name.length<=80&&typeof r.value==="number"&&Number.isSafeInteger(r.value)&&r.value>=0);}
+// A private CMS response must match the requested work space and its granted scope.
+export function isCmsOverviewForSpace(v:unknown,space:CmsOverview["space"]):v is CmsOverview{
+ if(!isCmsOverview(v)||v.space!==space)return false;
+ const {identity,records}=v;
+ const allowed=space==="system"?allows(identity.grants,identity.level,"cms.system.read","system"):
+ ["home","news","events","knowledge","social","support"].some(scope=>allows(identity.grants,identity.level,"cms.collaboration.read",scope));
+ const expected=space==="system"?"最近十分鐘實際監測紀錄":"已核定公開首頁圖片";
+ return allowed&&records.length===1&&records[0].name===expected;
+}
 export const identitySchema={type:"object",additionalProperties:false,required:["id","displayName","level","grants","expiresAt","validationOnly"],properties:{id:{type:"string",format:"uuid"},displayName:{type:"string",maxLength:80},level:{enum:levels},grants:{type:"array",maxItems:16,items:{type:"object",additionalProperties:false,required:["role","scope"],properties:{role:{enum:[...ROLES]},scope:{enum:["self","home","news","events","knowledge","social","system","support"]}}}},expiresAt:{type:"string",format:"date-time"},validationOnly:{const:true}}} as const;

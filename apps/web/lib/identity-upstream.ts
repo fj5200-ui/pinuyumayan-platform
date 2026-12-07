@@ -7,7 +7,7 @@ import type {NotificationQuery} from "../../../packages/platform-contract/notifi
 import type {BookmarkQuery,BookmarkTarget} from "../../../packages/platform-contract/member.ts";
 import {readFile} from "node:fs/promises";
 import {cookies} from "next/headers";
-import {isIdentity,isToken,isCmsOverview,type Identity,type CmsOverview} from "../../../packages/platform-contract/identity.ts";
+import {isIdentity,isToken,isCmsOverviewForSpace,type Identity,type CmsOverview} from "../../../packages/platform-contract/identity.ts";
 export const SESSION_COOKIE="__Host-pinu_session";
 const paths={login:"/login",me:"/me",sessions:"/sessions",logout:"/logout",revoke:"/sessions/revoke",collaboration:"/cms/collaboration",system:"/cms/system",homeWorkflow:"/home-workflow",homeWorkflowRevisions:"/home-workflow/revisions",newsContent:"/content/news",eventsContent:"/content/events",knowledgeContent:"/content/knowledge",knowledgeHistory:"/content/knowledge/history",knowledgeFeedback:"/member/knowledge-feedback",memberProfile:"/member/profile",memberPreview:"/member/preview",memberBookmarks:"/member/bookmarks",memberBookmark:"/member/bookmark",memberNotifications:"/member/notifications",notificationPreferences:"/member/notification-preferences",communication:"/member/communication",social:"/member/social",socialReports:"/member/social-reports",support:"/member/support"} as const;
 export type IdentityOperation=keyof typeof paths;
@@ -42,5 +42,5 @@ export async function readIdentity():Promise<{status:number;identity:Identity|nu
 }
 export async function readCms(space:"collaboration"|"system"):Promise<{status:number;overview:CmsOverview|null}>{
  const token=await sessionToken();if(!token)return {status:401,overview:null};
- try{const r=await identityRequest(space,token);return {status:r.status,overview:r.status===200&&isCmsOverview(r.value)?r.value:null};}catch{return {status:503,overview:null};}
+ try{const r=await identityRequest(space,token);return {status:r.status,overview:r.status===200&&isCmsOverviewForSpace(r.value,space)?r.value:null};}catch{return {status:503,overview:null};}
 }

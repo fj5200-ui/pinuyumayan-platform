@@ -1,7 +1,7 @@
 import type {FastifyInstance} from "fastify";
 import type pg from "pg";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
-import {isSearchKind,isSearchId,parseSearchQuery,isSearchResult,isRelatedResult} from "../../../packages/platform-contract/search.ts";
+import {isSearchKind,isSearchId,parseSearchQuery,isSearchResultForQuery,isRelatedResult} from "../../../packages/platform-contract/search.ts";
 export function registerSearch(app:FastifyInstance,pool:pg.Pool){
  app.get("/api/v1/search/public",async(req,reply)=>{
   reply.header("cache-control","no-store");
@@ -11,9 +11,7 @@ export function registerSearch(app:FastifyInstance,pool:pg.Pool){
    const data=r.rows[0]?.result;
    if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).sort().join(",")!=="facets,items,limit,page,total")throw Error("search projection mismatch");
    const value={...data,schemaVersion:"1.1.0",generation:GENERATION,scope:"public"};
-   if(!isSearchResult(value)||value.page!==q.page||value.limit!==q.limit||value.items.some(h=>(q.kind!=="all"&&h.kind!==q.kind)||(q.dialect!=="all"&&h.dialect!==q.dialect)))throw Error("search contract mismatch");
-   const expected=value.facets.filter(f=>q.kind==="all"||f.kind===q.kind).reduce((n,f)=>n+f.count,0);
-   if(value.total!==expected||value.items.length!==Math.max(0,Math.min(q.limit,value.total-(q.page-1)*q.limit))||q.dialect!=="all"&&value.facets.some(f=>f.kind!=="language"&&f.count>0))throw Error("search count mismatch");
+   if(!isSearchResultForQuery(value,q))throw Error("search contract mismatch");
    return value;
   }catch{return reply.code(503).send({code:"SEARCH_UNAVAILABLE",requestId:req.id});}
  });

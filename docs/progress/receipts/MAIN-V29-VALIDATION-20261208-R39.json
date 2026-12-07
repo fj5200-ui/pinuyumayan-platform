@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R39",
+  "verifiedAt": "2026-12-08T07:22:25.217803+08:00",
+  "sourceCommit": "6e5532dedcfa60a223d420c36d627a1e92b14d7a",
+  "evidenceCommit": "4abe1fa6fc46dc474b341c831dfabad146a853a2",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r39-distributed/README.md": "ca3a205ff1d1fcae52c198d01037bfefae390f9c3239046f9c4aed95cc97c9c7",
+    "docs/verification/20261208-r39-distributed/android-dictionary-tests.xml": "b760639db82c21b0068fbfc0f7fb8b7584129161a2be58660a250868f83e7c78",
+    "docs/verification/20261208-r39-distributed/android-gradle.log": "0869a76842b797aa4e3dc9dc17bc47d6b3b81bfc22649ec2b5c5bb7f9afecd04",
+    "docs/verification/20261208-r39-distributed/browser.log": "2170f045d4bd1991ee52f1320cce5fcf70a3ded04b1ad4d7fea47fc1c77bbb7b",
+    "docs/verification/20261208-r39-distributed/calendar-browser-results.json": "c40f813b4f9c2274c168286939463bf5b69a67b82ca335b4441d000dbf7c4682",
+    "docs/verification/20261208-r39-distributed/calendar-unit.log": "7d44a2fb16da51190807107445a76cffecb0c285916027932be826749b125da4",
+    "docs/verification/20261208-r39-distributed/native-source-sha256.txt": "d494410c510db031c328df3f11150bd8c3f6f3654e709eb182d7c985649bb5ea",
+    "docs/verification/20261208-r39-distributed/progress-python.log": "aeae0197a2a505d02dee87491c529614d78a558859c2d60db0bd9f418703aec7",
+    "docs/verification/20261208-r39-distributed/regression-retry.log": "07658cfe5f16a915d3e65df0d5908593c6130fd95849091feea4d0ef3d6e0121",
+    "docs/verification/20261208-r39-distributed/s3-conditional-result.json": "248002e13e74798d96039adf73df2bc788a7b9cdbef0a3cb900a56b7f449bd04",
+    "docs/verification/20261208-r39-distributed/web-build.log": "4048d0317d4830a5b04a9a714cc9b15c8a36d84ede8c8b1c059f1903fc4fe0a3"
+  },
+  "testCounts": {
+    "unitPassed": 205,
+    "unitTotal": 205,
+    "browserPassed": 20,
+    "browserTotal": 20,
+    "nativeJvmPassed": 7,
+    "nativeJvmTotal": 7,
+    "s3OriginPassed": 4,
+    "s3OriginTotal": 4
+  }
+}

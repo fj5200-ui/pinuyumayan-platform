@@ -1,7 +1,7 @@
 import {isRightsNotice,mayPublish,markerPath,labelText,LICENSES,type RightsNotice} from "../../../packages/platform-contract/rights.ts";
 export function RightsNoticeView({notice}:{notice:RightsNotice}){
  if(!isRightsNotice(notice))return <section aria-label="來源及權利"><p>來源權利資料尚無法確認。</p></section>;
- const path=markerPath(notice),cleared=mayPublish(notice);
+ const path=markerPath(notice,["by-nc","by-nc-sa"]),cleared=mayPublish(notice);
  const policy=notice.code==="UNKNOWN"?null:LICENSES[notice.code];
  return <section className="rights-notice" aria-label="來源及授權">
  <h2>來源及授權</h2><p><a href={notice.sourceUri} rel="noopener noreferrer">{notice.sourceTitle}</a></p><p>{notice.provider}</p>

@@ -1,0 +1,27 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS strict payload and source link boundaries
+NOTICE:  PASS expired announcement retains article; independent feature window
+NOTICE:  PASS scheduled future publication hidden
+NOTICE:  PASS old publication retained during future revision
+NOTICE:  PASS cancelled schedule leaves prior publication
+NOTICE:  PASS newest effective version selected
+NOTICE:  PASS withdrawal does not resurrect older version
+NOTICE:  PASS content snapshots, audit and publication history immutable
+NOTICE:  PASS pending dates stay unknown and outside dated calendar
+NOTICE:  PASS restricted participation and private location excluded
+NOTICE:  PASS multi-day Taipei calendar, cancellation and end-time states
+NOTICE:  PASS external registration availability independent of event publication
+NOTICE:  PASS real PostgreSQL list/detail composite projections
+NOTICE:  PASS role and procedure-only mutation privileges; no new account grants
+DO
+SET
+NOTICE:  PASS actual application role can read only eligible test view
+DO
+RESET
+ROLLBACK
+BEGIN
+NOTICE:  PASS all synthetic test records rolled back; live content remains empty
+DO
+ROLLBACK

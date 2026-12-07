@@ -1752,13 +1752,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-calendar",
@@ -1794,13 +1801,20 @@
       "ui:segmented"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getEventCalendar",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-calendar-week",
@@ -1876,13 +1890,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-event-register",
@@ -2046,13 +2067,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-news-browse",
@@ -2089,13 +2117,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-news-article",
@@ -2127,13 +2162,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "web-search-overlay",
@@ -9748,13 +9790,20 @@
         "規劃依據": "09 §10；20 §7.5"
       }
     ],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listContentWorkflow / mutateContentWorkflow",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "cms-event-editor",
@@ -10467,13 +10516,20 @@
         "規劃依據": "09 §10；20 §7.5"
       }
     ],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listContentWorkflow / mutateContentWorkflow",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "cms-news",
@@ -10539,13 +10595,20 @@
         "規劃依據": "10 §8.1–8.2；20 §7.6"
       }
     ],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listContentWorkflow / mutateContentWorkflow",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "cms-news-editor",
@@ -11078,13 +11141,20 @@
         "規劃依據": "10 §8.1–8.3；20 §7.6"
       }
     ],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listContentWorkflow / mutateContentWorkflow",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "versioned news or event payload with source and license",
+      "workflow": "independent scoped roles, immutable revisions, reviewed publication",
+      "dates": "Z1 Taipei-aware state and schedule; event dates may be pending"
+    },
+    "permissionAndPublication": "actual SQL view gating passed; no new grants or public content; restricted event and private place excluded",
+    "operationAndErrorEvidence": "R07 PostgreSQL migration and 16 rolled-back transaction checks PASS; build and 40 contract tests PASS; no live R07 API/Web deployment or authenticated browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-CONTENT-20261207-R07",
+      "docs/verification/20261207-content-r07/database-receipt.json"
+    ]
   },
   {
     "id": "cms-media",

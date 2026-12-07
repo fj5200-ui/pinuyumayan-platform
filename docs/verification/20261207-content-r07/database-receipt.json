@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    "strict payload and source link boundaries",
+    "expired announcement retains article; independent feature window",
+    "scheduled future publication hidden",
+    "old publication retained during future revision",
+    "cancelled schedule leaves prior publication",
+    "newest effective version selected",
+    "withdrawal does not resurrect older version",
+    "content snapshots, audit and publication history immutable",
+    "pending dates stay unknown and outside dated calendar",
+    "restricted participation and private location excluded",
+    "multi-day Taipei calendar, cancellation and end-time states",
+    "external registration availability independent of event publication",
+    "real PostgreSQL list/detail composite projections",
+    "role and procedure-only mutation privileges; no new account grants",
+    "actual application role can read only eligible test view",
+    "all synthetic test records rolled back; live content remains empty"
+  ],
+  "passed": 16,
+  "total": 16,
+  "scope": "isolated PostgreSQL transaction and actual role view, fixture-only records rolled back; no authenticated API operations tested",
+  "publishedRecordsAfterTest": 0,
+  "workingRecordsAfterTest": 0,
+  "newScopeGrants": 0,
+  "additionalReadOnlyQueries": {
+    "newsListPreparedExecuted": true,
+    "eventListPreparedExecuted": true,
+    "calendarDays": 31,
+    "calendarActivityCount": 0
+  },
+  "observedAt": "2026-12-07T11:05:00+08:00"
+}

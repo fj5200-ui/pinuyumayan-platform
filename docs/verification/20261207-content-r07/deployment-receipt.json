@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-CONTENT-20261207-R07",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T11:06:30.977546+08:00",
+  "sourceCommit": "4193fd9e92e151f491153cf643eb48c65ec872e9",
+  "sourceArchiveSha256": "26da110616c9cb776976ada6dfd379ee202f5933df1f22466b9fd3b4873b28a9",
+  "contractVersion": "1.0.0",
+  "contractSha256": "4ded0d41de798856a736c167cf8b465fae453650a64718f6709edf32f4499290",
+  "openapiSha256": "6dee63e11637b3cf8c4690d7337074a042506c838b26dd7d6822b0bdf662ced8",
+  "migrationSha256": "c8b6d59d01d9715f10a79abab36287a04d7ac56b29e26f746bfff11463bea20b",
+  "backupSha256": "fb59361b3b4864a31d6c4c12c2f1978c2729ff8ac7f06bf2977a8c655712f279",
+  "webBuildId": "SD1u_clXTmIwNXJiwuuNK",
+  "tests": {
+    "unitPassed": 40,
+    "unitTotal": 40,
+    "databasePassed": 16,
+    "databaseTotal": 16,
+    "webBuild": "PASS",
+    "apiSyntax": "PASS",
+    "publicQuerySql": "PASS",
+    "calendarSql": "PASS",
+    "apiDeployment": "NOT DEPLOYED; prior R06 tool limitation retained",
+    "webDeployment": "NOT DEPLOYED; preserve healthy R05",
+    "authenticatedE2E": "NOT VERIFIED"
+  },
+  "databaseVerification": {
+    "status": "PASS",
+    "checks": [
+      "strict payload and source link boundaries",
+      "expired announcement retains article; independent feature window",
+      "scheduled future publication hidden",
+      "old publication retained during future revision",
+      "cancelled schedule leaves prior publication",
+      "newest effective version selected",
+      "withdrawal does not resurrect older version",
+      "content snapshots, audit and publication history immutable",
+      "pending dates stay unknown and outside dated calendar",
+      "restricted participation and private location excluded",
+      "multi-day Taipei calendar, cancellation and end-time states",
+      "external registration availability independent of event publication",
+      "real PostgreSQL list/detail composite projections",
+      "role and procedure-only mutation privileges; no new account grants",
+      "actual application role can read only eligible test view",
+      "all synthetic test records rolled back; live content remains empty"
+    ],
+    "passed": 16,
+    "total": 16,
+    "scope": "isolated PostgreSQL transaction and actual role view, fixture-only records rolled back; no authenticated API operations tested",
+    "publishedRecordsAfterTest": 0,
+    "workingRecordsAfterTest": 0,
+    "newScopeGrants": 0,
+    "additionalReadOnlyQueries": {
+      "newsListPreparedExecuted": true,
+      "eventListPreparedExecuted": true,
+      "calendarDays": 31,
+      "calendarActivityCount": 0
+    },
+    "observedAt": "2026-12-07T11:05:00+08:00"
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthy": true,
+    "apiObservedAt": "2026-12-07T11:05:00+08:00"
+  },
+  "decisions": [
+    "separate news/events scopes without any new live grant",
+    "restricted and closed participation excluded until fine-grained cultural publication permissions are implemented",
+    "text block editor only; no HTML, media picker, or fake internal registration",
+    "date-driven visible views for scheduling, not a verified publication worker or notification system"
+  ],
+  "remaining": [
+    "R06/R07 authorized runtime deployment and actual browser/API regression",
+    "authenticated editorial workflow and exact field validation/focus, full CMS list/batch/preview/history UI",
+    "weekly/agenda shared calendar integration and event registration, capacity, reminders, media and relation pickers",
+    "approved real content, source-specific rights/culture evidence, public release",
+    "reproducible dependency lock, formal runtime patch, independent acceptance, full scope weighted progress"
+  ],
+  "managerIssues": {
+    "3": "R05 evidence independently reviewed; Android direct HTTPS and full acceptance still open",
+    "4": "controlled EMS delivery receipt reports 9 received; production route/OTP not integrated or verified this round",
+    "2": "formal runtime zlib and supply chain verification pending"
+  },
+  "productionWrites": 0,
+  "newPublishedContent": 0,
+  "evidenceFiles": {
+    "database-receipt.json": "4dcdb3bde648530b5db80047d3b6047d0ce2213ad5fa96e2152f13d88d1c8e05",
+    "README.md": "c11a7016e84bee8bf3da8bb14b0074f912cb800fa4303cb116ce233b7d552fa3",
+    "unit-tests.txt": "a0d926fd2d0f96ea6a9f1e504fde82aa702f6dcfc2c47092c065803c0ad0fa64",
+    "database-tests.txt": "c088392f2275bfbe96ade693a0c52ef689ec54ba89ed50e8a003a11f34e73706",
+    "web-build.txt": "692676c38437a1e4d5796563b48c59e22db22632b3eebdacc1ffbfc382383f8c"
+  },
+  "progressPolicy": "No full module completion or overall percentage claimed."
+}

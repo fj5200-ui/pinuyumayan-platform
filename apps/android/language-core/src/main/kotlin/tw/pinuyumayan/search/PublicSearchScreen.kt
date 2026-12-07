@@ -1,7 +1,5 @@
 package tw.pinuyumayan.search
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,6 +22,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import tw.pinuyumayan.language.PublicDictionaryClient
 import tw.pinuyumayan.language.PublicDictionaryScreen
+import tw.pinuyumayan.navigation.openPublicLinkShareChooser
 import tw.pinuyumayan.pds.*
 
 /** Reuses the dictionary detail and opts into Web help and sharing with the verified Web origin. */
@@ -55,7 +54,7 @@ fun PublicSearchWorkspace(
         }
     } else {
         PublicDictionaryScreen(dictionaryClient, modifier, initialWordId = wordId,
-            onCloseDetail = { wordId = null })
+            onCloseDetail = { wordId = null }, shareWebOrigin = knowledgeWebOrigin)
     }
     if (externalOpenFailed) AlertDialog(onDismissRequest = { externalOpenFailed = false },
         title = { Text("無法開啟說明頁") }, text = { Text("請確認裝置有可用的瀏覽器，稍後再試。") },
@@ -253,15 +252,7 @@ fun PublicSearchScreen(
                 item("result-count") { Text("${current.total} 筆已發布結果 · 第 ${current.page} 頁", color = LocalPds.current.muted) }
                 if (shareLink != null) item("share-search") {
                     PdsButton("分享搜尋連結", {
-                        val share = Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_TEXT, shareLink.toASCIIString())
-                        try {
-                            context.startActivity(Intent.createChooser(share, "分享搜尋連結"))
-                        } catch (_: ActivityNotFoundException) {
-                            shareFailed = true
-                        } catch (_: SecurityException) {
-                            shareFailed = true
-                        }
+                        shareFailed = !context.openPublicLinkShareChooser(shareLink, "分享搜尋連結")
                     }, kind = PdsButtonKind.Outline)
                 }
                 if (current.items.isEmpty()) item("empty-results") {

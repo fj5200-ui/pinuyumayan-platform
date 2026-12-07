@@ -12,8 +12,11 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import java.net.URI
+import tw.pinuyumayan.navigation.openPublicLinkShareChooser
 import tw.pinuyumayan.pds.*
 import kotlinx.coroutines.CancellationException
 
@@ -21,7 +24,16 @@ private val DictionaryQuerySaver=listSaver<DictionaryQuery,Any>(save={listOf(it.
 
 /** Host App feature, uses the existing native PDS library and real public API contract. */
 @Composable
-fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modifier,initialWordId:String?=null,onCloseDetail:(()->Unit)?=null){
+fun PublicDictionaryScreen(
+ client:PublicDictionaryClient, modifier:Modifier=Modifier, initialWordId:String?=null,
+ onCloseDetail:(()->Unit)?=null
+) = PublicDictionaryScreen(client,modifier,initialWordId,shareWebOrigin=null,onCloseDetail=onCloseDetail)
+
+@Composable
+fun PublicDictionaryScreen(
+ client:PublicDictionaryClient, modifier:Modifier=Modifier, initialWordId:String?=null,
+ shareWebOrigin:URI?, onCloseDetail:(()->Unit)?=null
+){
  require(initialWordId==null||Regex("[a-f0-9]{64}").matches(initialWordId))
  var keyword by rememberSaveable{mutableStateOf("")}
  var query by rememberSaveable(stateSaver=DictionaryQuerySaver){mutableStateOf(DictionaryQuery())}
@@ -34,6 +46,14 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  var detail by remember(selected){mutableStateOf<DictionaryWord?>(null)}
  var detailState by remember(selected){mutableStateOf("loading")}
  var detailRetry by remember(selected){mutableIntStateOf(0)}
+ var shareFailed by remember(selected,shareWebOrigin){mutableStateOf(false)}
+ val context=LocalContext.current
+ val shareLink=remember(detail?.id,shareWebOrigin) {
+  val word=detail
+  if(word==null||shareWebOrigin==null) null
+  else try { word.shareLink(shareWebOrigin) }
+  catch (_:IllegalArgumentException) { null }
+ }
  LaunchedEffect(client, query, requestVersion, invalidQuery, loadList) {
   if (!loadList || invalidQuery) return@LaunchedEffect
   val requestedVersion = requestVersion
@@ -102,6 +122,11 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(selected!=null){
    PdsButton(if(onCloseDetail!=null)"返回搜尋結果" else "返回辭典",{closeDetail()},kind=PdsButtonKind.Secondary)
+   if(detailState=="ready"&&shareLink!=null){
+    PdsButton("分享詞彙連結",{
+     shareFailed = !context.openPublicLinkShareChooser(shareLink,"分享詞彙連結")
+    },kind=PdsButtonKind.Outline)
+   }
    when(detailState){
     "loading"->PdsSkeleton(loadingLabel="讀取詞彙")
     "missing"->PdsStatus("詞彙已不可取得","來源可能撤下或尚未公開。")
@@ -148,4 +173,10 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
    }
   }
  }
+ if(shareFailed) AlertDialog(
+  onDismissRequest={shareFailed=false},
+  title={Text("無法分享詞彙連結")},
+  text={Text("請確認裝置支援分享連結，稍後再試。")},
+  confirmButton={PdsButton("關閉",{shareFailed=false})}
+ )
 }

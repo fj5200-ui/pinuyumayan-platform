@@ -1,0 +1,23 @@
+BEGIN
+SET
+PREPARE
+ total | items
+-------+-------
+     0 | []
+(1 row)
+
+DEALLOCATE
+PREPARE
+ text | kind
+------+------
+(0 rows)
+
+DEALLOCATE
+PREPARE
+ sourceId | items
+----------+-------
+(0 rows)
+
+DEALLOCATE
+RESET
+ROLLBACK

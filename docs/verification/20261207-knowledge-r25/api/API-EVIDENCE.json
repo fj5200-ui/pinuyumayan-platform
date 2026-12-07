@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "round": "R25",
+  "dateTaipei": "2026-12-07",
+  "baselineCommit": "4ab233d80080d39d2672e7fd405710c47bc5243a",
+  "featureCommit": "4c9cb2e988ce6fd718de7c1a7115d0ac920e212e",
+  "generation": "rebuild-20261206-1820",
+  "migration020Sha256": "b3162d8a06de1843ee6b8f645e731d6ae2fc031fd77e96e9e4761b6f61e421a0",
+  "contractVersions": {
+    "content": "1.0.0",
+    "knowledge": "1.0.0",
+    "search": "1.1.0",
+    "notifications": "1.1.0"
+  },
+  "tests": {
+    "node": {
+      "pass": 165,
+      "fail": 0
+    },
+    "apiTypeScript": "PASS",
+    "freshMigrations": "001-020 PASS",
+    "knowledgeSqlAssertions": 33,
+    "legacyContentSqlAssertions": 16,
+    "legacyMemberSqlAssertions": 13,
+    "upgradePreservationAssertions": 1,
+    "actualPublicApiSqlQueries": 3
+  },
+  "independentBrowser": "UNRUN in API workstream; user requested wrap-up before fresh browser fixture",
+  "concurrentTwoSessionStress": "UNRUN; existing account row locking reused",
+  "deployed": false,
+  "existingDatabasesModified": false,
+  "fixturesCleaned": true,
+  "evidenceFiles": {
+    "API-VALIDATION.md": "a8c9a547892f4a345568606be85b3e6990b05044d11933c4960582b464af503c",
+    "api-unit-typecheck.txt": "3346115e4886ac8db37aafe98c65d0381300b1ba03acfeeee01d616837131d63",
+    "content-regression.txt": "206f0f697e817886fdabea177593ded1a4186a744e39586052f8d4e947b9a610",
+    "fixture-cleanup.json": "4778d522923fe86e8bd2874f23229cac8a2a0eefafd65ba62f6c4d51eb0ae599",
+    "knowledge-database.txt": "174897fff51d0a848b3c97efab6b08f82d56b6c6c01031b1e430e0ac7e57e9e2",
+    "legacy-workflow-before-fix.txt": "e3c0b71f9869d8bc22791cf6e274d4cfbdc6a6c706decaa6eb7e7b49737bede9",
+    "member-regression.txt": "6511efc6d7a730ea85e8d8ecf13340ab7ac63037f2df42273b104bff8d78043f",
+    "migration-summary.json": "65362b82034f6709b1950043153475dfb6232ae662e5ca50108289a3b7894f42",
+    "public-query-proof.txt": "0df82a2f37d9281bdae6c60b04502613fa481aaee714c8bed4f8c56987148454",
+    "upgrade-preservation.txt": "61d9b9bc5b4f107d02ba31214d0e64401db4ffe6ad2979c372a200fe99a70303"
+  }
+}

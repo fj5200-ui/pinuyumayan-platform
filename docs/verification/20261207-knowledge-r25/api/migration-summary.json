@@ -1,0 +1,17 @@
+{
+  "migration020Sha256": "b3162d8a06de1843ee6b8f645e731d6ae2fc031fd77e96e9e4761b6f61e421a0",
+  "migrations001Through020": "PASS",
+  "postgis": "enabled",
+  "privateNetwork": true,
+  "publishedPorts": false,
+  "proofQueries": 3,
+  "sqlAssertions": {
+    "knowledge-database.txt": 33,
+    "content-regression.txt": 16,
+    "member-regression.txt": 13,
+    "upgrade-preservation.txt": 1,
+    "public-query-proof.txt": 0,
+    "legacy-workflow-before-fix.txt": 0
+  },
+  "note": "No production or existing validation database modified."
+}

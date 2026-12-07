@@ -1,0 +1,13 @@
+PASS actual account projection defaults to private without creating a duplicate account
+PASS missing session denied by member database boundary
+PASS whole-profile privacy overrides per-field opt-ins
+PASS field-level visitor projection and validation-only public exclusion
+PASS unique and reserved handle constraints
+PASS opt-out immediately removes fields and visitor access
+PASS unique per-account references; unavailable target has no cached private title or body
+PASS bookmark storage uses exact millisecond cursor precision
+PASS account-scoped storage removal preserves another account reference
+PASS member audit immutable
+PASS procedure-only member mutations and public projection privileges
+PASS application public role sees zero profiles
+PASS all profile and bookmark fixtures rolled back; existing identity count preserved

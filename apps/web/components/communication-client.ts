@@ -12,7 +12,7 @@ export function useCommunication(){
   if(invalid.current)throw new CommunicationError(409,"SESSION_CHANGED");
   const r=await fetch("/api/communication?"+communicationQueryString(q),{cache:"no-store",signal:signal?AbortSignal.any([signal,AbortSignal.timeout(8500)]):AbortSignal.timeout(8500)});
   if(r.status===401)expire();if(!r.ok)throw new CommunicationError(r.status,r.status===401?"AUTH_REQUIRED":"UNAVAILABLE");
-  const v:unknown=await r.json();if(!isCommunicationEnvelope(v,q))throw new CommunicationError(502,"CONTRACT");
+  const v:unknown=await r.json();if(signal?.aborted)throw new DOMException("Request aborted","AbortError");if(!isCommunicationEnvelope(v,q))throw new CommunicationError(502,"CONTRACT");
   if(invalid.current||context.current!==null&&context.current!==v.context){expire();throw new CommunicationError(409,"SESSION_CHANGED");}
   context.current=v.context;return v;
  },[expire]);
@@ -20,8 +20,9 @@ export function useCommunication(){
   if(invalid.current||!context.current)throw new CommunicationError(409,"SESSION_CHANGED");
   const b={...command,context:context.current};if(!isCommunicationMutation(b))throw new CommunicationError(400,"INVALID_INPUT");
   const r=await fetch("/api/communication",{method:"POST",headers:{"content-type":"application/json"},cache:"no-store",signal:AbortSignal.timeout(9500),body:JSON.stringify(b)});
+  if(r.status===401){expire();throw new CommunicationError(401,"AUTH_REQUIRED");}
   const v:unknown=await r.json();
-  if(r.status===401||r.status===409&&v&&typeof v==="object"&&"code" in v&&v.code==="SESSION_CHANGED"){expire();throw new CommunicationError(r.status,"SESSION_CHANGED");}
+  if(r.status===409&&v&&typeof v==="object"&&"code" in v&&v.code==="SESSION_CHANGED"){expire();throw new CommunicationError(r.status,"SESSION_CHANGED");}
   if(!r.ok)throw new CommunicationError(r.status,"UNAVAILABLE");
   if(!isCommunicationReceipt(v,b))throw new CommunicationError(502,"CONTRACT");
   if(invalid.current||v.context!==context.current){expire();throw new CommunicationError(409,"SESSION_CHANGED");}return v;

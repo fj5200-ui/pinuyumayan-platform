@@ -18,12 +18,12 @@ export function privateGallery():GalleryItem[]{
  if(!privatePreviewEnabled())return [];
  return PREVIEW_ASSETS.map((a,i)=>({id:a.id,title:"提供插畫 "+String(i+1).padStart(2,"0"),alt:"使用者提供的原始設計插畫 "+(i+1),credit:"W1 V2.9 設計交接；文化與公開權利待核對",url:"/api/validation/home-assets/"+a.id}));
 }
-async function verifiedBytes(dir:string,id:string,sha:string):Promise<Uint8Array|null>{
+async function verifiedBytes(dir:string,id:string,sha:string):Promise<ArrayBuffer|null>{
  try{
   const file=path.join(dir,id+".webp");
   const s=await stat(file);if(!s.isFile()||s.size<12||s.size>8*1024*1024)return null;
   const b=await readFile(file);if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP"||createHash("sha256").update(b).digest("hex")!==sha)return null;
-  return new Uint8Array(b);
+  return Uint8Array.from(b).buffer;
  }catch{return null;}
 }
 export async function readPrivateHeroAsset(id:string){

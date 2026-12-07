@@ -1,0 +1,15 @@
+ARG RELEASE_BASE
+FROM $RELEASE_BASE
+ARG SOURCE_COMMIT
+LABEL org.opencontainers.image.revision=$SOURCE_COMMIT pinu.generation="rebuild-20261206-1820" pinu.role="web" pinu.release.scope="candidate"
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+WORKDIR /opt/pinu
+COPY --chown=node:node package.json package-lock.json ./
+COPY --chown=node:node node_modules/ ./node_modules/
+COPY --chown=node:node apps/web/ ./apps/web/
+COPY --chown=node:node apps/api/package.json ./apps/api/package.json
+USER node
+WORKDIR /opt/pinu/apps/web
+EXPOSE 3281
+ENTRYPOINT ["node"]
+CMD ["/opt/pinu/node_modules/next/dist/bin/next","start","--hostname","0.0.0.0","--port","3281"]

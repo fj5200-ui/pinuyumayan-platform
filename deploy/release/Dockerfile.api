@@ -1,0 +1,15 @@
+ARG RELEASE_BASE
+FROM $RELEASE_BASE
+ARG SOURCE_COMMIT
+LABEL org.opencontainers.image.revision=$SOURCE_COMMIT pinu.generation="rebuild-20261206-1820" pinu.role="api" pinu.release.scope="candidate"
+ENV NODE_ENV=production
+WORKDIR /opt/pinu
+COPY --chown=node:node package.json package-lock.json ./
+COPY --chown=node:node node_modules/ ./node_modules/
+COPY --chown=node:node apps/api/ ./apps/api/
+COPY --chown=node:node apps/web/package.json ./apps/web/package.json
+COPY --chown=node:node packages/platform-contract/ ./packages/platform-contract/
+USER node
+EXPOSE 4281
+ENTRYPOINT ["node"]
+CMD ["apps/api/src/server.ts"]

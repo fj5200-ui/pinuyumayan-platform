@@ -18,6 +18,25 @@ class SearchStateTest {
             assertNull(SearchQueryState.restore(state))
         }
     }
+    @Test fun filtersKeepAppliedKeywordAndLimitButResetPage() {
+        val applied = SearchQuery("applied", SearchKind.language, SearchDialect.Jianhe,
+            SearchSort.RELEVANCE, page = 3, limit = 12)
+
+        assertEquals(
+            SearchQuery("applied", SearchKind.language, SearchDialect.Zhiben, SearchSort.NAME, limit = 12),
+            SearchQueryState.withFilters(applied, SearchKind.language, SearchDialect.Zhiben, SearchSort.NAME)
+        )
+        assertEquals(
+            SearchQuery("applied", SearchKind.news, sort = SearchSort.LATEST, limit = 12),
+            SearchQueryState.withFilters(applied, SearchKind.news, SearchDialect.Jianhe, SearchSort.LATEST)
+        )
+    }
+    @Test fun firstFilterCanRunWithoutSubmittingAnyDraft() {
+        assertEquals(
+            SearchQuery(kind = SearchKind.language, dialect = SearchDialect.Nanwang),
+            SearchQueryState.withFilters(null, SearchKind.language, SearchDialect.Nanwang, SearchSort.RELEVANCE)
+        )
+    }
     @Test fun historyRequiresOptInAndDisablingErasesIt() {
         assertEquals(RecentSearchState(), RecentSearchPolicy.record(RecentSearchState(), "culture", now))
         val enabled = RecentSearchPolicy.setEnabled(RecentSearchState(), true)

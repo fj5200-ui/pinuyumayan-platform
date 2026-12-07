@@ -12,6 +12,15 @@ import java.util.Locale
 
 /** Only the query is saved. Public results are fetched and authorised again after restoration. */
 object SearchQueryState {
+    fun withFilters(
+        applied: SearchQuery?, kind: SearchKind?, dialect: SearchDialect?, sort: SearchSort
+    ): SearchQuery = (applied ?: SearchQuery()).copy(
+        kind = kind,
+        dialect = dialect.takeIf { kind == null || kind == SearchKind.language },
+        sort = sort,
+        page = 1
+    )
+
     fun save(query: SearchQuery?): List<String> = query?.let {
         listOf(it.q, it.kind?.name.orEmpty(), it.dialect?.name.orEmpty(), it.sort.wire,
             it.page.toString(), it.limit.toString())

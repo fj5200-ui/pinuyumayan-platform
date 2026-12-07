@@ -2415,6 +2415,180 @@
           }
         }
       }
+    },
+    "/api/v1/identity/member/support": {
+      "get": {
+        "operationId": "readSupportCases",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "schema": {
+              "enum": [
+                "mine",
+                "queue"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "enum": [
+                "all",
+                "received",
+                "processing",
+                "waiting",
+                "resolved",
+                "closed",
+                "withdrawn"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "all",
+                "website",
+                "language",
+                "culture",
+                "account",
+                "media",
+                "suggestion",
+                "accessibility",
+                "other"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 61
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutateSupportCase",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2847,7 +3021,8 @@
                     "content-editor",
                     "content-reviewer",
                     "content-publisher",
-                    "system-operator"
+                    "system-operator",
+                    "support-agent"
                   ]
                 },
                 "scope": {
@@ -2857,7 +3032,8 @@
                     "news",
                     "events",
                     "social",
-                    "system"
+                    "system",
+                    "support"
                   ]
                 }
               }
@@ -9679,6 +9855,751 @@
               "appealed",
               "restored",
               "upheld"
+            ]
+          },
+          "changed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SupportCase": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "subject",
+          "detail",
+          "reference",
+          "source",
+          "state",
+          "priority",
+          "version",
+          "createdAt",
+          "updatedAt",
+          "assigned",
+          "actions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "enum": [
+              "website",
+              "language",
+              "culture",
+              "account",
+              "media",
+              "suggestion",
+              "accessibility",
+              "other"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "received",
+              "processing",
+              "waiting",
+              "resolved",
+              "closed",
+              "withdrawn"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "general",
+              "important",
+              "urgent"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "assigned": {
+            "type": "boolean"
+          },
+          "actions": {
+            "type": "array",
+            "maxItems": 6,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "claim",
+                "reply",
+                "note",
+                "close",
+                "reopen",
+                "withdraw"
+              ]
+            }
+          }
+        }
+      },
+      "SupportEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "action",
+          "actor",
+          "message",
+          "state",
+          "createdAt",
+          "internal"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "action": {
+            "enum": [
+              "create",
+              "claim",
+              "reply",
+              "note",
+              "close",
+              "reopen",
+              "withdraw"
+            ]
+          },
+          "actor": {
+            "enum": [
+              "member",
+              "staff"
+            ]
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "received",
+              "processing",
+              "waiting",
+              "resolved",
+              "closed",
+              "withdrawn"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "internal": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SupportEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "view",
+          "data"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "view": {
+            "enum": [
+              "mine",
+              "queue"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items",
+              "nextCursor",
+              "case",
+              "events",
+              "nextBefore"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/components/schemas/SupportCase"
+                }
+              },
+              "nextCursor": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 61,
+                    "maxLength": 61
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "case": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SupportCase"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "events": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/components/schemas/SupportEvent"
+                }
+              },
+              "nextBefore": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SupportMutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "category",
+              "subject",
+              "body",
+              "detail",
+              "reference",
+              "source",
+              "consent"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "mine"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "const": 0
+              },
+              "action": {
+                "const": "create"
+              },
+              "category": {
+                "enum": [
+                  "website",
+                  "language",
+                  "culture",
+                  "account",
+                  "media",
+                  "suggestion",
+                  "accessibility",
+                  "other"
+                ]
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "detail": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reference": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "consent": {
+                "const": true
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "priority"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "const": "queue"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "claim"
+              },
+              "priority": {
+                "enum": [
+                  "general",
+                  "important",
+                  "urgent"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "message",
+              "nextState"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "enum": [
+                  "mine",
+                  "queue"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "reply"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "nextState": {
+                "enum": [
+                  "processing",
+                  "waiting",
+                  "resolved",
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "message"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "enum": [
+                  "mine",
+                  "queue"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "note"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "message"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "enum": [
+                  "mine",
+                  "queue"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "close"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "message"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "enum": [
+                  "mine",
+                  "queue"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "reopen"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "view",
+              "id",
+              "opId",
+              "expectedVersion",
+              "action",
+              "message"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "view": {
+                "enum": [
+                  "mine",
+                  "queue"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "opId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483646
+              },
+              "action": {
+                "const": "withdraw"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        ]
+      },
+      "SupportReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "context",
+          "id",
+          "opId",
+          "action",
+          "version",
+          "state",
+          "changed"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "self"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "enum": [
+              "create",
+              "claim",
+              "reply",
+              "note",
+              "close",
+              "reopen",
+              "withdraw"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "state": {
+            "enum": [
+              "received",
+              "processing",
+              "waiting",
+              "resolved",
+              "closed",
+              "withdrawn"
             ]
           },
           "changed": {

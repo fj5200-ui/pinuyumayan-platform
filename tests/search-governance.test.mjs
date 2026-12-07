@@ -22,3 +22,6 @@ test("database role revocation and malformed or private projection fail closed",
  await withApp(actor,Object.assign(Error("private details"),{code:"42501"}),async app=>assert.equal((await app.inject("/search-governance")).statusCode,403));
  for(const value of [{...data,secret:"private"}, {kinds:[...kinds.slice(0,-1),kinds[0]]},{kinds:kinds.map((k,i)=>i? k:{...k,publicCount:-1})}])await withApp(actor,value,async app=>{const r=await app.inject("/search-governance");assert.equal(r.statusCode,503);assert.equal(r.json().kinds,undefined);});
 });
+
+import {safeReturnTo} from "../packages/platform-contract/identity.ts";
+test("governance login return route is exact and local",()=>{assert.equal(safeReturnTo("/cms/search"),"/cms/search");for(const x of ["//evil.example/cms/search","/cms/search?next=//evil.example","/cms/search/../system"])assert.equal(safeReturnTo(x),"/member");});

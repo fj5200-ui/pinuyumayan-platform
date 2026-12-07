@@ -1,0 +1,11 @@
+✔ system governance uses current session, exact projection and private no-store (155.610536ms)
+✔ unauthenticated, weak, scoped content and unsupported query cannot read governance (51.37749ms)
+✔ database role revocation and malformed or private projection fail closed (13.005813ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 800.616668

@@ -1,0 +1,134 @@
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 64ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.6s
+  Running TypeScript ...
+  Finished TypeScript in 19.6s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/4) ...
+  Generating static pages using 2 workers (1/4)
+  Generating static pages using 2 workers (2/4)
+  Generating static pages using 2 workers (3/4)
+✓ Generating static pages using 2 workers (4/4) in 303ms
+Turbopack build encountered 1 warning:
+./apps/web/lib/identity-upstream.ts:15:49
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m13 |[0m ...hs;
+  [90m14 |[0m ...
+[33m[1m>[0m [90m15 |[0m ...e=readFile(process.env.[33mIDENTITY_BFF_KEY_FILE[0m??[32m"/run/secrets/identity-bff-key"[0m,[32m"utf8"[0m).t...
+  [90m   |[0m      [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m16 |[0m ...n:[33mIdentityOperation[0m,token?:string,body?:unknown,query?:{page:number;limit:number;id:str...
+  [90m17 |[0m ...[33mGIN[0m??[32m""[0m);
+  [90m18 |[0m ...)||base.username||base.password||base.pathname!==[32m"/"[0m||base.search||base.hash)[36mthrow[0m [33mErro.[0m.[32m.[0m
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFile(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./apps/web/lib/identity-upstream.ts
+    ./apps/web/app/api/support/route.ts
+
+  #2 [Server Component]:
+    ./apps/web/lib/identity-upstream.ts
+    ./apps/web/app/support/cases/page.tsx
+
+  #3 [App Route]:
+    ./apps/web/lib/identity-upstream.ts
+    ./apps/web/lib/identity-upstream.ts
+    ./apps/web/app/api/notifications/preferences/route.ts
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/cms/content/[kind]
+├ ƒ /api/cms/content/knowledge/history
+├ ƒ /api/cms/home-workflow
+├ ƒ /api/cms/home-workflow/revisions
+├ ƒ /api/communication
+├ ƒ /api/healthz
+├ ƒ /api/identity/[operation]
+├ ƒ /api/knowledge
+├ ƒ /api/knowledge/feedback
+├ ƒ /api/knowledge/suggestions
+├ ƒ /api/member/[operation]
+├ ƒ /api/notifications
+├ ƒ /api/notifications/preferences
+├ ƒ /api/search
+├ ƒ /api/social
+├ ƒ /api/social-reports
+├ ƒ /api/support
+├ ƒ /api/v1/home/assets/[id]
+├ ƒ /api/v1/service-status
+├ ƒ /api/validation/home-assets/[id]
+├ ƒ /api/validation/media/[id]
+├ ƒ /cms/collaboration
+├ ƒ /cms/community
+├ ƒ /cms/community/reports
+├ ƒ /cms/events
+├ ƒ /cms/home-config
+├ ƒ /cms/knowledge
+├ ƒ /cms/news
+├ ƒ /cms/search
+├ ƒ /cms/support
+├ ƒ /cms/support/[id]
+├ ƒ /cms/system
+├ ƒ /community
+├ ƒ /community/mine
+├ ƒ /community/post/[id]
+├ ƒ /community/reports
+├ ƒ /culture
+├ ƒ /culture/article/[id]
+├ ƒ /discover
+├ ƒ /events
+├ ƒ /events/[slug]
+├ ƒ /events/calendar
+├ ƒ /learn
+├ ƒ /learn/dictionary
+├ ƒ /learn/dictionary/[id]
+├ ƒ /login
+├ ƒ /map
+├ ƒ /map/[id]
+├ ƒ /media
+├ ƒ /member
+├ ƒ /member/blocked
+├ ƒ /member/collections
+├ ƒ /member/devices
+├ ƒ /member/privacy
+├ ƒ /member/profile
+├ ƒ /member/profile/preview
+├ ƒ /messages
+├ ƒ /messages/requests
+├ ƒ /news
+├ ƒ /news/[slug]
+├ ƒ /news/atom.xml
+├ ƒ /news/rss.xml
+├ ƒ /notifications
+├ ƒ /preferences/appearance
+├ ƒ /preferences/messages
+├ ƒ /preferences/notifications
+├ ƒ /search
+├ ƒ /support
+├ ƒ /support/cases
+├ ƒ /support/cases/[id]
+├ ƒ /support/contact
+├ ƒ /support/faq
+├ ƒ /support/help
+├ ƒ /support/help/[slug]
+├ ƒ /support/status
+└ ƒ /u/[handle]
+
+
+ƒ  (Dynamic)  server-rendered on demand

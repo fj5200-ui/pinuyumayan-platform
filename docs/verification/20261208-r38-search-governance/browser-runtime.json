@@ -1,0 +1,49 @@
+{
+  "scope": "Disposable Chromium/Web/BFF/API/PostgreSQL search governance and real read-only index summary.",
+  "sourceCommit": "264646adee5bc9c7659f363f328112071d51a3d9",
+  "recordedAt": "2026-12-07T22:24:22.691Z",
+  "checks": [
+    {
+      "name": "Anonymous governance redirects to exact unified login destination",
+      "passed": true
+    },
+    {
+      "name": "Password-only member denied governance",
+      "passed": true
+    },
+    {
+      "name": "Strong content editor cannot read system governance",
+      "passed": true
+    },
+    {
+      "name": "System operator uses real TOTP and sees governance",
+      "passed": true
+    },
+    {
+      "name": "Six source rows reflect eight seeded public documents",
+      "passed": true
+    },
+    {
+      "name": "Governance response is private no-store",
+      "passed": true
+    },
+    {
+      "name": "System workspace links to the governance screen",
+      "passed": true
+    },
+    {
+      "name": "Narrow viewport retains table and does not overflow page",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "checks": 9,
+    "passed": 9,
+    "failed": 0
+  }
+}

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import Fastify from "fastify";
 import {registerHeritage} from "../apps/api/src/heritage.ts";
+import {heritageQueryString,parseHeritageQuery} from "../packages/platform-contract/heritage.ts";
 import {LICENSES} from "../packages/platform-contract/rights.ts";
 const id="a".repeat(64);
 const item={id,kind:"culture",title:"Fixture",indigenousTitle:null,category:"history",summary:"Fixture only",body:["Fixture"],tribes:[],area:null,visibility:"content",point:null,publishedAt:"2026-12-07T03:00:00Z",rights:{code:"CC-BY-4.0",rawLabel:"CC-BY-4.0",version:LICENSES["CC-BY-4.0"].version,officialUri:LICENSES["CC-BY-4.0"].uri,labelState:"verified",sourceTitle:"Test source",sourceUri:"https://example.com/source",provider:"Test",creator:"Test author",rightsHolder:null,attribution:"Test attribution",sourceVersion:"test-v1",adaptation:"none",modificationNote:null,rightsState:"approved",cultureState:"approved",sourceChecked:true,conditionsChecked:true,markerVerified:true}};
@@ -29,3 +30,38 @@ test("invalid or duplicate query rejected without database",async()=>serve([],as
  for(const q of ["?q=a&q=b","?category=facility","?limit=51"]){const r=await app.inject("/api/v1/heritage/culture"+q);assert.equal(r.statusCode,400);assert.equal(r.headers["cache-control"],"no-store");}
  assert.equal(calls.length,0);
 }));
+
+const bbox="120.8,22.6,121.3,23.1";
+const place={...item,kind:"places",category:"facility",visibility:"precise",point:[120.8,23.1]};
+
+test("places viewport combines coordinates, existing filters and an atomic page",async()=>serve([{total:2,items:[place]}],async(app,calls)=>{
+ const response=await app.inject(`/api/v1/heritage/places?category=facility&page=2&limit=1&q=Fixture&bbox=${bbox}`);
+ assert.equal(response.statusCode,200);
+ assert.equal(response.headers["cache-control"],"no-store");
+ assert.equal(calls.length,1);
+ assert.deepEqual(calls[0][1],["places","Fixture","facility",1,1,120.8,22.6,121.3,23.1]);
+ assert.deepEqual(response.json().items,[place]);
+ assert.equal(response.json().total,2);
+}));
+
+test("invalid or inapplicable viewport is rejected without a database query",async()=>serve([],async(app,calls)=>{
+ for(const invalid of ["","120,20,121","120,20,181,21","120,-91,121,21","120,22,121,21","120,21,120,22","179,20,-179,22","0x78,20,121,22","1e2,20,121,22","NaN,20,121,22","120,20,121,22\n"]){
+  const response=await app.inject(`/api/v1/heritage/places?bbox=${encodeURIComponent(invalid)}`);
+  assert.equal(response.statusCode,400,invalid);
+ }
+ assert.equal((await app.inject(`/api/v1/heritage/places?bbox=${bbox}&bbox=${bbox}`)).statusCode,400);
+ assert.equal((await app.inject(`/api/v1/heritage/culture?bbox=${bbox}`)).statusCode,400);
+ assert.equal(calls.length,0);
+}));
+
+test("bounds survive pagination and out-of-bounds database rows fail closed",async()=>{
+ const query=parseHeritageQuery("places",{bbox:"-0.0000000000000001,-90,180,90"});
+ assert.deepEqual(parseHeritageQuery("places",Object.fromEntries(new URLSearchParams(heritageQueryString({...query,page:2})))),{...query,page:2});
+ for(const mismatched of [{...place,point:[121.4,23.1]},{...place,visibility:"approximate",area:"測試區域",point:null}]){
+  await serve([{total:1,items:[mismatched]}],async app=>{
+   const response=await app.inject(`/api/v1/heritage/places?bbox=${bbox}`);
+   assert.equal(response.statusCode,503);
+   assert.deepEqual(Object.keys(response.json()).sort(),["code","requestId"]);
+  });
+ }
+});

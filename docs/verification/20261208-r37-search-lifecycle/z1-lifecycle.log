@@ -1,0 +1,26 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS empty disposable search database
+NOTICE:  PASS six live source projections, eight fixture results and accurate facets
+NOTICE:  PASS drafts, future publication, restricted geography and pending language excluded
+NOTICE:  PASS exact name beats body or summary match
+NOTICE:  PASS literal multi-term intersection and actual body excerpt
+NOTICE:  PASS NFC matching preserves original spelling and dialect separation
+NOTICE:  PASS deterministic pagination with no overlapping records
+NOTICE:  PASS approved aliases only; revocation and private source gates immediate
+NOTICE:  PASS reviewed and editorial relationships, reverse navigation and deduplication
+NOTICE:  PASS approved knowledge metadata search and forward/reverse published editorial links
+NOTICE:  PASS effective new revision replaces old index; withdrawal removes old/new and reverse relations
+NOTICE:  PASS content withdrawal, culture revocation and language withdrawal remove search and related results immediately
+NOTICE:  PASS bounded database arguments and procedure-only read access
+DO
+SET
+NOTICE:  PASS actual application role executes public search only
+DO
+RESET
+ROLLBACK
+BEGIN
+NOTICE:  PASS rollback removes every synthetic search fixture; actual public index remains empty
+DO
+ROLLBACK

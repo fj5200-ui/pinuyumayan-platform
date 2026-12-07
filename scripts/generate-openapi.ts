@@ -9,6 +9,7 @@ import {notificationSchemas} from "../packages/platform-contract/notification-sc
 import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
 import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
 import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
+import {HERITAGE_BOUNDS_PATTERN} from "../packages/platform-contract/heritage.ts";
 import {writeFileSync} from "node:fs";
 import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-contract/status.ts";
 import {publishedConfigSchema} from "../packages/platform-contract/config.ts";
@@ -51,7 +52,7 @@ Object.assign(doc.paths,{
 Object.assign(doc.components.schemas,heritageSchemas);
 const heritageKind={in:"path",name:"kind",required:true,schema:{enum:["culture","places"]}};
 Object.assign(doc.paths,{
-"/api/v1/heritage/{kind}":{get:{operationId:"listPublishedHeritage",parameters:[heritageKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}}],responses:{"200":contentResponse("HeritageResult"),...contentErrors}}},
+"/api/v1/heritage/{kind}":{get:{operationId:"listPublishedHeritage",parameters:[heritageKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}},{in:"query",name:"bbox",description:"Places only. Comma-separated WGS84 west,south,east,north in decimal degrees. Use −180 to 180 for longitude and −90 to 90 for latitude. West must be less than east and south less than north. Boundary points are included. The result counts and returns only locations with approved public coordinates within the bounds.",schema:{type:"string",pattern:HERITAGE_BOUNDS_PATTERN},example:"120.8,22.6,121.3,23.1"}],responses:{"200":contentResponse("HeritageResult"),...contentErrors}}},
 "/api/v1/heritage/{kind}/{id}":{get:{operationId:"getPublishedHeritage",parameters:[heritageKind,{in:"path",name:"id",required:true,schema:{type:"string",pattern:"^[a-f0-9]{64}$"}}],responses:{"200":contentResponse("HeritageItem"),...contentErrors}}}
 });
 Object.assign(doc.components.schemas,searchSchemas);

@@ -1046,6 +1046,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "bbox",
+            "description": "Places only. Comma-separated WGS84 west,south,east,north in decimal degrees. Use −180 to 180 for longitude and −90 to 90 for latitude. West must be less than east and south less than north. Boundary points are included. The result counts and returns only locations with approved public coordinates within the bounds.",
+            "schema": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,16})?(?:,-?(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,16})?){3}(?![\\s\\S])"
+            },
+            "example": "120.8,22.6,121.3,23.1"
           }
         ],
         "responses": {

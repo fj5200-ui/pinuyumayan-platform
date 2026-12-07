@@ -7,21 +7,49 @@ export type HeritageKind="culture"|"places";
 export type PublicVisibility="precise"|"approximate"|"content";
 export type HeritageItem={id:string;kind:HeritageKind;title:string;indigenousTitle:string|null;category:string;summary:string;body:string[];tribes:string[];area:string|null;visibility:PublicVisibility;point:[number,number]|null;rights:RightsNotice;publishedAt:string};
 export type HeritageResult={schemaVersion:"1.0.0";generation:typeof GENERATION;kind:HeritageKind;total:number;page:number;limit:number;items:HeritageItem[]};
-export type HeritageQuery={q:string;category:string;page:number;limit:number};
+export type HeritageBounds=[west:number,south:number,east:number,north:number];
+export type HeritageQuery={q:string;category:string;page:number;limit:number;bbox?:HeritageBounds};
 const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,ks:string[])=>Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
 const int=(x:unknown,min:number,max:number):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=min&&x<=max;
 export const isKind=(x:unknown):x is HeritageKind=>x==="culture"||x==="places";
 export const isId=(x:unknown):x is string=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+const coordinatePattern="-?(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,16})?";
+export const HERITAGE_BOUNDS_PATTERN=`^${coordinatePattern}(?:,${coordinatePattern}){3}(?![\\s\\S])`;
+const boundsPattern=new RegExp(HERITAGE_BOUNDS_PATTERN);
+
+function parseHeritageBounds(value:unknown):HeritageBounds|null{
+ if(typeof value!=="string"||!boundsPattern.test(value))return null;
+ const [west,south,east,north]=value.split(",").map(Number);
+ return west>=-180&&east<=180&&south>=-90&&north<=90&&west<east&&south<north
+  ? [west,south,east,north] : null;
+}
+
+export function isPointWithinHeritageBounds(point:[number,number],[west,south,east,north]:HeritageBounds):boolean{
+ const [longitude,latitude]=point;
+ return longitude>=west&&longitude<=east&&latitude>=south&&latitude<=north;
+}
+
 export function parseHeritageQuery(kind:HeritageKind,x:unknown):HeritageQuery|null{
- if(!rec(x)||Object.keys(x).some(k=>!["q","category","page","limit"].includes(k)))return null;
+ if(!rec(x)||Object.keys(x).some(k=>!["q","category","page","limit","bbox"].includes(k)))return null;
  const q=x.q??"",category=x.category??"all";
  const parse=(s:unknown,d:number,m:number)=>s===undefined?d:typeof s==="string"&&/^[1-9]\d{0,4}$/.test(s)&&int(Number(s),1,m)?Number(s):null;
  const page=parse(x.page,1,2000),limit=parse(x.limit,20,50);
  if(!plain(q,100)||typeof category!=="string"||category!=="all"&&!Object.hasOwn(kind==="culture"?CULTURE_CATEGORIES:PLACE_CATEGORIES,category)||page===null||limit===null)return null;
- return {q:q.trim().normalize("NFC"),category,page,limit};
+ const query={q:q.trim().normalize("NFC"),category,page,limit};
+ if(!Object.hasOwn(x,"bbox"))return query;
+ if(kind!=="places")return null;
+ const bbox=parseHeritageBounds(x.bbox);
+ return bbox?{...query,bbox}:null;
 }
-export const heritageQueryString=(q:HeritageQuery)=>new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit)}).toString();
+export function heritageQueryString(q:HeritageQuery):string{
+ const params=new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit)});
+ if(q.bbox)params.set("bbox",q.bbox.map(n=>{
+  const value=String(n);
+  return value.includes("e")?n.toFixed(16).replace(/\.?0+$/, ""):value;
+ }).join(","));
+ return params.toString();
+}
 export function isHeritageItem(x:unknown):x is HeritageItem{
  if(!rec(x)||!exact(x,["id","kind","title","indigenousTitle","category","summary","body","tribes","area","visibility","point","rights","publishedAt"])||!isId(x.id)||!isKind(x.kind)||!plain(x.title,200,1)||!(x.indigenousTitle===null||plain(x.indigenousTitle,160,1))||typeof x.category!=="string"||!Object.hasOwn(x.kind==="culture"?CULTURE_CATEGORIES:PLACE_CATEGORIES,x.category)||!plain(x.summary,1000,1)||!Array.isArray(x.body)||x.body.length>30||!x.body.every(b=>plain(b,2000,1))||!Array.isArray(x.tribes)||x.tribes.length>20||!x.tribes.every(t=>plain(t,100,1))||!(x.area===null||plain(x.area,160,1))||!isRightsNotice(x.rights)||!mayPublish(x.rights)||typeof x.publishedAt!=="string"||!Number.isFinite(Date.parse(x.publishedAt)))return false;
  if(x.visibility==="content")return x.point===null&&x.area===null;

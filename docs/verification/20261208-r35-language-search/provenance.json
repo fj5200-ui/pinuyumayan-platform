@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "77e4a57d156459819b7e3a4050ae0f90b7a0d3d6",
+  "designZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "sourceFiles": {
+    "packages/platform-contract/search.ts": "24f91c019cd619ca1e6f958d0240cd6b3a6000f9cdfc7eeb54d7f6a4d775abfd",
+    "tests/search-contract.test.mjs": "e338ad22e6aceb23b36e34772951a251a9135d5af9d575a17f9584a16a074670",
+    "tests/search-http.test.mjs": "42ce89d875c497575b129adcd04bbd910638d96747dfa9b7b4328086f32839a5",
+    "tests/search-language-rights-isolated.sql": "a48b24443012ea0a1861e601eeab06d69fd077afdfee711ab67298341ce86b64",
+    "tests/r35-search-browser-seed.sql": "a0185a91a9b5b370f12f53d2c6e05981235253a45e25792be8ac43a448a3a094",
+    "tests/r35-search-browser.mjs": "b603771761f9b1c33e17d57812ded14b552a3445dcc8f8e3c2ea841f81a8b540",
+    "package-lock.json": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec"
+  },
+  "z1MigrationsMatched": 22,
+  "targetedTests": 15,
+  "fullProductTests": 198,
+  "engineeringToolTestsRetried": 1,
+  "databaseChecks": 9,
+  "browserChecks": 11,
+  "apiTypecheck": "PASS",
+  "webBuild": "PASS",
+  "browserFixture": "internal-only temporary Chromium/Web/API/PostgreSQL; synthetic dictionary data; no external published rows",
+  "productionWrites": 0,
+  "independentAcceptance": "PENDING"
+}

@@ -1,0 +1,28 @@
+{
+  "originalSha256": "5fe11ba4dc04d71fddb23d80f3c073e3d82c97c35f4ec7d9d9d7431ac4749f30",
+  "lines": [
+    "✔ shared API/Web search validator binds kind, dialect, totals and exact requested page (86.62126ms)",
+    "✔ CMS rejects wrong workspace, weak session, wrong role, unexpected and duplicate metrics (1.935065ms)",
+    "✔ literal AND terms and quoted phrase with NFC, preserve indigenous marks (4.468291ms)",
+    "✔ query bounds and scope reject private options (0.894595ms)",
+    "✔ strict safe links and source types (0.880979ms)",
+    "✔ literal safe text highlighting keeps original text and regex symbols (20.301964ms)",
+    "✔ public counts, unique canonical identities and scoped relationships (1.072686ms)",
+    "✔ NFC highlighting preserves decomposed spelling, combining marks and literal symbols (1.214574ms)",
+    "✔ reject cross-kind page hits exceeding their corresponding public facet (0.802851ms)",
+    "✔ public endpoint sends publication-sensitive no-store and uses bounded SQL parameters (195.187611ms)",
+    "✔ duplicate and private scope parameters are rejected without touching DB (11.904679ms)",
+    "✔ wrong page, mismatched type/dialect, and impossible counts fail closed (86.879063ms)",
+    "✔ related results bind requested source and cannot override public envelope (14.371399ms)",
+    "✔ database failure and unavailable relation have no stale public response (10.643382ms)",
+    "✔ cross-kind facet inconsistency fails closed at the public HTTP boundary (62.970033ms)",
+    "ℹ tests 15",
+    "ℹ suites 0",
+    "ℹ pass 15",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 2037.023679"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "originalSha256": "346184ad82382d45275b1d1edefd674fea332235ae080b1d49fef87a11ee75e8",
+  "lines": [
+    "apps/api/migrations/001-monitoring.sql: OK",
+    "apps/api/migrations/002-monitoring-grants.sql: OK",
+    "apps/api/migrations/003-public-configuration.sql: OK",
+    "apps/api/migrations/004-home-publication.sql: OK",
+    "apps/api/migrations/005-identity.sql: OK",
+    "apps/api/migrations/006-home-workflow.sql: OK",
+    "apps/api/migrations/007-language.sql: OK",
+    "apps/api/migrations/008-content-publication.sql: OK",
+    "apps/api/migrations/009-heritage-rights.sql: OK",
+    "apps/api/migrations/010-public-search.sql: OK",
+    "apps/api/migrations/011-member-workspace.sql: OK",
+    "apps/api/migrations/012-notification-inbox.sql: OK",
+    "apps/api/migrations/013-notification-preferences.sql: OK",
+    "apps/api/migrations/014-private-communication.sql: OK",
+    "apps/api/migrations/015-private-inbox-search.sql: OK",
+    "apps/api/migrations/016-social-text-discussion.sql: OK",
+    "apps/api/migrations/017-social-report-governance.sql: OK",
+    "apps/api/migrations/018-support-cases.sql: OK",
+    "apps/api/migrations/019-support-notifications.sql: OK",
+    "apps/api/migrations/020-knowledge-center.sql: OK",
+    "apps/api/migrations/021-home-restoration.sql: OK",
+    "apps/api/migrations/022-heritage-viewport.sql: OK"
+  ]
+}

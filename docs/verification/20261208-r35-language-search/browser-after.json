@@ -1,0 +1,8 @@
+{
+  "originalSha256": "788f61513e16b6dd9740d6be1b6efded86bf082c8c2b471ef71318eed1da092a",
+  "lines": [
+    "PASS revoked alias no longer appears",
+    "PASS withdrawn source removed immediately",
+    "PASS other dialects still accessible after revocation"
+  ]
+}

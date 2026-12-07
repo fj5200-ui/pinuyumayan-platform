@@ -1,0 +1,23 @@
+{
+  "originalSha256": "bc4a312edc202b76bc974edeced3cf4d8effedceddf6c134b3eac0af31933efa",
+  "lines": [
+    "BEGIN",
+    "SET",
+    "SET",
+    "NOTICE:  PASS multilingual, NFC original, standard spelling and dialect Nanwang",
+    "NOTICE:  PASS multilingual, NFC original, standard spelling and dialect Zhiben",
+    "NOTICE:  PASS multilingual, NFC original, standard spelling and dialect Jianhe",
+    "NOTICE:  PASS multilingual, NFC original, standard spelling and dialect Xiqun",
+    "NOTICE:  PASS pending entries excluded",
+    "NOTICE:  PASS approved alias, pending/private alias exclusion and dialect scope",
+    "DO",
+    "NOTICE:  PASS alias revocation and entry withdrawal",
+    "SET",
+    "NOTICE:  PASS runtime role procedure-only access",
+    "DO",
+    "RESET",
+    "ROLLBACK",
+    "NOTICE:  PASS rollback removes fixtures",
+    "DO"
+  ]
+}

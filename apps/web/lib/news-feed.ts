@@ -63,10 +63,15 @@ function atom(items: readonly PublicItem[], origin: string, self: string, update
 </feed>`;
 }
 
-export async function newsFeedResponse(format: FeedFormat): Promise<Response> {
+export function newsFeedOrigin(): string | null {
   const origin = process.env.NEWS_FEED_ORIGIN?.replace(/\/$/, "");
+  return origin && supportedOrigins.has(origin) ? origin : null;
+}
+
+export async function newsFeedResponse(format: FeedFormat): Promise<Response> {
+  const origin = newsFeedOrigin();
   const headers = new Headers({ "cache-control": "no-store", "x-content-type-options": "nosniff" });
-  if (!origin || !supportedOrigins.has(origin)) return new Response(null, { status: 503, headers });
+  if (!origin) return new Response(null, { status: 503, headers });
   // Read the same live public projection as /news so a withdrawal is reflected on the next request.
   const data = await readContent(query);
   if (!data) return new Response(null, { status: 503, headers });

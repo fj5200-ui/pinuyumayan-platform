@@ -1223,7 +1223,7 @@
       "get": {
         "operationId": "clusterPublishedHeritagePlaces",
         "summary": "Group approved precise public places in a bounded WGS84 viewport grid",
-        "description": "Rows run south to north and columns west to east, both zero-based. Return one center and count per occupied cell. placeId is present only for a single visible place; aggregate centers are not place coordinates.",
+        "description": "Rows run south to north and columns west to east, both zero-based. Return one center and count per occupied cell. placeId is non-null only for a single visible place; aggregate centers are not place coordinates.",
         "parameters": [
           {
             "in": "query",

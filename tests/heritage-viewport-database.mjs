@@ -13,6 +13,7 @@ const id=digit=>digit.repeat(64);
 const approved=id("b"),pending=id("c");
 const list="/api/v1/heritage/places";
 const bbox="120.8,22.6,121.3,23.1";
+const cluster=`${list}/clusters?bbox=${bbox}`;
 const viewportFunction="platform_heritage.public_places_in_viewport(double precision,double precision,double precision,double precision)";
 
 function planNodes(plan){
@@ -37,6 +38,7 @@ try{
  assert.equal(before.fn,null);
  await db.query("SET ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
+ assert.equal((await get(cluster)).total,0);
  await db.query("RESET ROLE");
  await db.query(await readFile(new URL("../apps/api/migrations/022-heritage-viewport.sql",import.meta.url),"utf8"));
  const fn=(await db.query(`SELECT p.prosrc AS body,
@@ -103,15 +105,37 @@ try{
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,2);
  await db.query("RESET ROLE");
+ await db.query(`INSERT INTO platform_heritage.publication_versions(
+  id,revision,rights_id,kind,title,category,summary,visibility,public_geom,spatial_approved,spatial_evidence,effective_at
+ ) VALUES($1,1,$2,'places','Viewport close neighbor','facility','Fixture','precise',ST_Point(121.15,22.87,4326),true,'fixture',now()-interval '2 hours')`,[id("e"),approved]);
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ const coarse=await get(cluster+"&grid=4&q=Viewport&category=facility");
+ assert.equal(coarse.total,3);
+ assert.deepEqual(coarse.clusters.map(({row,column,count,placeId})=>[row,column,count,placeId]),[
+  [2,2,2,null],[3,0,1,id("2")],
+ ]);
+ assert.deepEqual(coarse.clusters[1].center,[120.8,23.1]);
+ assert.ok(Math.abs(coarse.clusters[0].center[0]-121.135)<1e-10);
+ assert.ok(Math.abs(coarse.clusters[0].center[1]-22.865)<1e-10);
+ const fine=await get(cluster+"&grid=16");
+ assert.equal(fine.total,(await get(`${list}?bbox=${bbox}&limit=1`)).total);
+ assert.deepEqual(fine.clusters.map(({count,placeId})=>[count,placeId]),[[1,id("1")],[1,id("e")],[1,id("2")]]);
+ assert.equal((await get(cluster+"&category=village")).total,0);
+ assert.equal((await get(cluster+"&q=close+neighbor")).total,1);
+ await db.query("RESET ROLE");
  await db.query("UPDATE platform_heritage.rights_records SET culture_state='denied' WHERE id=$1",[approved]);
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
+ assert.deepEqual((await get(cluster)).clusters,[]);
  await db.query("ROLLBACK");
  assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_heritage.rights_records")).rows[0].total,0);
  console.log(JSON.stringify({scope:"isolated PostGIS/Fastify synthetic fixture",...version,role:role.rows[0].name,
   preMigrationQueryPassed:true,restrictedExecute:true,viewportCounts:[2,2,2,0],publishesBoundary:true,
   excludesPrivateApproximatePendingFutureAndWithdrawn:true,currentRevisionCheckedAfterSpatialSelection:true,
   unboundedPreservesApproximate:true,cultureRevocationRemovesResults:true,rollbackVerified:true,
+  clusters:{preMigrationFallback:true,publicOnly:true,coarseCounts:coarse.clusters.map(c=>c.count),
+   fineCounts:fine.clusters.map(c=>c.count),listTotalMatches:true,keywordAndCategoryFilters:true,
+   includesBoundaryPoint:true,cultureRevocationClearsClusters:true},
   spatialQueryPlan:{outsideRows:scale,indexNames:[...new Set(nodes.flatMap(n=>n["Index Name"]?[n["Index Name"]]:[]))],executionMs:details["Execution Time"],sharedHitBlocks:details.Plan["Shared Hit Blocks"]}}));
 }finally{
  await app.close();

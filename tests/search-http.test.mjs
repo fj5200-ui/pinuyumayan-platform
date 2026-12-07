@@ -4,7 +4,7 @@ import Fastify from "fastify";
 import {registerSearch} from "../apps/api/src/search.ts";
 const id="a".repeat(64);
 const hit={kind:"language",id,routeKey:id,title:"ʼaputr",excerpt:"花朵",category:"epark",dialect:"Zhiben",publishedAt:"2026-12-07T03:00:00.000Z",score:350};
-const make=(items=[hit],total=items.length,page=1,limit=20)=>({total,page,limit,facets:["culture","places","language","events","news"].map(kind=>({kind,count:kind==="language"?1:0})),items});
+const make=(items=[hit],total=items.length,page=1,limit=20)=>({total,page,limit,facets:["culture","places","language","events","news","knowledge"].map(kind=>({kind,count:kind==="language"?1:0})),items});
 async function serve(data,fn){
  const app=Fastify({logger:false});let calls=[];
  registerSearch(app,{query:async(...args)=>{calls.push(args);if(data instanceof Error)throw data;return {rows:[{result:data}]};}});

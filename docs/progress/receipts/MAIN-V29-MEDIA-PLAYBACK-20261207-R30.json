@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-MEDIA-PLAYBACK-20261207-R30",
+  "verifiedAt": "2026-12-07T22:55:10.965+08:00",
+  "sourceCommit": "25e0418afbcd8930771f1d788e4f67654883d0c5",
+  "evidenceCommit": "c72a00712e9850f9c8777d0c0d86674706d51e62",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r30-media-playback/browser-results.json": "7eb5cae5e99ed16bf80f469ab8a3983515b8e335e515b6643ab789b1e972da7f",
+    "docs/verification/20261207-r30-media-playback/provenance.json": "e69e660eecfeb566dd1ed86d387962d99c904a9cbe3d40cceb2e9b35873f6ba6"
+  },
+  "testCounts": {
+    "browserPassed": 7,
+    "browserTotal": 7
+  }
+}

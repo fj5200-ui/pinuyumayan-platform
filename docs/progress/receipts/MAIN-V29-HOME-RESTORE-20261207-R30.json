@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HOME-RESTORE-20261207-R30",
+  "verifiedAt": "2026-12-07T22:54:38.476+08:00",
+  "sourceCommit": "a5ae4e2a567c3f21e2e0be0bdf0dd5e018877c10",
+  "evidenceCommit": "c72a00712e9850f9c8777d0c0d86674706d51e62",
+  "completedWorkItems": [
+    "eng-20-03"
+  ],
+  "evidenceFiles": {
+    "docs/verification/20261207-r30-home-restoration/db-audit.json": "acdbe22000988ceef7101a7833c4f3ace021a2c4309d7e95b2724462106af4e0",
+    "docs/verification/20261207-r30-home-restoration/r30-home-restore-results.json": "769c68d418df7567bf709ec81f4fdb02c85a6ae18b0d7941e0375f1e30b99f49",
+    "docs/verification/20261207-r30-home-restoration/restore-retry-audit.json": "e22b5a3567f737499118966fb19adc614546972367f2bd988eadc5c29deb4a66",
+    "docs/verification/20261207-r30-home-restoration/w1-cleanup.json": "09798d3a6116d092a4b351ee375feed20e0841b21875020b1960d1b7b5215cd9",
+    "docs/verification/20261207-r30-home-restoration/w1-provenance.json": "b9321c98b545e6ab601c02e34ac19d1c7cf57e99947f55b0c58dc958016f6c7a",
+    "docs/verification/20261207-r30-main-integration/combined-checks.json": "0e58821d20ae6ddf07af4ca120e3d6d8f9c96c8ee14b6ac9ed403f07d065e23c"
+  },
+  "testCounts": {
+    "browserPassed": 24,
+    "browserTotal": 24
+  }
+}

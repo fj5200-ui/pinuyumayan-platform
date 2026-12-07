@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HERITAGE-INDEX-20261207-R30",
+  "verifiedAt": "2026-12-07T22:52:44+08:00",
+  "sourceCommit": "1918dd1e7b08615e9cbeaa2b1a1f4ddcd6aaa906",
+  "evidenceCommit": "c72a00712e9850f9c8777d0c0d86674706d51e62",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r30-heritage-gist/z1-postgis.json": "23221a766cb9304596ed30122ef3428819ef1f3d96ec36c71d29521e313cb85e"
+  },
+  "testCounts": {
+    "unitPassed": 180,
+    "unitTotal": 180
+  }
+}

@@ -346,6 +346,11 @@ async function main(){
  check("third person publishes the reviewed revision to the public model",published?.payload.title===publicTitle&&published.revision===reviewed.detail.revision&&noPrivateFields(published));
  const publicDetail=await request(anonymous,"/support/help/"+draft.slug);
  check("published HTML omits private approval evidence and actor IDs",publicDetail.status===200&&!publicDetail.text.includes("隔離驗證來源；僅供此可拋棄資料庫測試")&&!publicDetail.text.includes("隔離驗證一般操作說明；不包含文化內容")&&identities.every(identity=>!publicDetail.text.includes(identity.id)));
+ const knowledgeNotices=await request(editor,"/api/notifications?filter=system&limit=20");
+ check("existing notification contract accepts knowledge publication events",knowledgeNotices.status===200&&knowledgeNotices.data.items.some(item=>item.target.kind==="knowledge"&&item.target.id===draft.id&&item.event==="publish")&&!knowledgeNotices.text.includes("隔離驗證來源；僅供此可拋棄資料庫測試"));
+ const bookmarkSave=await request(anonymous,"/api/member/bookmarks",{action:"set",target:{kind:"knowledge",id:draft.id},saved:true});
+ const bookmarkList=await request(anonymous,"/api/member/bookmarks?kind=knowledge&limit=20");
+ check("existing bookmarks contract accepts the published knowledge target",bookmarkSave.status===200&&bookmarkList.status===200&&bookmarkList.data.items.some(item=>item.id===draft.id&&item.item?.title===publicTitle));
  const firstPublishedRevision=published.revision;
  const firstPublishedFeedback=await request(anonymous,"/api/knowledge/feedback?"+new URLSearchParams({id:draft.id,revision:String(firstPublishedRevision)}));
  assert.equal(firstPublishedFeedback.status,200);
@@ -382,6 +387,8 @@ async function main(){
  await navigate(publisher,"/cms/knowledge?id="+draft.id);await actionUi(publisher,"立即發布");
  const publishedSecond=(await publicList(anonymous,{q:revisedTitle})).items.find(item=>item.id===draft.id);
  check("a second review and third-person publish replace the public revision",publishedSecond?.revision===revised.detail.revision&&publishedSecond.payload.title===revisedTitle&&!(await publicList(anonymous,{q:publicTitle})).items.some(item=>item.id===draft.id));
+ const revisedBookmark=await request(anonymous,"/api/member/bookmarks?kind=knowledge&limit=20");
+ check("saved knowledge references follow the newly reviewed publication",revisedBookmark.status===200&&revisedBookmark.data.items.some(item=>item.id===draft.id&&item.item?.title===revisedTitle));
  await navigate(anonymous,"/support/help/"+draft.slug+"#"+encodeURIComponent(oldHeadings[0].id));
  check("an existing section permalink still resolves after the new revision",await evaluate(anonymous,"!!document.getElementById("+JSON.stringify(oldHeadings[0].id)+") && location.hash==="+JSON.stringify('#'+oldHeadings[0].id)));
  const oldRevisionFeedback=await request(anonymous,"/api/knowledge/feedback",oldFeedbackBody);
@@ -392,6 +399,8 @@ async function main(){
  check("withdrawal immediately removes the article route and knowledge results",await noPublishedRecord(anonymous,{...draft,payload:publishedSecond.payload}));
  const withdrawnSuggestions=await request(anonymous,"/api/knowledge/suggestions?"+new URLSearchParams({q:revisedTitle,limit:"8"}));
  check("withdrawal immediately removes keyword suggestions",withdrawnSuggestions.status===200&&!JSON.stringify(withdrawnSuggestions.data.items).includes(revisedTitle));
+ const withdrawnBookmark=await request(anonymous,"/api/member/bookmarks?kind=knowledge&limit=20");
+ check("withdrawn bookmarks retain only an unavailable reference without a title snapshot",withdrawnBookmark.status===200&&withdrawnBookmark.data.items.some(item=>item.id===draft.id&&item.item===null)&&!withdrawnBookmark.text.includes(revisedTitle));
  for(const kind of ["knowledge","all"]){
   const result=await request(anonymous,"/search?"+new URLSearchParams({kind,q:revisedTitle}));
   check("withdrawal immediately removes the global "+kind+" search link",result.status===200&&!result.text.includes('href="/support/help/'+draft.slug+'"'));

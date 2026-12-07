@@ -7,7 +7,7 @@ import {usePathname,useRouter} from "next/navigation";
 import {EVENT_LABELS,FILTERS,notificationHref,notificationQueryString,isNotificationInbox,isNotificationReceipt,type Filter,type NotificationInbox,type NotificationItem,type NotificationMutation,type NotificationQuery} from "../../../packages/platform-contract/notifications.ts";
 const filterNames:Record<Filter,string>={all:"全部",unread:"未讀",security:"帳號安全",system:"系統／內容協作",support:"服務與支援",hidden:"已隱藏"};
 const categoryNames:Record<NotificationItem["category"],string>={security:"帳號安全",system:"內容協作",support:"服務與支援"};
-const targetDescriptions:Record<NotificationItem["target"]["kind"],string>={devices:"查看目前有效的登入工作階段。",news:"查看最新消息的處理紀錄。",events:"查看活動的處理紀錄。","support-case":"查看自己的支援案件與公開回覆。","support-queue":"前往承辦案件查看會員補充與處理紀錄。"};
+const targetDescriptions:Record<NotificationItem["target"]["kind"],string>={devices:"查看目前有效的登入工作階段。",news:"查看最新消息的處理紀錄。",events:"查看活動的處理紀錄。",knowledge:"查看使用說明與常見問題的處理紀錄。","support-case":"查看自己的支援案件與公開回覆。","support-queue":"前往承辦案件查看會員補充與處理紀錄。"};
 const actionNames={read:"標為已讀",unread:"標為未讀",hide:"隱藏",restore:"復原"};
 const dateFmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"});
 const timeFmt=new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});

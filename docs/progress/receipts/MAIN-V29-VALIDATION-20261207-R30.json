@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261207-R30",
+  "verifiedAt": "2026-12-07T22:51:45+08:00",
+  "sourceCommit": "7af3fc6a24d297f0a34d8d50580f59614a53b614",
+  "evidenceCommit": "137bafe5381107aa9fb402c0e33c5c5663e3d597",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r30-incremental-speed/incremental-comparison.json": "fb2d24e0c9e672b5b64ff1e90186d456c2766391858ab2c0ca29379c2a8c05f1"
+  },
+  "testCounts": {
+    "unitPassed": 179,
+    "unitTotal": 179
+  }
+}

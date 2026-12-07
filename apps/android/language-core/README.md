@@ -1,0 +1,2 @@
+# Native dictionary R13
+One product feature module, existing native PDS dependency, no additional app or WebView. Shared public language v1.0.0 endpoints only. Strict published scope and approval checks, dialect, source, audio-index filters and paging; no audio playback before exact authorized media mapping. Uses existing R2 PDS controls in isolated Gradle verification; V2.9 full migration and host navigation remain pending. No actual public corpus records currently available; fixtures for unit tests only. No claim of live API or emulator acceptance.

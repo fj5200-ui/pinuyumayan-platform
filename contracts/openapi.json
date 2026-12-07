@@ -1706,6 +1706,7 @@
                 "unread",
                 "security",
                 "system",
+                "support",
                 "hidden"
               ]
             }
@@ -1724,7 +1725,7 @@
             "name": "cursor",
             "schema": {
               "type": "string",
-              "maxLength": 50
+              "maxLength": 74
             }
           }
         ],
@@ -7811,7 +7812,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[sc]:[1-9]\\d{0,18}$"
+            "pattern": "^(?:[sc]:[1-9]\\d{0,18}|h:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}:[1-9]\\d{0,9})$"
           },
           "event": {
             "enum": [
@@ -7822,13 +7823,22 @@
               "publish",
               "schedule",
               "withdraw",
-              "cancelSchedule"
+              "cancelSchedule",
+              "support_reply",
+              "support_waiting",
+              "support_resolved",
+              "support_closed",
+              "support_member_reply",
+              "support_member_closed",
+              "support_reopened",
+              "support_withdrawn"
             ]
           },
           "category": {
             "enum": [
               "security",
-              "system"
+              "system",
+              "support"
             ]
           },
           "occurredAt": {
@@ -7870,7 +7880,9 @@
                   "kind": {
                     "enum": [
                       "news",
-                      "events"
+                      "events",
+                      "support-case",
+                      "support-queue"
                     ]
                   },
                   "id": {
@@ -7899,7 +7911,7 @@
         ],
         "properties": {
           "schemaVersion": {
-            "const": "1.0.0"
+            "const": "1.1.0"
           },
           "generation": {
             "const": "rebuild-20261206-1820"
@@ -7921,7 +7933,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 50
+                "maxLength": 74
               },
               {
                 "type": "null"
@@ -7932,7 +7944,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 50
+                "maxLength": 74
               },
               {
                 "type": "null"
@@ -7954,6 +7966,7 @@
                   "unread",
                   "security",
                   "system",
+                  "support",
                   "hidden"
                 ]
               },
@@ -7966,7 +7979,7 @@
                 "anyOf": [
                   {
                     "type": "string",
-                    "maxLength": 50
+                    "maxLength": 74
                   },
                   {
                     "type": "null"
@@ -8009,7 +8022,7 @@
                 "uniqueItems": true,
                 "items": {
                   "type": "string",
-                  "pattern": "^[sc]:[1-9]\\d{0,18}$"
+                  "pattern": "^(?:[sc]:[1-9]\\d{0,18}|h:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}:[1-9]\\d{0,9})$"
                 }
               }
             }
@@ -8027,7 +8040,7 @@
               },
               "through": {
                 "type": "string",
-                "maxLength": 50
+                "maxLength": 74
               }
             }
           }
@@ -8052,12 +8065,16 @@
         "additionalProperties": false,
         "required": [
           "editorialAttention",
+          "supportAttention",
           "quietEnabled",
           "quietStart",
           "quietEnd"
         ],
         "properties": {
           "editorialAttention": {
+            "type": "boolean"
+          },
+          "supportAttention": {
             "type": "boolean"
           },
           "quietEnabled": {
@@ -8109,7 +8126,7 @@
         ],
         "properties": {
           "schemaVersion": {
-            "const": "1.0.0"
+            "const": "1.1.0"
           },
           "generation": {
             "const": "rebuild-20261206-1820"

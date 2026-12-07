@@ -56,13 +56,15 @@ export function isCommunicationEnvelope(x:unknown,q:CommunicationQuery):x is Com
  if(q.view==="lookup")return exact(d,["handle","following","blocked"])&&d.handle===q.handle&&typeof d.following==="boolean"&&typeof d.blocked==="boolean"&&!(d.following&&d.blocked);
  if(q.view==="inbox"){
   if(!exact(d,["items","nextCursor"])||!Array.isArray(d.items)||d.items.length>q.limit||!d.items.every(isConversation)||new Set(d.items.map(i=>i.id)).size!==d.items.length||!(d.nextCursor===null||parseConversationCursor(d.nextCursor)))return false;
+  const items=d.items as Conversation[];
   const key=(i:Conversation)=>i.updatedAt+"~"+i.id;
-  if(d.items.some((i,j)=>j>0&&key(d.items[j-1])<=key(i)||q.cursor!==null&&key(i)>=q.cursor||q.filter==="unread"&&i.unread===0||q.filter==="requests"&&(i.state!=="pending"||i.direction!=="incoming")))return false;
-  return d.nextCursor===null||d.items.length===q.limit&&d.nextCursor===key(d.items[d.items.length-1]);
+  if(items.some((i,j)=>j>0&&key(items[j-1])<=key(i)||q.cursor!==null&&key(i)>=q.cursor||q.filter==="unread"&&i.unread===0||q.filter==="requests"&&(i.state!=="pending"||i.direction!=="incoming")))return false;
+  return d.nextCursor===null||items.length===q.limit&&d.nextCursor===key(items[items.length-1]);
  }
  if(q.view!=="thread"||!exact(d,["conversation","items","nextBefore"])||!isConversation(d.conversation)||d.conversation.id!==q.id||!Array.isArray(d.items)||d.items.length>q.limit||!d.items.every(isMessage)||!(d.nextBefore===null||isSeq(d.nextBefore)))return false;
- if(d.items.some((i,j)=>j>0&&BigInt(d.items[j-1].seq)>=BigInt(i.seq)||q.before!==null&&BigInt(i.seq)>=BigInt(q.before)))return false;
- return d.nextBefore===null||d.items.length===q.limit&&d.nextBefore===d.items[0].seq;
+ const items=d.items as Message[];
+ if(items.some((i,j)=>j>0&&BigInt(items[j-1].seq)>=BigInt(i.seq)||q.before!==null&&BigInt(i.seq)>=BigInt(q.before)))return false;
+ return d.nextBefore===null||items.length===q.limit&&d.nextBefore===items[0].seq;
 }
 export function isCommunicationMutation(v:unknown):v is CommunicationMutation{
  if(!rec(v)||!isContext(v.context)||typeof v.action!=="string")return false;

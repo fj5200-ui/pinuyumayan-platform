@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "5c326c0db0ec7acc53d007894614fadeaac5122a",
+  "sourceBase": "5f429a504d2f8d378112940e4ae17f719c2db25e",
+  "verifiedAtAsiaTaipei": "2026-12-07T22:57:13.644+08:00",
+  "runtime": {
+    "node": "24.22.3",
+    "next": "16.4.6",
+    "mode": "Isolated Next.js Webpack development server",
+    "listeningInterface": "loopback",
+    "publicNewsApi": "Synthetic loopback HTTP fixture using the actual public API response contract"
+  },
+  "sourceSha256": {
+    "apps/web/lib/news-feed.ts": "18f6df1633db02fd85acf0f0f411833534f3398bc411a82d1ac6f7627601a519",
+    "apps/web/app/news/atom.xml/route.ts": "7773abbd638d4aa3f6a245f58a4988ce1e10b3e4febd25e7f4d79f7129d5a586",
+    "apps/web/app/news/rss.xml/route.ts": "0ea79df195e12efafefac00e8b4f4e45022268e46f54c0e0d2391f542c0ec184",
+    "tests/news-feed.test.mjs": "3d26db10f6775767e4d1537511b5fea6d2ec7fc58136f9aaee7e674d0f05bf25"
+  },
+  "checks": {
+    "rssRouteHttp": 200,
+    "atomRouteHttp": 200,
+    "bothFormatsParsedByPythonXmlParser": true,
+    "publicNewsApiRequests": 4,
+    "nextResponseReflectsWithdrawalInBothFeeds": true,
+    "targetedRouteHandlerTestsPassed": 3,
+    "localNodeTestsPassed": 181,
+    "webTypecheckPassed": true
+  },
+  "deployment": {
+    "requiresExplicitNewsFeedOrigin": true,
+    "testFeedOrigin": "https://beta.pinuyumayan.tw",
+    "productionDeploymentPerformed": false,
+    "productionEnvironmentChanged": false
+  },
+  "weightedProgressChange": 0
+}

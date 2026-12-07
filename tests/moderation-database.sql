@@ -46,6 +46,10 @@ BEGIN
  j:=platform_social.report_read(c,sc,reviewq)->'items'->0;
  IF j->>'evidence'<>base->>'body' OR NOT (j->>'canClaim')::boolean OR j?'reporterId' THEN RAISE EXCEPTION 'review projection';END IF;
  RAISE NOTICE 'PASS reporter, author, unrelated member and strong reviewer projections are distinct';
+ denied:=false;BEGIN PERFORM platform_social.report_mutate(outsider,so,jsonb_build_object('action','claim','id',case1,'expectedVersion',1,'risk','general'));EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'existing case probe';END IF;
+ denied:=false;BEGIN PERFORM platform_social.report_mutate(outsider,so,jsonb_build_object('action','claim','id',gen_random_uuid(),'expectedVersion',1,'risk','general'));EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'missing case probe';END IF;
+ RAISE NOTICE 'PASS unauthorized reviewer cannot infer case existence from lookup errors';
+
  cmd:=jsonb_build_object('action','claim','id',case1,'expectedVersion',1,'risk','urgent');
  PERFORM platform_social.report_mutate(c,sc,cmd);
  denied:=false;BEGIN PERFORM platform_social.report_mutate(d,sd,cmd||'{"expectedVersion":2}');EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'second claim';END IF;
@@ -88,8 +92,13 @@ BEGIN
  PERFORM platform_social.report_mutate(b,sb,jsonb_build_object('action','create','id',case3,'targetId',p,'targetVersion',6,'category','other','detail','Fixture old revision'));
  PERFORM platform_social.mutate(a,sa,jsonb_build_object('action','savePost','id',p,'expectedVersion',6,'post',base||'{"body":"Another revised fixture"}'));
  PERFORM platform_social.report_mutate(c,sc,jsonb_build_object('action','claim','id',case3,'expectedVersion',1,'risk','general'));
- denied:=false;BEGIN PERFORM platform_social.report_mutate(c,sc,jsonb_build_object('action','decide','id',case3,'expectedVersion',2,'decision','restrict','reason','Fixture stale evidence'));EXCEPTION WHEN serialization_failure THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'stale restriction';END IF;
- PERFORM platform_social.report_mutate(c,sc,jsonb_build_object('action','decide','id',case3,'expectedVersion',2,'decision','dismiss','reason','Fixture dismissal'));
+ UPDATE identity.grants SET revoked_at=clock_timestamp() WHERE account_id=c AND role='content-reviewer' AND scope='social';
+ IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(platform_social.report_read(d,sd,reviewq)->'items') x WHERE x->>'id'=case3::text AND (x->>'canClaim')::boolean) THEN RAISE EXCEPTION 'revoked assignment not reclaimable';END IF;
+ PERFORM platform_social.report_mutate(d,sd,jsonb_build_object('action','claim','id',case3,'expectedVersion',2,'risk','general'));
+ denied:=false;BEGIN PERFORM platform_social.report_mutate(c,sc,jsonb_build_object('action','decide','id',case3,'expectedVersion',3,'decision','dismiss','reason','fixture'));EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'revoked reviewer still acts';END IF;
+ RAISE NOTICE 'PASS revoked reviewer assignment can be reclaimed by another authorized reviewer';
+ denied:=false;BEGIN PERFORM platform_social.report_mutate(d,sd,jsonb_build_object('action','decide','id',case3,'expectedVersion',3,'decision','restrict','reason','Fixture stale evidence'));EXCEPTION WHEN serialization_failure THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'stale restriction';END IF;
+ PERFORM platform_social.report_mutate(d,sd,jsonb_build_object('action','decide','id',case3,'expectedVersion',3,'decision','dismiss','reason','Fixture dismissal'));
  IF EXISTS(SELECT 1 FROM platform_social.moderation_holds WHERE target_id=p) OR platform_social.report_read(b,sb,ownq||'{"state":"dismissed"}')->'items'->0->>'id'<>case3::text THEN RAISE EXCEPTION 'dismissal wrong';END IF;
  RAISE NOTICE 'PASS stale content revision cannot be restricted and dismissal creates no hold';
  j:=platform_social.report_read(b,sb,ownq||'{"limit":1}');

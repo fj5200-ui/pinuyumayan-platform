@@ -43,7 +43,7 @@ export function isReportItem(x:unknown,v:ReportView):x is ReportItem{
  if(!rec(x)||!exact(x,["id","targetId","targetKind","targetVersion","version","category","risk","state","updatedAt","detail","evidence","decisionReason","appealReason","finalReason","canClaim","canClassify","canDecide","canRestrict","canAppeal"])||!isUuid(x.id)||!isUuid(x.targetId)||!(x.targetKind==="post"||x.targetKind==="comment")||!number(x.targetVersion,1)||!number(x.version,1)||!category(x.category)||!risk(x.risk)||!state(x.state)||!iso(x.updatedAt))return false;
  for(const [k,max] of [["detail",1000],["evidence",3000],["decisionReason",500],["appealReason",1000],["finalReason",500]] as const)if(x[k]!==null&&!isReportText(x[k],max))return false;
  for(const k of ["canClaim","canClassify","canDecide","canRestrict","canAppeal"])if(typeof x[k]!=="boolean")return false;
- if(x.canRestrict&&(!x.canDecide||x.state!=="investigating")||x.canClassify!==x.canDecide||x.canClaim&&x.canDecide||x.canClaim&&!(x.state==="pending"||x.state==="appealed")||x.canDecide&&!(x.state==="investigating"||x.state==="appealed"))return false;
+ if(x.canRestrict&&(!x.canDecide||x.state!=="investigating")||x.canClassify!==x.canDecide||x.canClaim&&x.canDecide||x.canClaim&&!(x.state==="pending"||x.state==="investigating"||x.state==="appealed")||x.canDecide&&!(x.state==="investigating"||x.state==="appealed"))return false;
  if(v!=="review"&&(x.evidence!==null||x.canClaim||x.canClassify||x.canDecide||x.canRestrict))return false;
  if(v==="mine")return x.detail!==null&&x.decisionReason===null&&x.appealReason===null&&x.finalReason===null&&!x.canAppeal;
  if(v==="received")return x.detail===null&&decided(x.state)&&x.decisionReason!==null&&x.canAppeal===(x.state==="restricted");

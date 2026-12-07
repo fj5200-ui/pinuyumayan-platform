@@ -42,12 +42,15 @@ $$;
 CREATE OR REPLACE FUNCTION platform_social.pending_eligible(e platform_social.entries) RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog AS $$
  SELECT coalesce(e.state='pending' AND NOT EXISTS(SELECT 1 FROM platform_social.moderation_holds h WHERE h.target_id=e.id) AND platform_social.public_profile(e.author_id) AND (e.parent_id IS NULL AND e.audience IN ('public','followers') OR e.parent_id IS NOT NULL AND EXISTS(SELECT 1 FROM platform_social.entries p WHERE p.id=e.parent_id AND p.version=e.parent_version AND p.comments_enabled AND platform_social.eligible_post(p,e.author_id))),false)
 $$;
+CREATE FUNCTION platform_social.live_report_reviewer(a uuid) RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog AS $$
+ SELECT platform_communication.live_member(a) AND EXISTS(SELECT 1 FROM identity.grants g WHERE g.account_id=a AND g.role='content-reviewer' AND g.scope='social' AND g.revoked_at IS NULL AND (g.expires_at IS NULL OR g.expires_at>statement_timestamp()))
+$$;
 CREATE FUNCTION platform_social.report_projection(r platform_social.reports,a uuid,v text) RETURNS jsonb LANGUAGE sql STABLE SET search_path=pg_catalog AS $$
  SELECT jsonb_build_object('id',r.id,'targetId',r.target_id,'targetKind',r.target_kind,'targetVersion',r.target_version,'version',r.version,'category',r.category,'risk',r.risk,'state',r.state,'updatedAt',platform_content.utc(r.updated_at),
  'detail',CASE WHEN v IN ('mine','review') THEN r.detail END,'evidence',CASE WHEN v='review' THEN r.evidence END,
  'decisionReason',CASE WHEN v IN ('received','review') THEN r.decision_reason END,
  'appealReason',CASE WHEN v IN ('received','review') THEN r.appeal_reason END,'finalReason',CASE WHEN v IN ('received','review') THEN r.final_reason END,
- 'canClaim',v='review' AND r.assigned_to IS NULL AND (r.state='pending' OR r.state='appealed' AND r.first_reviewer<>a),
+ 'canClaim',v='review' AND (r.assigned_to IS NULL OR NOT platform_social.live_report_reviewer(r.assigned_to)) AND (r.state IN ('pending','investigating') OR r.state='appealed' AND r.first_reviewer<>a),
  'canClassify',v='review' AND coalesce(r.assigned_to=a,false) AND r.state IN ('investigating','appealed'),
  'canDecide',v='review' AND coalesce(r.assigned_to=a,false) AND r.state IN ('investigating','appealed'),
  'canRestrict',v='review' AND coalesce(r.assigned_to=a,false) AND r.state='investigating' AND EXISTS(SELECT 1 FROM platform_social.entries e WHERE e.id=r.target_id AND e.version=r.target_version AND e.state='published') AND NOT EXISTS(SELECT 1 FROM platform_social.moderation_holds h WHERE h.target_id=r.target_id),
@@ -101,12 +104,14 @@ BEGIN
  ELSE
   IF jsonb_typeof(q->'expectedVersion') IS DISTINCT FROM 'number' OR (q->>'expectedVersion')!~'^[1-9][0-9]{0,9}$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid case version';END IF;
   expected:=(q->>'expectedVersion')::int;
+  IF act NOT IN ('claim','classify','decide','appeal') THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid report action';END IF;
+  -- Check the reviewer role before looking up a case; ordinary members cannot probe existence.
+  IF act<>'appeal' THEN PERFORM platform_social.require_reviewer(a,s);END IF;
   SELECT * INTO r FROM platform_social.reports WHERE id=case_id FOR UPDATE;IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE='P0002',MESSAGE='case unavailable';END IF;
   IF act='appeal' THEN
    IF r.author_id<>a OR r.state<>'restricted' THEN RAISE EXCEPTION USING ERRCODE='P0002',MESSAGE='appeal unavailable';END IF;
    IF NOT platform_content.keys(q,ARRAY['action','id','expectedVersion','reason']) OR jsonb_typeof(q->'reason') IS DISTINCT FROM 'string' OR NOT platform_member.safe_text(q->>'reason',1,1000,true) THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid appeal';END IF;
   ELSE
-   PERFORM platform_social.require_reviewer(a,s);
    IF a IN(r.reporter_id,r.author_id) THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='conflicted reviewer';END IF;
   END IF;
   IF expected<>r.version OR expected=2147483647 THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='case version conflict';END IF;
@@ -114,7 +119,7 @@ BEGIN
    IF NOT platform_content.keys(q,ARRAY['action','id','expectedVersion','risk']) OR jsonb_typeof(q->'risk') IS DISTINCT FROM 'string' OR q->>'risk' NOT IN ('general','important','urgent') THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid risk classification';END IF;
    new_risk:=q->>'risk';
    IF act='claim' THEN
-    IF r.assigned_to IS NOT NULL OR NOT (r.state='pending' OR r.state='appealed' AND r.first_reviewer<>a) THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='claim unavailable';END IF;
+    IF (r.assigned_to IS NOT NULL AND platform_social.live_report_reviewer(r.assigned_to)) OR NOT (r.state IN ('pending','investigating') OR r.state='appealed' AND r.first_reviewer<>a) THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='claim unavailable';END IF;
     UPDATE platform_social.reports SET assigned_to=a,risk=new_risk,state=CASE WHEN state='pending' THEN 'investigating' ELSE state END,version=version+1,updated_at=stamp WHERE id=case_id RETURNING * INTO r;
    ELSE
     IF r.assigned_to IS DISTINCT FROM a OR r.state NOT IN ('investigating','appealed') THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='classification unavailable';END IF;
@@ -146,6 +151,6 @@ BEGIN
  RETURN jsonb_build_object('id',r.id,'version',r.version,'state',r.state,'changed',true);
 END$$;
 REVOKE ALL ON platform_social.reports,platform_social.moderation_holds,platform_social.report_history FROM PUBLIC,status_reader_writer,pinu_identity_runtime;
-REVOKE ALL ON FUNCTION platform_social.report_projection(platform_social.reports,uuid,text),platform_social.report_read(uuid,uuid,jsonb),platform_social.report_mutate(uuid,uuid,jsonb) FROM PUBLIC;
+REVOKE ALL ON FUNCTION platform_social.live_report_reviewer(uuid),platform_social.report_projection(platform_social.reports,uuid,text),platform_social.report_read(uuid,uuid,jsonb),platform_social.report_mutate(uuid,uuid,jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION platform_social.report_read(uuid,uuid,jsonb),platform_social.report_mutate(uuid,uuid,jsonb) TO pinu_identity_runtime;
 COMMIT;

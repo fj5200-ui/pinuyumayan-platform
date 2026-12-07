@@ -1,5 +1,7 @@
 package tw.pinuyumayan.search
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -12,11 +14,11 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import java.net.URI
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import java.net.URI
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -24,7 +26,7 @@ import tw.pinuyumayan.language.PublicDictionaryClient
 import tw.pinuyumayan.language.PublicDictionaryScreen
 import tw.pinuyumayan.pds.*
 
-/** Reuses the existing dictionary detail. All other targets remain owned by the product host. */
+/** Reuses the dictionary detail and opts into Web help and sharing with the verified Web origin. */
 @Composable
 fun PublicSearchWorkspace(
     client: PublicSearchClient,
@@ -49,7 +51,7 @@ fun PublicSearchWorkspace(
                     try { if (onOpenExternal != null) onOpenExternal(destination) else uriHandler.openUri(destination.toASCIIString()) }
                     catch (_: Exception) { externalOpenFailed = true }
                 } else onOpen(target)
-            }, modifier, historyStore)
+            }, modifier, historyStore, shareWebOrigin = knowledgeWebOrigin)
         }
     } else {
         PublicDictionaryScreen(dictionaryClient, modifier, initialWordId = wordId,
@@ -66,9 +68,11 @@ fun PublicSearchScreen(
     client: PublicSearchClient,
     onOpen: (SearchTarget) -> Unit,
     modifier: Modifier = Modifier,
-    historyStore: RecentSearchStore? = null
+    historyStore: RecentSearchStore? = null,
+    shareWebOrigin: URI? = null
 ) {
     val context = LocalContext.current
+    var shareFailed by remember { mutableStateOf(false) }
     val deviceStore = remember(context.applicationContext) { DeviceSearchHistory(context) }
     val store = historyStore ?: deviceStore
     var text by rememberSaveable { mutableStateOf("") }
@@ -77,6 +81,11 @@ fun PublicSearchScreen(
     var sort by rememberSaveable { mutableStateOf("relevance") }
     var queryValues by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     val query = SearchQueryState.restore(queryValues)
+    val shareLink = remember(query, shareWebOrigin) {
+        if (query == null || shareWebOrigin == null) null
+        else try { query.shareLink(shareWebOrigin) }
+        catch (_: IllegalArgumentException) { null }
+    }
     var invalid by rememberSaveable { mutableStateOf(false) }
     var result by remember { mutableStateOf<PublicSearchResult?>(null) }
     var state by remember { mutableStateOf(if (query == null) "idle" else "loading") }
@@ -223,6 +232,19 @@ fun PublicSearchScreen(
             }
             else -> result?.let { current ->
                 item("result-count") { Text("${current.total} 筆已發布結果 · 第 ${current.page} 頁", color = LocalPds.current.muted) }
+                if (shareLink != null) item("share-search") {
+                    PdsButton("分享搜尋連結", {
+                        val share = Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_TEXT, shareLink.toASCIIString())
+                        try {
+                            context.startActivity(Intent.createChooser(share, "分享搜尋連結"))
+                        } catch (_: ActivityNotFoundException) {
+                            shareFailed = true
+                        } catch (_: SecurityException) {
+                            shareFailed = true
+                        }
+                    }, kind = PdsButtonKind.Outline)
+                }
                 if (current.items.isEmpty()) item("empty-results") {
                     PdsStatus(if (current.total == 0L) "沒有符合條件的已發布內容" else "此頁沒有資料", "可調整關鍵字或篩選。")
                 }
@@ -247,6 +269,12 @@ fun PublicSearchScreen(
             }
         }
     }
+    if (shareFailed) AlertDialog(
+        onDismissRequest = { shareFailed = false },
+        title = { Text("無法分享搜尋連結") },
+        text = { Text("請確認裝置支援分享連結，稍後再試。") },
+        confirmButton = { PdsButton("關閉", { shareFailed = false }) }
+    )
 }
 
 @Composable

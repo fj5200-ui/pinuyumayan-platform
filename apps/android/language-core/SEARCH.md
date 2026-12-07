@@ -9,6 +9,7 @@ The existing `language-core` feature supports MAIN public search version 1.1.0 a
 - `PublicSearchWorkspace` connects validated language hits to the existing dictionary detail. Both the on-screen return action and Android Back return to the search results. Other typed targets remain owned by the product host.
 - The host may explicitly configure `knowledgeWebOrigin` and optionally `onOpenExternal`. `KnowledgeWebNavigation` currently permits only the observed `https://beta.pinuyumayan.tw` origin and maps to `/support/help/<slug>`. This is opt-in and does not assert that the old beta deployment already contains the new route. No production Web canonical is guessed. Opening failures preserve the result list and show a retryable error.
 - Draft text and the last executed query are independent. Activity recreation restores the draft, applied filters, sort, page and list position. Only the executed query is fetched again; the draft is never submitted by restoration, paging or retry.
+- A successful search exposes the native share chooser when the host configures the verified Web origin. Its `/search` link carries the last applied keyword, filters, sort and page using the Web query contract. Editing the draft does not alter that link.
 - Result bodies are not written to saved state or device history. Restored results are fetched through the strict public-response validator, so withdrawal or changed rights can be enforced.
 - Search history is opt-in, local to the current application installation and excluded from Android backup. It holds at most ten successful nonempty queries. Records older than thirty days are removed when the store is next opened or updated and are never shown after expiry. It normalizes the query key for duplicates and preserves the displayed query. No result body, member identifier or session data is stored.
 - Each recent query can be run again or deleted. Clear-all preserves the enabled preference; disabling removes the history file and prevents subsequent collection. Failed persistence is shown as an error instead of claiming that the preference changed.
@@ -30,6 +31,7 @@ The existing `language-core` feature supports MAIN public search version 1.1.0 a
 | SEARCH-27 | Opt-in recent history; delete one, clear all, disable |
 | SEARCH-33 | Draft, applied query, filters, sort and result page restore independently |
 | SEARCH-34 | Return from dictionary detail and activity recreation restore list position |
+| SEARCH-35 | Native share chooser with a public Web search link |
 | SEARCH-36 | Draft editing does not dispatch requests; explicit submit is required |
 | SEARCH-110 | `LaunchedEffect` cancels old work and checks cancellation before applying results |
 | SEARCH-137 | Bounded device-local storage, backup exclusion, visible deletion and persistence errors |

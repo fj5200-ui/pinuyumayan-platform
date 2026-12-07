@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generation": "rebuild-20261206-1820",
-  "receiptId": "MAIN-V29-MEDIA-RANGE-20261208-R32",
+  "receiptId": "MAIN-V29-MEDIA-INTEGRITY-20261208-R32",
   "verifiedAt": "2026-12-08T00:25:31.670739+08:00",
   "sourceCommit": "438ccd759a811d07340efef6b8272be1d8a12f9c",
   "evidenceCommit": "1b547cb9c6b7e2fe40959c225813278a73078730",
@@ -10,7 +10,7 @@
     "docs/verification/20261208-r32-cross-contract/s3-tail-range.json": "2b080f663fcb422bd71ab359d80410c3c19fd1fe424ea6a49c4c3481b62f2c18"
   },
   "testCounts": {
-    "mediaPassed": 4,
-    "mediaTotal": 4
+    "s3OriginPassed": 4,
+    "s3OriginTotal": 4
   }
 }

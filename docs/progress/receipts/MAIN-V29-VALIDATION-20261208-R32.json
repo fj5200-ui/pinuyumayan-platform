@@ -14,8 +14,6 @@
   },
   "testCounts": {
     "unitPassed": 189,
-    "unitTotal": 189,
-    "pythonPassed": 7,
-    "pythonTotal": 7
+    "unitTotal": 189
   }
 }

@@ -1,6 +1,6 @@
 ARG NODE_BASE
 FROM $NODE_BASE
 USER root
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade zlib1g libpam0g libpam-modules libpam-modules-bin libpam-runtime && for p in libpam0g libpam-modules libpam-modules-bin libpam-runtime; do dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$p")" ge 1.5.2-6+deb12u3 || exit 1; done && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge 1:1.2.13.dfsg-1+deb12u1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade zlib1g libpam0g libpam-modules libpam-modules-bin libpam-runtime && for p in libpam0g libpam-modules libpam-modules-bin libpam-runtime; do dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$p")" ge 1.5.2-6+deb12u3 || exit 1; done && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge 1:1.2.13.dfsg-1+deb12u1 && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates && test -s /etc/ssl/certs/ca-certificates.crt && rm -rf /var/lib/apt/lists/*
 RUN test ! -d /app && test ! -d /work && test ! -d /run/secrets
 USER node

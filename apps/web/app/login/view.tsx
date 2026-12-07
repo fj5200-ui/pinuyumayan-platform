@@ -1,10 +1,11 @@
 "use client";
 import {useState,type FormEvent} from "react";
+import {resetSearchHistoryForIdentityChange} from "../../lib/search-history";
 export function LoginForm({next}:{next:string}){
  const [busy,setBusy]=useState(false),[message,setMessage]=useState("");
  async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(busy)return;setBusy(true);setMessage("");const f=e.currentTarget,d=new FormData(f);const otp=String(d.get("otp")??"").trim();
  try{const r=await fetch("/api/identity/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({identifier:String(d.get("identifier")??"").trim(),password:String(d.get("password")??""),...(otp?{otp}:{})})});
- if(r.ok){f.reset();location.replace(next);return;}
+ if(r.ok){f.reset();resetSearchHistoryForIdentityChange();location.replace(next);return;}
  setMessage(r.status===401?"登入資料或驗證碼不正確。":r.status===429?"嘗試次數過多，請稍後再試。":"暫時無法完成登入。");}
  catch{setMessage("連線失敗，請稍後再試。");}finally{setBusy(false);}
  }

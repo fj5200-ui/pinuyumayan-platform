@@ -1,0 +1,56 @@
+{
+  "releaseRound": "R30",
+  "verifiedAt": "2026-12-07T23:03:07+08:00",
+  "sourceCommit": "0b7b38a9cf0aa4feca9e0c25177a16bcac63b945",
+  "hostRole": "Android",
+  "trackedInputsHashMatched": 23,
+  "trackedInputsManifestSha256": "d8f7f5df64edfbfaa8f535955dbee04ef34533deed8e9a2345e69a1e4e7e498a",
+  "firstAttempt": {
+    "job": "pej4f5rei1",
+    "jobExit": 1,
+    "instrumentationResult": "FAIL",
+    "passedChecks": 0,
+    "failure": "The fixture could not locate the dialect item in the single active Android accessibility window.",
+    "instrumentationLogSha256": "502dfef21316f79aad4eb5f7978a9eff592cbdc66223065cb7e9ec42d4695503",
+    "cleanedAt": "2026-12-07T22:58:05+08:00"
+  },
+  "fixtureOnlyRetry": {
+    "job": "3pnp3pqwsq",
+    "jobExit": 0,
+    "fixtureChange": "Locate the real Compose dropdown across the app process windows and invoke its accessibility selection. Applied filter chips and reset use touch.",
+    "runnerSha256": "5d3a942823c5932c223062a9c62743c76206740d94c9cb238f56ecf0f9faab26",
+    "gradleAssemblyDurationSeconds": 28,
+    "gradleTasksExecuted": 4,
+    "gradleTasksUpToDate": 73,
+    "gradleFixtureLogSha256": "fed1b92153b32166c5752979a3b423fd00b4e404d450571faa3a0a80c06f3fb9"
+  },
+  "runtime": {
+    "androidApi": 36,
+    "kvmBootSeconds": 101,
+    "isolatedLoopbackNetwork": true,
+    "apkDeclaresInternetPermission": false,
+    "usedProductionServices": false,
+    "fixtureApkSha256": "ebfa206e24a41422a93c97e5789356ac9571f143e07d171520bd264ce3c49cc4",
+    "installedApkHashMatched": true,
+    "instrumentationProcessExit": 0,
+    "instrumentationResultCode": -1,
+    "status": "PASS",
+    "passedChecks": 5,
+    "totalChecks": 5,
+    "checks": [
+      "Select category, dialect and sort while keeping an unsent draft",
+      "Remove an applied category and retain dialect and sort",
+      "Remove an applied dialect and retain sort",
+      "Reset sort and dismiss the empty applied-filter controls",
+      "Reset all while keeping both the applied keyword and unsent draft"
+    ],
+    "instrumentationLogSha256": "4ac2d536949739d2df4823f88abd1c4a347db8ecbc2d5318d248e95c4723d3d9",
+    "preexistingAnrOrFatalLogEntriesRetained": 3,
+    "newAnrOrFatalLogEntriesDuringFixture": 0,
+    "fixtureCleanup": "CLEANUP_OK",
+    "cleanupAt": "2026-12-07T23:02:56+08:00",
+    "emulatorProcessesAfterCleanup": 0
+  },
+  "formalProductAcceptance": false,
+  "weightedWorkItemsCompleted": []
+}

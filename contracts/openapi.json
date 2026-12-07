@@ -301,7 +301,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Scoped workflow snapshot"
+            "description": "Scoped workflow snapshot including the current session context"
           },
           "401": {
             "description": "Authentication required or invalid credentials"
@@ -319,7 +319,7 @@
       },
       "post": {
         "operationId": "applyHomeWorkflow",
-        "summary": "Apply versioned independent review workflow",
+        "summary": "Apply versioned independent review workflow with the current session context",
         "security": [
           {
             "InternalBff": [],
@@ -350,7 +350,14 @@
             "description": "Insufficient scope or BFF authentication"
           },
           "409": {
-            "description": "State or revision conflict"
+            "description": "SESSION_CHANGED or VERSION_OR_STATE_CONFLICT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
           },
           "429": {
             "description": "Rate limited"
@@ -3512,12 +3519,17 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "context",
           "action",
           "id",
           "expectedVersion",
           "note"
         ],
         "properties": {
+          "context": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
           "action": {
             "enum": [
               "create",

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Pinuyumayan platform — public service status",
+    "title": "Pinuyumayan platform — public contracts",
     "version": "1.0.0",
     "description": "New generation rebuild-20261206-1820; validation only until release acceptance."
   },
@@ -30,6 +30,53 @@
           },
           "503": {
             "description": "Monitoring unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config/public": {
+      "get": {
+        "operationId": "getPublicConfig",
+        "summary": "Read active immutable public presentation configuration",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published configuration",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishedConfig"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged revision"
+          },
+          "503": {
+            "description": "No valid published configuration",
             "content": {
               "application/json": {
                 "schema": {
@@ -144,6 +191,139 @@
           },
           "requestId": {
             "type": "string"
+          }
+        }
+      },
+      "PublishedConfig": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "revision",
+          "publishedAt",
+          "config"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "brand",
+              "navigation",
+              "defaults"
+            ],
+            "properties": {
+              "brand": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "logo"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "logo": {
+                    "const": "pds-logo"
+                  }
+                }
+              },
+              "navigation": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "routeId",
+                    "label"
+                  ],
+                  "properties": {
+                    "routeId": {
+                      "enum": [
+                        "web-service-status",
+                        "web-appearance"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24
+                    }
+                  }
+                }
+              },
+              "defaults": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "theme",
+                  "textScale",
+                  "lineHeight",
+                  "density",
+                  "motion",
+                  "enhancedLinks"
+                ],
+                "properties": {
+                  "theme": {
+                    "enum": [
+                      "system",
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "textScale": {
+                    "type": "integer",
+                    "minimum": 85,
+                    "maximum": 130,
+                    "multipleOf": 5
+                  },
+                  "lineHeight": {
+                    "enum": [
+                      1.5,
+                      1.65,
+                      1.8
+                    ]
+                  },
+                  "density": {
+                    "enum": [
+                      "compact",
+                      "standard",
+                      "comfortable"
+                    ]
+                  },
+                  "motion": {
+                    "enum": [
+                      "system",
+                      "reduce"
+                    ]
+                  },
+                  "enhancedLinks": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
           }
         }
       }

@@ -3,6 +3,7 @@ import pg from "pg";
 import {readFile} from "node:fs/promises";
 import {randomUUID} from "node:crypto";
 import {GENERATION,CONTRACT_VERSION,statusSchema,snapshotFromRows,type ServiceState,type Detail} from "../../../packages/platform-contract/status.ts";
+import {CONFIG_VERSION,isPublicConfig,configETag,publishedConfigSchema} from "../../../packages/platform-contract/config.ts";
 const app=Fastify({logger:false,genReqId:()=>randomUUID(),requestIdHeader:false,bodyLimit:65536});
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
@@ -36,6 +37,18 @@ app.get("/healthz",async(_req,reply)=>{
 app.get("/api/v1/service-status",{schema:{response:{200:statusSchema}}},async()=>{
  const r=await pool.query('SELECT DISTINCT ON (service_id) service_id AS id,state,checked_at AS "checkedAt",detail FROM monitoring.service_observations ORDER BY service_id,checked_at DESC,observation_id DESC');
  return snapshotFromRows(r.rows);
+});
+app.get("/api/v1/config/public",{schema:{response:{200:publishedConfigSchema}}},async(req,reply)=>{
+ try{
+  const r=await pool.query("SELECT revision,config,published_at FROM platform_config.public_active");
+  if(r.rowCount!==1)throw Error("no active configuration");
+  const row=r.rows[0],revision=Number(row.revision);
+  if(!Number.isSafeInteger(revision)||revision<1||!isPublicConfig(row.config))throw Error("invalid published configuration");
+  const etag=configETag(revision);
+  reply.header("etag",etag).header("cache-control","public, max-age=0, must-revalidate");
+  if(req.headers["if-none-match"]?.split(",").map(x=>x.trim()).includes(etag))return reply.code(304).send();
+  return {schemaVersion:CONFIG_VERSION,generation:GENERATION,revision,publishedAt:row.published_at.toISOString(),config:row.config};
+ }catch{return reply.header("cache-control","no-store").code(503).send({code:"CONFIG_UNAVAILABLE",requestId:req.id});}
 });
 await pool.query("SELECT 1");
 await app.listen({host:"0.0.0.0",port:4281});

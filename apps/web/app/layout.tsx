@@ -1,8 +1,17 @@
 import type {Metadata} from "next";
 import type {ReactNode} from "react";
+import {cookies} from "next/headers";
+import {parsePreferenceCookie} from "../../../packages/platform-contract/config.ts";
+import {readPublicConfig} from "../lib/config-upstream";
+import {SiteShell} from "../components/site-shell";
 import "./globals.css";
 import "../../../packages/pds-foundation/tokens.css";
-export const metadata:Metadata={title:"卑南族文化綜合平台｜服務狀態",robots:{index:false,follow:false}};
-export default function RootLayout({children}:{children:ReactNode}){
- return <html lang="zh-Hant-TW"><body><a className="skip" href="#main">跳至主要內容</a>{children}</body></html>;
+import "./shell.css";
+export const metadata:Metadata={title:"卑南族文化綜合平台",robots:{index:false,follow:false}};
+export default async function RootLayout({children}:{children:ReactNode}){
+ const [snapshot,jar]=await Promise.all([readPublicConfig(),cookies()]);
+ const raw=jar.get("pinu_preferences")?.value;
+ let decoded=raw;try{if(raw)decoded=decodeURIComponent(raw);}catch{decoded=undefined;}
+ const initial=parsePreferenceCookie(decoded,snapshot.config.defaults);
+ return <html lang="zh-Hant-TW" data-theme={initial.theme} data-motion={initial.motion} data-density={initial.density} data-enhanced-links={String(initial.enhancedLinks)} style={{"--pds-text-scale":initial.textScale/100,"--pds-line-height":initial.lineHeight} as React.CSSProperties}><body><a className="skip" href="#main">跳至主要內容</a><SiteShell {...snapshot} initial={initial} hadCookie={!!raw}>{children}</SiteShell></body></html>;
 }

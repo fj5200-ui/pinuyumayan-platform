@@ -68,6 +68,11 @@ export function newsFeedOrigin(): string | null {
   return origin && supportedOrigins.has(origin) ? origin : null;
 }
 
+export function newsFeedLinks(): {rss:string;atom:string}|null {
+  const origin = newsFeedOrigin();
+  return origin ? {rss:origin+"/news/rss.xml",atom:origin+"/news/atom.xml"} : null;
+}
+
 export async function newsFeedResponse(format: FeedFormat): Promise<Response> {
   const origin = newsFeedOrigin();
   const headers = new Headers({ "cache-control": "no-store", "x-content-type-options": "nosniff" });

@@ -100,3 +100,15 @@ test("feeds require an explicit known origin and surface upstream unavailability
   fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
   assert.equal((await atom()).status, 503);
 });
+
+test("visible subscription destinations share the allowlisted feed origin", async t => {
+  configure(t);
+  const {newsFeedLinks} = await import("../apps/web/lib/news-feed.ts");
+  assert.equal(newsFeedLinks(), null);
+  process.env.NEWS_FEED_ORIGIN = "https://example.test";
+  assert.equal(newsFeedLinks(), null);
+  process.env.NEWS_FEED_ORIGIN = "https://pinuyumayan.tw/";
+  assert.deepEqual(newsFeedLinks(), {rss:"https://pinuyumayan.tw/news/rss.xml", atom:"https://pinuyumayan.tw/news/atom.xml"});
+  process.env.NEWS_FEED_ORIGIN = "https://beta.pinuyumayan.tw";
+  assert.deepEqual(newsFeedLinks(), {rss:"https://beta.pinuyumayan.tw/news/rss.xml", atom:"https://beta.pinuyumayan.tw/news/atom.xml"});
+});

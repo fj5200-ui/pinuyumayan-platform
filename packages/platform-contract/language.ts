@@ -29,6 +29,9 @@ export function isLanguageEntry(x:unknown):x is LanguageEntry{
 export function isLanguageResult(x:unknown):x is LanguageResult{
  return rec(x)&&exact(x,["schemaVersion","generation","scope","total","page","limit","items","counts"])&&x.schemaVersion===LANGUAGE_VERSION&&x.generation===GENERATION&&(x.scope==="public"||x.scope==="validation")&&int(x.total,0,10000000)&&int(x.page,1,2000)&&int(x.limit,1,50)&&Array.isArray(x.items)&&x.items.length<=x.limit&&x.items.every(isLanguageEntry)&&new Set(x.items.map(r=>r.id)).size===x.items.length&&(x.scope!=="public"||x.items.every(r=>r.sourceRights==="approved"&&r.cultureState==="approved"))&&Array.isArray(x.counts)&&x.counts.length<=8&&x.counts.every(r=>rec(r)&&exact(r,["dialect","source","count"])&&dialect(r.dialect)&&source(r.source)&&int(r.count,0,10000000));
 }
+export function isLanguageResultForQuery(x:unknown,q:Query,scope:LanguageResult["scope"]):x is LanguageResult{
+ return isLanguageResult(x)&&x.scope===scope&&x.page===q.page&&x.limit===q.limit&&x.items.length===Math.min(q.limit,Math.max(0,x.total-(q.page-1)*q.limit))&&x.items.every(i=>(q.dialect==="all"||i.dialect===q.dialect)&&(q.source==="all"||i.source===q.source)&&(q.audio==="all"||q.audio==="referenced"&&i.audioReferences>0||q.audio==="missing"&&i.audioReferences===0))&&new Set(x.counts.map(c=>c.dialect+":"+c.source)).size===x.counts.length&&x.total<=x.counts.filter(c=>(q.dialect==="all"||c.dialect===q.dialect)&&(q.source==="all"||c.source===q.source)).reduce((n,c)=>n+c.count,0);
+}
 export const languageValidationEnabled=(x:string|undefined)=>x===GENERATION;
 export const licenseUrl=(l:LanguageEntry["declaredLicense"])=>l==="CC BY-NC 4.0"?"https://creativecommons.org/licenses/by-nc/4.0/":"https://creativecommons.org/licenses/by-nc-sa/4.0/";
 export const SOURCE_RIGHTS_URL="https://e-dictionary.ilrdf.org.tw/about?id=6c987092-47c7-ef11-bd58-00155db40116";

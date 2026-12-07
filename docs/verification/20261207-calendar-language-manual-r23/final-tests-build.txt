@@ -1,0 +1,220 @@
+
+> pinuyumayan-platform@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ weekly calendar crosses year and month without timezone drift (3.939122ms)
+✔ monthly day, leap year, and navigation preserve filters (1.057314ms)
+✔ agenda uses week range and rejects malformed or conflicting parameters (0.627973ms)
+✔ calendar counts must cover each real day exactly once (3.155253ms)
+✔ contact consent modes and exact private query, no account override (2.812027ms)
+✔ plain text bounded and client id + session context required (1.269431ms)
+✔ private thread validates identity, cursor and actual send/read status (5.088504ms)
+✔ pending, closed and request filters cannot advertise send or another thread (0.832448ms)
+✔ GET actor and no-store, no idle extension, wrong result fails closed (296.815021ms)
+✔ POST old-session context rejected before DB mutation; matching context exact idempotence receipt (275.673615ms)
+✔ inbox search is literal, bounded, optional and checked against every response item (3.950014ms)
+✔ inbox search passes only the authenticated actor and literal query to the DB (19.762391ms)
+✔ relationship command does not coerce non-string operation values (3.95853ms)
+✔ public config accepts only registered routes and bounded presentation data (9.298894ms)
+✔ reject draft/private keys, wrong generation, invalid preferences (10.762108ms)
+✔ cookie validation and safe defaults (2.009369ms)
+✔ ETag revalidation, request coalescing, bounded last-valid fallback (237.627987ms)
+✔ same revision mutation or revision downgrade rejected (39.175198ms)
+✔ strict content kinds, safe text blocks and source links (2.458222ms)
+✔ event pending dates stay unknown and restricted location is withheld (10.706537ms)
+✔ Taipei all-day dates and event/registration transitions independent (2.523734ms)
+✔ feature and announcement are independent time windows (0.386521ms)
+✔ workflow requires version, reason, and rights/culture evidence (4.548758ms)
+✔ role scopes and independent publisher remain separate (1.541809ms)
+✔ public list queries and empty approved dataset (4.450706ms)
+✔ V2.9 five steps; stop at first required field (3.263186ms)
+✔ optional step only skips untouched values (0.474823ms)
+✔ dates may be pending but never invented; all-day local boundary (3.165111ms)
+✔ source, restricted participation, and publication window focus (0.44001ms)
+✔ step validation agrees with full contract for accepted payloads (0.34155ms)
+✔ editor block reorder is immutable, bounded and preserves payload (0.359483ms)
+✔ public content uses one snapshot, validates pagination and disables caching (196.673895ms)
+✔ empty out-of-range page retains total (8.191151ms)
+✔ inconsistent rows and unexpected categories fail closed (68.774541ms)
+✔ detail rejects wrong slug and invalid duplicate query does not query DB (10.57551ms)
+✔ one statement snapshot, bounded filters and no-store (384.744327ms)
+✔ out-of-range page preserves real count (8.409973ms)
+✔ wrong category, duplicate ids or inconsistent count fail closed (70.51083ms)
+✔ wrong identity or kind cannot return another published record (18.806299ms)
+✔ invalid or duplicate query rejected without database (11.041219ms)
+✔ exact approved eight quick entries and configured section registry (5.663395ms)
+✔ published home rejects draft, unknown fields, unsafe text and duplicate asset ids (1.440698ms)
+✔ preview enablement is explicit and generation scoped (0.283632ms)
+✔ home workflow permits only bounded editable fields and versioned actions (6.923129ms)
+✔ editor ownership, independent review and independent publish controls (5.93819ms)
+✔ workflow read contract rejects extra private fields (1.237914ms)
+✔ RBAC requires strong authentication and exact resource scope (33.477958ms)
+✔ strict input and safe return path (1.224201ms)
+✔ no credential-bearing identity response accepted (0.73222ms)
+✔ language query has strict bounded pagination and exact dialect/source filters (3.036311ms)
+✔ search normalizes query but never rewrites stored source spelling (0.830244ms)
+✔ empty public response is valid, source approval is not implied by declared license (1.352014ms)
+✔ dictionary page and source counts use one snapshot (315.375823ms)
+✔ reject inconsistent page, duplicate counts, wrong dialect and unapproved data (156.656717ms)
+✔ out of range preserves count and detail identity is exact (36.123037ms)
+✔ S3 verified four dialects, PCM waveform and source-specific rights pending (6.77325ms)
+✔ no externally supplied URL, private storage identifier or implied publication (0.590937ms)
+✔ bounded single range, suffix and open range validation (1.924134ms)
+✔ media preview disabled unless exact generation is enabled (0.263007ms)
+✔ profile fields and reserved handle validation (2.182752ms)
+✔ private default and safe preview projection (0.485996ms)
+✔ bookmarks use explicit target and bounded unique batch (0.706223ms)
+✔ cursor precision and strict private query (2.147752ms)
+✔ withdrawn target returns null only, no stale metadata or duplicated targets (0.787762ms)
+✔ strict private report query, exact enum and cursor (1.831486ms)
+✔ case projections never leak reporter identity or reviewed evidence to members (1.953568ms)
+✔ scoped filters, order, cursor and private result (1.149741ms)
+✔ bounded literal mutations, exact receipt, no caller-supplied actor (0.635375ms)
+✔ actual HTTP route uses own session and rejects query injection (295.143937ms)
+✔ HTTP mutation session context, unauthorized and actual receipt checks (54.540108ms)
+✔ Taipei quiet hours handle midnight and half-open boundaries without device timezone (1.813864ms)
+✔ no invented default hours or unimplemented delivery channels (0.446166ms)
+✔ ring regression: latest read event cannot ring on older unread count; initial snapshot is silent (0.321749ms)
+✔ quiet or unavailable preferences suppress editorial motion but not mandatory security visibility (0.218933ms)
+✔ private GET does not extend idle session and cannot choose another account (251.898688ms)
+✔ POST verifies version, scope, unauthorized and conflict outcomes (72.535236ms)
+✔ strict private inbox queries and cursor (3.372045ms)
+✔ notification projection excludes raw sessions, private metadata and arbitrary links (0.752774ms)
+✔ query binding, count, page order, and cursor invariants (1.217959ms)
+✔ mutation allows only bounded own identifiers or observed watermark (0.458755ms)
+✔ HTTP read uses real actor scope without touching session idle clock (231.409053ms)
+✔ HTTP rejects no session and extra/duplicate query or account override (75.972082ms)
+✔ HTTP result scope mismatch fails closed, mutation uses live actor and rejects impossible receipt (115.161384ms)
+✔ V2.9 700px container boundary (5.779201ms)
+✔ V2.9 timing (0.36882ms)
+✔ contrast sampled across RGB cube and all neutral tones (193.658265ms)
+✔ nav ends on actual theme backgrounds and stays legible (76.833538ms)
+✔ palette interpolation and input guards (0.472116ms)
+✔ declared label never implies source, cultural or publication approval (3.155807ms)
+✔ exact license versions, native OGDL and ODbL text links, historical version not upgraded (0.77692ms)
+✔ unknown versions and unverified marker never display as approved (0.767935ms)
+✔ ND and adaptation evidence fail closed (0.440281ms)
+✔ public precision, approximate and content-only payloads cannot leak private geometry (1.357609ms)
+✔ bounded queries and public scope (1.159603ms)
+✔ literal AND terms and quoted phrase with NFC, preserve indigenous marks (3.902046ms)
+✔ query bounds and scope reject private options (0.875632ms)
+✔ strict safe links and source types (1.017834ms)
+✔ literal safe text highlighting keeps original text and regex symbols (0.67865ms)
+✔ public counts, unique canonical identities and scoped relationships (1.039609ms)
+✔ public endpoint sends publication-sensitive no-store and uses bounded SQL parameters (160.319631ms)
+✔ duplicate and private scope parameters are rejected without touching DB (8.128429ms)
+✔ wrong page, mismatched type/dialect, and impossible counts fail closed (24.370204ms)
+✔ related results bind requested source and cannot override public envelope (8.096812ms)
+✔ database failure and unavailable relation have no stale public response (10.57021ms)
+✔ strict social scope: reviewer only, no string coercion, strong auth required (1.876578ms)
+✔ query bounds and strict mutations (1.423936ms)
+✔ public-facing projection rejects private fields, pending records and invalid state (1.772019ms)
+✔ review and own draft projection keep separate scopes and cursor (0.829248ms)
+✔ mutation receipt validates state and exact revision (0.581045ms)
+✔ HTTP read binds own actor and does not extend idle session (119.236454ms)
+✔ HTTP context change rejected before mutation; actual DB receipt required (31.776117ms)
+✔ unmonitored services never become healthy (3.353442ms)
+✔ stale, future and invalid observations degrade to unknown (0.712048ms)
+✔ duplicate IDs, extra private fields, wrong generation rejected (0.459691ms)
+✔ API client accepts contract only and preserves upstream request ID on error (92.045494ms)
+✔ timeout, abort and HTTP failure cannot become normal status (1.680074ms)
+✔ SSR and browser use a deterministic Taipei timestamp (31.994227ms)
+✔ valid upstream request ID can be preserved by the BFF (2.089991ms)
+ℹ tests 118
+ℹ suites 0
+ℹ pass 118
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3082.89811
+
+> @pinuyumayan/api@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> pinuyumayan-platform@0.1.0 build:web
+> npm --workspace apps/web run build
+
+
+> @pinuyumayan/web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 26ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.4s
+  Running TypeScript ...
+  Finished TypeScript in 3.6s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/3) ...
+✓ Generating static pages using 2 workers (3/3) in 1155ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/cms/content/[kind]
+├ ƒ /api/cms/home-workflow
+├ ƒ /api/communication
+├ ƒ /api/healthz
+├ ƒ /api/identity/[operation]
+├ ƒ /api/member/[operation]
+├ ƒ /api/notifications
+├ ƒ /api/notifications/preferences
+├ ƒ /api/search
+├ ƒ /api/social
+├ ƒ /api/social-reports
+├ ƒ /api/v1/home/assets/[id]
+├ ƒ /api/v1/service-status
+├ ƒ /api/validation/home-assets/[id]
+├ ƒ /api/validation/media/[id]
+├ ƒ /cms/collaboration
+├ ƒ /cms/community
+├ ƒ /cms/community/reports
+├ ƒ /cms/events
+├ ƒ /cms/home-config
+├ ƒ /cms/news
+├ ƒ /cms/system
+├ ƒ /community
+├ ƒ /community/mine
+├ ƒ /community/post/[id]
+├ ƒ /community/reports
+├ ƒ /culture
+├ ƒ /culture/article/[id]
+├ ƒ /discover
+├ ƒ /events
+├ ƒ /events/[slug]
+├ ƒ /events/calendar
+├ ƒ /learn
+├ ƒ /learn/dictionary
+├ ƒ /learn/dictionary/[id]
+├ ƒ /login
+├ ƒ /map
+├ ƒ /map/[id]
+├ ƒ /media
+├ ƒ /member
+├ ƒ /member/blocked
+├ ƒ /member/collections
+├ ƒ /member/devices
+├ ƒ /member/privacy
+├ ƒ /member/profile
+├ ƒ /member/profile/preview
+├ ƒ /messages
+├ ƒ /messages/requests
+├ ƒ /news
+├ ƒ /news/[slug]
+├ ƒ /notifications
+├ ƒ /preferences/appearance
+├ ƒ /preferences/messages
+├ ƒ /preferences/notifications
+├ ƒ /search
+├ ƒ /support/status
+└ ƒ /u/[handle]
+
+
+ƒ  (Dynamic)  server-rendered on demand

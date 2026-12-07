@@ -1,0 +1,15 @@
+{
+  "role": "web",
+  "imageId": "sha256:54572832cfcfceba38dc35a3286cc319d117f6910313b92d270faf935bdfbd1f",
+  "findings": {
+    "LOW": 107,
+    "HIGH": 16,
+    "MEDIUM": 116,
+    "UNKNOWN": 10,
+    "CRITICAL": 1
+  },
+  "sbomComponents": 130,
+  "scanSha256": "698fbfc71d2f40063a855d7888bed8d6a59b988f369d1d13c54d7523645ad6f9",
+  "sbomSha256": "35c62df4d4ad837056041e28a9330f513c004f19e3a6e01723516f19c6806fdb",
+  "databaseUpdatedAt": "2026-12-07T07:04:39.731363656Z"
+}

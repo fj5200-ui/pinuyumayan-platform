@@ -4,7 +4,7 @@ import {SERVICES,type StatusSnapshot,type ServiceState,type Detail,FRESHNESS_SEC
 import {getServiceStatus} from "../../../../../packages/platform-contract/client.ts";
 const labels:Record<ServiceState,string>={operational:"運作正常",degraded:"效能下降",partial:"部分異常",outage:"服務中斷",maintenance:"計畫性維護",unknown:"狀態未知"};
 const details:Record<Detail,string>={readiness_passed:"共用框架 HTTP 就緒檢查通過；不代表全部業務功能已驗收。",readiness_failed:"就緒檢查回報不可用。",not_monitored:"尚未建立本世代有效監測。",stale:"監測資料逾時，須重新查證。",invalid_evidence:"未取得有效健康檢查結果。"};
-const date=(v:string|null)=>v?new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",dateStyle:"short",timeStyle:"medium",hour12:false}).format(new Date(v)):"尚無有效紀錄";
+import {formatMonitoringTime as date} from "../../../../../packages/pds-foundation/taipei-time.ts";
 export function StatusView({initial}:{initial:StatusSnapshot|null}){
  const [data,setData]=useState(initial),[pending,setPending]=useState(false),[failed,setFailed]=useState(!initial),[expired,setExpired]=useState(false),[theme,setTheme]=useState<"light"|"dark"|"system">("system");
  const ctrl=useRef<AbortController|null>(null);

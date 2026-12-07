@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R33",
+  "verifiedAt": "2026-12-08T01:22:19.880520+08:00",
+  "sourceCommit": "05d67ec28852b8bc75531e1c1714b256765a1901",
+  "evidenceCommit": "a77722d4a19f61969ef1ee296c43947173455b1f",
+  "completedWorkItems": [
+    "eng-21-01",
+    "eng-23-01"
+  ],
+  "evidenceFiles": {
+    "docs/verification/20261208-r33-request-cms/README.md": "5ae2f4a3cf6763db0dc0adb368d92b839e6e5598c494367c8d07c9cd2bae0a23",
+    "docs/verification/20261208-r33-request-cms/w1-regression.json": "29367726221620f1e39e3f225c19a3acce9d6ce1ef86d04de893907f8570edad",
+    "docs/verification/20261208-r33-request-cms/z1-regression.json": "b235e9b86fcca760f4a26fa1a222d8aeaf53a59087ef894ac731e2a81d2d0e37",
+    "docs/verification/20261208-r33-request-cms/initial-typecheck.json": "710441318659cd1b04d102c82ff0008a330e7c9dd42cc70c6a7b31f1bb0adfe4",
+    "docs/verification/20261208-r33-request-cms/isolated-migrations.json": "ed253f33eb184cea2d4194d8d31c8c46645986714d7d2ced145c1079d105b55b",
+    "docs/verification/20261208-r33-request-cms/runtime-runner.json": "774ed7bcc690463637c24289f4e67f2b74a438f38cbd64f83e8e70d77fdddfa4",
+    "docs/verification/20261208-r33-request-cms/api-runtime.json": "2bd165b4fe6c5002a2c5ba0ef738e45d0030a1ad4e3d48ced081fe76680dacc4",
+    "docs/verification/20261208-r33-request-cms/browser-runtime.json": "8f98eb316faa326698f75c8c189e22932201be812f68843672db1b15d7c354de",
+    "docs/verification/20261208-r33-request-cms/provenance.json": "14ab7a54ccdcf788e68aa653c347c56cce6a52ca9dccecb081cd0873513bc17b"
+  },
+  "testCounts": {
+    "unitPassed": 196,
+    "unitTotal": 196,
+    "browserPassed": 9,
+    "browserTotal": 9,
+    "httpBoundaryPassed": 12,
+    "httpBoundaryTotal": 12
+  }
+}

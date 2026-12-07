@@ -1,0 +1,35 @@
+import {isDay,parsePublicQuery,type PublicQuery} from "./content.ts";
+export type CalendarView="month"|"week"|"agenda";
+export type CalendarQuery={view:CalendarView;day:string;month:string;from:string;to:string;filter:PublicQuery;week:string[]};
+const boundedDay=(x:unknown):x is string=>isDay(x)&&Number(x.slice(0,4))>=1901&&Number(x.slice(0,4))<=9998;
+export function shiftCalendarDay(day:string,days:number):string{
+ const d=new Date(day+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);
+}
+export function shiftCalendarMonth(month:string,n:number):string{
+ const d=new Date(month+"-01T00:00:00Z");d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);
+}
+export function calendarQuery(raw:Record<string,unknown>,today:string):CalendarQuery|null{
+ if(!boundedDay(today)||Object.keys(raw).some(k=>!["view","month","day","q","category","state"].includes(k)))return null;
+ const v=raw.view??"month";if(v!=="month"&&v!=="week"&&v!=="agenda")return null;
+ if(raw.day!==undefined&&!boundedDay(raw.day))return null;
+ if(raw.month!==undefined&&(typeof raw.month!=="string"||!boundedDay(raw.month+"-01")))return null;
+ const month=typeof raw.month==="string"?raw.month:typeof raw.day==="string"?raw.day.slice(0,7):today.slice(0,7);
+ const day=typeof raw.day==="string"?raw.day:today.startsWith(month+"-")?today:month+"-01";
+ if(day.slice(0,7)!==month)return null;
+ const start=shiftCalendarDay(day,-new Date(day+"T00:00:00Z").getUTCDay());
+ const week=Array.from({length:7},(_,i)=>shiftCalendarDay(start,i));
+ const from=v==="month"?day:week[0],to=v==="month"?day:week[6];
+ const filter=parsePublicQuery("events",{from,to,limit:"50",...(raw.q===undefined?{}:{q:raw.q}),...(raw.category===undefined?{}:{category:raw.category}),...(raw.state===undefined?{}:{state:raw.state})});
+ return filter?{view:v,day,month,from,to,week,filter}:null;
+}
+export function calendarHref(q:CalendarQuery,view:CalendarView=q.view,day=q.day){
+ return "/events/calendar?"+new URLSearchParams({view,month:day.slice(0,7),day,q:q.filter.q,category:q.filter.category,state:q.filter.state});
+}
+export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"?[q.month]:q.view==="week"?[...new Set(q.week.map(d=>d.slice(0,7)))]:[];}
+
+export function isCalendarDays(month:string,value:unknown):value is {date:string;count:number}[]{
+ if(!/^\d{4}-\d{2}$/.test(month)||!isDay(month+"-01")||!Array.isArray(value))return false;
+ const next=shiftCalendarMonth(month,1)+"-01";
+ const end=Number(shiftCalendarDay(next,-1).slice(8));
+ return value.length===end&&value.every((x,i)=>typeof x==="object"&&x!==null&&Object.keys(x).length===2&&x.date===month+"-"+String(i+1).padStart(2,"0")&&Number.isSafeInteger(x.count)&&x.count>=0);
+}

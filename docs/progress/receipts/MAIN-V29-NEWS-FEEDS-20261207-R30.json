@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-NEWS-FEEDS-20261207-R30",
+  "verifiedAt": "2026-12-07T22:57:13.644+08:00",
+  "sourceCommit": "5c326c0db0ec7acc53d007894614fadeaac5122a",
+  "evidenceCommit": "bf50263257b0369a546bcb73b221559547514eba",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r30-news-feed/next-routes.json": "9a41050b1979d20dba00033d57061fe9c5c3cfaa5fdde53a6f1fdc74378a8e1e",
+    "docs/verification/20261207-r30-main-integration/final-combined-checks.json": "877e86a529c9bc5a61d2d989dcac1d47c3b2aff3513e5fa284c74179f2fcb5e7"
+  },
+  "testCounts": {
+    "unitPassed": 185,
+    "unitTotal": 185
+  }
+}

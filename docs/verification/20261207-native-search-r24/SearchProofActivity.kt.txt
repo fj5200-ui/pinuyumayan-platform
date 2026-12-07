@@ -1,0 +1,94 @@
+package tw.pinuyumayan.pdslab.v1
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.google.gson.JsonArray
+import com.google.gson.JsonNull
+import com.google.gson.JsonObject
+import kotlinx.coroutines.delay
+import tw.pinuyumayan.language.*
+import tw.pinuyumayan.pds.*
+import tw.pinuyumayan.search.*
+import java.net.URLDecoder
+import java.util.concurrent.CopyOnWriteArrayList
+
+/** Isolated synthetic responses, no internet permission or real/public cultural content. */
+object NativeSearchFixture {
+    val requests = CopyOnWriteArrayList<String>()
+    val details = CopyOnWriteArrayList<String>()
+    @Volatile var failNext = false
+    fun id(index: Int) = index.toString(16).padStart(64, '0')
+    fun parameters(path: String) = path.substringAfter('?').split('&').associate {
+        URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8")
+    }
+    val search = PublicSearchClient(SearchTransport { path ->
+        requests.add(path)
+        val p = parameters(path)
+        if (p["q"] == "slow") delay(1500)
+        else delay(100)
+        if (failNext) { failNext = false; SearchHttp(503, "application/json", "") }
+        else {
+            val page = p.getValue("page").toInt()
+            val limit = p.getValue("limit").toInt()
+            val total = 41
+            val response = JsonObject().apply {
+                addProperty("schemaVersion", "1.0.0"); addProperty("generation", "rebuild-20261206-1820")
+                addProperty("scope", "public"); addProperty("total", total)
+                addProperty("page", page); addProperty("limit", limit)
+                add("facets", JsonArray().apply { SearchKind.entries.forEach { kind -> add(JsonObject().apply {
+                    addProperty("kind", kind.name); addProperty("count", if (kind == SearchKind.language) total else 0)
+                }) } })
+                add("items", JsonArray().apply {
+                    for (index in ((page-1)*limit+1)..minOf(page*limit,total)) add(JsonObject().apply {
+                        addProperty("kind", "language"); addProperty("id", id(index)); addProperty("routeKey", id(index))
+                        addProperty("title", "Native fixture $index"); addProperty("excerpt", "Synthetic query: " + p["q"])
+                        addProperty("category", "epark"); addProperty("dialect", "Jianhe")
+                        add("publishedAt", JsonNull.INSTANCE); addProperty("score", 100)
+                    })
+                })
+            }
+            SearchHttp(200, "application/json", response.toString())
+        }
+    })
+    val dictionary = PublicDictionaryClient(PublicDictionaryTransport { path ->
+        if ('?' in path) LanguageHttp(200, "application/json", """{"schemaVersion":"1.0.0","generation":"rebuild-20261206-1820","scope":"public","total":0,"page":1,"limit":20,"items":[],"counts":[]}""")
+        else {
+            val id = path.substringAfterLast('/')
+            details.add(id)
+            val index = id.takeLast(4).toInt(16)
+            LanguageHttp(200, "application/json", JsonObject().apply {
+                addProperty("id", id); addProperty("dialect", "Jianhe"); addProperty("source", "epark")
+                addProperty("sourceRecordId", "fixture-$index"); addProperty("sourcePath", "fixture.xml")
+                addProperty("sourceSha256", "b".repeat(64)); addProperty("sourceCommit", "c".repeat(40))
+                addProperty("original", "Native fixture $index"); addProperty("standard", "Native fixture $index")
+                add("originalPhonetic", JsonNull.INSTANCE); add("standardPhonetic", JsonNull.INSTANCE)
+                add("zh", JsonArray().apply { add("僅原生互動測試") }); add("en", JsonArray())
+                addProperty("citation", "Synthetic isolated fixture, not cultural material")
+                addProperty("declaredLicense", "CC BY-NC-SA 4.0"); addProperty("sourceRights", "approved")
+                addProperty("cultureState", "approved"); addProperty("audioReferences", 0)
+            }.toString())
+        }
+    })
+}
+
+class SearchProofActivity : ComponentActivity() {
+    companion object { @Volatile var current: SearchProofActivity? = null }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState); current = this
+        setContent {
+            PdsTheme {
+                Column(Modifier.fillMaxSize().safeDrawingPadding().background(LocalPds.current.background)) {
+                    Text("Android 搜尋隔離測試", Modifier.padding(4.dp))
+                    PublicSearchWorkspace(NativeSearchFixture.search, NativeSearchFixture.dictionary,
+                        onOpen = { error("Unexpected non-language fixture target") }, Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}

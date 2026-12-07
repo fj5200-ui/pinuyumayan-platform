@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-07T23:22:44.346220+08:00",
+  "sourceCommit": "999884c5023440ddfb69229e0cbb2f44b779fd2e",
+  "nodeTests": {
+    "tests": 187,
+    "pass": 187,
+    "fail": 0
+  },
+  "apiTypecheck": true,
+  "webProductionBuild": true,
+  "progressPythonTests": true,
+  "priorCandidates": {
+    "web": "ba3406131b21e9cf1f2448515207d6e49615a469",
+    "geo": "0392b20cee53036e95e13078989bf223b05d5aee"
+  },
+  "separateZ1ContractTestPassed": 1,
+  "s3ExistingValidationCatalogSha256": "bff32dfbe28cde45836113c632dbe893a4824f30f16edab89515a37f2f766f48",
+  "s3CatalogItems": 4,
+  "s3ReceiptEntries": 6,
+  "s3Scope": "receipt consistency only, no new publication or delivery proof",
+  "productionDeployment": false,
+  "formalWorkItemsAccepted": []
+}

@@ -1,0 +1,1 @@
+import {ContentAdmin} from "../../../components/content-admin";import "../../content-admin.css";export const dynamic="force-dynamic";export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){return <ContentAdmin kind="events" params={await searchParams}/>;}

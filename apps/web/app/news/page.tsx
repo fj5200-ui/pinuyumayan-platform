@@ -1,0 +1,1 @@
+import {ContentList} from "../../components/content-pages";import "../editorial.css";export const dynamic="force-dynamic";export const metadata={title:"最新消息"};export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){return <ContentList kind="news" searchParams={await searchParams}/>;}

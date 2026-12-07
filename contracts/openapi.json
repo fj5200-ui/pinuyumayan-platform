@@ -630,6 +630,370 @@
           }
         }
       }
+    },
+    "/api/v1/content/{kind}": {
+      "get": {
+        "operationId": "listPublishedContent",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "news",
+                "events"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "latest",
+                "oldest",
+                "upcoming"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "enum": [
+                "all",
+                "pending",
+                "upcoming",
+                "ongoing",
+                "ended",
+                "postponed",
+                "cancelled"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicContentResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/content/{kind}/{slug}": {
+      "get": {
+        "operationId": "getPublishedContent",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "news",
+                "events"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicContentItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/events/calendar": {
+      "get": {
+        "operationId": "getEventCalendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventCalendar"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/identity/content/{kind}": {
+      "get": {
+        "operationId": "listContentWorkflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "news",
+                "events"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentWorkflowResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutateContentWorkflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "news",
+                "events"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentMutationReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1069,6 +1433,8 @@
                   "enum": [
                     "self",
                     "home",
+                    "news",
+                    "events",
                     "system"
                   ]
                 }
@@ -1544,6 +1910,3234 @@
                     "ilrdf",
                     "epark"
                   ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "ContentPayload": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "indigenousTitle",
+              "summary",
+              "blocks",
+              "publisher",
+              "villageLabel",
+              "tags",
+              "sourceName",
+              "sourceUrl",
+              "license",
+              "featured",
+              "category",
+              "announcement",
+              "event",
+              "relatedEventId"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "indigenousTitle": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 160
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "blocks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "heading",
+                        "paragraph"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                }
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "villageLabel": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "tags": {
+                "type": "array",
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                }
+              },
+              "sourceName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "sourceUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 1000,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "featured": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "from",
+                      "until",
+                      "rank"
+                    ],
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "until": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "category": {
+                "enum": [
+                  "village",
+                  "culture",
+                  "language",
+                  "ritual",
+                  "public",
+                  "platform"
+                ]
+              },
+              "announcement": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "from",
+                      "until",
+                      "rank"
+                    ],
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "until": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event": {
+                "type": "null"
+              },
+              "relatedEventId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "indigenousTitle",
+              "summary",
+              "blocks",
+              "publisher",
+              "villageLabel",
+              "tags",
+              "sourceName",
+              "sourceUrl",
+              "license",
+              "featured",
+              "category",
+              "announcement",
+              "event",
+              "relatedEventId"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "indigenousTitle": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 160
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "blocks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "heading",
+                        "paragraph"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                }
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "villageLabel": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "tags": {
+                "type": "array",
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                }
+              },
+              "sourceName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "sourceUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 1000,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "featured": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "from",
+                      "until",
+                      "rank"
+                    ],
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "until": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "category": {
+                "enum": [
+                  "ritual",
+                  "culture",
+                  "course",
+                  "performance"
+                ]
+              },
+              "announcement": {
+                "type": "null"
+              },
+              "event": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dateState",
+                  "startsAt",
+                  "endsAt",
+                  "allDay",
+                  "override",
+                  "organizer",
+                  "place",
+                  "locationVisibility",
+                  "participation",
+                  "participationNotes",
+                  "recordingNotes",
+                  "registrationMode",
+                  "registrationUrl",
+                  "registrationOpensAt",
+                  "registrationClosesAt"
+                ],
+                "properties": {
+                  "dateState": {
+                    "enum": [
+                      "confirmed",
+                      "pending"
+                    ]
+                  },
+                  "startsAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "endsAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "allDay": {
+                    "type": "boolean"
+                  },
+                  "override": {
+                    "enum": [
+                      "none",
+                      "postponed",
+                      "cancelled"
+                    ]
+                  },
+                  "organizer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "place": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "locationVisibility": {
+                    "enum": [
+                      "public",
+                      "withheld"
+                    ]
+                  },
+                  "participation": {
+                    "enum": [
+                      "public",
+                      "restricted",
+                      "closed"
+                    ]
+                  },
+                  "participationNotes": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 500
+                  },
+                  "recordingNotes": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 500
+                  },
+                  "registrationMode": {
+                    "enum": [
+                      "none",
+                      "external",
+                      "unconfigured"
+                    ]
+                  },
+                  "registrationUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000,
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "registrationOpensAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "registrationClosesAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                }
+              },
+              "relatedEventId": {
+                "type": "null"
+              }
+            }
+          }
+        ]
+      },
+      "ContentMutation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action",
+              "slug",
+              "payload"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "const": 0
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "create"
+              },
+              "slug": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "payload": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "indigenousTitle",
+                      "summary",
+                      "blocks",
+                      "publisher",
+                      "villageLabel",
+                      "tags",
+                      "sourceName",
+                      "sourceUrl",
+                      "license",
+                      "featured",
+                      "category",
+                      "announcement",
+                      "event",
+                      "relatedEventId"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "indigenousTitle": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 160
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "blocks": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "heading",
+                                "paragraph"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            }
+                          }
+                        }
+                      },
+                      "publisher": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "villageLabel": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 120
+                      },
+                      "tags": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "sourceName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "sourceUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 1000,
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "featured": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "category": {
+                        "enum": [
+                          "village",
+                          "culture",
+                          "language",
+                          "ritual",
+                          "public",
+                          "platform"
+                        ]
+                      },
+                      "announcement": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "event": {
+                        "type": "null"
+                      },
+                      "relatedEventId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "indigenousTitle",
+                      "summary",
+                      "blocks",
+                      "publisher",
+                      "villageLabel",
+                      "tags",
+                      "sourceName",
+                      "sourceUrl",
+                      "license",
+                      "featured",
+                      "category",
+                      "announcement",
+                      "event",
+                      "relatedEventId"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "indigenousTitle": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 160
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "blocks": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "heading",
+                                "paragraph"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            }
+                          }
+                        }
+                      },
+                      "publisher": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "villageLabel": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 120
+                      },
+                      "tags": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "sourceName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "sourceUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 1000,
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "featured": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "category": {
+                        "enum": [
+                          "ritual",
+                          "culture",
+                          "course",
+                          "performance"
+                        ]
+                      },
+                      "announcement": {
+                        "type": "null"
+                      },
+                      "event": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "dateState",
+                          "startsAt",
+                          "endsAt",
+                          "allDay",
+                          "override",
+                          "organizer",
+                          "place",
+                          "locationVisibility",
+                          "participation",
+                          "participationNotes",
+                          "recordingNotes",
+                          "registrationMode",
+                          "registrationUrl",
+                          "registrationOpensAt",
+                          "registrationClosesAt"
+                        ],
+                        "properties": {
+                          "dateState": {
+                            "enum": [
+                              "confirmed",
+                              "pending"
+                            ]
+                          },
+                          "startsAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "endsAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "allDay": {
+                            "type": "boolean"
+                          },
+                          "override": {
+                            "enum": [
+                              "none",
+                              "postponed",
+                              "cancelled"
+                            ]
+                          },
+                          "organizer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "place": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "locationVisibility": {
+                            "enum": [
+                              "public",
+                              "withheld"
+                            ]
+                          },
+                          "participation": {
+                            "enum": [
+                              "public",
+                              "restricted",
+                              "closed"
+                            ]
+                          },
+                          "participationNotes": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 500
+                          },
+                          "recordingNotes": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 500
+                          },
+                          "registrationMode": {
+                            "enum": [
+                              "none",
+                              "external",
+                              "unconfigured"
+                            ]
+                          },
+                          "registrationUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "format": "uri",
+                            "pattern": "^https://"
+                          },
+                          "registrationOpensAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "registrationClosesAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        }
+                      },
+                      "relatedEventId": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action",
+              "payload"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "save"
+              },
+              "payload": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "indigenousTitle",
+                      "summary",
+                      "blocks",
+                      "publisher",
+                      "villageLabel",
+                      "tags",
+                      "sourceName",
+                      "sourceUrl",
+                      "license",
+                      "featured",
+                      "category",
+                      "announcement",
+                      "event",
+                      "relatedEventId"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "indigenousTitle": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 160
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "blocks": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "heading",
+                                "paragraph"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            }
+                          }
+                        }
+                      },
+                      "publisher": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "villageLabel": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 120
+                      },
+                      "tags": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "sourceName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "sourceUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 1000,
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "featured": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "category": {
+                        "enum": [
+                          "village",
+                          "culture",
+                          "language",
+                          "ritual",
+                          "public",
+                          "platform"
+                        ]
+                      },
+                      "announcement": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "event": {
+                        "type": "null"
+                      },
+                      "relatedEventId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "indigenousTitle",
+                      "summary",
+                      "blocks",
+                      "publisher",
+                      "villageLabel",
+                      "tags",
+                      "sourceName",
+                      "sourceUrl",
+                      "license",
+                      "featured",
+                      "category",
+                      "announcement",
+                      "event",
+                      "relatedEventId"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "indigenousTitle": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 160
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "blocks": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "heading",
+                                "paragraph"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            }
+                          }
+                        }
+                      },
+                      "publisher": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "villageLabel": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 120
+                      },
+                      "tags": {
+                        "type": "array",
+                        "maxItems": 12,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "sourceName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "sourceUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 1000,
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "featured": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "from",
+                              "until",
+                              "rank"
+                            ],
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "until": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "rank": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "category": {
+                        "enum": [
+                          "ritual",
+                          "culture",
+                          "course",
+                          "performance"
+                        ]
+                      },
+                      "announcement": {
+                        "type": "null"
+                      },
+                      "event": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "dateState",
+                          "startsAt",
+                          "endsAt",
+                          "allDay",
+                          "override",
+                          "organizer",
+                          "place",
+                          "locationVisibility",
+                          "participation",
+                          "participationNotes",
+                          "recordingNotes",
+                          "registrationMode",
+                          "registrationUrl",
+                          "registrationOpensAt",
+                          "registrationClosesAt"
+                        ],
+                        "properties": {
+                          "dateState": {
+                            "enum": [
+                              "confirmed",
+                              "pending"
+                            ]
+                          },
+                          "startsAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "endsAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "allDay": {
+                            "type": "boolean"
+                          },
+                          "override": {
+                            "enum": [
+                              "none",
+                              "postponed",
+                              "cancelled"
+                            ]
+                          },
+                          "organizer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "place": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "locationVisibility": {
+                            "enum": [
+                              "public",
+                              "withheld"
+                            ]
+                          },
+                          "participation": {
+                            "enum": [
+                              "public",
+                              "restricted",
+                              "closed"
+                            ]
+                          },
+                          "participationNotes": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 500
+                          },
+                          "recordingNotes": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 500
+                          },
+                          "registrationMode": {
+                            "enum": [
+                              "none",
+                              "external",
+                              "unconfigured"
+                            ]
+                          },
+                          "registrationUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "format": "uri",
+                            "pattern": "^https://"
+                          },
+                          "registrationOpensAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "registrationClosesAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        }
+                      },
+                      "relatedEventId": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "submit"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "return"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action",
+              "rightsEvidence",
+              "cultureEvidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "approve"
+              },
+              "rightsEvidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "cultureEvidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "publish"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action",
+              "publishAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "schedule"
+              },
+              "publishAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "revise"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "cancelSchedule"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "withdraw"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "expectedVersion",
+              "note",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "news",
+                  "events"
+                ]
+              },
+              "expectedVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "action": {
+                "const": "archive"
+              }
+            }
+          }
+        ]
+      },
+      "PublicContentItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "slug",
+          "revision",
+          "publishedAt",
+          "updatedAt",
+          "payload",
+          "featuredActive",
+          "announcementActive",
+          "eventState",
+          "registrationState"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "news",
+              "events"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payload": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "indigenousTitle",
+                  "summary",
+                  "blocks",
+                  "publisher",
+                  "villageLabel",
+                  "tags",
+                  "sourceName",
+                  "sourceUrl",
+                  "license",
+                  "featured",
+                  "category",
+                  "announcement",
+                  "event",
+                  "relatedEventId"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "indigenousTitle": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 160
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 30,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "text"
+                      ],
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "heading",
+                            "paragraph"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      }
+                    }
+                  },
+                  "publisher": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "villageLabel": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 120
+                  },
+                  "tags": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    }
+                  },
+                  "sourceName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "sourceUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000,
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "featured": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "from",
+                          "until",
+                          "rank"
+                        ],
+                        "properties": {
+                          "from": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "until": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "category": {
+                    "enum": [
+                      "village",
+                      "culture",
+                      "language",
+                      "ritual",
+                      "public",
+                      "platform"
+                    ]
+                  },
+                  "announcement": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "from",
+                          "until",
+                          "rank"
+                        ],
+                        "properties": {
+                          "from": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "until": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "event": {
+                    "type": "null"
+                  },
+                  "relatedEventId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "indigenousTitle",
+                  "summary",
+                  "blocks",
+                  "publisher",
+                  "villageLabel",
+                  "tags",
+                  "sourceName",
+                  "sourceUrl",
+                  "license",
+                  "featured",
+                  "category",
+                  "announcement",
+                  "event",
+                  "relatedEventId"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "indigenousTitle": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 160
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 30,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "text"
+                      ],
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "heading",
+                            "paragraph"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      }
+                    }
+                  },
+                  "publisher": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "villageLabel": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 120
+                  },
+                  "tags": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    }
+                  },
+                  "sourceName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "sourceUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000,
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "featured": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "from",
+                          "until",
+                          "rank"
+                        ],
+                        "properties": {
+                          "from": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "until": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "category": {
+                    "enum": [
+                      "ritual",
+                      "culture",
+                      "course",
+                      "performance"
+                    ]
+                  },
+                  "announcement": {
+                    "type": "null"
+                  },
+                  "event": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "dateState",
+                      "startsAt",
+                      "endsAt",
+                      "allDay",
+                      "override",
+                      "organizer",
+                      "place",
+                      "locationVisibility",
+                      "participation",
+                      "participationNotes",
+                      "recordingNotes",
+                      "registrationMode",
+                      "registrationUrl",
+                      "registrationOpensAt",
+                      "registrationClosesAt"
+                    ],
+                    "properties": {
+                      "dateState": {
+                        "enum": [
+                          "confirmed",
+                          "pending"
+                        ]
+                      },
+                      "startsAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      },
+                      "endsAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      },
+                      "allDay": {
+                        "type": "boolean"
+                      },
+                      "override": {
+                        "enum": [
+                          "none",
+                          "postponed",
+                          "cancelled"
+                        ]
+                      },
+                      "organizer": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "place": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "locationVisibility": {
+                        "enum": [
+                          "public",
+                          "withheld"
+                        ]
+                      },
+                      "participation": {
+                        "enum": [
+                          "public",
+                          "restricted",
+                          "closed"
+                        ]
+                      },
+                      "participationNotes": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 500
+                      },
+                      "recordingNotes": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 500
+                      },
+                      "registrationMode": {
+                        "enum": [
+                          "none",
+                          "external",
+                          "unconfigured"
+                        ]
+                      },
+                      "registrationUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 1000,
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "registrationOpensAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      },
+                      "registrationClosesAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      }
+                    }
+                  },
+                  "relatedEventId": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          },
+          "featuredActive": {
+            "type": "boolean"
+          },
+          "announcementActive": {
+            "type": "boolean"
+          },
+          "eventState": {
+            "enum": [
+              null,
+              "pending",
+              "upcoming",
+              "ongoing",
+              "ended",
+              "postponed",
+              "cancelled"
+            ]
+          },
+          "registrationState": {
+            "enum": [
+              null,
+              "none",
+              "unconfigured",
+              "not-open",
+              "open",
+              "closed"
+            ]
+          }
+        }
+      },
+      "PublicContentResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "kind",
+          "total",
+          "page",
+          "limit",
+          "items"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "kind": {
+            "enum": [
+              "news",
+              "events"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/PublicContentItem"
+            }
+          }
+        }
+      },
+      "ContentWorkflowResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "kind",
+          "total",
+          "page",
+          "limit",
+          "identity",
+          "items",
+          "detail"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "kind": {
+            "enum": [
+              "news",
+              "events"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "identity": {
+            "$ref": "#/components/schemas/Identity"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "slug",
+                "ownerId",
+                "reviewerId",
+                "state",
+                "version",
+                "revision",
+                "updatedAt",
+                "title",
+                "publishAt",
+                "hasPublicVersion"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "kind": {
+                  "enum": [
+                    "news",
+                    "events"
+                  ]
+                },
+                "slug": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "ownerId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reviewerId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "draft",
+                    "submitted",
+                    "returned",
+                    "approved",
+                    "scheduled",
+                    "published",
+                    "withdrawn",
+                    "archived"
+                  ]
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "publishAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "hasPublicVersion": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "kind",
+                  "slug",
+                  "ownerId",
+                  "reviewerId",
+                  "state",
+                  "version",
+                  "revision",
+                  "updatedAt",
+                  "title",
+                  "publishAt",
+                  "hasPublicVersion",
+                  "payload",
+                  "note",
+                  "rightsEvidence",
+                  "cultureEvidence"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "enum": [
+                      "news",
+                      "events"
+                    ]
+                  },
+                  "slug": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "ownerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "reviewerId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "draft",
+                      "submitted",
+                      "returned",
+                      "approved",
+                      "scheduled",
+                      "published",
+                      "withdrawn",
+                      "archived"
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "publishAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "hasPublicVersion": {
+                    "type": "boolean"
+                  },
+                  "payload": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "title",
+                          "indigenousTitle",
+                          "summary",
+                          "blocks",
+                          "publisher",
+                          "villageLabel",
+                          "tags",
+                          "sourceName",
+                          "sourceUrl",
+                          "license",
+                          "featured",
+                          "category",
+                          "announcement",
+                          "event",
+                          "relatedEventId"
+                        ],
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "indigenousTitle": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 160
+                          },
+                          "summary": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          },
+                          "blocks": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 30,
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "type",
+                                "text"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "enum": [
+                                    "heading",
+                                    "paragraph"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 2000
+                                }
+                              }
+                            }
+                          },
+                          "publisher": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "villageLabel": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 120
+                          },
+                          "tags": {
+                            "type": "array",
+                            "maxItems": 12,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            }
+                          },
+                          "sourceName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "sourceUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "format": "uri",
+                            "pattern": "^https://"
+                          },
+                          "license": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "featured": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "from",
+                                  "until",
+                                  "rank"
+                                ],
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "until": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "rank": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "category": {
+                            "enum": [
+                              "village",
+                              "culture",
+                              "language",
+                              "ritual",
+                              "public",
+                              "platform"
+                            ]
+                          },
+                          "announcement": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "from",
+                                  "until",
+                                  "rank"
+                                ],
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "until": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "rank": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "event": {
+                            "type": "null"
+                          },
+                          "relatedEventId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "title",
+                          "indigenousTitle",
+                          "summary",
+                          "blocks",
+                          "publisher",
+                          "villageLabel",
+                          "tags",
+                          "sourceName",
+                          "sourceUrl",
+                          "license",
+                          "featured",
+                          "category",
+                          "announcement",
+                          "event",
+                          "relatedEventId"
+                        ],
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "indigenousTitle": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 160
+                          },
+                          "summary": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          },
+                          "blocks": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 30,
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "type",
+                                "text"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "enum": [
+                                    "heading",
+                                    "paragraph"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 2000
+                                }
+                              }
+                            }
+                          },
+                          "publisher": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "villageLabel": {
+                            "type": "string",
+                            "minLength": 0,
+                            "maxLength": 120
+                          },
+                          "tags": {
+                            "type": "array",
+                            "maxItems": 12,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            }
+                          },
+                          "sourceName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "sourceUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000,
+                            "format": "uri",
+                            "pattern": "^https://"
+                          },
+                          "license": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "featured": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "from",
+                                  "until",
+                                  "rank"
+                                ],
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "until": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "rank": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "category": {
+                            "enum": [
+                              "ritual",
+                              "culture",
+                              "course",
+                              "performance"
+                            ]
+                          },
+                          "announcement": {
+                            "type": "null"
+                          },
+                          "event": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "dateState",
+                              "startsAt",
+                              "endsAt",
+                              "allDay",
+                              "override",
+                              "organizer",
+                              "place",
+                              "locationVisibility",
+                              "participation",
+                              "participationNotes",
+                              "recordingNotes",
+                              "registrationMode",
+                              "registrationUrl",
+                              "registrationOpensAt",
+                              "registrationClosesAt"
+                            ],
+                            "properties": {
+                              "dateState": {
+                                "enum": [
+                                  "confirmed",
+                                  "pending"
+                                ]
+                              },
+                              "startsAt": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "endsAt": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "allDay": {
+                                "type": "boolean"
+                              },
+                              "override": {
+                                "enum": [
+                                  "none",
+                                  "postponed",
+                                  "cancelled"
+                                ]
+                              },
+                              "organizer": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              },
+                              "place": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "locationVisibility": {
+                                "enum": [
+                                  "public",
+                                  "withheld"
+                                ]
+                              },
+                              "participation": {
+                                "enum": [
+                                  "public",
+                                  "restricted",
+                                  "closed"
+                                ]
+                              },
+                              "participationNotes": {
+                                "type": "string",
+                                "minLength": 0,
+                                "maxLength": 500
+                              },
+                              "recordingNotes": {
+                                "type": "string",
+                                "minLength": 0,
+                                "maxLength": 500
+                              },
+                              "registrationMode": {
+                                "enum": [
+                                  "none",
+                                  "external",
+                                  "unconfigured"
+                                ]
+                              },
+                              "registrationUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "maxLength": 1000,
+                                "format": "uri",
+                                "pattern": "^https://"
+                              },
+                              "registrationOpensAt": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "registrationClosesAt": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "relatedEventId": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 400
+                  },
+                  "rightsEvidence": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "cultureEvidence": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ContentMutationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "revision",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "state": {
+            "enum": [
+              "draft",
+              "submitted",
+              "returned",
+              "approved",
+              "scheduled",
+              "published",
+              "withdrawn",
+              "archived"
+            ]
+          }
+        }
+      },
+      "EventCalendar": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "month",
+          "timezone",
+          "days"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "timezone": {
+            "const": "Asia/Taipei"
+          },
+          "days": {
+            "type": "array",
+            "minItems": 28,
+            "maxItems": 31,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "count"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
                 },
                 "count": {
                   "type": "integer",

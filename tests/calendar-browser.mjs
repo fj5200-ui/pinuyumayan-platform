@@ -11,16 +11,22 @@ function event(id,slug,title,category,startsAt,endsAt){
 }
 const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z")];
 const overlap=(e,from,to)=>Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00")&&Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000;
+const matching=(e,p)=>(!p.get("q")||e.payload.title.includes(p.get("q")))
+ &&((p.get("category")??"all")==="all"||e.payload.category===p.get("category"))
+ &&((p.get("state")??"all")==="all"||e.eventState===p.get("state"));
+const calendarRequests=[];
 const fixture=createServer((req,res)=>{
  const u=new URL(req.url,"http://127.0.0.1:19301"),p=u.searchParams;res.setHeader("content-type","application/json");res.setHeader("cache-control","no-store");
  if(u.pathname==="/api/v1/events/calendar"){
   const month=p.get("month");if(month==="2027-02"){res.statusCode=503;return res.end("{}");}
+  calendarRequests.push(Object.fromEntries(p));
+  const selected=items.filter(e=>matching(e,p));
   const n=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate();
-  return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,month,timezone:"Asia/Taipei",days:Array.from({length:n},(_,i)=>{const date=month+"-"+String(i+1).padStart(2,"0");return{date,count:items.filter(e=>overlap(e,date,date)).length};})}));
+  return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,month,timezone:"Asia/Taipei",days:Array.from({length:n},(_,i)=>{const date=month+"-"+String(i+1).padStart(2,"0");return{date,count:selected.filter(e=>overlap(e,date,date)).length};})}));
  }
  if(u.pathname==="/api/v1/content/events"){
   if(p.get("q")==="故障測試"){res.statusCode=503;return res.end("{}");}
-  const a=items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&(!p.get("q")||e.payload.title.includes(p.get("q")))&&(p.get("category")==="all"||e.payload.category===p.get("category"))&&(p.get("state")==="all"||e.eventState===p.get("state")));
+  const a=items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
   const page=Number(p.get("page")),limit=Number(p.get("limit"));
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,kind:"events",total:a.length,page,limit,items:a.slice((page-1)*limit,page*limit)}));
  }
@@ -51,13 +57,21 @@ try{
  }
  check("cross-year week and both published fixture rows",await ev("document.querySelector('.calendar-head h2').textContent==='2026-12-27 至 2027-01-02'&&document.querySelectorAll('.content-list-row').length===2"));
  check("cross-month calendar counts are real fixture responses",await ev("[...document.querySelectorAll('.calendar-grid>a')].filter(a=>a.textContent.includes('1 項')).length===3"));
- await ev("document.querySelector('.content-filter input[name=q]').value='跨年';document.querySelector('.content-filter select[name=category]').value='culture';document.querySelector('form.content-filter').requestSubmit();true");
+ check("unfiltered date counts still use month-only requests",calendarRequests.some(p=>p.month==="2026-12"&&Object.keys(p).length===1));
+ await ev("document.querySelector('.content-filter input[name=q]').value='跨年';document.querySelector('.content-filter select[name=category]').value='culture';document.querySelector('.content-filter select[name=state]').value='upcoming';document.querySelector('form.content-filter').requestSubmit();true");
  check("shared filter actually submits and reduces results",await until("location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('.content-list-row').textContent.includes('跨年測試活動')"));
+ check("both months request the same three applied filters",["2026-12","2027-01"].every(month=>calendarRequests.some(p=>p.month===month&&p.q==="跨年"&&p.category==="culture"&&p.state==="upcoming")));
+ check("cross-month filtered counts and agenda agree",await ev("[...document.querySelectorAll('.calendar-grid>a')].filter(a=>a.textContent.includes('1 項')).length===2&&!!document.querySelector('.calendar-grid [aria-label=\"2027-01-02，0 項活動\"]')"));
+ check("three active filters can be removed",await ev("document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a').length===3"));
  check("navigation retains filter",await ev("new URL(document.querySelector('.calendar-head a:nth-of-type(2)').href).searchParams.get('category')==='culture'"));
  await ev("[...document.querySelectorAll('.calendar-views a')].find(a=>a.textContent==='議程').click();true");
  check("agenda view uses week period without date grid",await until("location.search.includes('view=agenda')&&!document.querySelector('.calendar-grid')&&document.querySelectorAll('.content-list-row').length===1"));
  await ev("document.querySelector('form[aria-label=\"跳至指定日期\"] input[name=day]').value='2027-01-01';document.querySelector('form[aria-label=\"跳至指定日期\"]').requestSubmit();true");
  check("date jump keeps agenda and active filters",await until("location.search.includes('day=2027-01-01')&&location.search.includes('view=agenda')&&location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1"));
+ await ev("[...document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a')].find(a=>a.textContent.startsWith('移除搜尋')).click();true");
+ check("removing one filter retains remaining filters, date and view",await until("(()=>{const p=new URLSearchParams(location.search);return p.get('q')===''&&p.get('category')==='culture'&&p.get('state')==='upcoming'&&p.get('view')==='agenda'&&p.get('day')==='2027-01-01'&&document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a').length===2})()"));
+ await nav("/events/calendar?view=month&day=2027-01-01&state=ended");
+ check("month view honors the active event state for the grid and agenda",await ev("!!document.querySelector('.calendar-grid [aria-label=\"2027-01-01，0 項活動\"]')&&document.querySelector('main').textContent.includes('此期間沒有符合條件')"));
  await nav("/events/calendar?view=month&day=1901-01-01");
  check("calendar lower navigation bound disabled",await ev("!!document.querySelector('.calendar-head [aria-disabled=true]')"));
  await nav("/events/calendar?view=month&day=2027-01-01");

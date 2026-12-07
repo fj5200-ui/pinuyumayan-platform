@@ -72,6 +72,9 @@ try{
  check("removing one filter retains remaining filters, date and view",await until("(()=>{const p=new URLSearchParams(location.search);return p.get('q')===''&&p.get('category')==='culture'&&p.get('state')==='upcoming'&&p.get('view')==='agenda'&&p.get('day')==='2027-01-01'&&document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a').length===2})()"));
  await nav("/events/calendar?view=month&day=2027-01-01&state=ended");
  check("month view honors the active event state for the grid and agenda",await ev("!!document.querySelector('.calendar-grid [aria-label=\"2027-01-01，0 項活動\"]')&&document.querySelector('main').textContent.includes('此期間沒有符合條件')"));
+ await send("Emulation.setDeviceMetricsOverride",{width:320,height:900,deviceScaleFactor:1,mobile:false});
+ await nav("/events/calendar?view=week&day=2027-01-01&q="+"m".repeat(100));
+ check("long active search filter wraps on a narrow phone",await ev("!!document.querySelector('.calendar-filter-summary a')&&document.documentElement.scrollWidth<=innerWidth+1"));
  await nav("/events/calendar?view=month&day=1901-01-01");
  check("calendar lower navigation bound disabled",await ev("!!document.querySelector('.calendar-head [aria-disabled=true]')"));
  await nav("/events/calendar?view=month&day=2027-01-01");

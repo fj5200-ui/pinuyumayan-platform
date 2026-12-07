@@ -28,8 +28,8 @@ export async function identityRequest(operation:IdentityOperation,token?:string,
  if(query&&"view" in query&&operation==="social"){endpoint.search=socialQueryString(query as SocialQuery);}
  if(query&&"view" in query&&operation==="socialReports"){endpoint.search=reportQueryString(query as ReportQuery);}
  if(query&&"view" in query&&operation==="support"){endpoint.search=supportQueryString(query as SupportQuery);}
- if(query&&"revision" in query&&operation==="knowledgeFeedback"){endpoint.searchParams.set("id",query.id);endpoint.searchParams.set("revision",String(query.revision));}
- if(query&&"before" in query&&operation==="knowledgeHistory"){endpoint.searchParams.set("id",query.id);endpoint.searchParams.set("limit",String(query.limit));if(query.before!==null)endpoint.searchParams.set("before",String(query.before));}
+ if(query&&"revision" in query&&typeof query.id==="string"&&operation==="knowledgeFeedback"){endpoint.searchParams.set("id",query.id);endpoint.searchParams.set("revision",String(query.revision));}
+ if(query&&"before" in query&&typeof query.id==="string"&&operation==="knowledgeHistory"){endpoint.searchParams.set("id",query.id);endpoint.searchParams.set("limit",String(query.limit));if(query.before!==null)endpoint.searchParams.set("before",String(query.before));}
  const r=await fetch(endpoint,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
  const raw=await r.text();if(raw.length>(operation==="knowledgeHistory"?524288:operation==="communication"||operation==="social"||operation==="socialReports"||operation==="support"?262144:65536))throw Error("invalid response");
  return {status:r.status,value:JSON.parse(raw) as unknown,requestId:r.headers.get("x-request-id")};

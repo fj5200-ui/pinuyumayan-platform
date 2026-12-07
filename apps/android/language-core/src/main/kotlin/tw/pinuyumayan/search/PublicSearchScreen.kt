@@ -25,7 +25,7 @@ fun PublicSearchScreen(client:PublicSearchClient,onOpen:(SearchTarget)->Unit,mod
  fun apply(page:Int=1){try{
   val k=SearchKind.entries.find{it.name==kind}
   val d=SearchDialect.entries.find{it.name==dialect}
-  query=SearchQuery(text,k,d,SearchSort.valueOf(sort),page);result=null;state="loading";revision++
+  query=SearchQuery(text,k,d,SearchSort.entries.single{it.wire==sort},page);result=null;state="loading";revision++
  }catch(e:IllegalArgumentException){query=null;result=null;state="invalid"}}
  LaunchedEffect(client,query,revision){val q=query?:return@LaunchedEffect;result=null;state="loading";try{result=client.search(q);state="ready"}catch(e:CancellationException){throw e}catch(e:Exception){state="error"}}
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -34,7 +34,7 @@ fun PublicSearchScreen(client:PublicSearchClient,onOpen:(SearchTarget)->Unit,mod
   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("搜尋",{apply()},Modifier.weight(1f));PdsButton("清除",{text="";kind="";dialect="";sort="relevance";query=null;result=null;state="idle";revision++},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
   PdsTabs(listOf("全部")+SearchKind.entries.map{it.label},SearchKind.entries.indexOfFirst{it.name==kind}+1,{i->kind=SearchKind.entries.getOrNull(i-1)?.name?:"";if(kind!=""&&kind!="language")dialect="";apply()})
   if(kind==""||kind=="language")PdsTabs(listOf("所有方言")+SearchDialect.entries.map{it.label},SearchDialect.entries.indexOfFirst{it.name==dialect}+1,{i->dialect=SearchDialect.entries.getOrNull(i-1)?.name?:"";apply()})
-  PdsTabs(SearchSort.entries.map{it.label},SearchSort.valueOf(sort).ordinal,{i->sort=SearchSort.entries[i].name;apply()})
+  PdsTabs(SearchSort.entries.map{it.label},SearchSort.entries.single{it.wire==sort}.ordinal,{i->sort=SearchSort.entries[i].wire;apply()})
   when(state){
    "idle"->PdsStatus("搜尋已發布內容","支援五種公開資料來源；使用完整詞組或多個關鍵字。")
    "invalid"->PdsStatus("搜尋條件無效","確認引號成對、每個詞組長度及關鍵字數量。")

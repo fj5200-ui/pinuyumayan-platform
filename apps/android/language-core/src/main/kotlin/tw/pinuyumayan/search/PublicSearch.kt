@@ -19,7 +19,7 @@ import javax.net.ssl.HttpsURLConnection
 
 enum class SearchKind(val label:String){culture("文化探索"),places("部落與地點"),language("族語學習"),events("活動消息"),news("最新消息")}
 enum class SearchDialect(val label:String){Nanwang("南王"),Jianhe("建和"),Zhiben("知本"),Xiqun("西群")}
-enum class SearchSort(val label:String){relevance("相關性"),latest("最新發布"),oldest("最早發布"),name("名稱")}
+enum class SearchSort(val wire:String,val label:String){RELEVANCE("relevance","相關性"),LATEST("latest","最新發布"),OLDEST("oldest","最早發布"),NAME("name","名稱")}
 private val bad=Regex("[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]")
 private val uuid=Regex("[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}",RegexOption.IGNORE_CASE)
 private val hash=Regex("[a-f0-9]{64}")
@@ -41,11 +41,11 @@ fun parseSearchTerms(raw:String):List<String>{
  }
  return terms
 }
-data class SearchQuery(val q:String="",val kind:SearchKind?=null,val dialect:SearchDialect?=null,val sort:SearchSort=SearchSort.relevance,val page:Int=1,val limit:Int=20){
+data class SearchQuery(val q:String="",val kind:SearchKind?=null,val dialect:SearchDialect?=null,val sort:SearchSort=SearchSort.RELEVANCE,val page:Int=1,val limit:Int=20){
  init{parseSearchTerms(q);require(page in 1..2000&&limit in 1..50);require(dialect==null||kind==null||kind==SearchKind.language)}
  fun path():String{
   fun e(x:String)=URLEncoder.encode(x,"UTF-8")
-  return "/api/v1/search/public?"+listOf("q" to normalized(q),"kind" to (kind?.name?:"all"),"dialect" to (dialect?.name?:"all"),"sort" to sort.name,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){e(it.first)+"="+e(it.second)}
+  return "/api/v1/search/public?"+listOf("q" to normalized(q),"kind" to (kind?.name?:"all"),"dialect" to (dialect?.name?:"all"),"sort" to sort.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){e(it.first)+"="+e(it.second)}
  }
 }
 /** A validated native navigation target, never an arbitrary external URL or private endpoint. */

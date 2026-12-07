@@ -18,5 +18,5 @@ export async function POST(req:Request){
  const token=await sessionToken();if(!token)return fail(401,"AUTH_REQUIRED");
  let b:unknown;try{const raw=await req.text();if(new TextEncoder().encode(raw).length>2048)return fail(413,"TOO_LARGE");b=JSON.parse(raw);}catch{return fail(400,"INVALID_INPUT");}
  if(!isAttentionUpdate(b))return fail(400,"INVALID_PREFERENCES");
- try{const r=await identityRequest("notificationPreferences",token,b);if(r.status!==200)return upstream(r.status);return isAttentionSnapshot(r.value)&&r.value.version===b.expectedVersion+1?NextResponse.json(r.value,{headers}):fail(502,"CONTRACT_MISMATCH");}catch{return fail(503,"PREFERENCES_UNAVAILABLE");}
+ try{const r=await identityRequest("notificationPreferences",token,b);if(r.status===409&&r.value&&typeof r.value==="object"&&"code" in r.value&&r.value.code==="SESSION_CHANGED")return fail(409,"SESSION_CHANGED");if(r.status!==200)return upstream(r.status);return isAttentionSnapshot(r.value)&&r.value.context===b.context&&r.value.version===b.expectedVersion+1?NextResponse.json(r.value,{headers}):fail(502,"CONTRACT_MISMATCH");}catch{return fail(503,"PREFERENCES_UNAVAILABLE");}
 }

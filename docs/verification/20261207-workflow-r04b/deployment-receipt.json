@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-WORKFLOW-20261207-R04B",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T09:47:38.668764+08:00",
+  "sourceCommit": "837fd544250661e23e5fe40680eccdd8aef600ed",
+  "apiRuntimeSourceCommit": "837fd544250661e23e5fe40680eccdd8aef600ed",
+  "contractSha256": "b0367d47faa8971479af13e7e14ffb56bd9119a67b0666a131b52bad1eea3900",
+  "openapiSha256": "b710a9e952a900aaafaa576c6e56c8b7eb85d53aed155ff78f30102e6fbfc878",
+  "webBuildId": "7UNRPYT5h2tcJldAU6JtO",
+  "webHealth": "healthy",
+  "apiHealth": "healthy",
+  "preMigrationBackupSha256": "fe1030f476d03d970f06addecc065dac4459c6f86d7a46c37d195b9aa9deb3c7",
+  "testCounts": {
+    "unitPassed": 26,
+    "unitTotal": 26,
+    "httpBoundaryPassed": 7,
+    "httpBoundaryTotal": 7,
+    "authenticatedWorkflowE2E": "BLOCKED"
+  },
+  "activeHomeRevision": 1,
+  "publicApprovedImages": 0,
+  "scope": "Four implemented homepage fields only; editor, independent reviewer, explicit publisher scope; migration and role boundaries passed; private validation deployment.",
+  "remaining": [
+    "authenticated draft-review-publish-restore workflow acceptance",
+    "real-page draft preview, autosave, scheduled publishing and full configuration UI",
+    "formal email delivery and enrollment, passkey and sensitive step-up",
+    "all business CRUD, S3 media contract, Android integration, remote audited publication, independent acceptance"
+  ],
+  "emsHandoff": {
+    "record": "EMS-SMTP-20261207-04",
+    "status": "received inventory evidence; SMTP2GO AUTH and quota verified by handoff; delivery still unverified; not activated for OTP"
+  },
+  "evidenceFiles": {
+    "README.md": "97dfa2a235bc6c0b706286a2d3f7834d47f969f46ac6b97913a1fe389b6493a5",
+    "unit-tests.txt": "309e9b75dda3d79080fe09ee80e8ffb0389165dc48041f897683a73ab6897d2a",
+    "http-boundary-results.json": "029ed706da060dd79a0baa40537564df9f34bb909e31b56da981d7ea66765048",
+    "authenticated-e2e-status.json": "48cb349a9bf92dabad378a1ca02a84028a7219fd9c3e99c6bb93a4c611265712",
+    "web-build.txt": "2c8c59e87a2d1c5c5961a6d29a9b7ed7f574ca811501e478e9ffe452209d6f4c"
+  },
+  "progressPolicy": "No formal completion or actual authenticated publication claimed; production untouched."
+}

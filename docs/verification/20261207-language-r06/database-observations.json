@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-12-07T10:34:19+08:00",
+  "scope": "isolated Z1 PostgreSQL actual read-only SQL observations, not authenticated API/browser tests",
+  "sources": 5,
+  "records": 13000,
+  "uniqueIds": 13000,
+  "publishedRecords": 0,
+  "audioReferenceRecords": 4358,
+  "originalPhoneticMissing": 2,
+  "exactChineseOneDistinctDialects": 4,
+  "exactChineseOneRows": 4,
+  "partialLatinSayaRows": 28,
+  "nonexistentRows": 0,
+  "paginationOverlap": 0,
+  "appRoleBaseTableRead": false,
+  "appRoleBaseTableUpdate": false,
+  "appRoleValidationViewRead": true,
+  "unapprovedPublishCheckRejected": true
+}

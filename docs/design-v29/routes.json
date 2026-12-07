@@ -996,13 +996,21 @@
       "ui:search-box"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchLanguageValidation / searchLanguagePublic",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "fixed original XML checksum + record ID + dialect + declared license",
+      "spelling": "original/standard/phonetic; source-preserved",
+      "meaning": "source translation arrays",
+      "audioReferences": "source XML reference count only; not verified playback"
+    },
+    "permissionAndPublication": "isolation-only corpus intake; published view rejects unapproved records; 0 approved records",
+    "operationAndErrorEvidence": "R06 actual PostgreSQL import and read-only query checks; source build and contract tests PASS; API deployment and browser acceptance BLOCKED/NOT VERIFIED",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-LANGUAGE-20261207-R06",
+      "docs/verification/20261207-language-r06/database-observations.json"
+    ]
   },
   {
     "id": "web-dictionary",
@@ -1041,13 +1049,21 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchLanguageValidation / searchLanguagePublic",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "fixed original XML checksum + record ID + dialect + declared license",
+      "spelling": "original/standard/phonetic; source-preserved",
+      "meaning": "source translation arrays",
+      "audioReferences": "source XML reference count only; not verified playback"
+    },
+    "permissionAndPublication": "isolation-only corpus intake; published view rejects unapproved records; 0 approved records",
+    "operationAndErrorEvidence": "R06 actual PostgreSQL import and read-only query checks; source build and contract tests PASS; API deployment and browser acceptance BLOCKED/NOT VERIFIED",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-LANGUAGE-20261207-R06",
+      "docs/verification/20261207-language-r06/database-observations.json"
+    ]
   },
   {
     "id": "web-word",

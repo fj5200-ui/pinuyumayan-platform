@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HERITAGE-BOUNDS-20261207-R29",
+  "verifiedAt": "2026-12-07T22:37:06+08:00",
+  "sourceCommit": "3d9ae5f624a316a5844bc7f77876955e9265af69",
+  "evidenceCommit": "bcc75f5cd1cbaed6f2b88863f0e9d1d5c9f35b16",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261207-r29-heritage-viewport/z1-postgis.json": "a78eacf08f2bd680f7877194ef02677f6407c7a512a147ce29e5b9d127dcc9a9"
+  },
+  "testCounts": {
+    "unitPassed": 173,
+    "unitTotal": 173
+  }
+}

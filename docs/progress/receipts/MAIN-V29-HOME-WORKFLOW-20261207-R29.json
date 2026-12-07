@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HOME-WORKFLOW-20261207-R29",
+  "verifiedAt": "2026-12-07T22:40:34.960+08:00",
+  "sourceCommit": "3fdf0646038c38b9eb09a2c7dc8d6ab0f632a8af",
+  "evidenceCommit": "fcd8c6a6a4363d6763080836afcc552a0b1dfc16",
+  "completedWorkItems": [
+    "eng-20-01"
+  ],
+  "evidenceFiles": {
+    "docs/verification/20261207-r29-home-workflow/w1-provenance.json": "0003dd98721af289e2c2ef2d3ce994e9def9c0ddb3fb37a0724791577c72ed01",
+    "docs/verification/20261207-r29-home-workflow/r29-home-browser-results.json": "a5bb6749e4fabb0e0c3f9cc4cc751bb24870cb86dd123ab4f023002d89884d11",
+    "docs/verification/20261207-r29-home-workflow/db-audit.json": "ec7ae6f071b96c52f96d6041ce9c7c4e94a42254510c359a970c59422e83acde",
+    "docs/verification/20261207-r29-main-integration/combined-checks.json": "74360bacc2f851ea01960dd4a4e7b834101a3b1bdd4b0fafd5ad3505d274a15b",
+    "docs/verification/20261207-r29-home-workflow/r29-home-session-results.json": "4083d9714d0311edbc09a2a3f9b1dfe2165dd46bc7be99bd165f921c2d38e223"
+  },
+  "testCounts": {
+    "browserPassed": 22,
+    "browserTotal": 22
+  }
+}

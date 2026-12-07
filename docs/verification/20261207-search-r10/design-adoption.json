@@ -1,0 +1,6 @@
+{
+  "sourceZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "source": "pds/svg/py-06-10-search.svg",
+  "sha256": "a8541704f942fa4b3c40e15943187a5c0a922cf4305e1d8beba3e6c7740387e2",
+  "target": "apps/web/public/pds/search.svg"
+}

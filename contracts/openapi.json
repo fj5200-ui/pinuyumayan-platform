@@ -1126,6 +1126,164 @@
           }
         }
       }
+    },
+    "/api/v1/search/public": {
+      "get": {
+        "operationId": "searchPublishedContent",
+        "summary": "Live public-only cross-module search with literal terms and reviewed aliases",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "enum": [
+                "all",
+                "culture",
+                "places",
+                "language",
+                "events",
+                "news"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "dialect",
+            "schema": {
+              "enum": [
+                "all",
+                "Nanwang",
+                "Zhiben",
+                "Jianhe",
+                "Xiqun"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "relevance",
+                "latest",
+                "oldest",
+                "name"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/search/related/{kind}/{id}": {
+      "get": {
+        "operationId": "listPublishedRelatedContent",
+        "summary": "Explicitly reviewed or editorial relationships, both endpoints currently public",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "culture",
+                "places",
+                "language",
+                "events",
+                "news"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelatedResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5648,6 +5806,211 @@
             "maxItems": 50,
             "items": {
               "$ref": "#/components/schemas/HeritageItem"
+            }
+          }
+        }
+      },
+      "SearchHit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "id",
+          "routeKey",
+          "title",
+          "excerpt",
+          "category",
+          "dialect",
+          "publishedAt",
+          "score"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "culture",
+              "places",
+              "language",
+              "events",
+              "news"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-fA-F0-9-]+$"
+          },
+          "routeKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "dialect": {
+            "enum": [
+              null,
+              "Nanwang",
+              "Zhiben",
+              "Jianhe",
+              "Xiqun"
+            ]
+          },
+          "publishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "total",
+          "page",
+          "limit",
+          "facets",
+          "items"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "public"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "facets": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "count"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "culture",
+                    "places",
+                    "language",
+                    "events",
+                    "news"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            }
+          }
+        }
+      },
+      "RelatedResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "scope",
+          "sourceKind",
+          "sourceId",
+          "items"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "scope": {
+            "const": "public"
+          },
+          "sourceKind": {
+            "enum": [
+              "culture",
+              "places",
+              "language",
+              "events",
+              "news"
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-fA-F0-9-]+$"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "item",
+                "reason"
+              ],
+              "properties": {
+                "item": {
+                  "$ref": "#/components/schemas/SearchHit"
+                },
+                "reason": {
+                  "enum": [
+                    "editorial-event",
+                    "reviewed"
+                  ]
+                }
+              }
             }
           }
         }

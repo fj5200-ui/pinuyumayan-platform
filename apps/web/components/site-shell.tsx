@@ -3,6 +3,7 @@ import {createContext,useContext,useState,useEffect,useRef,useCallback,type Reac
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {ROUTES,isPreferences,type Preferences,type PublicConfig,type Theme} from "../../../packages/platform-contract/config.ts";
+import {SearchLauncher} from "./search-launcher";
 const PrefContext=createContext<{value:Preferences;update:(v:Partial<Preferences>)=>void;reset:()=>void;stored:boolean}|null>(null);
 export function usePreferences(){const c=useContext(PrefContext);if(!c)throw Error("Preference provider required");return c;}
 export function SiteShell({config,revision,source,initial,hadCookie,children}:{config:PublicConfig;revision:number|null;source:"published"|"last-valid"|"unavailable";initial:Preferences;hadCookie:boolean;children:ReactNode}){
@@ -26,7 +27,7 @@ export function SiteShell({config,revision,source,initial,hadCookie,children}:{c
  return <PrefContext.Provider value={{value,update,reset:()=>persist({...config.defaults}),stored}}><div className="pds-layout"><div className="pds-layout-content">
  <header className="top site-header"><Link className="brand" href="/" aria-label={config.brand.name}><img src="/pds/logo.png" alt="" width="46" height="46"/><span>{config.brand.name}</span></Link>
  <nav className="desktop-nav" aria-label="主要導覽">{navLinks()}<Link href="/member" className="member-header-link">會員中心</Link></nav>
- <div className="header-controls"><label className="theme-control">外觀<select aria-label="外觀設定" value={value.theme} onChange={e=>update({theme:e.target.value as Theme})}><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select></label><button ref={menu} className="mobile-menu icon-action" aria-label="開啟選單" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><img src="/pds/menu.svg" alt="" width="24" height="24"/></button></div>
+ <div className="header-controls"><SearchLauncher/><label className="theme-control">外觀<select aria-label="外觀設定" value={value.theme} onChange={e=>update({theme:e.target.value as Theme})}><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select></label><button ref={menu} className="mobile-menu icon-action" aria-label="開啟選單" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><img src="/pds/menu.svg" alt="" width="24" height="24"/></button></div>
  </header>
  <dialog ref={dialog} className="site-menu" aria-labelledby="menu-title" onClose={()=>menu.current?.focus()} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
  <div className="menu-inner"><div className="menu-head"><h2 id="menu-title">網站導覽</h2><button className="icon-action" aria-label="關閉選單" onClick={()=>dialog.current?.close()}><img src="/pds/close.svg" alt="" width="24" height="24"/></button></div><nav aria-label="手機主要導覽">{navLinks()}<Link href="/member">會員中心</Link></nav></div>

@@ -1,3 +1,4 @@
+import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
 import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
 import {writeFileSync} from "node:fs";
 import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-contract/status.ts";
@@ -43,5 +44,11 @@ const heritageKind={in:"path",name:"kind",required:true,schema:{enum:["culture",
 Object.assign(doc.paths,{
 "/api/v1/heritage/{kind}":{get:{operationId:"listPublishedHeritage",parameters:[heritageKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}}],responses:{"200":contentResponse("HeritageResult"),...contentErrors}}},
 "/api/v1/heritage/{kind}/{id}":{get:{operationId:"getPublishedHeritage",parameters:[heritageKind,{in:"path",name:"id",required:true,schema:{type:"string",pattern:"^[a-f0-9]{64}$"}}],responses:{"200":contentResponse("HeritageItem"),...contentErrors}}}
+});
+Object.assign(doc.components.schemas,searchSchemas);
+const searchKinds=["culture","places","language","events","news"];
+Object.assign(doc.paths,{
+"/api/v1/search/public":{get:{operationId:"searchPublishedContent",summary:"Live public-only cross-module search with literal terms and reviewed aliases",parameters:[...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"kind",schema:{enum:["all",...searchKinds]}},{in:"query",name:"dialect",schema:{enum:["all","Nanwang","Zhiben","Jianhe","Xiqun"]}},{in:"query",name:"sort",schema:{enum:["relevance","latest","oldest","name"]}}],responses:{"200":contentResponse("SearchResult"),...contentErrors}}},
+"/api/v1/search/related/{kind}/{id}":{get:{operationId:"listPublishedRelatedContent",summary:"Explicitly reviewed or editorial relationships, both endpoints currently public",parameters:[{in:"path",name:"kind",required:true,schema:{enum:searchKinds}},{in:"path",name:"id",required:true,schema:{type:"string",maxLength:64}}],responses:{"200":contentResponse("RelatedResult"),...contentErrors}}}
 });
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

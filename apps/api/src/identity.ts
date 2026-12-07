@@ -7,6 +7,7 @@ import {digest,newToken,sameSecret,passwordHash,verifyPassword,decryptTotp,verif
 import {registerHomeWorkflow} from "./home-workflow.ts";
 import {registerContentWorkflow} from "./content-workflow.ts";
 import {registerMember} from "./member.ts";
+import {registerNotifications} from "./notifications.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -19,14 +20,14 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
  const dummy=await passwordHash(newToken()+newToken());
  await pool.query("SELECT 1");app.addHook("onClose",async()=>{await pool.end();});
  async function grants(db:DB,id:string):Promise<Grant[]>{const r=await db.query("SELECT role,scope FROM identity.grants WHERE account_id=$1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at>clock_timestamp()) ORDER BY role,scope",[id]);return r.rows.filter(isGrant);}
- async function actor(req:FastifyRequest):Promise<Actor|null>{
+ async function actor(req:FastifyRequest,touch=true):Promise<Actor|null>{
   const h=req.headers.authorization;if(typeof h!=="string"||!h.startsWith("Bearer "))return null;
   const t=h.slice(7);if(!isToken(t))return null;
   const r=await pool.query("SELECT s.id AS session_id,s.account_id,s.level,s.expires_at,a.display_name FROM identity.sessions s JOIN identity.accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND s.last_seen_at>clock_timestamp()-interval '30 minutes' AND a.active AND a.validation_only",[digest(t)]);
   const x=r.rows[0];if(!x)return null;
   const g=await grants(pool,x.account_id);
   if(!allows(g,x.level,"member.read","self"))return null;
-  await pool.query("UPDATE identity.sessions SET last_seen_at=clock_timestamp() WHERE id=$1 AND revoked_at IS NULL AND last_seen_at<clock_timestamp()-interval '60 seconds'",[x.session_id]);
+  if(touch)await pool.query("UPDATE identity.sessions SET last_seen_at=clock_timestamp() WHERE id=$1 AND revoked_at IS NULL AND last_seen_at<clock_timestamp()-interval '60 seconds'",[x.session_id]);
   return {sessionId:x.session_id,identity:{id:x.account_id,displayName:x.display_name,level:x.level,grants:g,expiresAt:x.expires_at.toISOString(),validationOnly:true}};
  }
  const fail=(q:FastifyRequest,r:FastifyReply,status:number,code:string)=>r.code(status).send({code,requestId:q.id});
@@ -42,6 +43,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerHomeWorkflow(a,pool,actor,fail);
   registerContentWorkflow(a,pool,actor,fail);
   registerMember(a,pool,actor,fail);
+  registerNotifications(a,pool,actor,fail);
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();

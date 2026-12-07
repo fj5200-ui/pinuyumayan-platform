@@ -1,5 +1,5 @@
 import Link from "next/link";
 export function MemberWorkspace({children,title,active,displayName}:{children:React.ReactNode;title:string;active:string;displayName?:string}){
- const links=[["/member","個人總覽"],["/member/profile","個人資料"],["/member/collections","我的收藏"],["/preferences/appearance","外觀與閱讀"],["/member/privacy","隱私與公開範圍"],["/member/devices","帳號與安全"]];
+ const links=[["/member","個人總覽"],["/member/profile","個人資料"],["/member/collections","我的收藏"],["/notifications","通知中心"],["/preferences/appearance","外觀與閱讀"],["/member/privacy","隱私與公開範圍"],["/member/devices","帳號與安全"]];
  return <main id="main" className="content member-workspace"><nav className="crumb" aria-label="目前位置"><Link href="/">首頁</Link> / <Link href="/member">會員中心</Link></nav><div className="member-layout"><aside className="member-side"><h2>會員中心</h2>{displayName&&<p className="member-help">{displayName}</p>}<nav aria-label="會員功能">{links.map(([href,name])=><Link key={href} href={href} aria-current={active===href?"page":undefined}>{name}</Link>)}</nav></aside><section className="member-main"><h1>{title}</h1>{children}</section></div></main>;
 }

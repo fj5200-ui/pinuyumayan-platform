@@ -1,0 +1,21 @@
+{
+  "sourceZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "assets": [
+    {
+      "source": "pds/svg/py-06-08-notification.svg",
+      "target": "apps/web/public/pds/notification.svg",
+      "sha256": "c06535b71c11228f0f16a26c0eadb42e5adaaf8e7ef238b569cf8a20bd92710b"
+    },
+    {
+      "source": "pds/svg/pds-check.svg",
+      "target": "apps/web/public/pds/notification-check.svg",
+      "sha256": "e05b74d55e7df3d018d5dd040516b4b6758452250d54da69b1ef8a82340df5a4"
+    },
+    {
+      "source": "pds/svg/pds-close.svg",
+      "target": "apps/web/public/pds/notification-hide.svg",
+      "sha256": "bb2b0a97514d3c251f72deb5221934ff8d5575601cc44682130a8e1db859407d"
+    }
+  ],
+  "scope": "Original functional SVGs, notification dialog, count, swipe alternatives and reduced motion; no complete V2.9 or realtime acceptance"
+}

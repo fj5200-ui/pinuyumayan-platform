@@ -1,3 +1,4 @@
+import {notificationSchemas} from "../packages/platform-contract/notification-schema.ts";
 import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
 import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
 import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
@@ -63,4 +64,6 @@ Object.assign(doc.paths,{
 "/api/v1/identity/member/bookmarks":{get:memberGet("listOwnBookmarks","BookmarkResult",[{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"kind",schema:{enum:["all",...searchKinds]}},{in:"query",name:"sort",schema:{enum:["newest","oldest"]}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:50}},{in:"query",name:"cursor",schema:{type:"string",maxLength:61}}]),post:memberPost("mutateOwnBookmarks","BookmarkMutation","BookmarkReceipt")},
 "/api/v1/members/public/{handle}":{get:{operationId:"getPublicMemberProfile",parameters:[{in:"path",name:"handle",required:true,schema:{type:"string",minLength:3,maxLength:32}}],responses:{"200":contentResponse("VisitorProfile"),...contentErrors}}}
 });
+Object.assign(doc.components.schemas,notificationSchemas);
+Object.assign(doc.paths,{"/api/v1/identity/member/notifications":{get:memberGet("listOwnNotifications","NotificationInbox",[{in:"query",name:"filter",schema:{enum:["all","unread","security","system","hidden"]}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:50}},{in:"query",name:"cursor",schema:{type:"string",maxLength:50}}]),post:memberPost("mutateOwnNotifications","NotificationMutation","NotificationReceipt")}});
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

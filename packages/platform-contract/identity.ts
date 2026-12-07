@@ -22,7 +22,7 @@ export function allows(grants:Grant[],level:Level,permission:Permission,scope:st
 }
 export function isIdentity(x:unknown):x is Identity{return rec(x)&&exact(x,["id","displayName","level","grants","expiresAt","validationOnly"])&&isUuid(x.id)&&typeof x.displayName==="string"&&x.displayName.length>0&&x.displayName.length<=80&&levels.includes(x.level as Level)&&Array.isArray(x.grants)&&x.grants.length<=16&&x.grants.every(isGrant)&&iso(x.expiresAt)&&x.validationOnly===true;}
 export function isSessionItems(x:unknown):x is SessionItem[]{return Array.isArray(x)&&x.length<=20&&x.every(v=>rec(v)&&exact(v,["id","current","createdAt","lastSeenAt","expiresAt","level"])&&isUuid(v.id)&&typeof v.current==="boolean"&&iso(v.createdAt)&&iso(v.lastSeenAt)&&iso(v.expiresAt)&&levels.includes(v.level as Level));}
-export const RETURN_ROUTES=["/","/member","/member/devices","/member/profile","/member/profile/preview","/member/privacy","/member/collections","/cms/collaboration","/cms/system","/cms/home-config","/cms/news","/cms/events","/support/status","/preferences/appearance"] as const;
+export const RETURN_ROUTES=["/","/member","/member/devices","/member/profile","/member/profile/preview","/member/privacy","/member/collections","/notifications","/cms/collaboration","/cms/system","/cms/home-config","/cms/news","/cms/events","/support/status","/preferences/appearance"] as const;
 export const safeReturnTo=(s:unknown)=>typeof s==="string"&&(RETURN_ROUTES as readonly string[]).includes(s)?s:"/member";
 export type LoginInput={identifier:string;password:string;otp?:string};
 export function isLoginInput(v:unknown):v is LoginInput{

@@ -24,9 +24,6 @@ private val DictionaryQuerySaver=listSaver<DictionaryQuery,Any>(save={listOf(it.
 fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modifier,initialWordId:String?=null,onCloseDetail:(()->Unit)?=null){
  require(initialWordId==null||Regex("[a-f0-9]{64}").matches(initialWordId))
  var keyword by rememberSaveable{mutableStateOf("")}
- var dialect by rememberSaveable{mutableStateOf<Dialect?>(null)}
- var source by rememberSaveable{mutableStateOf<Source?>(null)}
- var audio by rememberSaveable{mutableStateOf(AudioFilter.All)}
  var query by rememberSaveable(stateSaver=DictionaryQuerySaver){mutableStateOf(DictionaryQuery())}
  var requestVersion by remember{mutableIntStateOf(0)}
  var invalidQuery by rememberSaveable{mutableStateOf(false)}
@@ -85,7 +82,7 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  }
  fun submit() {
   try {
-   changeQuery(DictionaryQuery(keyword, dialect, source, audio))
+   changeQuery(query.copy(text = keyword, page = 1))
   } catch (_: IllegalArgumentException) {
    invalidQuery = true
    result = null
@@ -118,10 +115,24 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
   }else{
    Text("族語辭典",style=MaterialTheme.typography.headlineMedium)
    PdsSearchField(keyword,{if(it.length<=100)keyword=it},"中文或族語")
-   PdsTabs(listOf("全部")+Dialect.entries.map{it.label},dialect?.ordinal?.plus(1)?:0,{dialect=Dialect.entries.getOrNull(it-1);submit()})
-   PdsTabs(listOf("全部來源")+Source.entries.map{it.label},source?.ordinal?.plus(1)?:0,{source=Source.entries.getOrNull(it-1);submit()})
-   PdsTabs(AudioFilter.entries.map{it.label},audio.ordinal,{audio=AudioFilter.entries[it];submit()})
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading"&&!invalidQuery);PdsButton("清除篩選",{keyword="";dialect=null;source=null;audio=AudioFilter.All;changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
+   if (keyword != query.text && !invalidQuery) {
+    val previous = query.text.trim()
+    Text(
+     if (previous.isEmpty()) "按「查詢」送出目前輸入。" else "目前查詢「$previous」，按「查詢」送出新輸入。",
+     style = MaterialTheme.typography.bodySmall,
+     color = LocalPds.current.muted
+    )
+   }
+   PdsTabs(listOf("全部")+Dialect.entries.map{it.label},query.dialect?.ordinal?.plus(1)?:0,{
+    changeQuery(query.withFacets(dialect = Dialect.entries.getOrNull(it - 1)))
+   })
+   PdsTabs(listOf("全部來源")+Source.entries.map{it.label},query.source?.ordinal?.plus(1)?:0,{
+    changeQuery(query.withFacets(source = Source.entries.getOrNull(it - 1)))
+   })
+   PdsTabs(AudioFilter.entries.map{it.label},query.audio.ordinal,{
+    changeQuery(query.withFacets(audio = AudioFilter.entries[it]))
+   })
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading"&&!invalidQuery);PdsButton("清除篩選",{keyword="";changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
    when {
     invalidQuery -> PdsStatus("查詢條件無效", "請調整輸入。")
     state == "loading" -> PdsSkeleton(loadingLabel="查詢已公開語料")

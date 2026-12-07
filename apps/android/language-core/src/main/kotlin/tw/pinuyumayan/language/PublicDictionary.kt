@@ -16,6 +16,12 @@ enum class Source(val wire:String,val label:String,val license:String){ILRDF("il
 enum class AudioFilter(val wire:String,val label:String){All("all","不限"),Referenced("referenced","有來源音訊索引"),Missing("missing","無來源音訊索引")}
 data class DictionaryQuery(val text:String="",val dialect:Dialect?=null,val source:Source?=null,val audio:AudioFilter=AudioFilter.All,val page:Int=1,val limit:Int=20){
  init{require(text.length<=100&&!bad.containsMatchIn(text));require(page in 1..2000&&limit in 1..50)}
+ internal fun withFacets(
+  dialect: Dialect? = this.dialect,
+  source: Source? = this.source,
+  audio: AudioFilter = this.audio
+ ): DictionaryQuery = copy(dialect = dialect, source = source, audio = audio, page = 1)
+
  fun path():String{
   fun enc(s:String)=URLEncoder.encode(s,"UTF-8")
   return "/api/v1/language/public?"+listOf("q" to Normalizer.normalize(text.trim(),Normalizer.Form.NFC),"dialect" to (dialect?.name?:"all"),"source" to (source?.wire?:"all"),"audio" to audio.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){enc(it.first)+"="+enc(it.second)}

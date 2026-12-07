@@ -1,0 +1,132 @@
+"""Read MAIN's Git-reviewed progress receipts and verify exact committed evidence."""
+
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+
+
+GENERATION = "rebuild-20261206-1820"
+RESET = dt.datetime.fromisoformat("2026-12-06T18:20:00+08:00")
+RECEIPT_DIR = "docs/progress/receipts"
+RECEIPT_ID = re.compile(r"MAIN-V29-([A-Z][A-Z0-9-]{0,35})-[0-9]{8}-R[0-9]+[A-Z]?")
+COMMIT = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+EVIDENCE_PATH = re.compile(r"docs/verification/[A-Za-z0-9_-]+/[A-Za-z0-9_][A-Za-z0-9_.-]*")
+WORK_ITEM = re.compile(r"eng-[0-9]{2}-[0-9]{2}")
+METRICS = {
+    "unit": "單元測試",
+    "browser": "瀏覽器測試",
+    "httpBoundary": "HTTP 權限邊界",
+    "s3Origin": "S3 來源測試",
+    "w1Delivery": "Web 媒體交付",
+    "nativeJvm": "Android JVM 測試",
+    "database": "資料庫測試",
+}
+TOPICS = {
+    "SHELL": (2, "共用導覽入口", "搜尋、通知、會員與私訊共用入口驗證", "完整 CMS 共用框架與跨裝置體驗"),
+    "SOURCE-AUDIT": (26, "主分支來源稽核", "GitHub 主支來源與 MAIN 工作區核對", "正式容器發布與環境切換"),
+    "VALIDATION": (26, "跨端工程驗證", "Web、API、Android 與隔離升級回復演練", "正式環境切換與上線驗收"),
+    "SEARCH": (12, "全站搜尋", "最近搜尋、鍵盤操作與跨分頁登入隱私驗證", "完整搜尋治理及正式上線驗收"),
+    "ANDROID": (29, "Android 原生 App", "辭典重試、頁次保留及原生操作驗證", "正式公開 API 與應用程式發布驗收"),
+}
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], timeout=20)
+
+
+def parse_timestamp(value):
+    if not isinstance(value, str):
+        raise ValueError("receipt timestamp must be a string")
+    timestamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if timestamp.tzinfo is None:
+        raise ValueError("receipt timestamp must include timezone")
+    return timestamp
+
+
+def require_ancestor(repo, parent, child):
+    if not isinstance(parent, str) or not COMMIT.fullmatch(parent):
+        raise ValueError("invalid receipt commit")
+    status = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", parent, child],
+        capture_output=True, timeout=20,
+    )
+    if status.returncode:
+        raise ValueError("receipt commit is not in the verified source lineage")
+
+
+def receipt_metrics(counts):
+    if not isinstance(counts, dict) or set(counts) - {
+        key + suffix for key in METRICS for suffix in ("Passed", "Total")
+    }:
+        raise ValueError("invalid receipt metric names")
+    metrics = []
+    for key, label in METRICS.items():
+        if key + "Passed" not in counts and key + "Total" not in counts:
+            continue
+        passed, total = counts.get(key + "Passed"), counts.get(key + "Total")
+        if type(passed) is not int or type(total) is not int or not 0 <= passed <= total <= 100000 or total == 0:
+            raise ValueError("invalid receipt metric counts")
+        metrics.append({"label": label, "passed": passed, "total": total})
+    return metrics
+
+
+def read_git_receipts(repo, head, now):
+    entries = git(repo, "ls-tree", "-r", "-z", head, "--", RECEIPT_DIR).decode().split("\0")
+    if len(entries) > 1001:
+        raise ValueError("too many Git receipts")
+    receipts = {}
+    for entry in filter(None, entries):
+        spec, path = entry.split("\t", 1)
+        receipt_id = path.removeprefix(RECEIPT_DIR + "/").removesuffix(".json")
+        match = RECEIPT_ID.fullmatch(receipt_id)
+        if not spec.startswith("100644 blob ") or not path.endswith(".json") or not match or match[1] not in TOPICS:
+            raise ValueError(f"invalid tracked receipt file: {path!r}")
+        raw = git(repo, "show", head + ":" + path)
+        if len(raw) > 250000:
+            raise ValueError(f"receipt is too large: {receipt_id}")
+        try:
+            body = json.loads(raw)
+            receipts[receipt_id] = validate_receipt(repo, head, now, receipt_id, match[1], body)
+        except (TypeError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            raise ValueError(f"invalid tracked receipt {receipt_id}: {error}") from error
+    return receipts
+
+
+def validate_receipt(repo, head, now, receipt_id, topic, body):
+    expected_fields = {"schema", "generation", "receiptId", "verifiedAt", "sourceCommit", "evidenceCommit",
+                       "completedWorkItems", "evidenceFiles"}
+    if not isinstance(body, dict) or set(body) not in (expected_fields, expected_fields | {"testCounts"}):
+        raise ValueError("invalid receipt fields")
+    if type(body["schema"]) is not int or body["schema"] != 1 or body["generation"] != GENERATION or body["receiptId"] != receipt_id:
+        raise ValueError("invalid receipt identity")
+    if not RESET <= parse_timestamp(body["verifiedAt"]) <= now:
+        raise ValueError("receipt is outside the current generation")
+    source, evidence_commit = body["sourceCommit"], body["evidenceCommit"]
+    require_ancestor(repo, evidence_commit, head)
+    require_ancestor(repo, source, evidence_commit)
+    work_items = body["completedWorkItems"]
+    if (not isinstance(work_items, list) or len(work_items) > 100
+        or any(not isinstance(item, str) or not WORK_ITEM.fullmatch(item) for item in work_items)
+        or len(set(work_items)) != len(work_items)):
+        raise ValueError("invalid completed work items")
+    evidence = body["evidenceFiles"]
+    if not isinstance(evidence, dict) or not 1 <= len(evidence) <= 100:
+        raise ValueError("committed evidence is required")
+    for path, digest in evidence.items():
+        if not EVIDENCE_PATH.fullmatch(path) or not isinstance(digest, str) or not DIGEST.fullmatch(digest):
+            raise ValueError("invalid evidence path or digest")
+        if hashlib.sha256(git(repo, "show", evidence_commit + ":" + path)).hexdigest() != digest:
+            raise ValueError(f"evidence digest mismatch: {path}")
+    module_id, title, work, remaining = TOPICS[topic]
+    return {
+        "completed_work_items": set(work_items),
+        "activity": {
+            "receiptId": receipt_id, "moduleId": module_id, "title": title, "work": work, "remaining": remaining,
+            "verifiedAt": body["verifiedAt"], "sourceCommit": source[:12],
+            "evidenceVerified": len(evidence), "evidenceTotal": len(evidence),
+            "metrics": receipt_metrics(body.get("testCounts", {})), "status": "partial_validation",
+        },
+    }

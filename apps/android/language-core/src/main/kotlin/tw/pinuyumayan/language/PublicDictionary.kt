@@ -82,10 +82,11 @@ object PublicDictionaryParser{
   val total=o.num("total",0,10000000);val page=o.num("page",1,2000);val limit=o.num("limit",1,50);require(page==q.page&&limit==q.limit)
   val items=o.arr("items",limit).map{word(it.asJsonObject)}
   require(items.map{it.id}.distinct().size==items.size)
-  require(items.isEmpty()||(page-1L)*limit+items.size<=total)
+  require(items.size==minOf(limit,maxOf(0,total-(page-1)*limit)))
   require(items.all{(q.dialect==null||it.dialect==q.dialect)&&(q.source==null||it.source==q.source)&&(q.audio==AudioFilter.All||q.audio==AudioFilter.Referenced&&it.audioReferences>0||q.audio==AudioFilter.Missing&&it.audioReferences==0)})
   val counts=o.arr("counts",8).map{val c=it.asJsonObject;c.exact("dialect","source","count");DictionaryCount(Dialect.valueOf(c.str("dialect",16)),src(c.str("source",16)),c.num("count",0,10000000))}
   require(counts.distinctBy{it.dialect to it.source}.size==counts.size)
+  require(total<=counts.filter{(q.dialect==null||it.dialect==q.dialect)&&(q.source==null||it.source==q.source)}.sumOf{it.count.toLong()})
   return DictionaryResult(total,page,limit,items,counts)
  }
  fun detail(body:String,id:String):DictionaryWord{require(idPattern.matches(id));return word(obj(body)).also{require(it.id==id)}}

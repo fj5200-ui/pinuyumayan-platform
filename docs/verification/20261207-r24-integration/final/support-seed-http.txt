@@ -1,0 +1,5 @@
+PASS actual isolated password member and TOTP support-agent login
+PASS claim and internal note produce no public notification
+PASS 22 real support events are private to owner and contain no case bodies
+PASS member supplement notifies only assigned support-agent
+TOTAL 4/4; browser fixture prepared without emitting credentials

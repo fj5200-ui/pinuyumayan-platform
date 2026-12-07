@@ -3909,18 +3909,21 @@
     ],
     "cmsDesignFieldPositions": [],
     "apiOperation": "getNotificationPreferences / saveNotificationPreferences",
-    "contractVersion": "1.0.0",
+    "contractVersion": "1.1.0",
     "fieldMapping": {
       "scope": "current authenticated member",
       "settings": "versioned editorial attention and Taipei quiet hours, no default time invented",
-      "behavior": "notification bell actual new unread item, ordinary motion suppressed when preference disallows; security notification/inbox/counts retained"
+      "behavior": "notification bell actual new unread item, ordinary motion suppressed when preference disallows; security notification/inbox/counts retained",
+      "supportAttention": "independent support bell motion preference; inbox retained",
+      "context": "server session-derived context required for every preference update"
     },
-    "permissionAndPublication": "private no-store, own session, version conflict guard, no external permission or fake delivery",
-    "operationAndErrorEvidence": "R16 migration, 10 rollback database checks, 79 cumulative unit/HTTP tests, offline build, hardened Web guest HTTP 7/7. Authenticated end-to-end and other planned categories/channels remain pending.",
+    "permissionAndPublication": "private no-store, own session, version conflict guard, no external permission or fake delivery; R24 support owner and currently assigned strong-session agent projections; no case text in notifications; preference update bound to its originating session context",
+    "operationAndErrorEvidence": "R24: independent supportAttention and Taipei quiet period, cross-session version preservation; stale cross-account draft issue reproduced before correction and 12/12 actual two-tab checks passed after session-context binding. Server refuses stale context before preference writes; client clears obsolete draft. External channels and full delivery governance remain pending.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-PREFERENCES-RELEASE-20261207-R16",
-      "docs/verification/20261207-notification-preferences-r16/database-tests.txt"
+      "docs/verification/20261207-notification-preferences-r16/database-tests.txt",
+      "docs/verification/20261207-r24-integration/README.md"
     ]
   },
   {
@@ -4331,19 +4334,21 @@
     ],
     "cmsDesignFieldPositions": [],
     "apiOperation": "listOwnNotifications / mutateOwnNotifications",
-    "contractVersion": "1.0.0",
+    "contractVersion": "1.1.0",
     "fieldMapping": {
       "source": "actual own login/revocation and scoped content workflow audit projection",
       "unread": "database-authoritative per-account state and snapshot-bound readAll",
       "navigation": "fixed security or currently permitted owner CMS target",
-      "controls": "shared PDS bell, count, filter, cursor, read/unread, nonsecurity hide/restore, touch gestures and keyboard/button alternatives"
+      "controls": "shared PDS bell, count, filter, cursor, read/unread, nonsecurity hide/restore, touch gestures and keyboard/button alternatives",
+      "support": "immutable support history; h:<case UUID>:<version>; member support-case and assigned agent support-queue targets"
     },
-    "permissionAndPublication": "existing BFF identity and active own session; strong session/current editor scope for editorial; no raw session/account/request IDs; no public inbox; no idle-session extension on notification polling",
-    "operationAndErrorEvidence": "R14 migration and 13/13 rollback database checks; 73/73 cumulative unit/HTTP tests; complete API typecheck and offline Web build. Browser/live authenticated and external push acceptance not verified.; R16 latest actual unread event ring regression corrected, versioned editorial attention and Taipei quiet period applied.",
+    "permissionAndPublication": "existing BFF identity and active own session; strong session/current editor scope for editorial; no raw session/account/request IDs; no public inbox; no idle-session extension on notification polling; R24 support owner and currently assigned strong-session agent projections; no case text in notifications; preference update bound to its originating session context",
+    "operationAndErrorEvidence": "R24: 141 cumulative unit/HTTP checks; 19 fresh migrations; 48 actual authenticated Chromium checks through Web/BFF/API/PostgreSQL. Support events, read/unread/hide/restore/readAll, role-bound deep links and login/back query restoration verified with isolated generated accounts. External delivery and full product acceptance remain pending.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-NOTIFICATIONS-20261207-R14",
-      "docs/verification/20261207-notifications-r14/database-tests.txt"
+      "docs/verification/20261207-notifications-r14/database-tests.txt",
+      "docs/verification/20261207-r24-integration/README.md"
     ]
   },
   {
@@ -21001,11 +21006,13 @@
       "native": "Kotlin Compose PDS R2 feature; dialect, source, audio-index filter, search, paging and published word detail"
     },
     "permissionAndPublication": "Published scope and approved record only; no private fallback; no audio playback without verified asset mapping",
-    "operationAndErrorEvidence": "R13 Android AAR build and 5 JVM contract fixtures PASS. Host app navigation, live API, full V2.9 PDS and emulator acceptance pending.",
+    "operationAndErrorEvidence": "R13 library baseline retained. R24: existing dictionary detail accepts validated initial word ID from native search and returns through both UI and Android Back; included in 21 JVM and 13 API36 KVM checks. Existing PDS lab with synthetic transport; real public API, full V2.9 visuals and production host acceptance remain pending.",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-CMS-ANDROID-20261207-R13",
-      "docs/verification/20261207-cms-android-r13/native-receipt.json"
+      "docs/verification/20261207-cms-android-r13/native-receipt.json",
+      "docs/verification/20261207-r24-integration/README.md",
+      "docs/verification/20261207-native-search-r24/native-receipt.json"
     ]
   },
   {
@@ -21216,13 +21223,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "public search list / public dictionary detail",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "query": "submitted keyword/type/dialect/sort/page separate from unsent draft",
+      "navigation": "saved list index/offset; existing dictionary details and system Back",
+      "history": "device-only explicit opt-in, max 10, 30-day expiry on read/update, delete one/all/disable; no result or identity storage"
+    },
+    "permissionAndPublication": "strict public response parsing; local history excluded from device backup; isolated synthetic transport for Emulator checks; actual public origin probes returned 403",
+    "operationAndErrorEvidence": "R24: 21/21 JVM, 13/13 API36 KVM Emulator checks; installed APK and 11 source-input hashes verified. Functional search/navigation/history validated in existing PDS lab. Real external API, full product host and full V2.9 native visual acceptance remain pending.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "docs/verification/20261207-r24-integration/README.md",
+      "docs/verification/20261207-native-search-r24/native-receipt.json"
+    ]
   },
   {
     "id": "app-events",

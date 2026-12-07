@@ -1,0 +1,302 @@
+{
+  "scope": "Actual candidate Web/BFF/API/PostgreSQL with isolated fixture accounts; no mocked routes, production publication, external delivery or full-site acceptance.",
+  "sourceCommit": "fa6b40a954b98c4cf265c89ce013a03ac80e6721",
+  "recordedAt": "2026-12-07T11:58:51.706Z",
+  "checks": [
+    {
+      "name": "anonymous support filter redirect retains exact return path",
+      "passed": true
+    },
+    {
+      "name": "anonymous inbox exposes no private notification",
+      "passed": true
+    },
+    {
+      "name": "real password login returns to support filter",
+      "passed": true
+    },
+    {
+      "name": "real fixture provides more than one page of owner support events",
+      "passed": true
+    },
+    {
+      "name": "owner support payload contains only generic event metadata",
+      "passed": true
+    },
+    {
+      "name": "notification summaries omit private case subject and message bodies",
+      "passed": true
+    },
+    {
+      "name": "owner notification opens actual authorized case",
+      "passed": true
+    },
+    {
+      "name": "browser back restores support classification and second-page cursor",
+      "passed": true
+    },
+    {
+      "name": "row read action persists in actual API",
+      "passed": true
+    },
+    {
+      "name": "hide moves the same support event into private hidden inbox",
+      "passed": true
+    },
+    {
+      "name": "restore removes the hidden flag through the real API",
+      "passed": true
+    },
+    {
+      "name": "readAll with support watermark persists across the existing inbox",
+      "passed": true
+    },
+    {
+      "name": "support attention preference saves with a server revision",
+      "passed": true
+    },
+    {
+      "name": "anonymous second-page redirect retains the full cursor",
+      "passed": true
+    },
+    {
+      "name": "real login returns to the retained support page cursor",
+      "passed": true
+    },
+    {
+      "name": "independent browser session reads persisted support preference",
+      "passed": true
+    },
+    {
+      "name": "original browser reads another session's updated preference",
+      "passed": true
+    },
+    {
+      "name": "preference changes do not remove the support inbox",
+      "passed": true
+    },
+    {
+      "name": "real staff authentication uses a strong session",
+      "passed": true
+    },
+    {
+      "name": "assigned staff sees only authorized queue metadata",
+      "passed": true
+    },
+    {
+      "name": "staff notification opens actual assigned case",
+      "passed": true
+    },
+    {
+      "name": "staff browser back retains support classification",
+      "passed": true
+    },
+    {
+      "name": "320px light reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "768px light reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "768px light reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "768px light reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "1440px light reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "1440px light reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "1440px light reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px dark reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "768px dark reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "768px dark reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "768px dark reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1440px dark reduced-motion notifications has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1440px dark reduced-motion preferences has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "1440px dark reduced-motion case has no horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "no uncaught browser runtime errors",
+      "passed": true
+    },
+    {
+      "name": "actual BFF traffic covers login, inbox, preferences and case data",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "dialogCount": 2,
+  "totals": {
+    "checks": 48,
+    "passed": 48,
+    "failed": 0
+  }
+}

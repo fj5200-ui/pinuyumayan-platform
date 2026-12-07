@@ -1,0 +1,13 @@
+{
+  "scope": "final disposable R24 fixture only",
+  "verifiedLabel": "r24-final",
+  "removedContainers": [
+    "pinu-r24-final-web",
+    "pinu-r24-final-api",
+    "pinu-r24-final-db"
+  ],
+  "removedNetwork": "pinu-r24-final-net",
+  "removedVolume": "pinu-r24-final-data",
+  "fixtureCredentialsRemoved": true,
+  "productionResourcesChanged": false
+}

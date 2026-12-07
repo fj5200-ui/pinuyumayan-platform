@@ -1,0 +1,65 @@
+{
+  "scope": "Real disposable Web/BFF/API/PostgreSQL; two password members, shared browser cookies changed only through actual logout/login. Focused stale-account preference regression, not production acceptance.",
+  "sourceCommit": "fa6b40a954b98c4cf265c89ce013a03ac80e6721",
+  "recordedAt": "2026-12-07T11:59:52.741Z",
+  "checks": [
+    {
+      "name": "two distinct members authenticate through real password forms",
+      "passed": true
+    },
+    {
+      "name": "A and B preference versions match before the stale-page write",
+      "passed": true
+    },
+    {
+      "name": "A's unsaved draft is retained in its original page",
+      "passed": true
+    },
+    {
+      "name": "second page initially shares member A's real session",
+      "passed": true
+    },
+    {
+      "name": "real logout revokes A in the shared cookie context",
+      "passed": true
+    },
+    {
+      "name": "real login changes both tabs to member B",
+      "passed": true
+    },
+    {
+      "name": "B still has its baseline values before A submits",
+      "passed": true
+    },
+    {
+      "name": "stale A draft receives explicit SESSION_CHANGED",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "SESSION_CHANGED"
+      }
+    },
+    {
+      "name": "member B's preference version and values are unchanged",
+      "passed": true
+    },
+    {
+      "name": "stale page clears private draft controls and prompts refresh",
+      "passed": true
+    },
+    {
+      "name": "refresh safely reloads current member B's unchanged preferences",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "checks": 12,
+    "passed": 12,
+    "failed": 0
+  }
+}

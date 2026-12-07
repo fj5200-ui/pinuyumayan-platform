@@ -1,0 +1,94 @@
+{
+  "round": "R24",
+  "recordedAt": "2026-12-07T20:05:40.433896+08:00",
+  "baseline": "9733fe1f737e0582a8e5d9fd8306a14d2ea8b18a",
+  "integratedMainSourceCommit": "00d56f23a0d620920e58258bbc12f056c54d9a8d",
+  "githubMainSourceVerified": "00d56f23a0d620920e58258bbc12f056c54d9a8d",
+  "webApiBuildSourceCommit": "fa6b40a954b98c4cf265c89ce013a03ac80e6721",
+  "webApiSourceEquivalentToIntegratedMain": true,
+  "androidProductCommit": "6b6305b70701ca728dbb375bddc3ac14cccca4e7",
+  "androidEvidenceCommit": "129b0c9f2752fde6b15364086ca7bb11774a473f",
+  "notificationContractVersion": "1.1.0",
+  "databaseMigration": "019-support-notifications.sql",
+  "webBuildId": "e-Gfo3olhV-BZObW3yqI4",
+  "packageLockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+  "verification": {
+    "unitAndHttpContract": {
+      "passed": 141,
+      "failed": 0
+    },
+    "apiTypecheck": "PASS",
+    "webBuild": "PASS",
+    "freshMigrations": 19,
+    "isolatedActualLoginApiSeedChecks": 4,
+    "authenticatedWebBrowser": {
+      "checks": 48,
+      "passed": 48,
+      "failed": 0
+    },
+    "crossTabSessionRegression": {
+      "checks": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "supportSqlRegression": 13,
+    "supportNotificationSql": 13,
+    "upgradePreservesOldPreferences": 1,
+    "actualConcurrencyScenarios": 3,
+    "androidJvm": 21,
+    "androidApi36Emulator": 13,
+    "androidSourceHashesMatched": 11
+  },
+  "scopePreserved": {
+    "modules": 30,
+    "workPackages": 570,
+    "designRoutes": 313,
+    "scopeSha256": "041396c3974f27c29e51652f5fff8227076d2a64b0a06a6f352586dbee842719",
+    "fullModuleAcceptanceNotAdvanced": true
+  },
+  "deployment": {
+    "productionServicesReplaced": false,
+    "existingValidationDatabaseMigrated": false,
+    "testFixturesOnly": true,
+    "formalReleaseOrRollbackAccepted": false
+  },
+  "data": {
+    "cultureOrPrivateMediaPublished": false,
+    "fixtureAccountsOnly": true,
+    "fixtureCredentialsRemoved": true
+  },
+  "limitations": [
+    "Android uses existing PDS lab and isolated synthetic transport; full product host and V2.9 native visual acceptance remain pending.",
+    "Both actual Android public API probes returned 403; no bypass attempted.",
+    "Guest support verification, private attachments, knowledge/FAQ CMS publication, case transfer and restricted rights/security flows remain unfinished.",
+    "Other notification sources, realtime delivery, external channels and full delivery governance remain unfinished.",
+    "Formal deployment requires paired Web/API/019, operational safeguards and existing substantive acceptance; no production cutover occurred."
+  ],
+  "rawArtifactsSha256": {
+    "unit-contract-tests.txt": "a970ad70e48ca7741dbdbf0608fb6c7413b508ce47a101b946c88ad7e8145075",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "web-build.txt": "1400486b883104b9ea34ce631801d7d677b30fcf055403d58ae9917e8ad7c364",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "database-migrations.txt": "6c04cfb529caf03382d1dbce859f215b176bfea38780c9bd207ef9624c198601",
+    "support-seed-http.txt": "a2669f14654e1e79df2206311e4f56ce9bbd8a8e38bc9acf20a25e8a27593dbc",
+    "browser-checks.txt": "927a9fa5065da6cfff8b805d948f4bcca2d2b074a607363eeefac824882e6292",
+    "browser-results.json": "d054ea2c9e4dc7955de679816ef8f6d8795f03f715a5d56b7f843d431ab1016f",
+    "session-after.txt": "fbaf94adb99bbba000a51ff6e849d42c1bd206a08a4d05801080755cb6d64680",
+    "session-after-results.json": "fa1b6927a0f8e9ec9d0e4019e6c701ec65ec054d3f632f722c04ffbf9020fa77",
+    "fixture-cleanup.json": "fec345b235dc0f7af36a2944aba5797fcbaf603edaf7df15cf5922fea87bf7a6"
+  },
+  "artifactsSha256": {
+    "unit-contract-tests.txt": "a970ad70e48ca7741dbdbf0608fb6c7413b508ce47a101b946c88ad7e8145075",
+    "api-typecheck.txt": "5808e0831a429823947f867a2ecd8ee91bb495663ab1a5f36e83a24f00de95a7",
+    "web-build.txt": "2301c3e73b62eb24c12f0ca47838a6e30b8a66135f96e8e76a93d1e4e2a934f0",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "database-migrations.txt": "6c04cfb529caf03382d1dbce859f215b176bfea38780c9bd207ef9624c198601",
+    "support-seed-http.txt": "a2669f14654e1e79df2206311e4f56ce9bbd8a8e38bc9acf20a25e8a27593dbc",
+    "browser-checks.txt": "927a9fa5065da6cfff8b805d948f4bcca2d2b074a607363eeefac824882e6292",
+    "browser-results.json": "d054ea2c9e4dc7955de679816ef8f6d8795f03f715a5d56b7f843d431ab1016f",
+    "session-after.txt": "fbaf94adb99bbba000a51ff6e849d42c1bd206a08a4d05801080755cb6d64680",
+    "session-after-results.json": "fa1b6927a0f8e9ec9d0e4019e6c701ec65ec054d3f632f722c04ffbf9020fa77",
+    "fixture-cleanup.json": "fec345b235dc0f7af36a2944aba5797fcbaf603edaf7df15cf5922fea87bf7a6"
+  },
+  "textNormalization": "Text evidence copies normalize line endings/trailing whitespace only; original raw logs remain at their validation locations."
+}

@@ -1,0 +1,13 @@
+PASS two distinct members authenticate through real password forms
+PASS A and B preference versions match before the stale-page write
+PASS A's unsaved draft is retained in its original page
+PASS second page initially shares member A's real session
+PASS real logout revokes A in the shared cookie context
+PASS real login changes both tabs to member B
+PASS B still has its baseline values before A submits
+PASS stale A draft receives explicit SESSION_CHANGED
+PASS member B's preference version and values are unchanged
+PASS stale page clears private draft controls and prompts refresh
+PASS refresh safely reloads current member B's unchanged preferences
+PASS no uncaught browser runtime errors
+{"checks":12,"passed":12,"failed":0,"output":"/out/r24-preferences-session-browser-results.json"}

@@ -9,6 +9,7 @@ def read(p):return json.loads(p.read_text())
 def fail(msg):raise ValueError(msg)
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args],text=True).strip()
 head=git('rev-parse','HEAD')
+assert not git('status','--porcelain'),'uncommitted source must not be counted'
 now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
 source=pathlib.Path('/srv/pinuyumayan-integration-handoff')
 modules={i+1:{'id':i+1,'name':name,'items':[]} for i,name in enumerate(BASE['names'])}
@@ -35,17 +36,33 @@ def receipt(e):
  p=source/(e+'.json');d=read(p)
  assert d.get('generation')==G,(e,'generation')
  assert d.get('receiptId',e)==e
- stamp=d.get('verifiedAt') or d.get('observedAt') or d.get('createdAt')
+ stamp=d.get('verifiedAt') or d.get('observedAt') or d.get('createdAt') or d.get('checkedAt')
  assert stamp and datetime.datetime.fromisoformat(RESET)<=datetime.datetime.fromisoformat(stamp.replace('Z','+00:00'))<=datetime.datetime.fromisoformat(now)
  # Verify exact committed evidence where provided; never count an old receipt merely by filename.
- commit=d.get('evidenceCommit') or d.get('sourceCommit') or d.get('commit')
+ commit=d.get('evidenceCommit') or d.get('sourceCommit') or d.get('commit') or d.get('candidateCommit')
  assert isinstance(commit,str) and re.fullmatch('[a-f0-9]{40}',commit),(e,'commit')
  subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',commit,head],check=True)
+ if e=='MAIN-V29-INTAKE-20261207-R01':
+  def committed(rel):return subprocess.check_output(['git','-C',str(ROOT),'show',commit+':'+rel])
+  lock=json.loads(committed('docs/design-v29/source-lock.json'))
+  assert lock['generation']==G and lock['zipSha256']==d['sourceZipSha256']
+  assert lock['registryCount']==461 and lock['designLock']['views']==313
+  assert lock['designLock']['svg_hash_matches']==2105
+  assert len(json.loads(committed('docs/design-v29/routes.json')))==313
+  assert len(json.loads(committed('docs/design-v29/components.json')))==461
+  assert d['evidence']['foundationUnitTestsPassed']==d['evidence']['foundationUnitTestsTotal']==5
+  assert hashlib.sha256(committed('docs/design-v29/foundation-unit-test.txt')).hexdigest()==d['evidence']['testLogSha256']
+  receipts[e]=stamp
+  return stamp
  files=d.get('evidenceFiles',{})
  dirs=list((ROOT/'docs/verification').glob('*'))
  if files:
   matches=[folder for folder in dirs if all((folder/name).is_file() and hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest for name,digest in files.items())]
   assert len(matches)==1,(e,'evidence file hash mismatch')
+  for name,digest in files.items():
+   path=(matches[0]/name).relative_to(ROOT).as_posix()
+   raw=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':'+path])
+   assert hashlib.sha256(raw).hexdigest()==digest,(e,name,'committed evidence hash mismatch')
  receipts[e]=stamp
  return stamp
 for mid,rows in BASE['work'].items():

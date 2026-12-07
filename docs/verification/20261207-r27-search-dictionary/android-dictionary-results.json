@@ -1,0 +1,45 @@
+{
+  "releaseRound": "R27",
+  "verifiedAt": "2026-12-07T22:01:40+08:00",
+  "implementationBase": "d12c8ef41529b5b5537dd890b95e7af7bf1dcf92",
+  "implementationCommit": "3a9dff0dac3e24de4f15c62991266db3e2184421",
+  "changedProductSource": {
+    "path": "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/language/DictionaryScreen.kt",
+    "sha256": "29d897840155cd33d10c0fdf87fd81b183d1a24a20be865a3e0a7e7bc93ba036"
+  },
+  "matchingBuildAndTestInputs": 19,
+  "jvm": {
+    "debug": {"passed": 33, "skipped": 1, "skipReason": "Opt-in real endpoint probe was not run.", "failed": 0},
+    "release": {"passed": 32, "skipped": 0, "failed": 0}
+  },
+  "device": {
+    "apiLevel": 36,
+    "acceleration": "KVM",
+    "virtualCpus": 3,
+    "memoryMiB": 4096,
+    "bootSeconds": 100,
+    "transport": "In-process public-dictionary contract fixture; loopback-only host namespace",
+    "apkDeclaresInternetPermission": false,
+    "apkSha256": "0e5e10089ef971a2db88f1fc570fc49533bdf973fda1bedd304182fe05c66148",
+    "apkInstalledSha256Matched": true
+  },
+  "composeInstrumentation": {
+    "passed": 4,
+    "failed": 0,
+    "shellExit": 0,
+    "androidResultCode": -1,
+    "checks": [
+      "The standalone direct-entry detail defers loading a list until system Back opens it.",
+      "Retry repeats the byte-identical second-page request even after the draft text is edited.",
+      "System Back from a result detail keeps the same list page and issues no additional list request.",
+      "An invalid submission stays visible after the delayed response of the cancelled request is released."
+    ]
+  },
+  "labBuild": {
+    "offline": true,
+    "freshBuildSeconds": 123,
+    "recovery": "The harness source typo was fixed and relocated Gradle/D8 intermediates were isolated before a fresh build."
+  },
+  "isolatedGuestAndTemporaryAvdCleanedUp": true,
+  "formalPublicEndpointVerification": false
+}

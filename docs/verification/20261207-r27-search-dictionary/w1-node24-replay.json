@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "e44ecc2157b20285ed203c354672aa09124eb036",
+  "hostRole": "W1",
+  "startedAt": "2026-12-07T22:00:34+08:00",
+  "nodeVersion": "24.23.0",
+  "nodeBinarySha256": "20cde0b1c49e2e26eb1807a4db216f18b015dd4c94e7a04fcab6b1bbaed35ec7",
+  "binarySourceImage": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+  "playwrightImage": "sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+  "runnerSha256": "08c64729958718f1d5ddcad6a1b88b96290594ce5464bcdda7bca75993d03eb9",
+  "reportFile": "w1-browser-results.json",
+  "reportSha256": "1ed987df2b58c30135fa6e99d5570ae2c4989d9aced467779bc5bf18b7fdc90f",
+  "priorReportByteIdentical": true,
+  "checksPassed": 26,
+  "checksTotal": 26,
+  "uncaughtBrowserErrors": 0,
+  "exitCode": 0,
+  "network": "none; loopback synthetic public-search/identity fixtures",
+  "compiledArtifactReusedReadOnly": true,
+  "ephemeralBinaryRemoved": true
+}

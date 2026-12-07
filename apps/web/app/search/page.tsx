@@ -15,6 +15,6 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  <div className="search-count" role="status">{result.total.toLocaleString("zh-TW")} 筆已發布結果 <Link href={"/search?"+searchQueryString({...q,kind:"all",dialect:"all",sort:"relevance",page:1})}>清除篩選</Link></div>
  {result.items.length?<section className="search-result-list" aria-label="搜尋結果">{result.items.map(item=><SearchResultItem key={item.kind+":"+item.id} item={item} terms={q.terms}/>)}</section>:<section className="auth-card"><h2>{result.total>0?"此頁沒有結果":"找不到符合條件的內容"}</h2><p>試著縮短關鍵字、使用其他已知名稱，或移除篩選條件。</p></section>}
  <nav className="language-pagination" aria-label="搜尋分頁">{q.page>1&&<Link href={"/search?"+searchQueryString({...q,page:q.page-1})}>上一頁</Link>}<span>第 {q.page} 頁／共 {Math.max(1,Math.ceil(result.total/q.limit))} 頁</span>{q.page*q.limit<result.total&&<Link href={"/search?"+searchQueryString({...q,page:q.page+1})}>下一頁</Link>}</nav></>}
- <p className="auth-note">目前索引涵蓋已建立的五種公開資料來源；媒體、社群、會員檔案及私人資料未列入。未核定記錄不會顯示。</p>
+ <p className="auth-note">目前可搜尋 {Object.keys(SEARCH_TYPES).length} 種已公開發布的內容類型。</p>
  </main>;
 }

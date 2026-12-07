@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 import {isSessionItems,type SessionItem} from "../../../packages/platform-contract/identity.ts";
-export function LogoutButton(){const [busy,setBusy]=useState(false),[error,setError]=useState("");return <><button className="auth-secondary" disabled={busy} onClick={async()=>{setBusy(true);setError("");try{const r=await fetch("/api/identity/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(r.ok||r.status===401){location.replace("/login");return;}setError("登出未完成，請重試。");}catch{setError("連線失敗，請重試。");}finally{setBusy(false);}}}>{busy?"處理中…":"登出"}</button>{error&&<p role="status">{error}</p>}</>;}
+import {setSearchHistoryEnabled} from "../lib/search-history";
+export function LogoutButton(){const [busy,setBusy]=useState(false),[error,setError]=useState("");return <><button className="auth-secondary" disabled={busy} onClick={async()=>{setBusy(true);setError("");try{const r=await fetch("/api/identity/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});if(r.ok||r.status===401){setSearchHistoryEnabled(false);location.replace("/login");return;}setError("登出未完成，請重試。");}catch{setError("連線失敗，請重試。");}finally{setBusy(false);}}}>{busy?"處理中…":"登出"}</button>{error&&<p role="status">{error}</p>}</>;}
 export function SessionList(){const [data,setData]=useState<SessionItem[]|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState<string|null>(null);
  async function refresh(){setError("");try{const r=await fetch("/api/identity/sessions",{cache:"no-store"});if(r.status===401){location.replace("/login?next=/member/devices");return;}const d:unknown=await r.json();if(!r.ok||!isSessionItems(d))throw Error();setData(d);}catch{setData(null);setError("無法取得登入裝置。");}}
  useEffect(()=>{void refresh();},[]);

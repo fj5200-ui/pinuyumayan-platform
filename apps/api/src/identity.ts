@@ -1,3 +1,4 @@
+import {readCmsOverview} from "./cms-overview.ts";
 import {registerKnowledgePrivate} from "./knowledge.ts";
 import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
 import pg from "pg";
@@ -106,9 +107,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    if(space!=="collaboration"&&space!=="system")return fail(q,r,404,"NOT_FOUND");
    const permitted=space==="collaboration"?["home","news","events","knowledge","social","support"].some(scope=>allows(x.identity.grants,x.identity.level,"cms.collaboration.read",scope)):allows(x.identity.grants,x.identity.level,"cms.system.read","system");
    if(!permitted)return fail(q,r,403,"FORBIDDEN");
-   const rows=await publicPool.query("SELECT (SELECT revision FROM platform_config.public_active) AS config_revision,(SELECT revision FROM platform_home.public_active) AS home_revision,(SELECT count(*) FROM platform_home.public_hero_assets) AS public_images,(SELECT count(*) FROM monitoring.service_observations WHERE checked_at>clock_timestamp()-interval '10 minutes') AS recent_samples");
-   const row=rows.rows[0],records=space==="collaboration"?[{name:"已核定公開首頁圖片",value:Number(row.public_images)}]:[{name:"最近十分鐘實際監測紀錄",value:Number(row.recent_samples)}];
-   return {space,identity:x.identity,records,configurationRevision:Number(row.config_revision),homeRevision:Number(row.home_revision)};
+   return readCmsOverview(publicPool,space,x.identity);
   });
  },{prefix:"/api/v1/identity"});
 }

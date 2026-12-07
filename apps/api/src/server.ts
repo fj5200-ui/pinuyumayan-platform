@@ -1,8 +1,7 @@
 import {registerKnowledgePublic} from "./knowledge.ts";
-import Fastify from "fastify";
+import {createPlatformApi} from "./request-boundary.ts";
 import pg from "pg";
 import {readFile} from "node:fs/promises";
-import {randomUUID} from "node:crypto";
 import {GENERATION,CONTRACT_VERSION,statusSchema,snapshotFromRows,type ServiceState,type Detail} from "../../../packages/platform-contract/status.ts";
 import {CONFIG_VERSION,isPublicConfig,configETag,publishedConfigSchema} from "../../../packages/platform-contract/config.ts";
 import {HOME_VERSION,isHomeConfig,isPublicHeroAsset,homeSnapshotSchema} from "../../../packages/platform-contract/home.ts";
@@ -14,7 +13,7 @@ import {apiErrorSchema} from "../../../packages/platform-contract/errors.ts";
 import {registerHeritage} from "./heritage.ts";
 import {registerSearch} from "./search.ts";
 import {registerPublicProfiles} from "./member.ts";
-const app=Fastify({logger:false,genReqId:()=>randomUUID(),requestIdHeader:false,bodyLimit:65536});
+const app=createPlatformApi();
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
 const webProbe=process.env.WEB_READINESS_URL;
@@ -37,9 +36,6 @@ async function sample(){
  catch{console.error("monitor sample could not be persisted");}
  finally{probing=false;}
 }
-app.addHook("onRequest",async(req,reply)=>{reply.header("x-request-id",req.id).header("cache-control","no-store").header("x-content-type-options","nosniff");});
-app.setErrorHandler((_err,req,reply)=>reply.code(503).send({code:"STATUS_UNAVAILABLE",requestId:req.id}));
-app.setNotFoundHandler((req,reply)=>reply.code(404).send({code:"NOT_FOUND",requestId:req.id}));
 app.get("/healthz",async(_req,reply)=>{
  try{await pool.query("SELECT 1");return {ready:true,generation:GENERATION,service:"status-api",contractVersion:CONTRACT_VERSION};}
  catch{return reply.code(503).send({ready:false,generation:GENERATION,service:"status-api",contractVersion:CONTRACT_VERSION});}

@@ -29,7 +29,7 @@
 | 同私網 `kind=knowledge` | 404 `NOT_FOUND` | 舊 validation 無該路由 |
 | 同私網 `/api/v1/language/public?...` | 404 JSON | 舊 validation 無該路由 |
 
-私網 validation API 實際 image source 為 `969c32ab7bdd2eb0534aac0791ccaaf22b4470c6`；`git ls-tree` 確認該來源無新 `apps/api/src/search.ts` 及搜尋契約。其 Web source 為 `166113c5f840691b52efbc1f612455bc0d181d0a`。這是舊配對環境，不可用它的 404 評判 R25 新契約。MAIN 正在依既有鎖、備份與回復演練更新該非正式環境；原生線沒有自行切服務。
+私網 validation API 實際 image source 為 `969c32ab7bdd2eb0534aac0791ccaaf22b4470c6`；`git ls-tree` 確認該來源無新 `apps/api/src/search.ts` 及搜尋契約。其 Web source 為 `166113c5f840691b52efbc1f612455bc0d181d0a`。這是舊配對環境，不可用它的 404 評判 R25 新契約。MAIN 原規劃依既有鎖、備份與回復演練更新該非正式環境；收尾時依使用者最新要求，本輪保留 R05 現況，原生線沒有自行切服務。
 
 ## 現場路由來源（唯讀）
 
@@ -47,6 +47,15 @@
 
 ## 尚未驗收
 
-此階段沒有啟動 AVD。MAIN 完成新版 private validation 配對更新後，才以同一真 Kotlin transport 在實際 KVM Emulator 回測 1.1.0 搜尋、knowledge、字典及對應操作；不為等待讓 Emulator 常駐。R24 的 13 項真 Emulator 操作使用合成 transport，仍只作原先狀態／歷史／UI 的證據，不能轉算為本輪真 API。
+此階段沒有啟動 AVD。若後續另輪完成新版 private validation 配對更新，才以同一真 Kotlin transport 在實際 KVM Emulator 回測 1.1.0 搜尋、knowledge、字典及對應操作。本輪依使用者「先收尾」要求停止等待及擴充，沒有啟動 Emulator。R24 的 13 項真 Emulator 操作使用合成 transport，仍只作原先狀態／歷史／UI 的證據，不能轉算為本輪真 API。
 
 空公開資料集的正確 200／empty 可以驗證契約與空結果操作，但不能代替真實已核准文化內容、授權音檔、knowledge 真內容點擊及完整 App／V2.9 視覺、GPU、發布與正式營運驗收。上述項目持續保留。
+
+## 本輪收尾
+
+- 功能來源 commit：`fdb44b4f5f7c1f0d4ef7c4e3df1eeb8e91cd2440`；MAIN 已接收整合，原生線未自行合併 main 或 push。
+- W1 隔離 worktree 已提交且無未提交變更；本節為後續收尾文件紀錄。
+- Android 三個 R25 jobs `8f5yw2m1p2`、`61sc6zt6yv`、`5olofvje59` 均完成 exit 0；最後唯讀確認無 Gradle／Emulator process。
+- 原生 build lock、既有 R&D emulator lock、recovery lock 全部未持有；本輪沒有建立 AVD output。
+- `candidate`、debug/release AAR 與 JVM 診斷保留在 Android 隔離目錄，供下輪從既有成果續接。
+- R25 Android 真裝置／Emulator 的新契約回測、成功 live API 搜尋及 knowledge 內容點擊仍未驗證；本輪的實際 HTTP 404／502 已如實保留，沒有算成功能通過。

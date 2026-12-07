@@ -417,8 +417,10 @@ async function main(){
  check("old CMS form receives an explicit session-change rejection",staleResponse.code==="SESSION_CHANGED");
  await until(editor,"!document.querySelector('[data-editor-field=\"title\"]') && document.querySelector('main')?.textContent.includes('登入身分已變更')","stale CMS draft controls cleared");
  check("CMS removes private draft controls after an account switch",await evaluate(editor,"!document.querySelector('[data-editor-field=\"title\"]') && !document.querySelector('.workflow-actions')"));
- const unchangedAfterSwitch=await workflow(publisher,draft.id);
- check("account switch preserves both the original document and new account's list",unchangedAfterSwitch.detail.version===beforeSwitch.detail.version&&unchangedAfterSwitch.detail.payload.title===beforeSwitch.detail.payload.title&&(await workflow(switchPage)).total===otherBefore.total);
+ const ownerAudit=await newPage(await freshContext(),"independent-owner-session");
+ const ownerAuditIdentity=await login(ownerAudit,fixture.editor);
+ const unchangedAfterSwitch=await workflow(ownerAudit,draft.id);
+ check("account switch preserves both the original document and new account's list",ownerAuditIdentity.id===identities[0].id&&unchangedAfterSwitch.detail.version===beforeSwitch.detail.version&&unchangedAfterSwitch.detail.payload.title===beforeSwitch.detail.payload.title&&(await workflow(switchPage)).total===otherBefore.total);
  await click(editor,"a","重新開啟工作區");
  await until(editor,"!!document.querySelector('.content-admin') && location.pathname==='/cms/knowledge'","current account CMS recovery");
  check("reopening CMS loads the new account with no previous user's draft",(await workflow(editor)).identity.id===otherIdentity.id&&!await evaluate(editor,"document.querySelector('main').textContent.includes('不應儲存的前一位編輯者草稿')"));

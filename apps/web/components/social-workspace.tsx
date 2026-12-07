@@ -21,7 +21,7 @@ function Composer({apply,parentId,done,disabled}:{apply:Apply;parentId?:string;d
   if(!attempt&&(parentId?(!isSocialText(body)||body.length>2000):!isPostInput(p))){setMessage("請輸入有效文字。");return;}
   const c:SocialCommand=attempt??(parentId?{action:"createComment",id:crypto.randomUUID(),parentId,body}:{action:"createPost",id:crypto.randomUUID(),post:p});
   setAttempt(c);sending.current=true;setBusy(true);setMessage("");
-  try{const r=await apply(c);setValue(emptyPost);setAttempt(null);dirty.current=false;setMessage((parentId?"留言已保存待審":"貼文已保存為草稿")+"，版本 "+r.version+"。");done();}
+  try{const r=await apply(c);setValue(emptyPost);setAttempt(null);dirty.current=false;setMessage("已確認保存結果："+states[r.state]+"，版本 "+r.version+"。");done();}
   catch(e){setMessage(socialMessage(e)+" 重試將使用同一筆識別碼。");}finally{sending.current=false;setBusy(false);}
  }
  return <form className="social-composer" onSubmit={save}>{parentId?<label>留言<textarea value={value.body} maxLength={2000} rows={3} required disabled={busy||!!attempt||disabled} onChange={e=>setValue(v=>({...v,body:e.target.value}))}/></label>:<Fields value={value} change={setValue} disabled={busy||!!attempt||disabled}/>}

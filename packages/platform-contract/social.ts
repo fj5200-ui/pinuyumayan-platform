@@ -57,7 +57,7 @@ export function isSocialEntry(v:unknown):v is SocialEntry{
  if(!rec(v)||!exact(v,["id","parentId","author","own","body","topic","audience","commentsEnabled","state","version","updatedAt","publishedAt","reviewReason","reviewContext","likes","liked","commentCount","canComment","canReact"])||!isUuid(v.id)||!(v.parentId===null||isUuid(v.parentId)&&v.parentId!==v.id)||!isHandle(v.author)||typeof v.own!=="boolean"||!plain(v.body,1,v.parentId===null?3000:2000)||!state(v.state)||!n(v.version,1)||!iso(v.updatedAt)||!(v.publishedAt===null||iso(v.publishedAt))||!(v.reviewReason===null||plain(v.reviewReason,1,500))||!(v.reviewContext===null||plain(v.reviewContext,1,3000))||!n(v.likes,0)||!n(v.commentCount,0)||![v.commentsEnabled,v.liked,v.canComment,v.canReact].every(x=>typeof x==="boolean"))return false;
  if((v.state==="published")!==(v.publishedAt!==null)||v.publishedAt!==null&&v.publishedAt>v.updatedAt||(!v.own&&v.reviewReason!==null)||v.state!=="returned"&&v.reviewReason!==null)return false;
  if(v.parentId!==null)return v.topic===null&&v.audience==="inherit"&&!v.commentsEnabled&&v.likes===0&&!v.liked&&v.commentCount===0&&!v.canComment&&!v.canReact;
- return topic(v.topic)&&audience(v.audience)&&!(v.audience==="private"&&v.state==="published")&&(!v.liked||v.likes>0)&&(!v.canComment||v.canReact&&v.commentsEnabled)&&(!v.canReact||v.state==="published")&&(v.state==="published"||v.likes===0&&!v.liked&&v.commentCount===0);
+ return topic(v.topic)&&audience(v.audience)&&!(v.audience==="private"&&v.state!=="draft"&&v.state!=="withdrawn")&&(!v.liked||v.likes>0)&&(!v.canComment||v.canReact&&v.commentsEnabled)&&(!v.canReact||v.state==="published")&&(v.state==="published"||v.likes===0&&!v.liked&&v.commentCount===0);
 }
 export function isSocialEnvelope(v:unknown,q:SocialQuery):v is SocialEnvelope{
  if(!rec(v)||!exact(v,["schemaVersion","generation","scope","context","view","data"])||v.schemaVersion!=="1.0.0"||v.generation!==GENERATION||v.scope!=="self"||!isContext(v.context)||v.view!==q.view||!rec(v.data))return false;
@@ -79,5 +79,6 @@ export function isSocialReceipt(x:unknown,m:SocialMutation):x is SocialReceipt{
  if(m.action==="createPost"||m.action==="createComment")return !x.changed||x.version===1&&x.state===(m.action==="createPost"?"draft":"pending");
  if(m.action==="react")return x.state==="published";
  if(!x.changed||x.version!==m.expectedVersion+1)return false;
- return x.state===(m.action==="savePost"?"draft":m.action==="saveComment"||m.action==="submit"?"pending":m.action==="withdraw"?"withdrawn":m.decision==="approve"?"published":"returned");
+ if(m.action==="review")return x.state===(m.decision==="approve"?"published":"returned");
+ return x.state===(m.action==="savePost"?"draft":m.action==="saveComment"||m.action==="submit"?"pending":"withdrawn");
 }

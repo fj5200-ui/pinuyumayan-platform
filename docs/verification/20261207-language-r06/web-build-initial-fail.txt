@@ -1,0 +1,11 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 30ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.8s
+  Running TypeScript ...
+../../packages/platform-contract/language.ts(27,375): error TS18046: 'x.zh' is of type 'unknown'.
+Failed to type check.
+

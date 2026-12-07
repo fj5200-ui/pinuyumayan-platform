@@ -13,7 +13,7 @@ const str=(x:unknown,n:number):x is string=>typeof x==="string"&&x.length<=n&&!/
 const hex=(x:unknown,n:number)=>typeof x==="string"&&x.length===n&&/^[a-f0-9]+$/.test(x);
 const dialect=(x:unknown):x is Dialect=>typeof x==="string"&&Object.hasOwn(DIALECT_NAMES,x);
 const source=(x:unknown):x is CorpusSource=>x==="ilrdf"||x==="epark";
-const texts=(x:unknown,n:number)=>Array.isArray(x)&&x.length<=n&&x.every(v=>str(v,256)&&v.length>0);
+const texts=(x:unknown,n:number):x is string[]=>Array.isArray(x)&&x.length<=n&&x.every(v=>str(v,256)&&v.length>0);
 const positive=(s:unknown,min:number,max:number)=>typeof s==="string"&&/^[1-9]\d{0,5}$/.test(s)&&int(Number(s),min,max)?Number(s):null;
 export function parseLanguageQuery(x:unknown):Query|null{
  if(!rec(x)||Object.keys(x).some(k=>!["q","dialect","source","audio","page","limit"].includes(k)))return null;

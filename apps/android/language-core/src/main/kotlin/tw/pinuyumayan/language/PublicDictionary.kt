@@ -3,15 +3,11 @@ package tw.pinuyumayan.language
 import com.google.gson.*
 import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
 import java.io.StringReader
 import java.net.URI
 import java.net.URLEncoder
 import java.text.Normalizer
-import javax.net.ssl.HttpsURLConnection
 
 private val bad=Regex("[\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]")
 private val idPattern=Regex("[a-f0-9]{64}")
@@ -34,22 +30,11 @@ data class LanguageHttp(val status:Int,val mime:String?,val body:String)
 class LanguageUnavailable:Exception("language unavailable")
 class WordUnavailable:Exception("word unavailable")
 fun interface PublicDictionaryTransport{suspend fun get(path:String):LanguageHttp}
-class HttpsDictionaryTransport(private val origin:URI):PublicDictionaryTransport{
- init{require(origin.scheme=="https"&&origin.host in setOf("api.pinuyumayan.tw","beta-api.pinuyumayan.tw")&&(origin.port==-1||origin.port==443)&&origin.userInfo==null&&(origin.path==""||origin.path=="/")&&origin.query==null&&origin.fragment==null)}
- override suspend fun get(path:String):LanguageHttp=withContext(Dispatchers.IO){
-  require(path.startsWith("/api/v1/language/public?")||Regex("/api/v1/language/public/[a-f0-9]{64}").matches(path))
-  val c=origin.resolve(path).toURL().openConnection() as HttpsURLConnection
-  try{
-   c.requestMethod="GET";c.instanceFollowRedirects=false;c.connectTimeout=5000;c.readTimeout=5000;c.useCaches=false
-   c.setRequestProperty("Accept","application/json");c.setRequestProperty("Cache-Control","no-store")
-   val status=c.responseCode;val mime=c.contentType
-   if(status!=200)return@withContext LanguageHttp(status,mime,"")
-   if(mime?.substringBefore(';')?.trim()?.lowercase()!="application/json")throw LanguageUnavailable()
-   val bytes=ByteArrayOutputStream()
-   c.inputStream.use{input->val buffer=ByteArray(8192);while(true){val n=input.read(buffer);if(n<0)break;if(bytes.size()+n>262144)throw LanguageUnavailable();bytes.write(buffer,0,n)}}
-   LanguageHttp(status,mime,bytes.toString("UTF-8"))
-  }finally{c.disconnect()}
- }
+class HttpsDictionaryTransport(origin:URI):PublicDictionaryTransport{
+ private val base=tw.pinuyumayan.network.PublicApiOrigins.release(origin)
+ override suspend fun get(path:String):LanguageHttp=
+  tw.pinuyumayan.network.readPublicApi(tw.pinuyumayan.network.PublicApiRequests.dictionary(base,path),262144)
+   .let{LanguageHttp(it.status,it.mime,it.body)}
 }
 private fun JsonObject.exact(vararg keys:String){require(keySet()==keys.toSet())}
 private fun JsonObject.str(k:String,max:Int,min:Int=0):String{

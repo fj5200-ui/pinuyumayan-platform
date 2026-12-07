@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="tw.pinuyumayan.network.LivePublicApiProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-07T12:43:06.748Z" hostname="vps3628187" time="6.216">
+  <properties/>
+  <testcase name="observeConfiguredRealEndpoints" classname="tw.pinuyumayan.network.LivePublicApiProbeTest" time="6.216"/>
+  <system-out><![CDATA[LIVE_TRANSPORT_DIAGNOSTIC_ONLY
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

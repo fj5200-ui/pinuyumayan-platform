@@ -11,6 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import java.net.URI
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -29,21 +31,33 @@ fun PublicSearchWorkspace(
     dictionaryClient: PublicDictionaryClient,
     onOpen: (SearchTarget) -> Unit,
     modifier: Modifier = Modifier,
-    historyStore: RecentSearchStore? = null
+    historyStore: RecentSearchStore? = null,
+    knowledgeWebOrigin: URI? = null,
+    onOpenExternal: ((URI) -> Unit)? = null
 ) {
+    val uriHandler = LocalUriHandler.current
+    var externalOpenFailed by remember { mutableStateOf(false) }
     var wordId by rememberSaveable { mutableStateOf<String?>(null) }
     val saved = rememberSaveableStateHolder()
     BackHandler(enabled = wordId != null) { wordId = null }
     if (wordId == null) {
         saved.SaveableStateProvider("public-search") {
             PublicSearchScreen(client, { target ->
-                if (target.kind == SearchKind.language) wordId = target.id else onOpen(target)
+                if (target.kind == SearchKind.language) wordId = target.id
+                else if (target.kind == SearchKind.knowledge && knowledgeWebOrigin != null) {
+                    val destination = KnowledgeWebNavigation.destination(target, knowledgeWebOrigin)
+                    try { if (onOpenExternal != null) onOpenExternal(destination) else uriHandler.openUri(destination.toASCIIString()) }
+                    catch (_: Exception) { externalOpenFailed = true }
+                } else onOpen(target)
             }, modifier, historyStore)
         }
     } else {
         PublicDictionaryScreen(dictionaryClient, modifier, initialWordId = wordId,
             onCloseDetail = { wordId = null })
     }
+    if (externalOpenFailed) AlertDialog(onDismissRequest = { externalOpenFailed = false },
+        title = { Text("無法開啟說明頁") }, text = { Text("請確認裝置有可用的瀏覽器，稍後再試。") },
+        confirmButton = { PdsButton("關閉", { externalOpenFailed = false }) })
 }
 
 /** Draft input never replaces the executed query until the user submits it. */

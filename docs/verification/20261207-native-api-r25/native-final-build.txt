@@ -1,0 +1,123 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :language-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :language-core:preBuild UP-TO-DATE
+> Task :language-core:preDebugBuild UP-TO-DATE
+> Task :language-core:generateDebugResValues UP-TO-DATE
+> Task :language-core:generateDebugResources UP-TO-DATE
+> Task :language-core:packageDebugResources UP-TO-DATE
+> Task :language-core:processDebugNavigationResources UP-TO-DATE
+> Task :language-core:parseDebugLocalResources UP-TO-DATE
+> Task :language-core:generateDebugRFile UP-TO-DATE
+> Task :pds-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:preBuild UP-TO-DATE
+> Task :pds-native:preDebugBuild UP-TO-DATE
+> Task :pds-native:generateDebugResValues UP-TO-DATE
+> Task :pds-native:generateDebugResources UP-TO-DATE
+> Task :pds-native:packageDebugResources UP-TO-DATE
+> Task :pds-native:processDebugNavigationResources UP-TO-DATE
+> Task :pds-native:parseDebugLocalResources UP-TO-DATE
+> Task :pds-native:generateDebugRFile UP-TO-DATE
+> Task :pds-native:compileDebugKotlin UP-TO-DATE
+> Task :pds-native:javaPreCompileDebug UP-TO-DATE
+> Task :pds-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :language-core:compileDebugKotlin
+> Task :language-core:javaPreCompileDebug UP-TO-DATE
+> Task :language-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :language-core:bundleLibRuntimeToJarDebug
+> Task :language-core:bundleLibCompileToJarDebug
+> Task :language-core:preDebugUnitTestBuild UP-TO-DATE
+> Task :language-core:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :language-core:compileDebugUnitTestKotlin
+> Task :language-core:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :language-core:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :language-core:processDebugJavaRes UP-TO-DATE
+> Task :language-core:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :pds-native:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :pds-native:processDebugJavaRes UP-TO-DATE
+> Task :language-core:testDebugUnitTest
+> Task :language-core:preReleaseBuild UP-TO-DATE
+> Task :language-core:generateReleaseResValues UP-TO-DATE
+> Task :language-core:generateReleaseResources UP-TO-DATE
+> Task :language-core:packageReleaseResources UP-TO-DATE
+> Task :language-core:processReleaseNavigationResources UP-TO-DATE
+> Task :language-core:parseReleaseLocalResources UP-TO-DATE
+> Task :language-core:generateReleaseRFile UP-TO-DATE
+> Task :pds-native:preReleaseBuild UP-TO-DATE
+> Task :pds-native:generateReleaseResValues UP-TO-DATE
+> Task :pds-native:generateReleaseResources UP-TO-DATE
+> Task :pds-native:packageReleaseResources UP-TO-DATE
+> Task :pds-native:processReleaseNavigationResources UP-TO-DATE
+> Task :pds-native:parseReleaseLocalResources UP-TO-DATE
+> Task :pds-native:generateReleaseRFile UP-TO-DATE
+> Task :pds-native:compileReleaseKotlin UP-TO-DATE
+> Task :pds-native:javaPreCompileRelease UP-TO-DATE
+> Task :pds-native:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :language-core:compileReleaseKotlin
+> Task :language-core:javaPreCompileRelease UP-TO-DATE
+> Task :language-core:compileReleaseJavaWithJavac NO-SOURCE
+> Task :language-core:bundleLibRuntimeToJarRelease
+> Task :language-core:bundleLibCompileToJarRelease
+> Task :language-core:preReleaseUnitTestBuild UP-TO-DATE
+> Task :language-core:generateReleaseUnitTestStubRFile UP-TO-DATE
+> Task :language-core:compileReleaseUnitTestKotlin
+> Task :language-core:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :language-core:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :language-core:processReleaseJavaRes UP-TO-DATE
+> Task :language-core:processReleaseUnitTestJavaRes UP-TO-DATE
+> Task :pds-native:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :pds-native:processReleaseJavaRes UP-TO-DATE
+> Task :language-core:testReleaseUnitTest
+> Task :pds-native:writeDebugAarMetadata
+> Task :language-core:checkDebugAarMetadata
+> Task :language-core:mergeDebugJniLibFolders
+> Task :language-core:mergeDebugNativeLibs NO-SOURCE
+> Task :language-core:stripDebugDebugSymbols NO-SOURCE
+> Task :language-core:copyDebugJniLibsProjectAndLocalJars
+> Task :language-core:extractDebugAnnotations
+> Task :language-core:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :language-core:mergeDebugShaders
+> Task :language-core:compileDebugShaders NO-SOURCE
+> Task :language-core:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugAssets
+> Task :language-core:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :language-core:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :language-core:prepareDebugArtProfile UP-TO-DATE
+> Task :language-core:prepareLintJarForPublish UP-TO-DATE
+> Task :language-core:processDebugManifest
+> Task :language-core:mergeDebugJavaResource
+> Task :language-core:syncDebugLibJars
+> Task :language-core:writeDebugAarMetadata
+> Task :language-core:bundleDebugAar
+> Task :language-core:assembleDebug
+> Task :pds-native:writeReleaseAarMetadata UP-TO-DATE
+> Task :language-core:checkReleaseAarMetadata UP-TO-DATE
+> Task :language-core:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :language-core:mergeReleaseNativeLibs NO-SOURCE
+> Task :language-core:stripReleaseDebugSymbols NO-SOURCE
+> Task :language-core:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :language-core:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :language-core:extractReleaseAnnotations
+> Task :language-core:mergeReleaseShaders UP-TO-DATE
+> Task :language-core:compileReleaseShaders NO-SOURCE
+> Task :language-core:generateReleaseAssets UP-TO-DATE
+> Task :language-core:mergeReleaseAssets UP-TO-DATE
+> Task :language-core:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :language-core:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :language-core:prepareReleaseArtProfile UP-TO-DATE
+> Task :language-core:processReleaseManifest UP-TO-DATE
+> Task :language-core:mergeReleaseJavaResource UP-TO-DATE
+> Task :language-core:syncReleaseLibJars
+> Task :language-core:writeReleaseAarMetadata UP-TO-DATE
+> Task :language-core:bundleReleaseAar
+> Task :language-core:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :language-core:mergeReleaseResources UP-TO-DATE
+> Task :pds-native:compileReleaseLibraryResources UP-TO-DATE
+> Task :language-core:verifyReleaseResources UP-TO-DATE
+> Task :language-core:assembleRelease
+
+BUILD SUCCESSFUL in 1m 29s
+91 actionable tasks: 25 executed, 66 up-to-date

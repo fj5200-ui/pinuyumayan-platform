@@ -132,9 +132,17 @@ fun PublicSearchScreen(
             invalid = true; result = null; state = "invalid"; revision++
         }
     }
-    fun applyFilters() {
+    fun applyFilters(
+        nextKind: SearchKind? = selectedKind(),
+        nextDialect: SearchDialect? = selectedDialect(),
+        nextSort: SearchSort = selectedSort()
+    ) {
         val applied = SearchQueryState.restore(queryValues)
-        execute(SearchQueryState.withFilters(applied, selectedKind(), selectedDialect(), selectedSort()))
+        val next = SearchQueryState.withFilters(applied, nextKind, nextDialect, nextSort)
+        kind = next.kind?.name.orEmpty()
+        dialect = next.dialect?.name.orEmpty()
+        sort = next.sort.wire
+        execute(next)
     }
     val requestedRevision = revision
     LaunchedEffect(client, store, query, requestedRevision, invalid) {
@@ -173,9 +181,7 @@ fun PublicSearchScreen(
         item("categories") {
             PdsTabs(listOf("全部") + SearchKind.entries.map { it.label },
                 SearchKind.entries.indexOfFirst { it.name == kind } + 1, { index ->
-                    kind = SearchKind.entries.getOrNull(index - 1)?.name.orEmpty()
-                    if (kind.isNotEmpty() && kind != "language") dialect = ""
-                    applyFilters()
+                    applyFilters(nextKind = SearchKind.entries.getOrNull(index - 1))
                 })
         }
         item("filters") {
@@ -183,13 +189,22 @@ fun PublicSearchScreen(
                 if (kind.isEmpty() || kind == "language") {
                     SearchChoice("方言", listOf("所有方言") + SearchDialect.entries.map { it.label },
                         SearchDialect.entries.indexOfFirst { it.name == dialect } + 1, {
-                            dialect = SearchDialect.entries.getOrNull(it - 1)?.name.orEmpty(); applyFilters()
+                            applyFilters(nextDialect = SearchDialect.entries.getOrNull(it - 1))
                         }, Modifier.weight(1f))
                 }
                 SearchChoice("排序", SearchSort.entries.map { it.label },
                     SearchSort.entries.indexOfFirst { it.wire == sort }.coerceAtLeast(0), {
-                        sort = SearchSort.entries[it].wire; applyFilters()
+                        applyFilters(nextSort = SearchSort.entries[it])
                     }, Modifier.weight(1f))
+            }
+        }
+        if (query != null && (query.kind != null || query.dialect != null || query.sort != SearchSort.RELEVANCE)) {
+            item("applied-filters") {
+                AppliedSearchFilters(query,
+                    removeKind = { applyFilters(nextKind = null) },
+                    removeDialect = { applyFilters(nextDialect = null) },
+                    removeSort = { applyFilters(nextSort = SearchSort.RELEVANCE) },
+                    reset = { applyFilters(nextKind = null, nextDialect = null, nextSort = SearchSort.RELEVANCE) })
             }
         }
         item("history-toggle") {
@@ -275,6 +290,27 @@ fun PublicSearchScreen(
         text = { Text("請確認裝置支援分享連結，稍後再試。") },
         confirmButton = { PdsButton("關閉", { shareFailed = false }) }
     )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AppliedSearchFilters(
+    query: SearchQuery,
+    removeKind: () -> Unit,
+    removeDialect: () -> Unit,
+    removeSort: () -> Unit,
+    reset: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("已套用條件", style = MaterialTheme.typography.labelLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            query.kind?.let { PdsButton("移除分類：${it.label}", removeKind, kind = PdsButtonKind.Outline) }
+            query.dialect?.let { PdsButton("移除方言：${it.label}", removeDialect, kind = PdsButtonKind.Outline) }
+            if (query.sort != SearchSort.RELEVANCE)
+                PdsButton("重置排序：${query.sort.label}", removeSort, kind = PdsButtonKind.Outline)
+            PdsButton("重置所有篩選", reset, kind = PdsButtonKind.Outline)
+        }
+    }
 }
 
 @Composable

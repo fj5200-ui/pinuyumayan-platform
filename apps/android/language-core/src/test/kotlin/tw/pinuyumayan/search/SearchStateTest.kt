@@ -37,6 +37,18 @@ class SearchStateTest {
             SearchQueryState.withFilters(null, SearchKind.language, SearchDialect.Nanwang, SearchSort.RELEVANCE)
         )
     }
+    @Test fun removingEachFilterPreservesOtherAppliedConditions() {
+        val applied = SearchQuery("已送查詢", SearchKind.language, SearchDialect.Jianhe,
+            SearchSort.LATEST, page = 4, limit = 12)
+        assertEquals(applied.copy(kind = null, page = 1),
+            SearchQueryState.withFilters(applied, null, applied.dialect, applied.sort))
+        assertEquals(applied.copy(dialect = null, page = 1),
+            SearchQueryState.withFilters(applied, applied.kind, null, applied.sort))
+        assertEquals(applied.copy(sort = SearchSort.RELEVANCE, page = 1),
+            SearchQueryState.withFilters(applied, applied.kind, applied.dialect, SearchSort.RELEVANCE))
+        assertEquals(SearchQuery("已送查詢", limit = 12),
+            SearchQueryState.withFilters(applied, null, null, SearchSort.RELEVANCE))
+    }
     @Test fun historyRequiresOptInAndDisablingErasesIt() {
         assertEquals(RecentSearchState(), RecentSearchPolicy.record(RecentSearchState(), "culture", now))
         val enabled = RecentSearchPolicy.setEnabled(RecentSearchState(), true)

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-SEARCH-UX-20261207-R12",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T13:34:20.876545+08:00",
+  "baseCommit": "8164a666cab3101377bda8dd0f33635ee3e5e7d5",
+  "sourceCommit": "7004a454688ed0474c76a66813c64028b06825b0",
+  "worklines": {
+    "W1": "search form disclosure, compatible filter reset, scrollable categories and original PDS filter line asset",
+    "Z1": "public search HTTP results bound to query, exact projection and counts, no-store on success/error"
+  },
+  "pdsFilterSha256": "91bf67277a1e9eb010dfca4d19c0112bc4b674d18b73ad378aff878172706b10",
+  "webBuildId": "MwBxiUqEGJDPIZ6GMp9_0",
+  "tests": {
+    "unitPassed": 61,
+    "unitTotal": 61,
+    "httpInjectionNewTests": 5,
+    "browserPassed": 14,
+    "browserTotal": 14,
+    "offlineCi": "PASS",
+    "apiTypecheck": "PASS",
+    "webBuild": "PASS",
+    "browserScope": "candidate real Next.js build, isolated no-network Chromium, loopback empty/error fixture, no live API or authenticated E2E",
+    "z1ReadOnly": "PASS: two actual public search function queries as status_reader_writer returned zero published hits; no writes",
+    "runtimeDeployment": "NOT DEPLOYED; R06 prior replacement restriction remains"
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthyObservedAt": "2026-12-07T13:31:28+08:00"
+  },
+  "decisions": [
+    "Use existing V2.9 tabs-scroll and original pds-filter-line asset; collapse optional advanced filters; clear dialect when nonlanguage kind selected; retain original keyword and no-store",
+    "Validate SQL result projection against request and expected page size; no new API generation or database migration",
+    "No synthetic publication, no real data writes, no native product changes or new public endpoint"
+  ],
+  "blockers": [
+    "R06-R12 runtime deployment and authenticated acceptance remain blocked by prior denied replacement; no retry or bypass",
+    "Full formal search-plan source not retrieved from Library; used V2.9 checked-in route mapping and actual design handoff. Full scope acceptance remains open",
+    "Git remote absent in local workspace; no remote main push or publication attempted"
+  ],
+  "progressPolicy": "No new completed package weight without full acceptance",
+  "evidenceFiles": {
+    "browser-results.json": "f46bb0d3818a5edf4b0ca57acd35cc978556de099a9e9d886e7fc50b750f41a7",
+    "unit-tests.txt": "84bf4ce8e9a6a9f557870886c52ebc8e8db55925eba327d348f0876ad041e098",
+    "browser-test.mjs": "361671288cff816b968283f3f35f11e713f6e86c2de85d40f020a1d9c930c956",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "web-build.txt": "4efff318d29a669da00316e20ccbda5a1bbbeab8f338410aaf6a90ca27e07f9c"
+  }
+}

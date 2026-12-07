@@ -2301,11 +2301,13 @@
       "discovery": "recent public content, no personal data"
     },
     "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
-    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
+    "operationAndErrorEvidence": "R12 candidate Web browser 14/14: four width/theme combinations, filter and dialect compatibility, actual query serialization, empty and unavailable distinct; Fastify injection 5 tests, isolated Z1 live public role read-only query; no deployed endpoint/browser acceptance",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-SEARCH-20261207-R10",
-      "docs/verification/20261207-search-r10/database-receipt.json"
+      "docs/verification/20261207-search-r10/database-receipt.json",
+      "MAIN-V29-SEARCH-UX-20261207-R12",
+      "docs/verification/20261207-search-r12/browser-results.json"
     ]
   },
   {
@@ -2353,11 +2355,13 @@
       "discovery": "recent public content, no personal data"
     },
     "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
-    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
+    "operationAndErrorEvidence": "R12 candidate Web browser 14/14: four width/theme combinations, filter and dialect compatibility, actual query serialization, empty and unavailable distinct; Fastify injection 5 tests, isolated Z1 live public role read-only query; no deployed endpoint/browser acceptance",
     "productStatus": "NOT VERIFIED",
     "evidence": [
       "MAIN-V29-SEARCH-20261207-R10",
-      "docs/verification/20261207-search-r10/database-receipt.json"
+      "docs/verification/20261207-search-r10/database-receipt.json",
+      "MAIN-V29-SEARCH-UX-20261207-R12",
+      "docs/verification/20261207-search-r12/browser-results.json"
     ]
   },
   {

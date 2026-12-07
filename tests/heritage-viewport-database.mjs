@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import Fastify from "fastify";
 import pg from "pg";
 import {registerHeritage} from "../apps/api/src/heritage.ts";
 
-// Use a disposable PostGIS instance with API migrations 001 through 009 applied.
-const fixtureDatabase="pinu_r29_heritage_fixture";
+// Begin with migrations 001 through 009 on a disposable PostGIS database.
+const fixtureDatabase="pinu_r30_heritage_fixture";
 assert.equal(process.env.PGDATABASE,fixtureDatabase);
 const db=new pg.Client();
 const app=Fastify({logger:false});
@@ -12,6 +13,11 @@ const id=digit=>digit.repeat(64);
 const approved=id("b"),pending=id("c");
 const list="/api/v1/heritage/places";
 const bbox="120.8,22.6,121.3,23.1";
+const viewportFunction="platform_heritage.public_places_in_viewport(double precision,double precision,double precision,double precision)";
+
+function planNodes(plan){
+ return [plan,...(plan.Plans??[]).flatMap(planNodes)];
+}
 
 async function get(path){
  const response=await app.inject(path);
@@ -26,6 +32,19 @@ try{
  assert.equal(version.database,fixtureDatabase);
  const setup=await db.query("SELECT count(*)::integer AS total FROM platform_heritage.rights_records");
  assert.equal(setup.rows[0].total,0,"Expected an empty disposable heritage database");
+ registerHeritage(app,db);
+ const before=(await db.query("SELECT to_regprocedure($1) AS fn",[viewportFunction])).rows[0];
+ assert.equal(before.fn,null);
+ await db.query("SET ROLE status_reader_writer");
+ assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
+ await db.query("RESET ROLE");
+ await db.query(await readFile(new URL("../apps/api/migrations/022-heritage-viewport.sql",import.meta.url),"utf8"));
+ const fn=(await db.query(`SELECT p.prosrc AS body,
+   has_function_privilege('status_reader_writer',p.oid,'EXECUTE') AS app_execute,
+   has_function_privilege('pinu_identity_runtime',p.oid,'EXECUTE') AS identity_execute,
+   NOT EXISTS (SELECT 1 FROM aclexplode(p.proacl) WHERE grantee=0) AS no_public_execute
+   FROM pg_proc p WHERE p.oid=to_regprocedure($1)`,[viewportFunction])).rows[0];
+ assert.ok(fn.app_execute&&fn.no_public_execute&&!fn.identity_execute);
  await db.query("BEGIN; SET LOCAL statement_timeout='10s'; SET LOCAL lock_timeout='2s';");
  const notice={code:"OGDL-1.0",rawLabel:"OGDL-1.0",version:"1.0",officialUri:"https://data.gov.tw/license",labelState:"verified",sourceTitle:"Viewport fixture",sourceUri:"https://example.com/source",provider:"Fixture",creator:null,rightsHolder:null,attribution:"Viewport fixture",sourceVersion:"fixture-v1",adaptation:"none",modificationNote:null,rightsState:"approved",cultureState:"approved",sourceChecked:true,conditionsChecked:true,markerVerified:false};
  await db.query("INSERT INTO platform_heritage.research_batches(id,source_commit,source_sha256,receipt) VALUES('viewport-fixture',$1,$2,'{}')",["a".repeat(40),id("d")]);
@@ -43,9 +62,12 @@ try{
    ($6,1,$10,'places','Viewport pending','facility','Fixture','precise',NULL,NULL,ST_Point(121.12,22.86,4326),true,'fixture',now()-interval '2 hours',NULL),
    ($7,1,$9,'places','Viewport future','facility','Fixture','precise',NULL,NULL,ST_Point(121.12,22.86,4326),true,'fixture',now()+interval '2 hours',NULL),
    ($8,1,$9,'places','Viewport former','facility','Fixture','precise',NULL,NULL,ST_Point(121.12,22.86,4326),true,'fixture',now()-interval '2 hours',NULL),
-   ($8,2,$9,'places','Viewport withdrawal','facility','Fixture','content',NULL,NULL,NULL,false,NULL,now()-interval '1 hour',now())`,[..."12345678"].map(id).concat(approved,pending));
+   ($8,2,$9,'places','Viewport withdrawal','facility','Fixture','content',NULL,NULL,NULL,false,NULL,now()-interval '1 hour',now()),
+   ($11,1,$9,'places','Viewport before move','facility','Fixture','precise',NULL,NULL,ST_Point(121.12,22.86,4326),true,'fixture',now()-interval '2 hours',NULL),
+   ($11,2,$9,'places','Viewport after move','facility','Fixture','precise',NULL,NULL,ST_Point(122,24,4326),true,'fixture',now()-interval '2 hours',NULL),
+   ($12,1,$9,'places','Viewport before restriction','facility','Fixture','precise',NULL,NULL,ST_Point(121.12,22.86,4326),true,'fixture',now()-interval '2 hours',NULL),
+   ($12,2,$9,'places','Viewport after restriction','facility','Fixture','restricted',NULL,ST_Point(121.12,22.86,4326),NULL,false,NULL,now()-interval '1 hour',NULL)`,[..."12345678"].map(id).concat(approved,pending,id("9"),id("a")));
 
- registerHeritage(app,db);
  await db.query("SET LOCAL ROLE status_reader_writer");
  const role=await db.query("SELECT current_user AS name, has_table_privilege(current_user,'platform_heritage.publication_versions','SELECT') AS can_read_private");
  assert.deepEqual(role.rows,[{name:"status_reader_writer",can_read_private:false}]);
@@ -60,17 +82,37 @@ try{
  assert.deepEqual(third.items,[]);
  assert.equal((await get(`${list}?bbox=${bbox}&category=village`)).total,0);
  const unbounded=await get(list);
- assert.deepEqual(unbounded.items.map(({id})=>id),[..."1234"].map(id));
+ assert.deepEqual(unbounded.items.map(({id})=>id),[..."12349"].map(id));
  assert.equal(unbounded.items[3].point,null);
  assert.equal(unbounded.items[3].area,"Fixture region");
  assert.deepEqual((await get(`${list}/${id("3")}`)).point,[122,24]);
+ assert.deepEqual((await get(`${list}/${id("9")}`)).point,[122,24]);
+ await db.query("RESET ROLE");
+ const scale=12000;
+ await db.query(`INSERT INTO platform_heritage.publication_versions(
+   id,revision,rights_id,kind,title,category,summary,visibility,public_geom,spatial_approved,spatial_evidence,effective_at
+ ) SELECT md5('outside-a:'||g)||md5('outside-b:'||g),1,$1,'places','Outside fixture','facility',
+   'Scale fixture','precise',ST_Point(100+(g%100)*0.1,10+(g%200)*0.05,4326),true,'fixture',now()-interval '2 hours'
+ FROM generate_series(1,$2) g`,[approved,scale]);
+ await db.query("ANALYZE platform_heritage.publication_versions");
+ const {rows:[indexed]}=await db.query("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) "+fn.body.trim().replace(/;$/,""),bbox.split(",").map(Number));
+ const details=indexed["QUERY PLAN"][0];
+ const nodes=planNodes(details.Plan);
+ assert.ok(nodes.some(n=>n["Index Name"]==="heritage_public_geom"),"The selective viewport should use the existing GiST index");
+ assert.ok(nodes.some(n=>n["Index Name"]==="heritage_versions_effective"||n["Index Name"]==="publication_versions_pkey"),"Current view should look up candidate IDs by index");
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ assert.equal((await get(`${list}?bbox=${bbox}`)).total,2);
  await db.query("RESET ROLE");
  await db.query("UPDATE platform_heritage.rights_records SET culture_state='denied' WHERE id=$1",[approved]);
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
  await db.query("ROLLBACK");
  assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_heritage.rights_records")).rows[0].total,0);
- console.log(JSON.stringify({scope:"isolated PostGIS/Fastify synthetic fixture",...version,role:role.rows[0].name,viewportCounts:[2,2,2,0],publishesBoundary:true,excludesPrivateApproximatePendingFutureAndWithdrawn:true,unboundedPreservesApproximate:true,cultureRevocationRemovesResults:true,rollbackVerified:true}));
+ console.log(JSON.stringify({scope:"isolated PostGIS/Fastify synthetic fixture",...version,role:role.rows[0].name,
+  preMigrationQueryPassed:true,restrictedExecute:true,viewportCounts:[2,2,2,0],publishesBoundary:true,
+  excludesPrivateApproximatePendingFutureAndWithdrawn:true,currentRevisionCheckedAfterSpatialSelection:true,
+  unboundedPreservesApproximate:true,cultureRevocationRemovesResults:true,rollbackVerified:true,
+  spatialQueryPlan:{outsideRows:scale,indexNames:[...new Set(nodes.flatMap(n=>n["Index Name"]?[n["Index Name"]]:[]))],executionMs:details["Execution Time"],sharedHitBlocks:details.Plan["Shared Hit Blocks"]}}));
 }finally{
  await app.close();
  await db.end();

@@ -14,6 +14,7 @@ android {
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 dependencies {
  implementation(project(":pds-native"))
+ implementation("androidx.activity:activity-compose:1.12.4")
  implementation("com.google.code.gson:gson:2.11.0")
  testImplementation("junit:junit:4.13.2")
 }

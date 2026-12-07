@@ -1,51 +1,237 @@
 package tw.pinuyumayan.search
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import tw.pinuyumayan.language.PublicDictionaryClient
+import tw.pinuyumayan.language.PublicDictionaryScreen
 import tw.pinuyumayan.pds.*
 
-/** Product feature: host owns navigation to the validated target, never opens a guessed URL. */
+/** Reuses the existing dictionary detail. All other targets remain owned by the product host. */
 @Composable
-fun PublicSearchScreen(client:PublicSearchClient,onOpen:(SearchTarget)->Unit,modifier:Modifier=Modifier){
- var text by rememberSaveable{mutableStateOf("")}
- var kind by rememberSaveable{mutableStateOf("")}
- var dialect by rememberSaveable{mutableStateOf("")}
- var sort by rememberSaveable{mutableStateOf("relevance")}
- var query by remember{mutableStateOf<SearchQuery?>(null)}
- var result by remember{mutableStateOf<PublicSearchResult?>(null)}
- var state by remember{mutableStateOf("idle")}
- var revision by remember{mutableIntStateOf(0)}
- fun apply(page:Int=1){try{
-  val k=SearchKind.entries.find{it.name==kind}
-  val d=SearchDialect.entries.find{it.name==dialect}
-  query=SearchQuery(text,k,d,SearchSort.entries.single{it.wire==sort},page);result=null;state="loading";revision++
- }catch(e:IllegalArgumentException){query=null;result=null;state="invalid"}}
- LaunchedEffect(client,query,revision){val q=query?:return@LaunchedEffect;result=null;state="loading";try{result=client.search(q);state="ready"}catch(e:CancellationException){throw e}catch(e:Exception){state="error"}}
- Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Text("全站搜尋",style=MaterialTheme.typography.headlineMedium)
-  PdsSearchField(text,{if(it.length<=100)text=it},"搜尋文化、部落、族語")
-  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("搜尋",{apply()},Modifier.weight(1f));PdsButton("清除",{text="";kind="";dialect="";sort="relevance";query=null;result=null;state="idle";revision++},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
-  PdsTabs(listOf("全部")+SearchKind.entries.map{it.label},SearchKind.entries.indexOfFirst{it.name==kind}+1,{i->kind=SearchKind.entries.getOrNull(i-1)?.name?:"";if(kind!=""&&kind!="language")dialect="";apply()})
-  if(kind==""||kind=="language")PdsTabs(listOf("所有方言")+SearchDialect.entries.map{it.label},SearchDialect.entries.indexOfFirst{it.name==dialect}+1,{i->dialect=SearchDialect.entries.getOrNull(i-1)?.name?:"";apply()})
-  PdsTabs(SearchSort.entries.map{it.label},SearchSort.entries.single{it.wire==sort}.ordinal,{i->sort=SearchSort.entries[i].wire;apply()})
-  when(state){
-   "idle"->PdsStatus("搜尋已發布內容","支援五種公開資料來源；使用完整詞組或多個關鍵字。")
-   "invalid"->PdsStatus("搜尋條件無效","確認引號成對、每個詞組長度及關鍵字數量。")
-   "loading"->PdsSkeleton(loadingLabel="查詢公開內容")
-   "error"->PdsStatus("搜尋服務暫時無法使用","未取得有效結果，不使用待核定或其他資料替代。",actionLabel="重試",onAction={apply(query?.page?:1)})
-   else->result?.let{r->
-    Text(r.total.toString()+" 筆已發布結果 · 第 "+r.page+" 頁",color=LocalPds.current.muted)
-    if(r.items.isEmpty())PdsStatus(if(r.total==0L)"沒有符合條件的已發布內容" else "此頁沒有資料","可調整關鍵字或篩選。")
-    else LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)){items(r.items,key={it.target.kind.name+":"+it.target.id}){h->PdsCard{Text(h.target.kind.label+(h.dialect?.let{" · "+it.label}?: ""),color=LocalPds.current.muted);Text(h.title,style=MaterialTheme.typography.titleLarge);if(h.excerpt.isNotEmpty())Text(h.excerpt);PdsButton("開啟內容",{onOpen(h.target)},kind=PdsButtonKind.Secondary)}}}
-    if(r.page>1||r.page.toLong()*r.limit<r.total)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("上一頁",{val old=query?:return@PdsButton;query=old.copy(page=old.page-1);result=null;state="loading";revision++},Modifier.weight(1f),kind=PdsButtonKind.Secondary,enabled=r.page>1);PdsButton("下一頁",{val old=query?:return@PdsButton;query=old.copy(page=old.page+1);result=null;state="loading";revision++},Modifier.weight(1f),kind=PdsButtonKind.Secondary,enabled=r.page<2000&&r.page.toLong()*r.limit<r.total)}
-   }
-  }
- }
+fun PublicSearchWorkspace(
+    client: PublicSearchClient,
+    dictionaryClient: PublicDictionaryClient,
+    onOpen: (SearchTarget) -> Unit,
+    modifier: Modifier = Modifier,
+    historyStore: RecentSearchStore? = null
+) {
+    var wordId by rememberSaveable { mutableStateOf<String?>(null) }
+    val saved = rememberSaveableStateHolder()
+    BackHandler(enabled = wordId != null) { wordId = null }
+    if (wordId == null) {
+        saved.SaveableStateProvider("public-search") {
+            PublicSearchScreen(client, { target ->
+                if (target.kind == SearchKind.language) wordId = target.id else onOpen(target)
+            }, modifier, historyStore)
+        }
+    } else {
+        PublicDictionaryScreen(dictionaryClient, modifier, initialWordId = wordId,
+            onCloseDetail = { wordId = null })
+    }
+}
+
+/** Draft input never replaces the executed query until the user submits it. */
+@Composable
+fun PublicSearchScreen(
+    client: PublicSearchClient,
+    onOpen: (SearchTarget) -> Unit,
+    modifier: Modifier = Modifier,
+    historyStore: RecentSearchStore? = null
+) {
+    val context = LocalContext.current
+    val deviceStore = remember(context.applicationContext) { DeviceSearchHistory(context) }
+    val store = historyStore ?: deviceStore
+    var text by rememberSaveable { mutableStateOf("") }
+    var kind by rememberSaveable { mutableStateOf("") }
+    var dialect by rememberSaveable { mutableStateOf("") }
+    var sort by rememberSaveable { mutableStateOf("relevance") }
+    var queryValues by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    val query = SearchQueryState.restore(queryValues)
+    var invalid by rememberSaveable { mutableStateOf(false) }
+    var result by remember { mutableStateOf<PublicSearchResult?>(null) }
+    var state by remember { mutableStateOf(if (query == null) "idle" else "loading") }
+    var revision by remember { mutableIntStateOf(0) }
+    var showRecent by rememberSaveable { mutableStateOf(false) }
+    var history by remember(store) { mutableStateOf(store.read()) }
+    val latestHistory by rememberUpdatedState(history)
+    var historyError by remember { mutableStateOf(false) }
+    var savedIndex by rememberSaveable { mutableIntStateOf(0) }
+    var savedOffset by rememberSaveable { mutableIntStateOf(0) }
+    var restoringPosition by remember { mutableStateOf(query != null) }
+    val listState = rememberLazyListState()
+    val coroutine = rememberCoroutineScope()
+
+    LaunchedEffect(listState, state, restoringPosition) {
+        if (state == "ready" && !restoringPosition) snapshotFlow {
+            listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
+        }.collect { (index, offset) -> savedIndex = index; savedOffset = offset }
+    }
+    LaunchedEffect(result) {
+        if (result != null && restoringPosition) {
+            listState.scrollToItem(savedIndex, savedOffset)
+            restoringPosition = false
+        }
+    }
+
+    fun persist(next: RecentSearchState) {
+        try { store.write(next); history = next; historyError = false }
+        catch (_: Exception) { historyError = true }
+    }
+    fun execute(next: SearchQuery) {
+        queryValues = ArrayList(SearchQueryState.save(next))
+        invalid = false; result = null; state = "loading"; revision++
+        savedIndex = 0; savedOffset = 0; restoringPosition = false
+        coroutine.launch { listState.scrollToItem(0) }
+    }
+    fun apply() {
+        try { execute(SearchQuery(text, kind.takeIf(String::isNotEmpty)?.let(SearchKind::valueOf),
+            dialect.takeIf(String::isNotEmpty)?.let(SearchDialect::valueOf),
+            SearchSort.entries.single { it.wire == sort })) }
+        catch (_: IllegalArgumentException) {
+            queryValues = arrayListOf(); invalid = true; result = null; state = "invalid"
+        }
+    }
+    LaunchedEffect(client, store, query, revision) {
+        val requested = query ?: return@LaunchedEffect
+        result = null; state = "loading"
+        try {
+            val received = client.search(requested)
+            coroutineContext.ensureActive()
+            result = received; state = "ready"
+            val next = RecentSearchPolicy.record(latestHistory, requested.q, System.currentTimeMillis())
+            if (next != latestHistory) persist(next)
+        } catch (failure: CancellationException) { throw failure }
+        catch (_: Exception) { state = "error" }
+    }
+
+    LazyColumn(modifier.fillMaxSize().testTag("public-search-list"), state = listState,
+        contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item("heading") { Text("全站搜尋", style = MaterialTheme.typography.headlineMedium) }
+        item("query") { PdsSearchField(text, { if (it.length <= 100) text = it }, "搜尋文化、部落、族語") }
+        item("actions") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PdsButton("搜尋", { apply() }, Modifier.weight(1f))
+                PdsButton("清除搜尋", {
+                    text = ""; kind = ""; dialect = ""; sort = "relevance"
+                    queryValues = arrayListOf(); invalid = false; result = null; state = "idle"; revision++
+                    savedIndex = 0; savedOffset = 0; restoringPosition = false
+                    coroutine.launch { listState.scrollToItem(0) }
+                }, Modifier.weight(1f), kind = PdsButtonKind.Outline)
+            }
+        }
+        item("categories") {
+            PdsTabs(listOf("全部") + SearchKind.entries.map { it.label },
+                SearchKind.entries.indexOfFirst { it.name == kind } + 1, { index ->
+                    kind = SearchKind.entries.getOrNull(index - 1)?.name.orEmpty()
+                    if (kind.isNotEmpty() && kind != "language") dialect = ""
+                    apply()
+                })
+        }
+        item("filters") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (kind.isEmpty() || kind == "language") {
+                    SearchChoice("方言", listOf("所有方言") + SearchDialect.entries.map { it.label },
+                        SearchDialect.entries.indexOfFirst { it.name == dialect } + 1, {
+                            dialect = SearchDialect.entries.getOrNull(it - 1)?.name.orEmpty(); apply()
+                        }, Modifier.weight(1f))
+                }
+                SearchChoice("排序", SearchSort.entries.map { it.label },
+                    SearchSort.entries.indexOfFirst { it.wire == sort }.coerceAtLeast(0), {
+                        sort = SearchSort.entries[it].wire; apply()
+                    }, Modifier.weight(1f))
+            }
+        }
+        item("history-toggle") {
+            PdsButton(if (showRecent) "收起最近搜尋" else "最近搜尋", { showRecent = !showRecent },
+                kind = PdsButtonKind.Outline)
+        }
+        if (showRecent) {
+            item("history-settings") {
+                Text("最近搜尋只儲存在此裝置，最多 10 筆，保留 30 天；不保存搜尋結果。", color = LocalPds.current.muted)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PdsButton(if (history.enabled) "停用並清除" else "啟用最近搜尋", {
+                        persist(RecentSearchPolicy.setEnabled(history, !history.enabled))
+                    }, Modifier.weight(1f), kind = PdsButtonKind.Outline)
+                    if (history.enabled) PdsButton("清除全部紀錄", { persist(RecentSearchPolicy.clear(history)) },
+                        Modifier.weight(1f), kind = PdsButtonKind.Outline, enabled = history.entries.isNotEmpty())
+                }
+            }
+            if (history.entries.isEmpty()) item("history-empty") {
+                Text(if (history.enabled) "尚無最近搜尋" else "最近搜尋已停用", color = LocalPds.current.muted)
+            }
+            items(history.entries, key = { "history:" + it.query }) { entry ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PdsButton(entry.query, { text = entry.query; showRecent = false; apply() },
+                        Modifier.weight(1f), kind = PdsButtonKind.Outline)
+                    PdsButton("刪除", { persist(RecentSearchPolicy.remove(history, entry.query)) },
+                        Modifier.semantics { contentDescription = "刪除搜尋紀錄：" + entry.query },
+                        kind = PdsButtonKind.Outline)
+                }
+            }
+        }
+        if (historyError) item("history-error") {
+            Text("無法更新此裝置的搜尋紀錄，設定尚未變更。", color = MaterialTheme.colorScheme.error)
+        }
+        when {
+            invalid -> item("invalid") { PdsStatus("搜尋條件無效", "確認引號成對、每個詞組長度及關鍵字數量。") }
+            query == null -> item("idle") { PdsStatus("搜尋已發布內容", "輸入關鍵字，或選擇內容類型。") }
+            state == "loading" -> item("loading") { PdsSkeleton(loadingLabel = "查詢公開內容") }
+            state == "error" -> item("error") {
+                PdsStatus("搜尋服務暫時無法使用", "請稍後重試。", actionLabel = "重試", onAction = { revision++ })
+            }
+            else -> result?.let { current ->
+                item("result-count") { Text("${current.total} 筆已發布結果 · 第 ${current.page} 頁", color = LocalPds.current.muted) }
+                if (current.items.isEmpty()) item("empty-results") {
+                    PdsStatus(if (current.total == 0L) "沒有符合條件的已發布內容" else "此頁沒有資料", "可調整關鍵字或篩選。")
+                }
+                items(current.items, key = { "result:${it.target.kind}:${it.target.id}" }) { hit ->
+                    PdsCard {
+                        Text(hit.target.kind.label + (hit.dialect?.let { " · " + it.label } ?: ""), color = LocalPds.current.muted)
+                        Text(hit.title, style = MaterialTheme.typography.titleLarge)
+                        if (hit.excerpt.isNotEmpty()) Text(hit.excerpt)
+                        PdsButton("開啟內容", { onOpen(hit.target) },
+                            Modifier.semantics { contentDescription = "開啟：" + hit.title }, kind = PdsButtonKind.Outline)
+                    }
+                }
+                if (current.page > 1 || current.page.toLong() * current.limit < current.total) item("pagination") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PdsButton("上一頁", { execute(query.copy(page = query.page - 1)) },
+                            Modifier.weight(1f), kind = PdsButtonKind.Outline, enabled = current.page > 1)
+                        PdsButton("下一頁", { execute(query.copy(page = query.page + 1)) },
+                            Modifier.weight(1f), kind = PdsButtonKind.Outline,
+                            enabled = current.page < 2000 && current.page.toLong() * current.limit < current.total)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchChoice(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(modifier) {
+        PdsButton("$label：${options[selected]}", { expanded = true }, Modifier.fillMaxWidth(), kind = PdsButtonKind.Outline)
+        DropdownMenu(expanded, { expanded = false }) {
+            options.forEachIndexed { index, option -> DropdownMenuItem(text = { Text(option) },
+                onClick = { expanded = false; onSelect(index) }) }
+        }
+    }
 }

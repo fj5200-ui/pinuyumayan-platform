@@ -113,25 +113,37 @@ fun PublicSearchScreen(
         savedIndex = 0; savedOffset = 0; restoringPosition = false
         coroutine.launch { listState.scrollToItem(0) }
     }
-    fun apply() {
-        try { execute(SearchQuery(text, kind.takeIf(String::isNotEmpty)?.let(SearchKind::valueOf),
-            dialect.takeIf(String::isNotEmpty)?.let(SearchDialect::valueOf),
-            SearchSort.entries.single { it.wire == sort })) }
+    fun selectedKind() = kind.takeIf(String::isNotEmpty)?.let(SearchKind::valueOf)
+    fun selectedDialect() = dialect.takeIf(String::isNotEmpty)?.let(SearchDialect::valueOf)
+    fun selectedSort() = SearchSort.entries.single { it.wire == sort }
+
+    fun submitDraft() {
+        try { execute(SearchQuery(text, selectedKind(), selectedDialect(), selectedSort())) }
         catch (_: IllegalArgumentException) {
-            queryValues = arrayListOf(); invalid = true; result = null; state = "invalid"
+            invalid = true; result = null; state = "invalid"; revision++
         }
     }
-    LaunchedEffect(client, store, query, revision) {
+    fun applyFilters() {
+        val applied = SearchQueryState.restore(queryValues)
+        execute(SearchQueryState.withFilters(applied, selectedKind(), selectedDialect(), selectedSort()))
+    }
+    val requestedRevision = revision
+    LaunchedEffect(client, store, query, requestedRevision, invalid) {
+        if (invalid || requestedRevision != revision) return@LaunchedEffect
         val requested = query ?: return@LaunchedEffect
         result = null; state = "loading"
         try {
             val received = client.search(requested)
             coroutineContext.ensureActive()
+            if (requestedRevision != revision) return@LaunchedEffect
             result = received; state = "ready"
             val next = RecentSearchPolicy.record(latestHistory, requested.q, System.currentTimeMillis())
             if (next != latestHistory) persist(next)
         } catch (failure: CancellationException) { throw failure }
-        catch (_: Exception) { state = "error" }
+        catch (_: Exception) {
+            coroutineContext.ensureActive()
+            if (requestedRevision == revision) state = "error"
+        }
     }
 
     LazyColumn(modifier.fillMaxSize().testTag("public-search-list"), state = listState,
@@ -140,7 +152,7 @@ fun PublicSearchScreen(
         item("query") { PdsSearchField(text, { if (it.length <= 100) text = it }, "搜尋文化、部落、族語") }
         item("actions") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PdsButton("搜尋", { apply() }, Modifier.weight(1f))
+                PdsButton("搜尋", { submitDraft() }, Modifier.weight(1f))
                 PdsButton("清除搜尋", {
                     text = ""; kind = ""; dialect = ""; sort = "relevance"
                     queryValues = arrayListOf(); invalid = false; result = null; state = "idle"; revision++
@@ -154,7 +166,7 @@ fun PublicSearchScreen(
                 SearchKind.entries.indexOfFirst { it.name == kind } + 1, { index ->
                     kind = SearchKind.entries.getOrNull(index - 1)?.name.orEmpty()
                     if (kind.isNotEmpty() && kind != "language") dialect = ""
-                    apply()
+                    applyFilters()
                 })
         }
         item("filters") {
@@ -162,12 +174,12 @@ fun PublicSearchScreen(
                 if (kind.isEmpty() || kind == "language") {
                     SearchChoice("方言", listOf("所有方言") + SearchDialect.entries.map { it.label },
                         SearchDialect.entries.indexOfFirst { it.name == dialect } + 1, {
-                            dialect = SearchDialect.entries.getOrNull(it - 1)?.name.orEmpty(); apply()
+                            dialect = SearchDialect.entries.getOrNull(it - 1)?.name.orEmpty(); applyFilters()
                         }, Modifier.weight(1f))
                 }
                 SearchChoice("排序", SearchSort.entries.map { it.label },
                     SearchSort.entries.indexOfFirst { it.wire == sort }.coerceAtLeast(0), {
-                        sort = SearchSort.entries[it].wire; apply()
+                        sort = SearchSort.entries[it].wire; applyFilters()
                     }, Modifier.weight(1f))
             }
         }
@@ -191,7 +203,7 @@ fun PublicSearchScreen(
             }
             items(history.entries, key = { "history:" + it.query }) { entry ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PdsButton(entry.query, { text = entry.query; showRecent = false; apply() },
+                    PdsButton(entry.query, { text = entry.query; showRecent = false; submitDraft() },
                         Modifier.weight(1f), kind = PdsButtonKind.Outline)
                     PdsButton("刪除", { persist(RecentSearchPolicy.remove(history, entry.query)) },
                         Modifier.semantics { contentDescription = "刪除搜尋紀錄：" + entry.query },

@@ -18,7 +18,8 @@ private val DictionaryQuerySaver=listSaver<DictionaryQuery,Any>(save={listOf(it.
 
 /** Host App feature, uses the existing native PDS library and real public API contract. */
 @Composable
-fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modifier){
+fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modifier,initialWordId:String?=null,onCloseDetail:(()->Unit)?=null){
+ require(initialWordId==null||Regex("[a-f0-9]{64}").matches(initialWordId))
  var keyword by rememberSaveable{mutableStateOf("")}
  var dialect by rememberSaveable{mutableStateOf<Dialect?>(null)}
  var source by rememberSaveable{mutableStateOf<Source?>(null)}
@@ -27,11 +28,11 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  var retry by remember{mutableIntStateOf(0)}
  var result by remember{mutableStateOf<DictionaryResult?>(null)}
  var state by remember{mutableStateOf("loading")}
- var selected by rememberSaveable{mutableStateOf<String?>(null)}
+ var selected by rememberSaveable(initialWordId){mutableStateOf<String?>(initialWordId)}
  var detail by remember{mutableStateOf<DictionaryWord?>(null)}
  var detailState by remember{mutableStateOf("loading")}
  var detailRetry by remember{mutableIntStateOf(0)}
- LaunchedEffect(client,query,retry){result=null;state="loading";try{result=client.search(query);state="ready"}catch(e:CancellationException){throw e}catch(e:Exception){state="error"}}
+ LaunchedEffect(client,query,retry){if(initialWordId!=null)return@LaunchedEffect;result=null;state="loading";try{result=client.search(query);state="ready"}catch(e:CancellationException){throw e}catch(e:Exception){state="error"}}
  LaunchedEffect(client,selected,detailRetry){detail=null;detailState="loading";selected?.let{id->try{detail=client.detail(id);detailState="ready"}catch(e:CancellationException){throw e}catch(e:WordUnavailable){detailState="missing"}catch(e:Exception){detailState="error"}}}
  val listState=rememberLazyListState()
  val coroutine=rememberCoroutineScope()
@@ -39,7 +40,7 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  fun submit(){try{changeQuery(DictionaryQuery(keyword,dialect,source,audio))}catch(e:IllegalArgumentException){result=null;state="invalid"}}
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(selected!=null){
-   PdsButton("返回辭典",{selected=null},kind=PdsButtonKind.Secondary)
+   PdsButton(if(onCloseDetail!=null)"返回搜尋結果" else "返回辭典",{if(onCloseDetail!=null)onCloseDetail() else selected=null},kind=PdsButtonKind.Secondary)
    when(detailState){
     "loading"->PdsSkeleton(loadingLabel="讀取詞彙")
     "missing"->PdsStatus("詞彙已不可取得","來源可能撤下或尚未公開。")

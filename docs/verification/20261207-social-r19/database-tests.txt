@@ -1,0 +1,28 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS foreign and missing session boundary
+NOTICE:  PASS private draft, idempotent creation and exclusion from review and feed
+NOTICE:  PASS creation identifier collision guard and pending publication isolation
+NOTICE:  PASS independent strong-session reviewer and no member or self review
+NOTICE:  PASS approved follower content follows current relationship and detail permission
+NOTICE:  PASS authorized reaction and exact idempotent desired state
+NOTICE:  PASS comments require review and authorized context without identity internals
+NOTICE:  PASS approved comment visible to eligible parent readers only
+NOTICE:  PASS owner/version controls and no widening of an already published audience
+NOTICE:  PASS edit hides publication, independent return/review and stale parent comments stay nonpublic
+NOTICE:  PASS comment requires explicit new parent-context review
+NOTICE:  PASS blocking removes visibility and interaction counts immediately
+NOTICE:  PASS public-member visibility, profile privacy revocation and owner withdrawal
+NOTICE:  PASS stable owner pagination and immutable revision history
+NOTICE:  PASS procedure-only private scope and no anonymous data access
+DO
+SET
+NOTICE:  PASS actual application role own feed access
+DO
+RESET
+ROLLBACK
+BEGIN
+DO
+ROLLBACK
+NOTICE:  PASS rollback leaves zero social records and no fixture accounts

@@ -2452,13 +2452,21 @@
       "ui:tabs-underline"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readOwnSocial / mutateOwnSocial (member/social)",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "feed": "latest/following/own, topic filter, cursor",
+      "post": "text, draft, explicit audience, versioned edit, submit, withdraw",
+      "interaction": "moderated comments bound to parent revision; desired-state reaction",
+      "governance": "independent strong-session reviewer, reason and review evidence"
+    },
+    "permissionAndPublication": "Validation-only member generation; own private drafts never in review queue; live profile/relationship/block gates; nonprivate content reviewed before eligible members see it. No anonymous publishing.",
+    "operationAndErrorEvidence": "R19 full Web build, 95 unit/HTTP tests, 17 database transaction checks, 16 fresh migrations, 11 real isolated authenticated API checks, 8 Web guest HTTP checks. Report/appeal, full browser and native acceptance not verified.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SOCIAL-20261207-R19",
+      "docs/verification/20261207-social-r19/z1-social-authenticated-e2e.txt"
+    ]
   },
   {
     "id": "web-post",
@@ -2494,13 +2502,21 @@
       "ui:empty-state"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readOwnSocial / mutateOwnSocial (member/social)",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "feed": "latest/following/own, topic filter, cursor",
+      "post": "text, draft, explicit audience, versioned edit, submit, withdraw",
+      "interaction": "moderated comments bound to parent revision; desired-state reaction",
+      "governance": "independent strong-session reviewer, reason and review evidence"
+    },
+    "permissionAndPublication": "Validation-only member generation; own private drafts never in review queue; live profile/relationship/block gates; nonprivate content reviewed before eligible members see it. No anonymous publishing.",
+    "operationAndErrorEvidence": "R19 full Web build, 95 unit/HTTP tests, 17 database transaction checks, 16 fresh migrations, 11 real isolated authenticated API checks, 8 Web guest HTTP checks. Report/appeal, full browser and native acceptance not verified.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SOCIAL-20261207-R19",
+      "docs/verification/20261207-social-r19/z1-social-authenticated-e2e.txt"
+    ]
   },
   {
     "id": "web-compose",
@@ -2535,13 +2551,21 @@
       "ui:textarea"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readOwnSocial / mutateOwnSocial (member/social)",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "feed": "latest/following/own, topic filter, cursor",
+      "post": "text, draft, explicit audience, versioned edit, submit, withdraw",
+      "interaction": "moderated comments bound to parent revision; desired-state reaction",
+      "governance": "independent strong-session reviewer, reason and review evidence"
+    },
+    "permissionAndPublication": "Validation-only member generation; own private drafts never in review queue; live profile/relationship/block gates; nonprivate content reviewed before eligible members see it. No anonymous publishing.",
+    "operationAndErrorEvidence": "R19 full Web build, 95 unit/HTTP tests, 17 database transaction checks, 16 fresh migrations, 11 real isolated authenticated API checks, 8 Web guest HTTP checks. Report/appeal, full browser and native acceptance not verified.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SOCIAL-20261207-R19",
+      "docs/verification/20261207-social-r19/z1-social-authenticated-e2e.txt"
+    ]
   },
   {
     "id": "web-story",
@@ -13327,13 +13351,21 @@
         "規劃依據": "16 §12；20 §12"
       }
     ],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "readOwnSocial / mutateOwnSocial (member/social)",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "feed": "latest/following/own, topic filter, cursor",
+      "post": "text, draft, explicit audience, versioned edit, submit, withdraw",
+      "interaction": "moderated comments bound to parent revision; desired-state reaction",
+      "governance": "independent strong-session reviewer, reason and review evidence"
+    },
+    "permissionAndPublication": "Validation-only member generation; own private drafts never in review queue; live profile/relationship/block gates; nonprivate content reviewed before eligible members see it. No anonymous publishing.",
+    "operationAndErrorEvidence": "R19 full Web build, 95 unit/HTTP tests, 17 database transaction checks, 16 fresh migrations, 11 real isolated authenticated API checks, 8 Web guest HTTP checks. Report/appeal, full browser and native acceptance not verified.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SOCIAL-20261207-R19",
+      "docs/verification/20261207-social-r19/z1-social-authenticated-e2e.txt"
+    ]
   },
   {
     "id": "cms-support",

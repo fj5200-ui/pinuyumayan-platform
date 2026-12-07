@@ -1,0 +1,3 @@
+2026-12-07T17:53:29+08:00	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2026-12-07T17:53:30+08:00	INFO	Detected OS	family="debian" version="12.15"
+2026-12-07T17:53:30+08:00	INFO	Number of language-specific files	num=1

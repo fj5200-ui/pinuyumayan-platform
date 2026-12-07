@@ -1,0 +1,14 @@
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3281
+- Network:       http://127.0.0.1:3281
+✓ Ready in 221ms
+✓ Running next.config.mjs took 21ms
+PASS candidate readiness
+PASS guest login redirect /community
+PASS guest login redirect /community/post/00000000-0000-4000-8000-000000000001
+PASS guest login redirect /cms/community
+PASS guest read
+PASS cross-origin write
+PASS guest same-origin write
+PASS adopted SVG
+RESULT 8/8

@@ -1,0 +1,12 @@
+PASS actual API guest and invalid BFF rejected
+PASS three validation password logins and independent real TOTP reviewer login with actual profile consent
+PASS private draft remains own-only and retry is idempotent
+PASS real role and TOTP review gate; pending post stays hidden
+PASS follower scope uses existing relationship and denies unrelated member
+PASS actual reaction persistence, idempotence and denied outsider
+PASS actual comment approval and separate reviewer-only context
+PASS published edit requires new approval and stale-context comments do not reappear
+PASS existing block revokes post and reaction visibility
+PASS profile privacy and validation-only public exclusion
+PASS withdrawal persists and real logout revokes access
+TOTAL 11/11

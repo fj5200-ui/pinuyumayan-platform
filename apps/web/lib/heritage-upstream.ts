@@ -1,5 +1,5 @@
 import "server-only";
-import {heritageQueryString,isHeritageResult,isHeritageItem,type HeritageKind,type HeritageQuery,type HeritageResult,type HeritageItem} from "../../../packages/platform-contract/heritage.ts";
+import {heritageQueryString,matchesHeritageQuery,isHeritageItem,type HeritageKind,type HeritageQuery,type HeritageResult,type HeritageItem} from "../../../packages/platform-contract/heritage.ts";
 async function get(path:string){
  const base=new URL(process.env.STATUS_API_ORIGIN??"");
  if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
@@ -7,5 +7,5 @@ async function get(path:string){
  if(!r.ok)return {status:r.status,data:null};
  const raw=await r.text();if(raw.length>3000000)throw Error("oversized result");return {status:r.status,data:JSON.parse(raw) as unknown};
 }
-export async function readHeritage(kind:HeritageKind,q:HeritageQuery):Promise<HeritageResult|null>{try{const r=await get("/api/v1/heritage/"+kind+"?"+heritageQueryString(q));return r.status===200&&isHeritageResult(r.data)&&r.data.kind===kind?r.data:null;}catch{return null;}}
-export async function readHeritageDetail(kind:HeritageKind,id:string):Promise<{status:number;item:HeritageItem|null}>{try{const r=await get("/api/v1/heritage/"+kind+"/"+encodeURIComponent(id));return {status:r.status,item:r.status===200&&isHeritageItem(r.data)&&r.data.kind===kind?r.data:null};}catch{return {status:503,item:null};}}
+export async function readHeritage(kind:HeritageKind,q:HeritageQuery):Promise<HeritageResult|null>{try{const r=await get("/api/v1/heritage/"+kind+"?"+heritageQueryString(q));return r.status===200&&matchesHeritageQuery(r.data,kind,q)?r.data:null;}catch{return null;}}
+export async function readHeritageDetail(kind:HeritageKind,id:string):Promise<{status:number;item:HeritageItem|null}>{try{const r=await get("/api/v1/heritage/"+kind+"/"+encodeURIComponent(id));return {status:r.status,item:r.status===200&&isHeritageItem(r.data)&&r.data.kind===kind&&r.data.id===id?r.data:null};}catch{return {status:503,item:null};}}

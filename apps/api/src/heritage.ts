@@ -1,7 +1,7 @@
 import type {FastifyInstance} from "fastify";
 import type pg from "pg";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
-import {isKind,isId,isHeritageItem,isHeritageResult,isPointWithinHeritageBounds,parseHeritageQuery} from "../../../packages/platform-contract/heritage.ts";
+import {isKind,isId,isHeritageItem,matchesHeritageQuery,parseHeritageQuery} from "../../../packages/platform-contract/heritage.ts";
 const fields='id,kind,title,"indigenousTitle",category,summary,body,tribes,area,visibility,point,rights,"publishedAt"';
 const where="kind=$1 AND ($2='' OR strpos(lower(concat_ws(' ',title,\"indigenousTitle\",summary,body::text,tribes::text,area)),lower($2))>0) AND ($3='all' OR category=$3)";
 const viewportFilter=` AND visibility='precise' AND ST_Intersects(
@@ -29,8 +29,7 @@ export function registerHeritage(app:FastifyInstance,pool:pg.Pool){
     return pool.query(paginatedPlaces(publicItems,viewportFilter),parameters);
    });
    const result={schemaVersion:"1.0.0",generation:GENERATION,kind,total:rows.rows[0]?.total,page:q.page,limit:q.limit,items:rows.rows[0]?.items};
-   if(!isHeritageResult(result)||result.items.length!==Math.min(q.limit,Math.max(0,result.total-offset))||new Set(result.items.map(i=>i.id)).size!==result.items.length||result.items.some(i=>q.category!=="all"&&i.category!==q.category))throw Error("invalid public heritage result");
-   if(bbox&&result.items.some(i=>i.visibility!=="precise"||!i.point||!isPointWithinHeritageBounds(i.point,bbox)))throw Error("invalid public heritage position");
+   if(!matchesHeritageQuery(result,kind,q))throw Error("invalid public heritage result");
    return result;
   }catch{return reply.code(503).send({code:"HERITAGE_UNAVAILABLE",requestId:req.id});}
  });

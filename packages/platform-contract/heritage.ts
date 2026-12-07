@@ -60,3 +60,12 @@ export function isHeritageItem(x:unknown):x is HeritageItem{
 export function isHeritageResult(x:unknown):x is HeritageResult{
  return rec(x)&&exact(x,["schemaVersion","generation","kind","total","page","limit","items"])&&x.schemaVersion===HERITAGE_VERSION&&x.generation===GENERATION&&isKind(x.kind)&&int(x.total,0,10000000)&&int(x.page,1,2000)&&int(x.limit,1,50)&&Array.isArray(x.items)&&x.items.length<=x.limit&&x.items.every(i=>isHeritageItem(i)&&i.kind===x.kind);
 }
+
+/** Query-bound public projection rejects stale pages, duplicate and off-viewport records. */
+export function matchesHeritageQuery(x:unknown,kind:HeritageKind,q:HeritageQuery):x is HeritageResult{
+ if(!isHeritageResult(x)||x.kind!==kind||x.page!==q.page||x.limit!==q.limit)return false;
+ const offset=(q.page-1)*q.limit;
+ if(x.items.length!==Math.min(q.limit,Math.max(0,x.total-offset))||new Set(x.items.map(i=>i.id)).size!==x.items.length)return false;
+ return x.items.every(i=>(q.category==="all"||i.category===q.category)&&
+  (!q.bbox||(kind==="places"&&i.visibility==="precise"&&i.point!==null&&isPointWithinHeritageBounds(i.point,q.bbox))));
+}

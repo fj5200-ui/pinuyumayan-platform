@@ -1,11 +1,13 @@
 package tw.pinuyumayan.language
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.listSaver
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,22 +27,79 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
  var source by rememberSaveable{mutableStateOf<Source?>(null)}
  var audio by rememberSaveable{mutableStateOf(AudioFilter.All)}
  var query by rememberSaveable(stateSaver=DictionaryQuerySaver){mutableStateOf(DictionaryQuery())}
- var retry by remember{mutableIntStateOf(0)}
+ var requestVersion by remember{mutableIntStateOf(0)}
+ var invalidQuery by rememberSaveable{mutableStateOf(false)}
  var result by remember{mutableStateOf<DictionaryResult?>(null)}
  var state by remember{mutableStateOf("loading")}
  var selected by rememberSaveable(initialWordId){mutableStateOf<String?>(initialWordId)}
- var detail by remember{mutableStateOf<DictionaryWord?>(null)}
- var detailState by remember{mutableStateOf("loading")}
- var detailRetry by remember{mutableIntStateOf(0)}
- LaunchedEffect(client,query,retry){if(initialWordId!=null)return@LaunchedEffect;result=null;state="loading";try{result=client.search(query);state="ready"}catch(e:CancellationException){throw e}catch(e:Exception){state="error"}}
- LaunchedEffect(client,selected,detailRetry){detail=null;detailState="loading";selected?.let{id->try{detail=client.detail(id);detailState="ready"}catch(e:CancellationException){throw e}catch(e:WordUnavailable){detailState="missing"}catch(e:Exception){detailState="error"}}}
+ var loadList by rememberSaveable(initialWordId){mutableStateOf(initialWordId==null)}
+ var detail by remember(selected){mutableStateOf<DictionaryWord?>(null)}
+ var detailState by remember(selected){mutableStateOf("loading")}
+ var detailRetry by remember(selected){mutableIntStateOf(0)}
+ LaunchedEffect(client, query, requestVersion, invalidQuery, loadList) {
+  if (!loadList || invalidQuery) return@LaunchedEffect
+  val requestedVersion = requestVersion
+  result = null
+  state = "loading"
+  try {
+   val response = client.search(query)
+   coroutineContext.ensureActive()
+   if (requestedVersion == requestVersion) {
+    result = response
+    state = "ready"
+   }
+  } catch (e: CancellationException) {
+   throw e
+  } catch (_: Exception) {
+   if (requestedVersion == requestVersion) state = "error"
+  }
+ }
+ LaunchedEffect(client, selected, detailRetry) {
+  val id = selected ?: return@LaunchedEffect
+  detail = null
+  detailState = "loading"
+  try {
+   val response = client.detail(id)
+   coroutineContext.ensureActive()
+   detail = response
+   detailState = "ready"
+  } catch (e: CancellationException) {
+   throw e
+  } catch (_: WordUnavailable) {
+   detailState = "missing"
+  } catch (_: Exception) {
+   detailState = "error"
+  }
+ }
  val listState=rememberLazyListState()
  val coroutine=rememberCoroutineScope()
- fun changeQuery(next:DictionaryQuery){query=next;retry++;coroutine.launch{listState.scrollToItem(0)}}
- fun submit(){try{changeQuery(DictionaryQuery(keyword,dialect,source,audio))}catch(e:IllegalArgumentException){result=null;state="invalid"}}
+ fun changeQuery(next: DictionaryQuery) {
+  query = next
+  invalidQuery = false
+  result = null
+  state = "loading"
+  requestVersion++
+  coroutine.launch { listState.scrollToItem(0) }
+ }
+ fun submit() {
+  try {
+   changeQuery(DictionaryQuery(keyword, dialect, source, audio))
+  } catch (_: IllegalArgumentException) {
+   invalidQuery = true
+   result = null
+   requestVersion++
+  }
+ }
+ fun closeDetail() {
+  if (onCloseDetail != null) onCloseDetail() else {
+   selected = null
+   loadList = true
+  }
+ }
+ BackHandler(enabled = selected != null && onCloseDetail == null) { closeDetail() }
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(selected!=null){
-   PdsButton(if(onCloseDetail!=null)"返回搜尋結果" else "返回辭典",{if(onCloseDetail!=null)onCloseDetail() else selected=null},kind=PdsButtonKind.Secondary)
+   PdsButton(if(onCloseDetail!=null)"返回搜尋結果" else "返回辭典",{closeDetail()},kind=PdsButtonKind.Secondary)
    when(detailState){
     "loading"->PdsSkeleton(loadingLabel="讀取詞彙")
     "missing"->PdsStatus("詞彙已不可取得","來源可能撤下或尚未公開。")
@@ -57,11 +116,11 @@ fun PublicDictionaryScreen(client:PublicDictionaryClient,modifier:Modifier=Modif
    PdsTabs(listOf("全部")+Dialect.entries.map{it.label},dialect?.ordinal?.plus(1)?:0,{dialect=Dialect.entries.getOrNull(it-1);submit()})
    PdsTabs(listOf("全部來源")+Source.entries.map{it.label},source?.ordinal?.plus(1)?:0,{source=Source.entries.getOrNull(it-1);submit()})
    PdsTabs(AudioFilter.entries.map{it.label},audio.ordinal,{audio=AudioFilter.entries[it];submit()})
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading");PdsButton("清除篩選",{keyword="";dialect=null;source=null;audio=AudioFilter.All;changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
-   when(state){
-    "loading"->PdsSkeleton(loadingLabel="查詢已公開語料")
-    "invalid"->PdsStatus("查詢條件無效","請調整輸入。")
-    "error"->PdsStatus("語料服務暫時無法使用","未取得有效公開資料。",actionLabel="重試",onAction={submit()})
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading"&&!invalidQuery);PdsButton("清除篩選",{keyword="";dialect=null;source=null;audio=AudioFilter.All;changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
+   when {
+    invalidQuery -> PdsStatus("查詢條件無效", "請調整輸入。")
+    state == "loading" -> PdsSkeleton(loadingLabel="查詢已公開語料")
+    state == "error" -> PdsStatus("語料服務暫時無法使用", "未取得有效公開資料。", actionLabel="重試", onAction={state = "loading"; requestVersion++})
     else->result?.let{r->
      if(r.items.isEmpty()){PdsStatus(if(r.total>0)"此頁無資料" else "沒有符合條件的已公開詞彙","可調整關鍵字、方言或來源。");if(r.page>1)PdsButton("返回第一頁",{changeQuery(query.copy(page=1))})}
      else{

@@ -10,6 +10,10 @@ function event(id,slug,title,category,startsAt,endsAt){
  return {id,kind:"events",slug,revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...payload,title,summary:"隔離工程測試",blocks:[{type:"paragraph",text:"非文化資料"}],category,publisher:"測試",sourceName:"測試",license:"工程測試限定",event:{...payload.event,dateState:"confirmed",allDay:true,startsAt,endsAt,organizer:"測試"}},featuredActive:false,announcementActive:false,eventState:"upcoming",registrationState:"unconfigured"};
 }
 const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z")];
+const cancelled=event("f06eb969-8b85-41ea-bab8-92cdef1a5730","cancelled-event","合成取消活動","culture","2027-01-02T16:00:00Z","2027-01-03T16:00:00Z");
+cancelled.eventState="cancelled";cancelled.payload.event.override="cancelled";
+const batch=Array.from({length:52},(_,index)=>event("90000000-2026-4fc3-9b00-"+(index+1).toString(16).padStart(12,"0"),
+ "batch-"+(index+1),"多頁測試活動 "+(index+1),"course","2027-02-28T16:00:00Z","2027-03-01T16:00:00Z"));
 const overlap=(e,from,to)=>Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00")&&Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000;
 const matching=(e,p)=>(!p.get("q")||e.payload.title.includes(p.get("q")))
  &&((p.get("category")??"all")==="all"||e.payload.category===p.get("category"))
@@ -26,9 +30,16 @@ const fixture=createServer((req,res)=>{
  }
  if(u.pathname==="/api/v1/content/events"){
   if(p.get("q")==="故障測試"){res.statusCode=503;return res.end("{}");}
-  const a=items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
   const page=Number(p.get("page")),limit=Number(p.get("limit"));
+  const a=p.get("q")==="分頁異動"?batch.slice(0,page===2?-1:batch.length):
+   p.get("q")==="多頁"?batch:items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,kind:"events",total:a.length,page,limit,items:a.slice((page-1)*limit,page*limit)}));
+ }
+ if(u.pathname.startsWith("/api/v1/content/events/")){
+  const slug=u.pathname.split("/").at(-1);
+  const item=[...items,cancelled].find(event=>event.slug===slug);
+  if(item)return res.end(JSON.stringify(item));
+  res.statusCode=404;return res.end("{}");
  }
  res.statusCode=503;res.end("{}");
 });
@@ -85,6 +96,26 @@ try{
  check("agenda outage not mistaken for empty data",await ev("document.querySelector('main').textContent.includes('無法取得選定期間的活動')"));
  await nav("/events/calendar?day=2026-02-30");
  check("invalid date is rejected",await ev("document.querySelector('[role=alert]')?.textContent==='日期或篩選條件無效。'"));
+ await nav("/events/calendar?view=week&day=2027-01-01&q="+encodeURIComponent("跨年")+"&category=culture");
+ const exportUrl=await ev("document.querySelector('a[href*=\"export.ics\"]').href");
+ check("period export action carries exact calendar filters",new URL(exportUrl).searchParams.get("q")==="跨年"&&new URL(exportUrl).searchParams.get("category")==="culture");
+ const period=await fetch(exportUrl),periodIcs=await period.text();
+ check("filtered period sends an uncached ICS attachment",period.status===200&&period.headers.get("content-type")==="text/calendar; charset=utf-8"&&period.headers.get("cache-control")==="no-store"&&period.headers.get("content-disposition").includes("attachment")&&periodIcs.includes("SUMMARY:跨年測試活動")&&!periodIcs.includes("第二項測試活動"));
+ const origin="http://127.0.0.1:19302";
+ const monthExport=await fetch(origin+"/events/calendar/export.ics?view=month&day=2027-03-13&q="+encodeURIComponent("多頁"));
+ check("month download collects all available pages",monthExport.status===200&&(await monthExport.text()).match(/BEGIN:VEVENT/g)?.length===52);
+ const changed=await fetch(origin+"/events/calendar/export.ics?view=month&day=2027-03-13&q="+encodeURIComponent("分頁異動"));
+ check("changing pagination totals fail without a partial download",changed.status===503&&!changed.headers.has("content-disposition"));
+ const invalid=await fetch(origin+"/events/calendar/export.ics?day=2027-01-01&q=a&q=b");
+ check("duplicated download query is rejected",invalid.status===400);
+ await nav("/events/year-boundary");
+ const action=await ev("document.querySelector('nav[aria-label=\"匯出活動行事曆\"] a[href^=\"https://calendar.google.com\"]').href");
+ check("public event has a correctly dated Google Calendar draft link",new URL(action).searchParams.get("dates")==="20261231/20270102"&&!new URL(action).searchParams.has("location"));
+ const eventFile=await fetch(origin+"/events/year-boundary/calendar.ics");
+ check("event download uses Taipei all-day start and exclusive end without withheld location",eventFile.status===200&&/DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270102\r\n/.test(await eventFile.clone().text())&&!(await eventFile.text()).includes("LOCATION:"));
+ await nav("/events/cancelled-event");
+ const denied=await fetch(origin+"/events/cancelled-event/calendar.ics");
+ check("canceled event remains readable but has no export action or file",await ev("document.querySelector('h1').textContent==='合成取消活動'&&!document.querySelector('nav[aria-label=\"匯出活動行事曆\"]')")&&denied.status===404);
  check("no uncaught browser exceptions",errors.length===0);
 }catch(e){console.error(e);process.exitCode=1;}
 finally{ws?.close();chrome?.kill();web?.kill();fixture.close();await writeFile("/out/calendar-browser-results.json",JSON.stringify({scope:"actual candidate browser against isolated synthetic loopback fixture; not real publication",checks,errors},null,2));}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {calendarQuery,calendarHref,calendarMonths,shiftCalendarDay,shiftCalendarMonth,type CalendarView} from "../../../../../packages/platform-contract/calendar.ts";
+import {calendarExportHref} from "../../../../../packages/platform-contract/event-calendar-export.ts";
 import {CATEGORIES,queryString} from "../../../../../packages/platform-contract/content.ts";
 import {readCalendar,readContent} from "../../../lib/content-upstream";
 import {ContentRow} from "../../../components/content-pages";
@@ -28,6 +29,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  ];
  return <main id="main" className="content editorial-page"><nav className="crumb" aria-label="目前位置"><Link href="/events">活動消息</Link> / 文化行事曆</nav><h1>文化行事曆</h1><p>台灣時間・僅呈現已核定且可公開的活動。日期待確認的活動請見<Link href="/events?state=pending">活動清單</Link>。</p>
  <nav className="calendar-views" aria-label="行事曆顯示方式">{views.map(v=><Link key={v.id} className="auth-secondary" aria-current={view===v.id?"page":undefined} href={calendarHref(q,v.id)}>{v.label}</Link>)}</nav>
+ <div className="calendar-views"><a className="auth-secondary" href={calendarExportHref(q)}>{view==="month"?"下載選定月份（ICS）":"下載選定週次（ICS）"}</a></div>
  <form action="/events/calendar" method="get" className="content-filter" role="search"><input type="hidden" name="view" value={view}/><input type="hidden" name="month" value={month}/><input type="hidden" name="day" value={day}/><label>搜尋活動<input type="search" name="q" maxLength={100} defaultValue={filter.q}/></label><label>分類<select name="category" defaultValue={filter.category}><option value="all">全部分類</option>{Object.entries(CATEGORIES.events).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>活動狀態<select name="state" defaultValue={filter.state}>{Object.entries(states).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><button type="submit" className="auth-primary">套用篩選</button><Link className="auth-secondary" href={calendarHref({...q,filter:{...filter,q:"",category:"all",state:"all"}})}>清除篩選</Link></form>
  {filters.length>0&&<nav className="calendar-views calendar-filter-summary" aria-label="已套用的行事曆篩選">{filters.map(({label,key,value})=><Link key={key}
   className="auth-secondary" href={calendarHref({...q,filter:{...filter,[key]:value}})}>移除{label}</Link>)}</nav>}

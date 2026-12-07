@@ -1,0 +1,564 @@
+{
+  "sourceCommit": "651a11428a5693ca1d63fb6683c436bb421a211e",
+  "recordedAt": "2026-12-07T13:20:44.041Z",
+  "scope": "W1 disposable Chromium, candidate Web and BFF, candidate API, PostgreSQL 17 with PostGIS",
+  "webBuild": {
+    "sourceCommit": "3bb5763a806088666d1704ca7c2424996c7e2173",
+    "buildId": "FR4bcAIFm0-PpxgR0FbH2",
+    "productContractsDeployAndTestsUnchangedBetweenBuildAndCandidate": true,
+    "reused": true
+  },
+  "browserRunner": {
+    "path": "tests/r25-knowledge-browser.mjs",
+    "sha256": "5d45e15efe0665d873006ded4b4f2f74d9b5e1bdde1b0b9e9aad16d94fdbd333",
+    "initialAttempts": [
+      {
+        "totals": {
+          "checks": 38,
+          "passed": 37,
+          "failed": 1
+        },
+        "reason": "Login test awaited CDP body completion; it passed after observing response headers and authenticated navigation"
+      },
+      {
+        "totals": {
+          "checks": 79,
+          "passed": 78,
+          "failed": 1
+        },
+        "reason": "Draft creation reached the saved editor after HTTP 200; CDP did not retain its previous page response body"
+      }
+    ]
+  },
+  "databaseMigrations": [
+    "001-monitoring.sql",
+    "002-monitoring-grants.sql",
+    "003-public-configuration.sql",
+    "004-home-publication.sql",
+    "005-identity.sql",
+    "006-home-workflow.sql",
+    "007-language.sql",
+    "008-content-publication.sql",
+    "009-heritage-rights.sql",
+    "010-public-search.sql",
+    "011-member-workspace.sql",
+    "012-notification-inbox.sql",
+    "013-notification-preferences.sql",
+    "014-private-communication.sql",
+    "015-private-inbox-search.sql",
+    "016-social-text-discussion.sql",
+    "017-social-report-governance.sql",
+    "018-support-cases.sql",
+    "019-support-notifications.sql",
+    "020-knowledge-center.sql"
+  ],
+  "seedChecks": [
+    "six real isolated accounts login with existing password/TOTP authentication",
+    "two knowledge formats publish through separate owner, reviewer and publisher identities",
+    "published projection includes guide and FAQ, excludes drafts and withdrawn revisions",
+    "real global search returns only the two published knowledge documents with schema 1.1.0"
+  ],
+  "totals": {
+    "checks": 122,
+    "passed": 122,
+    "failed": 0
+  },
+  "browserRuntimeErrors": [],
+  "checks": [
+    {
+      "name": "knowledge exposes the twelve formally specified categories",
+      "passed": true
+    },
+    {
+      "name": "help and FAQ use the same public knowledge model",
+      "passed": true
+    },
+    {
+      "name": "public knowledge projection contains no CMS or session fields",
+      "passed": true
+    },
+    {
+      "name": "unpublished draft is absent from search and direct article route",
+      "passed": true
+    },
+    {
+      "name": "withdrawn article is absent from search and direct article route",
+      "passed": true
+    },
+    {
+      "name": "anonymous CMS read discloses no private draft",
+      "passed": true
+    },
+    {
+      "name": "anonymous revision history is unavailable",
+      "passed": true
+    },
+    {
+      "name": "knowledge search resolves the published Chinese title",
+      "passed": true
+    },
+    {
+      "name": "knowledge search resolves the published indigenous title",
+      "passed": true
+    },
+    {
+      "name": "knowledge search resolves the published keyword",
+      "passed": true
+    },
+    {
+      "name": "knowledge search resolves the published synonym",
+      "passed": true
+    },
+    {
+      "name": "knowledge search resolves the published function name",
+      "passed": true
+    },
+    {
+      "name": "category, function and problem-type filters compose",
+      "passed": true
+    },
+    {
+      "name": "suggestions exclude draft content",
+      "passed": true
+    },
+    {
+      "name": "suggestions exclude withdrawn content",
+      "passed": true
+    },
+    {
+      "name": "live search updates URL and highlights matching words",
+      "passed": true
+    },
+    {
+      "name": "published synonym supplies a keyword suggestion",
+      "passed": true
+    },
+    {
+      "name": "empty knowledge search offers a usable contact entry",
+      "passed": true
+    },
+    {
+      "name": "FAQ view only renders the shared model's FAQ records",
+      "passed": true
+    },
+    {
+      "name": "FAQ accordion expands actual article content",
+      "passed": true
+    },
+    {
+      "name": "article shows update date and applicable version",
+      "passed": true
+    },
+    {
+      "name": "automatic TOC and permanent links address stable persisted section IDs",
+      "passed": true
+    },
+    {
+      "name": "section link can be opened directly",
+      "passed": true
+    },
+    {
+      "name": "related content links only published knowledge",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search reaches the same published knowledge article",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search excludes draft article",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search excludes withdrawn article",
+      "passed": true
+    },
+    {
+      "name": "global all search reaches the same published knowledge article",
+      "passed": true
+    },
+    {
+      "name": "global all search excludes draft article",
+      "passed": true
+    },
+    {
+      "name": "global all search excludes withdrawn article",
+      "passed": true
+    },
+    {
+      "name": "global search result navigates into the existing support detail page",
+      "passed": true
+    },
+    {
+      "name": "anonymous visitor cannot write or read a member feedback record",
+      "passed": true
+    },
+    {
+      "name": "anonymous helpfulness login preserves the article return destination",
+      "passed": true
+    },
+    {
+      "name": "new member's article feedback is a real empty scoped snapshot",
+      "passed": true
+    },
+    {
+      "name": "helpfulness UI persists through Web, API and database",
+      "passed": true
+    },
+    {
+      "name": "identical helpfulness retry is idempotent",
+      "passed": true
+    },
+    {
+      "name": "stale conflicting helpfulness update is rejected",
+      "passed": true
+    },
+    {
+      "name": "helpfulness state remains private to each authenticated member",
+      "passed": true
+    },
+    {
+      "name": "helpfulness can be withdrawn with database readback",
+      "passed": true
+    },
+    {
+      "name": "CMS account cannot establish a password-only session without its TOTP",
+      "passed": true
+    },
+    {
+      "name": "ordinary password member cannot enter the CMS workspace",
+      "passed": true
+    },
+    {
+      "name": "three distinct reviewers authenticate with real password and TOTP forms",
+      "passed": true
+    },
+    {
+      "name": "authorized editor retrieves a private draft with a session context",
+      "passed": true
+    },
+    {
+      "name": "CMS preview uses the same editorial body and persisted anchors",
+      "passed": true
+    },
+    {
+      "name": "editor save persists a new private revision",
+      "passed": true
+    },
+    {
+      "name": "stale content save is rejected without losing the new revision",
+      "passed": true
+    },
+    {
+      "name": "submit moves the same content record into review",
+      "passed": true
+    },
+    {
+      "name": "content owner cannot approve their own article even with reviewer role",
+      "passed": true
+    },
+    {
+      "name": "independent reviewer approves the same immutable draft revision",
+      "passed": true
+    },
+    {
+      "name": "reviewer cannot publish their own approval even with publisher role",
+      "passed": true
+    },
+    {
+      "name": "third person publishes the reviewed revision to the public model",
+      "passed": true
+    },
+    {
+      "name": "published HTML omits private approval evidence and actor IDs",
+      "passed": true
+    },
+    {
+      "name": "existing notification contract accepts knowledge publication events",
+      "passed": true
+    },
+    {
+      "name": "existing bookmarks contract accepts the published knowledge target",
+      "passed": true
+    },
+    {
+      "name": "reordering a heading preserves its persisted section ID",
+      "passed": true
+    },
+    {
+      "name": "editing a new draft keeps the previous reviewed publication live",
+      "passed": true
+    },
+    {
+      "name": "unpublished revision text does not enter keyword suggestions",
+      "passed": true
+    },
+    {
+      "name": "private revision history reports immutable payloads and a pagination cursor",
+      "passed": true
+    },
+    {
+      "name": "history pagination preserves the earlier published revision and its feedback",
+      "passed": true
+    },
+    {
+      "name": "CMS history compares the selected snapshot against the current draft",
+      "passed": true
+    },
+    {
+      "name": "a second review and third-person publish replace the public revision",
+      "passed": true
+    },
+    {
+      "name": "saved knowledge references follow the newly reviewed publication",
+      "passed": true
+    },
+    {
+      "name": "an existing section permalink still resolves after the new revision",
+      "passed": true
+    },
+    {
+      "name": "feedback retry cannot target a superseded publication",
+      "passed": true
+    },
+    {
+      "name": "new publication starts an independent member feedback revision",
+      "passed": true
+    },
+    {
+      "name": "withdrawal immediately removes the article route and knowledge results",
+      "passed": true
+    },
+    {
+      "name": "withdrawal immediately removes keyword suggestions",
+      "passed": true
+    },
+    {
+      "name": "withdrawn bookmarks retain only an unavailable reference without a title snapshot",
+      "passed": true
+    },
+    {
+      "name": "withdrawal immediately removes the global knowledge search link",
+      "passed": true
+    },
+    {
+      "name": "withdrawal immediately removes the global all search link",
+      "passed": true
+    },
+    {
+      "name": "withdrawn knowledge cannot accept new helpfulness feedback",
+      "passed": true
+    },
+    {
+      "name": "actual logout revokes the editor's shared browser session",
+      "passed": true
+    },
+    {
+      "name": "actual login replaces the old editor's cookies with another strong account",
+      "passed": true
+    },
+    {
+      "name": "stale create context cannot create a document owned by the next editor",
+      "passed": true
+    },
+    {
+      "name": "old CMS form receives an explicit session-change rejection",
+      "passed": true
+    },
+    {
+      "name": "CMS removes private draft controls after an account switch",
+      "passed": true
+    },
+    {
+      "name": "account switch preserves both the original document and new account's list",
+      "passed": true
+    },
+    {
+      "name": "reopening CMS loads the new account with no previous user's draft",
+      "passed": true
+    },
+    {
+      "name": "five-step shared editor creates one real knowledge draft",
+      "passed": true
+    },
+    {
+      "name": "a newly created CMS draft remains absent from the public product",
+      "passed": true
+    },
+    {
+      "name": "an unpublished knowledge draft can be archived through the common workflow",
+      "passed": true
+    },
+    {
+      "name": "help fits 320px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 320px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 320px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 320px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 320px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 320px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 320px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 320px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 320px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 320px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 390px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 390px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 390px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 390px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 390px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 390px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 390px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 390px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 390px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 390px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 768px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 768px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 768px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 768px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 768px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 768px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 768px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 768px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 768px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 768px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 1440px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 1440px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 1440px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 1440px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 1440px light with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "help fits 1440px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "FAQ fits 1440px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "article fits 1440px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "global knowledge search fits 1440px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "CMS preview fits 1440px dark with reduced motion",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser runtime errors",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "containersRemoved": 3,
+    "networkRemoved": true,
+    "volumeRemoved": true,
+    "fixtureCredentialsRemoved": true
+  },
+  "productionAndSharedValidationResourcesChanged": false
+}

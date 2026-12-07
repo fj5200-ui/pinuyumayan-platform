@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "678b50f5ebd7323d19d200bb6443dcc00e38ba78",
+  "baseCommit": "651a11428a5693ca1d63fb6683c436bb421a211e",
+  "packageLockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+  "npmVersion": "11.21.3",
+  "vpsNodeVersion": "24.23.0",
+  "localNodeVersion": "24.22.3",
+  "tests": {
+    "W1": {"shard": "1/2", "passed": 93, "caseNamesSha256": "92a31f1a9251dd515f1b9406d78921a69e56e331fcf7162fc3fa29095f4ca4fe"},
+    "Z1": {"shard": "2/2", "passed": 77, "caseNamesSha256": "d3afb062a5231cca9dda25ee4a6176e1e3ff159a917f31b45ba71b103678ba90"},
+    "fullLocal": {"passed": 170, "caseNamesSha256": "0591eaa8c421358319f8bb7d4cb728699d696dfa2a7cee79cfcc2c5bf46c3517"},
+    "shardsDisjointAndEqualFullSuite": true,
+    "failedInFinalRuns": 0,
+    "caseNamesHashMethod": "Sort success case names with LC_ALL=C after stripping timing suffix; line-delimited SHA-256."
+  },
+  "apiTypecheck": {
+    "verifiedOnW1": true,
+    "w1CacheRetainedAcrossBuildContainers": true,
+    "localWithoutCacheSeconds": 2.887,
+    "localColdSeconds": 3.127,
+    "localWarmSeconds": 0.948,
+    "testSourceEditReportedDiagnostic": "TS2322",
+    "testSourceFixPassed": true,
+    "testSourceDeletionPassed": true
+  },
+  "localWebBuild": {
+    "verifiedColdAndWarm": true,
+    "coldSeconds": 28.885,
+    "warmSeconds": 16.862,
+    "cache": "Existing Next.js webpack cache in the same worktree."
+  },
+  "vpsInitialAttempts": {
+    "W1": "A Web-only dependency checkout had the same lockfile but lacked Fastify. Retried with a full workspace installation mounted read-only.",
+    "Z1": "A prior npm cache lacked a locked archive. Retried with an existing runtime dependency tree whose lockfile matched byte for byte."
+  }
+}

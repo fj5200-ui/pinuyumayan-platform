@@ -77,8 +77,11 @@ async function login(page,account,next="/cms/knowledge",strong=true){
    const code=totp(account.seed).generate();secrets.push(code);await fillSelector(page,'input[name="otp"]',code);
   }
   const previous=new Set(page.posts.keys());await click(page,"form.auth-form button[type=submit]","登入");
-  await waitFor(()=>[...page.posts].some(([id,value])=>!previous.has(id)&&value.path==="/api/identity/login"&&value.done),"actual login response");
-  const receipt=[...page.posts].find(([id,value])=>!previous.has(id)&&value.path==="/api/identity/login"&&value.done)[1];
+  // The login form navigates as soon as it receives headers. The browser can
+  // cancel the response body while retaining a valid authenticated session.
+  const getReceipt=()=>[...page.posts].find(([id,value])=>!previous.has(id)&&value.path==="/api/identity/login"&&Number.isInteger(value.status))?.[1];
+  await waitFor(()=>Boolean(getReceipt()),"actual login response headers");
+  const receipt=getReceipt();
   if(receipt.status===200){accepted=true;break;}
   // The seeder may have just consumed this real TOTP time step. Wait for a fresh
   // step once; never forge time, bypass verification or inject an authenticated cookie.
@@ -443,8 +446,13 @@ async function main(){
   assert.ok(await evaluate(editor,"(()=>{const label=[...document.querySelectorAll('[data-editor-field="+JSON.stringify(field)+"] label')].find(label=>label.textContent.trim()==="+JSON.stringify(label)+");const input=label?.querySelector('input');if(!input||input.disabled)return false;if(!input.checked)input.click();return true;})()"),"Knowledge metadata checkbox is operable");
  }
  await chooseStep(editor,4);await fillField(editor,"publisher","隔離驗證工作區");await fillField(editor,"sourceName","隔離驗證自建操作文字");await fillField(editor,"license","僅供可拋棄測試資料庫驗證");
- const createdReceipt=await actionUi(editor,"建立草稿");assert.ok(createdReceipt.id,"UI create receipt identifies the persisted document");
- const created=await workflow(editor,createdReceipt.id);
+ const createdReceipt=await actionUi(editor,"建立草稿");
+ // The editor navigates only after validating the create receipt. Read the ID
+ // from that destination because Chrome may discard the old page's body.
+ const createdId=await evaluate(editor,"new URL(location.href).searchParams.get('id')");
+ assert.match(createdId,/^[0-9a-f-]{36}$/i,"The create form opens the persisted draft");
+ if(createdReceipt.id!==null&&createdReceipt.id!==undefined)assert.equal(createdReceipt.id,createdId);
+ const created=await workflow(editor,createdId);
  check("five-step shared editor creates one real knowledge draft",created.detail.ownerId===otherIdentity.id&&created.detail.state==="draft"&&created.detail.slug===createdSlug&&created.detail.payload.title===createdTitle&&created.detail.payload.knowledge.functions.includes("support")&&created.detail.payload.knowledge.problemTypes.includes("how-to")&&created.detail.payload.knowledge.sectionIds.length===2&&new Set(created.detail.payload.knowledge.sectionIds).size===2);
  check("a newly created CMS draft remains absent from the public product",await noPublishedRecord(anonymous,{id:created.detail.id,slug:createdSlug,payload:created.detail.payload}));
  await actionUi(editor,"封存");

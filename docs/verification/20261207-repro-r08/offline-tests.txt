@@ -1,0 +1,52 @@
+
+> pinuyumayan-platform@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ public config accepts only registered routes and bounded presentation data (2.002898ms)
+✔ reject draft/private keys, wrong generation, invalid preferences (0.473065ms)
+✔ cookie validation and safe defaults (1.077155ms)
+✔ ETag revalidation, request coalescing, bounded last-valid fallback (46.213592ms)
+✔ same revision mutation or revision downgrade rejected (1.899341ms)
+✔ strict content kinds, safe text blocks and source links (3.368551ms)
+✔ event pending dates stay unknown and restricted location is withheld (0.940909ms)
+✔ Taipei all-day dates and event/registration transitions independent (1.468763ms)
+✔ feature and announcement are independent time windows (0.495413ms)
+✔ workflow requires version, reason, and rights/culture evidence (1.152348ms)
+✔ role scopes and independent publisher remain separate (2.189645ms)
+✔ public list queries and empty approved dataset (1.418885ms)
+✔ exact approved eight quick entries and configured section registry (3.034787ms)
+✔ published home rejects draft, unknown fields, unsafe text and duplicate asset ids (1.704489ms)
+✔ preview enablement is explicit and generation scoped (0.392797ms)
+✔ home workflow permits only bounded editable fields and versioned actions (2.67494ms)
+✔ editor ownership, independent review and independent publish controls (1.408687ms)
+✔ workflow read contract rejects extra private fields (0.823288ms)
+✔ RBAC requires strong authentication and exact resource scope (1.739424ms)
+✔ strict input and safe return path (1.024499ms)
+✔ no credential-bearing identity response accepted (0.637961ms)
+✔ language query has strict bounded pagination and exact dialect/source filters (3.549853ms)
+✔ search normalizes query but never rewrites stored source spelling (0.564694ms)
+✔ empty public response is valid, source approval is not implied by declared license (0.68953ms)
+✔ S3 verified four dialects, PCM waveform and source-specific rights pending (2.75119ms)
+✔ no externally supplied URL, private storage identifier or implied publication (0.517806ms)
+✔ bounded single range, suffix and open range validation (1.969889ms)
+✔ media preview disabled unless exact generation is enabled (0.294606ms)
+✔ V2.9 700px container boundary (3.634224ms)
+✔ V2.9 timing (0.413288ms)
+✔ contrast sampled across RGB cube and all neutral tones (28.67243ms)
+✔ nav ends on actual theme backgrounds and stays legible (19.853497ms)
+✔ palette interpolation and input guards (0.654779ms)
+✔ unmonitored services never become healthy (3.334334ms)
+✔ stale, future and invalid observations degrade to unknown (0.65539ms)
+✔ duplicate IDs, extra private fields, wrong generation rejected (0.369929ms)
+✔ API client accepts contract only and preserves upstream request ID on error (54.71165ms)
+✔ timeout, abort and HTTP failure cannot become normal status (1.230808ms)
+✔ SSR and browser use a deterministic Taipei timestamp (36.007737ms)
+✔ valid upstream request ID can be preserved by the BFF (1.549212ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1087.632638

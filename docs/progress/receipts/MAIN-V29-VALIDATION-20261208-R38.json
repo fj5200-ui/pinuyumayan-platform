@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R38",
+  "verifiedAt": "2026-12-08T06:25:25.106763+08:00",
+  "sourceCommit": "264646adee5bc9c7659f363f328112071d51a3d9",
+  "evidenceCommit": "fa6e56049e597622abca3e833662dc5f9b333eb4",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r38-search-governance/README.md": "9bdf3d34d14ab40e32f3f468ec38718d90061765ad838ee940733c987d8be7e9",
+    "docs/verification/20261208-r38-search-governance/api-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/verification/20261208-r38-search-governance/browser-cleanup.txt": "499e930b0aec661e63540060dbf653a96b809a0a0e9231414655b18ff0239052",
+    "docs/verification/20261208-r38-search-governance/browser-first-cleanup.txt": "0f1d0e959b5a425bc91df564bae00855a16c492fe41f8ef7520837c29c9dd997",
+    "docs/verification/20261208-r38-search-governance/browser-runtime.json": "915ebd5a368e1dd56ee9265dc4ef4d57f84eeebd8b615c00300f6f5f582a3093",
+    "docs/verification/20261208-r38-search-governance/browser-runtime.log": "4da8da900a1d86fc9ad4a035e39da6573076e6a0a19281049ecb1d966af5bee8",
+    "docs/verification/20261208-r38-search-governance/database-cleanup.txt": "499e930b0aec661e63540060dbf653a96b809a0a0e9231414655b18ff0239052",
+    "docs/verification/20261208-r38-search-governance/database-governance.log": "eb1ae78f9e26098db16de9d3f9f15eb3accf138e70cf4a06ed523f2ed176831e",
+    "docs/verification/20261208-r38-search-governance/database-migrations.log": "963883cb87b3e445a5531d068da9e1b7cd2d86bf42a2db9120ef63e3f193d470",
+    "docs/verification/20261208-r38-search-governance/progress-python.log": "ef093edf287af705f18934fc019f23a43812750a336cb1f746698f5009733e20",
+    "docs/verification/20261208-r38-search-governance/regression.log": "caf1cd71fbdbd06e3b86dcb76ae58f812f1bafc91988437bd4fd74329ae042c6",
+    "docs/verification/20261208-r38-search-governance/source-sha256.txt": "264e92b24b9a3259337023ae23b7d687929b7d0b1168730e408efe61a85fce59",
+    "docs/verification/20261208-r38-search-governance/targeted.log": "44505e7f0edcff0f67cb003ca58bddb7587b4c64497e81f83e2e523670dc24db",
+    "docs/verification/20261208-r38-search-governance/web-build-final.log": "178ac5fdcc9e0ba9aee911231ab97251ef8986f089a068de41162a86fdf460e6",
+    "docs/verification/20261208-r38-search-governance/z1-summary.txt": "cd26d8be4f0befec5c7034d14de2f86f2f5247e07d9344503a4a76bda090fe1f"
+  },
+  "testCounts": {
+    "unitPassed": 205,
+    "unitTotal": 205,
+    "databasePassed": 6,
+    "databaseTotal": 6,
+    "browserPassed": 9,
+    "browserTotal": 9
+  }
+}

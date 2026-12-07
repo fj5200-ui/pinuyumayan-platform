@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+import Fastify from "fastify";
+import pg from "pg";
+import {registerContentPublic} from "../apps/api/src/content-public.ts";
+import {blankPayload} from "../packages/platform-contract/content.ts";
+
+// A disposable database on the private calendar fixture network, with product migrations applied.
+assert.equal(process.env.PGHOST,"r40-calendar-db");
+assert.equal(process.env.PGDATABASE,"pinu_status");
+const db=new pg.Client();
+const app=Fastify({logger:false});
+const before="2024-02-27T16:00:00.000Z";
+const after="2024-03-01T16:00:00.000Z";
+const leapDay={startsAt:"2024-02-28T16:00:00.000Z",endsAt:"2024-02-29T16:00:00.000Z"};
+const baseEvent={...blankPayload("events").event,...leapDay,dateState:"confirmed",allDay:true,
+ organizer:"Calendar fixture",registrationMode:"none"};
+const payload={...blankPayload("events"),title:"Má % 活動",summary:"Calendar fixture",
+ blocks:[{type:"paragraph",text:"Calendar fixture"}],category:"ritual",publisher:"Calendar fixture",
+ sourceName:"Calendar fixture",license:"Fixture only",event:baseEvent};
+const filters={q:"Ma\u0301 %",category:"ritual",state:"ended"};
+
+async function get(path,params){
+ const response=await app.inject(path+"?"+new URLSearchParams(params));
+ assert.equal(response.statusCode,200,response.body);
+ assert.equal(response.headers["cache-control"],"no-store");
+ return response.json();
+}
+async function calendar(month,criteria={}){
+ const {days,timezone}=await get("/api/v1/events/calendar",{month,...criteria});
+ assert.equal(timezone,"Asia/Taipei");
+ return days.filter(day=>day.count>0).map(({date,count})=>[date,count]);
+}
+
+await db.connect();
+try{
+ const {rows:[version]}=await db.query("SELECT current_database() AS database, current_setting('server_version') AS postgres");
+ assert.equal(version.database,"pinu_status");
+ assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_content.documents")).rows[0].total,0);
+ registerContentPublic(app,db);
+ await db.query("BEGIN; SET LOCAL statement_timeout='10s'; SET LOCAL lock_timeout='2s';");
+ const actors=[];
+ for(const actor of ["editor","reviewer","publisher"]){
+  const id=randomUUID();
+  await db.query("INSERT INTO identity.accounts(id,identifier,display_name,password_hash) VALUES($1,$2,$3,'unused fixture')",
+   [id,"r40-"+actor+"@validation.invalid",actor]);
+  actors.push(id);
+ }
+ async function event(slug,overrides={},schedule="past"){
+  const id=randomUUID();
+  const [owner,reviewer,publisher]=actors;
+  const document={...payload,...overrides,event:{...baseEvent,...overrides.event}};
+  await db.query("INSERT INTO platform_content.documents(id,kind,slug,owner_id,reviewer_id,state,version,revision) VALUES($1,'events',$2,$3,$4,'published',1,1)",
+   [id,slug,owner,reviewer]);
+  await db.query("INSERT INTO platform_content.revisions(document_id,kind,revision,payload,created_by) VALUES($1,'events',1,$2::jsonb,$3)",
+   [id,document,owner]);
+  await db.query(`INSERT INTO platform_content.publications(document_id,revision,reviewer_id,publisher_id,rights_evidence,culture_evidence,effective_at,withdrawn_at)
+   VALUES($1,1,$2,$3,'Fixture only','Fixture only',CASE WHEN $4='future' THEN now()+interval '1 hour' ELSE now()-interval '1 hour' END,
+    CASE WHEN $4='withdrawn' THEN now() END)`,[id,reviewer,publisher,schedule]);
+  return id;
+ }
+ const multi=await event("taipei-cross-month",{event:{startsAt:before,endsAt:after}});
+ await event("other-category",{category:"course"});
+ await event("other-text",{title:"Má x 活動"});
+ await event("cancelled",{event:{override:"cancelled"}});
+ await event("postponed",{event:{override:"postponed"}});
+ await event("unscheduled",{event:{dateState:"pending",startsAt:null,endsAt:null,allDay:false}});
+ await event("restricted",{event:{participation:"restricted",participationNotes:"Fixture only"}});
+ await event("withdrawn",{},"withdrawn");
+ await event("future-publication",{},"future");
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ const {rows:[role]}=await db.query("SELECT current_user AS name,has_table_privilege(current_user,'platform_content.revisions','SELECT') AS can_read_private");
+ assert.deepEqual(role,{name:"status_reader_writer",can_read_private:false});
+ const unfiltered=await calendar("2024-02");
+ assert.deepEqual(unfiltered,[["2024-02-28",1],["2024-02-29",4]]);
+ const filtered=await calendar("2024-02",filters);
+ assert.deepEqual(filtered,[["2024-02-28",1],["2024-02-29",1]]);
+ assert.deepEqual(await calendar("2024-02",{q:"Má %"}),[["2024-02-28",1],["2024-02-29",3]]);
+ assert.deepEqual(await calendar("2024-02",{...filters,state:"cancelled"}),[["2024-02-29",1]]);
+ assert.deepEqual(await calendar("2024-02",{state:"postponed"}),[]);
+ assert.deepEqual(await calendar("2024-02",{state:"pending"}),[]);
+ const adjacentMonth=await calendar("2024-03",filters);
+ assert.deepEqual(adjacentMonth,[["2024-03-01",1]]);
+ for(const [day,count] of [...filtered,...adjacentMonth]){
+  const agenda=await get("/api/v1/content/events",{...filters,from:day,to:day});
+  assert.equal(agenda.total,count);
+  assert.deepEqual(agenda.items.map(({slug})=>slug),["taipei-cross-month"]);
+ }
+ assert.deepEqual(await calendar("9999-12"),[]);
+ await db.query("RESET ROLE");
+ await db.query("UPDATE platform_content.publications SET withdrawn_at=now() WHERE document_id=$1",[multi]);
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ assert.deepEqual(await calendar("2024-02",filters),[]);
+ assert.deepEqual(await calendar("2024-03",filters),[]);
+ await db.query("ROLLBACK");
+ assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_content.documents")).rows[0].total,0);
+ console.log(JSON.stringify({scope:"Isolated Z1 Fastify and PostgreSQL synthetic fixtures",...version,role:role.name,
+  roleCannotReadPrivateRevisions:true,unfiltered,filtered,adjacentMonth,countMatchesAgenda:true,
+  literalNfcKeyword:true,categoryAndState:true,postponedPendingAndRestrictedExcluded:true,
+  withdrawnAndFuturePublicationExcluded:true,withdrawalImmediatelyReflected:true,rollbackVerified:true}));
+}finally{
+ await app.close();
+ await db.end();
+}

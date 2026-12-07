@@ -1,0 +1,13 @@
+✔ V2.9 five steps; stop at first required field (4.040334ms)
+✔ optional step only skips untouched values (0.421023ms)
+✔ dates may be pending but never invented; all-day local boundary (3.676328ms)
+✔ source, restricted participation, and publication window focus (0.597118ms)
+✔ step validation agrees with full contract for accepted payloads (0.616094ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.85247

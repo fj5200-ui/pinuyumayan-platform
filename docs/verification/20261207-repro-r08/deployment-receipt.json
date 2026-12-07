@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-REPRO-20261207-R08",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T11:23:47.987008+08:00",
+  "sourceCommit": "6091a1be2a54b648e42879b3e10c8c7c3f8a726a",
+  "evidenceCommit": "bf0789be47e519f5b303e83a2607c06d0a86c321",
+  "lockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+  "registryLockRecords": 124,
+  "installedSbomComponents": 94,
+  "sbomFormat": "CycloneDX",
+  "sbomSha256": "268c49796b6e6312798a61fedd4878b69e58b184043f3efd205e480c81daa81d",
+  "nodeVersion": "24.23.0",
+  "npmVersion": "11.21.3",
+  "tests": {
+    "unitPassed": 40,
+    "unitTotal": 40,
+    "freshCi": "PASS",
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "fullImageCveScan": "NOT VERIFIED",
+    "runtimeDeployment": "NOT DEPLOYED"
+  },
+  "initialDefects": "Five Fastify status/schema typing errors fixed with explicit shared error response schema; no skip of type checking.",
+  "builds": {
+    "first": "WxG5m-It8Lzvq9_CMhAJK",
+    "offline": "3ASz5Ict0zUQ16OfVYsOS",
+    "reproducibility": "clean offline dependency install and successful functional build, not bitwise reproducible output"
+  },
+  "scopeBaseline": {
+    "modules": 30,
+    "formalChecklistWeight": 634,
+    "views": 313,
+    "paiRequirements": 34,
+    "engineeringPackages": 129,
+    "scopeSourceSha256": "83e31ec28888a709a854b743337f79a9901309cabc3de8759078bb1f09439fac"
+  },
+  "security": "NPM dependency SBOM only; whole container SBOM/CVE rescan and formal runtime replacement pending.",
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6"
+  },
+  "remaining": [
+    "prior R06/R07 deployment restriction; authenticated CMS acceptance and real browser integration",
+    "full-image immutable release and CVE rescan",
+    "formal SMTP routing/OTP; Android transport 403 and native playback",
+    "GIS R35 and CULTURE R46 adoption and rights review",
+    "public GitHub source audit and push, formal rollout and independent acceptance"
+  ],
+  "productionWrites": 0,
+  "evidenceFiles": {
+    "base-image-id.txt": "d9441037ebb086952e4e45730e7f3baadbe41387dac01df7323b965cc76e8e9e",
+    "api-typecheck-initial-fail.txt": "97c16e99e385cc08d9a74c858c1705365a1c2385fc84a04561086173d105ab06",
+    "clean-ci.txt": "a213882e923e29ca72e137574e6bece206f4faef8fb371aa5bae438801817a9c",
+    "offline-receipt.json": "01987ac7c4dd03e127a2cf113738640cd2baa5cc896547110fe2b8ec6c0f5cff",
+    "offline-web-build.txt": "69dbf2913a53f2046a248d6509b7820b13f511f24f4bc2c04d66887902d8b18c",
+    "unit-tests.txt": "77a6f03ab4ef2cf174e89d743d5ae8325ff464395c1a098c9e502317034a8d20",
+    "npm-cyclonedx.json": "268c49796b6e6312798a61fedd4878b69e58b184043f3efd205e480c81daa81d",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "lock-generation.txt": "967cef839d940035935b2329553968d6c6cb860a4026a5160a05f89f13b5def3",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "offline-tests.txt": "3c1bcc551a09abf440aed7f82fec6b957b76d0f928174961556833a164f06a29",
+    "web-build.txt": "6702e6aa30b17706ffeace257923e821bddc85b5db0a277bfdf78fb85d2435c7",
+    "offline-api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0"
+  }
+}

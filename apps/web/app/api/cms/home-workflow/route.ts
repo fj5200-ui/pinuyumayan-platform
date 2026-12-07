@@ -14,5 +14,10 @@ export async function POST(req:Request){
  const token=await sessionToken();if(!token)return fail(401,"AUTH_REQUIRED");
  let body:unknown;try{const raw=await req.text();if(raw.length>8192)return fail(413,"TOO_LARGE");body=JSON.parse(raw);}catch{return fail(400,"INVALID_INPUT");}
  if(!isHomeMutation(body))return fail(400,"INVALID_INPUT");
- try{const r=await identityRequest("homeWorkflow",token,body);if(r.status!==200)return responseError(r.status);return isMutationReceipt(r.value)?NextResponse.json(r.value,{headers}):fail(502,"CONTRACT_MISMATCH");}catch{return fail(503,"WORKFLOW_UNAVAILABLE");}
+ try{
+  const r=await identityRequest("homeWorkflow",token,body);
+  if(r.status===409&&(r.value as {code?:unknown})?.code==="SESSION_CHANGED")return fail(409,"SESSION_CHANGED");
+  if(r.status!==200)return responseError(r.status);
+  return isMutationReceipt(r.value)&&r.value.id===body.id&&r.value.version===body.expectedVersion+1?NextResponse.json(r.value,{headers}):fail(502,"CONTRACT_MISMATCH");
+ }catch{return fail(503,"WORKFLOW_UNAVAILABLE");}
 }

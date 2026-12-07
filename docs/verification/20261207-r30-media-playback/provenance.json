@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "round": "R30",
+  "moduleId": 3,
+  "sourceCommit": "25e0418afbcd8930771f1d788e4f67654883d0c5",
+  "verifiedAt": "2026-12-07T14:55:10.965+00:00",
+  "verification": {
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "runtime": "Node 24.23.0",
+    "next": "16.4.6 (webpack dev route compilation)",
+    "browserChecks": 7,
+    "nodeTests": {
+      "passed": 178,
+      "total": 178
+    },
+    "mediaTests": {
+      "passed": 8,
+      "total": 8
+    },
+    "host": "W1",
+    "job": "rxfjufrtif",
+    "exitCode": 0,
+    "dependencyCache": "Read-only prior W1 dependency tree with identical package-lock.json",
+    "network": "Docker network none",
+    "source": "Generated 128044-byte 4-second PCM WAVs; actual Next /media page and /api/validation/media route",
+    "isolatedCandidate": true
+  },
+  "s3ReadOnlyHealth": {
+    "observedAt": "2026-12-07T22:49:32+08:00",
+    "load1m": 0.13,
+    "ioPsiSomeAvg10": 0,
+    "ioPsiFullAvg10": 0,
+    "healthyContainers": 4,
+    "preservationLocksMatched": 0,
+    "contentObjectsRead": 0,
+    "objectWrites": 0
+  },
+  "sha256": {
+    "browserResult": "7eb5cae5e99ed16bf80f469ab8a3983515b8e335e515b6643ab789b1e972da7f",
+    "testHarness": "300ac3e829e8efafa85656b62848dfd1e5fcf016547538d8d255ff6fe66587d3",
+    "testFixture": "4eefb1ba23d0de56025831e9c64cff389cbd14b888e2e70a243ec4668f34369f"
+  },
+  "completedWorkItems": []
+}

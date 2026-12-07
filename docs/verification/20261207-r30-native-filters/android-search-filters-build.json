@@ -1,0 +1,20 @@
+{
+  "releaseRound": "R30",
+  "verifiedAt": "2026-12-07T22:55:26+08:00",
+  "sourceCommit": "0b7b38a9cf0aa4feca9e0c25177a16bcac63b945",
+  "hostRole": "Android",
+  "buildJob": "pej4f5rei1",
+  "buildSuccessful": true,
+  "buildDurationSeconds": 140,
+  "gradleCache": {
+    "totalActionableTasks": 109,
+    "executed": 52,
+    "restoredFromCache": 57
+  },
+  "gradleLogSha256": "8fe11f4591ed77727e1306657576ba013c5a4d9088491e4db9a482389bda465b",
+  "fixture": {
+    "apkSha256": "fd7459e700c5d8a24a9dfdab9675e2728f04660b0589828aa4920427d2fb49d8",
+    "apkDeclaresInternetPermission": false,
+    "externalPublication": false
+  }
+}

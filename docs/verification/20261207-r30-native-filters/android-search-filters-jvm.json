@@ -1,0 +1,38 @@
+{
+  "releaseRound": "R30",
+  "verifiedAt": "2026-12-07T22:54:04+08:00",
+  "baseCommit": "5f429a504d2f8d378112940e4ae17f719c2db25e",
+  "sourceCommit": "0b7b38a9cf0aa4feca9e0c25177a16bcac63b945",
+  "hostRole": "Android",
+  "buildJob": "pej4f5rei1",
+  "trackedInputsHashMatched": 23,
+  "trackedInputsManifestSha256": "d8f7f5df64edfbfaa8f535955dbee04ef34533deed8e9a2345e69a1e4e7e498a",
+  "changedSources": {
+    "apps/android/language-core/SEARCH.md": "a425cde26dcbd0f5edc4b18d7525f87debc7b056b70b530c865c403c0514623b",
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/search/PublicSearchScreen.kt": "6ac824796a8991465990190698785c4b0a3b83b22b225ddff5af4ba4899ff319",
+    "apps/android/language-core/src/test/kotlin/tw/pinuyumayan/search/SearchStateTest.kt": "9cbf7d955ed8e6217a21b6b8667240c56d7fdcc52b328e10811f3fcc0c720d43"
+  },
+  "gradle": {
+    "version": "8.13",
+    "offline": true,
+    "buildCache": true,
+    "existingLocalMavenMirror": true
+  },
+  "jvm": {
+    "debug": {
+      "passed": 39,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "Opt-in public endpoint probe was disabled."
+    },
+    "release": {
+      "passed": 38,
+      "skipped": 0,
+      "failed": 0
+    },
+    "bothVariantsPassed": "removingEachFilterPreservesOtherAppliedConditions"
+  },
+  "scope": "SEARCH-31 and SEARCH-32 native applied filters, existing public search route, same submitted keyword. Each removal and reset preserves the applicable other conditions and limit while resetting the page.",
+  "formalProductAcceptance": false,
+  "weightedWorkItemsCompleted": []
+}

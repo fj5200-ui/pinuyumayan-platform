@@ -1,0 +1,1 @@
+{"inputScope": "supplementary transaction rolled back against disposable browser fixture", "retrySameReceipt": true, "draftsAfterRollback": 2, "retryAuditEventCount": 1, "staleBaselineRejected": true, "activeRevisionAfterRollback": 3}

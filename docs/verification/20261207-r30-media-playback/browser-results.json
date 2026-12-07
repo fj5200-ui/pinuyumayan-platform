@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "25e0418afbcd8930771f1d788e4f67654883d0c5",
+  "checkedAt": "2026-12-07T14:55:10.965Z",
+  "scope": "W1 disposable Chromium, mounted Node and synthetic PCM via Next /media and real validation media route, no network egress",
+  "runtime": "v24.23.0",
+  "tests": [
+    {
+      "name": "One shared audio element and waveform controls in the 390 px page",
+      "passed": true
+    },
+    {
+      "name": "A temporary audio delivery failure leaves the original waveform available to retry",
+      "passed": true
+    },
+    {
+      "name": "Retry on the same waveform reloads and decodes verified audio",
+      "passed": true
+    },
+    {
+      "name": "Speed reaches the audio element, and Space pauses and resumes its existing position",
+      "passed": true
+    },
+    {
+      "name": "Clicking the loading waveform cancels its request with no later playback or stale notice",
+      "passed": true
+    },
+    {
+      "name": "A late response from the old source does not replace the active clip or status",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

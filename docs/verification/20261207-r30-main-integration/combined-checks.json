@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "b21c475c5876d573ed54f4bae09b3c620bad820a",
+  "comparedWith": "5f429a504d2f8d378112940e4ae17f719c2db25e",
+  "verifiedAt": "2026-12-07T22:55:10.408389+08:00",
+  "nodeTests": {
+    "passed": 182,
+    "total": 182
+  },
+  "pythonTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "scope": "Full combined engineering validation with Web optimized build and API typecheck",
+  "openApiRegeneratedWithoutDiff": true,
+  "verificationRunner": {
+    "checks": [
+      {
+        "name": "完整 Node 測試",
+        "passed": true,
+        "elapsedMs": 5412
+      },
+      {
+        "name": "進度 Python 測試",
+        "passed": true,
+        "elapsedMs": 1492
+      },
+      {
+        "name": "API 型別檢查",
+        "passed": true,
+        "elapsedMs": 3149
+      },
+      {
+        "name": "Web 建置",
+        "passed": true,
+        "elapsedMs": 27778
+      }
+    ],
+    "elapsedMs": 27788
+  }
+}

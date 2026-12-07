@@ -58,6 +58,10 @@ object RecentSearchPolicy {
         return RecentSearchState(true, entries)
     }
 
+    // Refresh history only after explicit successful search, not restoration or paging.
+    fun recordCompleted(state: RecentSearchState, query: String, now: Long, explicitSubmission: Boolean): RecentSearchState =
+        if (explicitSubmission) record(state, query, now) else prune(state, now)
+
     fun record(state: RecentSearchState, query: String, now: Long): RecentSearchState {
         val current = prune(state, now)
         if (!current.enabled || parseSearchTerms(query).isEmpty()) return current

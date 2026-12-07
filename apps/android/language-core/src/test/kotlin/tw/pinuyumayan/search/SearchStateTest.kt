@@ -56,6 +56,13 @@ class SearchStateTest {
         assertEquals(1, recorded.entries.size)
         assertEquals(RecentSearchState(), RecentSearchPolicy.setEnabled(recorded, false))
     }
+    @Test fun restoreFilterAndPageDoNotRenewHistoryOrCreateEntries() {
+        val state = RecentSearchState(true, listOf(RecentSearch("culture", now)))
+        assertEquals(state, RecentSearchPolicy.recordCompleted(state, "culture", now + 1000, false))
+        assertEquals(state, RecentSearchPolicy.recordCompleted(state, "different", now + 1000, false))
+        assertTrue(RecentSearchPolicy.recordCompleted(state, "culture", now + RecentSearchPolicy.RETENTION_MILLIS + 1, false).entries.isEmpty())
+        assertEquals(listOf(RecentSearch("culture", now + 1000)), RecentSearchPolicy.recordCompleted(state, "culture", now + 1000, true).entries)
+    }
     @Test fun historyIsBoundedAndRecentFirst() {
         var state = RecentSearchState(enabled = true)
         repeat(15) { state = RecentSearchPolicy.record(state, "term$it", now + it) }

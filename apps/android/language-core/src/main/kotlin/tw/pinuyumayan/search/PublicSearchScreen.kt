@@ -90,6 +90,7 @@ fun PublicSearchScreen(
     var result by remember { mutableStateOf<PublicSearchResult?>(null) }
     var state by remember { mutableStateOf(if (query == null) "idle" else "loading") }
     var revision by remember { mutableIntStateOf(0) }
+    var pendingHistory by remember { mutableStateOf(false) }
     var showRecent by rememberSaveable { mutableStateOf(false) }
     var history by remember(store) { mutableStateOf(store.read()) }
     val latestHistory by rememberUpdatedState(history)
@@ -116,7 +117,8 @@ fun PublicSearchScreen(
         try { store.write(next); history = next; historyError = false }
         catch (_: Exception) { historyError = true }
     }
-    fun execute(next: SearchQuery) {
+    fun execute(next: SearchQuery, recordHistory: Boolean = false) {
+        pendingHistory = recordHistory && history.enabled
         queryValues = ArrayList(SearchQueryState.save(next))
         invalid = false; result = null; state = "loading"; revision++
         savedIndex = 0; savedOffset = 0; restoringPosition = false
@@ -127,9 +129,9 @@ fun PublicSearchScreen(
     fun selectedSort() = SearchSort.entries.single { it.wire == sort }
 
     fun submitDraft() {
-        try { execute(SearchQuery(text, selectedKind(), selectedDialect(), selectedSort())) }
+        try { execute(SearchQuery(text, selectedKind(), selectedDialect(), selectedSort()), recordHistory = true) }
         catch (_: IllegalArgumentException) {
-            invalid = true; result = null; state = "invalid"; revision++
+            pendingHistory = false; invalid = true; result = null; state = "invalid"; revision++
         }
     }
     fun applyFilters(
@@ -154,7 +156,8 @@ fun PublicSearchScreen(
             coroutineContext.ensureActive()
             if (requestedRevision != revision) return@LaunchedEffect
             result = received; state = "ready"
-            val next = RecentSearchPolicy.record(latestHistory, requested.q, System.currentTimeMillis())
+            val next = RecentSearchPolicy.recordCompleted(latestHistory, requested.q, System.currentTimeMillis(), pendingHistory)
+            pendingHistory = false
             if (next != latestHistory) persist(next)
         } catch (failure: CancellationException) { throw failure }
         catch (_: Exception) {
@@ -172,7 +175,7 @@ fun PublicSearchScreen(
                 PdsButton("搜尋", { submitDraft() }, Modifier.weight(1f))
                 PdsButton("清除搜尋", {
                     text = ""; kind = ""; dialect = ""; sort = "relevance"
-                    queryValues = arrayListOf(); invalid = false; result = null; state = "idle"; revision++
+                    pendingHistory = false; queryValues = arrayListOf(); invalid = false; result = null; state = "idle"; revision++
                     savedIndex = 0; savedOffset = 0; restoringPosition = false
                     coroutine.launch { listState.scrollToItem(0) }
                 }, Modifier.weight(1f), kind = PdsButtonKind.Outline)
@@ -216,9 +219,10 @@ fun PublicSearchScreen(
                 Text("最近搜尋只儲存在此裝置，最多 10 筆，保留 30 天；不保存搜尋結果。", color = LocalPds.current.muted)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PdsButton(if (history.enabled) "停用並清除" else "啟用最近搜尋", {
+                        pendingHistory = false
                         persist(RecentSearchPolicy.setEnabled(history, !history.enabled))
                     }, Modifier.weight(1f), kind = PdsButtonKind.Outline)
-                    if (history.enabled) PdsButton("清除全部紀錄", { persist(RecentSearchPolicy.clear(history)) },
+                    if (history.enabled) PdsButton("清除全部紀錄", { pendingHistory = false; persist(RecentSearchPolicy.clear(history)) },
                         Modifier.weight(1f), kind = PdsButtonKind.Outline, enabled = history.entries.isNotEmpty())
                 }
             }
@@ -229,7 +233,7 @@ fun PublicSearchScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PdsButton(entry.query, { text = entry.query; showRecent = false; submitDraft() },
                         Modifier.weight(1f), kind = PdsButtonKind.Outline)
-                    PdsButton("刪除", { persist(RecentSearchPolicy.remove(history, entry.query)) },
+                    PdsButton("刪除", { pendingHistory = false; persist(RecentSearchPolicy.remove(history, entry.query)) },
                         Modifier.semantics { contentDescription = "刪除搜尋紀錄：" + entry.query },
                         kind = PdsButtonKind.Outline)
                 }

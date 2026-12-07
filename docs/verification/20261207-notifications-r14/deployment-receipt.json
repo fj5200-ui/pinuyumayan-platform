@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-NOTIFICATIONS-20261207-R14",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T14:29:38.456579+08:00",
+  "baseCommit": "5fc31be359d0a9f695f3efcfe24c3f19e5f0735b",
+  "sourceCommit": "49b207e9eca440b1995f655664fefd3295ba87a5",
+  "sourceArchiveSha256": "fa31b178a72c6a0fe0dd35ac6f5204d67de0050f1478852a081d8af2861c32cc",
+  "contractVersion": "1.0.0",
+  "contractSha256": "c9f997ecfa94f398f9762547e0c5d9435e7931b2fa0c08163919001c7e7f45ce",
+  "migrationSha256": "a437505abace3a6f4845df7d3c9afe442741a659941d3d3cfc56aa5301f45d2b",
+  "openapiSha256": "e4404a7464093021eac4c917aa964f8db774895f94fd44f43542cbbba226d4da",
+  "backupSha256": "0804e2ee42350b73795d1c330f766b083baa200979ae2af8c52a8da135618a9f",
+  "webBuildId": "ZmK7724CUCTd79GEAYQ3t",
+  "worklines": {
+    "W1": "PDS notification bell, unread badge, popup, private center, read/unread and hide/restore controls",
+    "Z1": "Own audit-derived events, scoped cursor, per-account state, snapshot watermark, live permission and non-touching reads"
+  },
+  "tests": {
+    "unitPassed": 73,
+    "unitTotal": 73,
+    "newUnitHttpTests": 7,
+    "databasePassed": 13,
+    "databaseTotal": 13,
+    "apiFullTypecheck": "PASS",
+    "offlineCi": "PASS",
+    "webBuild": "PASS",
+    "browserAcceptance": "NOT VERIFIED",
+    "runtimeDeployment": "NOT DEPLOYED; prior runtime replacement restriction retained"
+  },
+  "databaseVerification": {
+    "checks": [
+      "actual historical audit projection: seven login, one revocation, no synthetic persistent notifications",
+      "missing session rejected",
+      "actual source filtering, exact private projection, counts and keyset pagination",
+      "foreign session and mixed-account mutation rejected atomically",
+      "read/unread state is persisted per account and idempotent",
+      "important security notification cannot be hidden",
+      "read-all snapshot watermark preserves a newer unseen event",
+      "editorial events require the current owner scope and a strong session",
+      "nonessential notification hide and restore",
+      "grant revocation removes editorial target and mutation access immediately",
+      "procedure-only authenticated notification access; no public read/direct write",
+      "actual identity DB role executes inbox procedure",
+      "all test sessions, source events, grants and state rolled back"
+    ],
+    "actualAuditProjection": {
+      "login_success": 7,
+      "session_revoked": 1,
+      "editorial": 0
+    },
+    "persistentNotificationStateRecordsAfterRollback": 0,
+    "scope": "existing audit projection and actual isolated PostgreSQL procedures; positive sessions and editorial events are rollback-only fixtures, not real login or publication acceptance"
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthyObservedAt": "2026-12-07T14:28:16+08:00"
+  },
+  "decisions": [
+    "Only existing authoritative security and content audit sources; no fabricated notifications or private message duplication",
+    "Security alerts cannot be hidden; hide and restore only nonessential editorial notifications",
+    "GET does not touch session activity; readAll marks only the observed eligible snapshot; no raw private identity identifiers in response",
+    "No external push or realtime transport claimed; periodic header refresh and explicit user controls are initial integration only"
+  ],
+  "blockers": [
+    "R06-R14 runtime replacement and live authenticated Web/API acceptance remain unverified under previous tool restriction",
+    "Notification center browser/mobile gestures, full design and actual end-to-end operation not verified this round",
+    "Social and other event producers, notification preferences, push, email, private message and Android notification UI pending",
+    "Formal runtime image security verification, complete product integration and remote Git publication pending"
+  ],
+  "productionWrites": 0,
+  "progressPolicy": "Partial module in progress, no new completed package weight.",
+  "evidenceFiles": {
+    "README.md": "344173c7ea011495d21423e85eca278892887ef313e7b9d32be810867c661a5d",
+    "design-adoption.json": "d528cfa986400ae1b21b79d8d27124fdc7f31a57a31ce6687de5de20936c330f",
+    "unit-tests.txt": "e1224728fccc93c48217b705b2ee001391511edeb3940f9743666baf486c27fe",
+    "offline-ci.txt": "4a4c417c7fccf4ab78256862fb50fd292d307e9892c6ddff89cea08e23e7be65",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "905692ac9f0e0463f6d58099a9bb211e82db5db4eea6ce2907b9763cc579089f",
+    "web-build.txt": "e778b2b54ad465023b8183f72abcde8092a46f07ba3d73b7fc3caef6b5c2b568"
+  }
+}

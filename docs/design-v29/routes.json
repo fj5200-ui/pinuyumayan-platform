@@ -4285,13 +4285,21 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listOwnNotifications / mutateOwnNotifications",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "source": "actual own login/revocation and scoped content workflow audit projection",
+      "unread": "database-authoritative per-account state and snapshot-bound readAll",
+      "navigation": "fixed security or currently permitted owner CMS target",
+      "controls": "shared PDS bell, count, filter, cursor, read/unread, nonsecurity hide/restore, touch gestures and keyboard/button alternatives"
+    },
+    "permissionAndPublication": "existing BFF identity and active own session; strong session/current editor scope for editorial; no raw session/account/request IDs; no public inbox; no idle-session extension on notification polling",
+    "operationAndErrorEvidence": "R14 migration and 13/13 rollback database checks; 73/73 cumulative unit/HTTP tests; complete API typecheck and offline Web build. Browser/live authenticated and external push acceptance not verified.",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-NOTIFICATIONS-20261207-R14",
+      "docs/verification/20261207-notifications-r14/database-tests.txt"
+    ]
   },
   {
     "id": "web-messages",

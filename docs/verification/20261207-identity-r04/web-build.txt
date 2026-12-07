@@ -1,0 +1,34 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 22ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.7s
+  Running TypeScript ...
+  Finished TypeScript in 4.2s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/3) ...
+✓ Generating static pages using 2 workers (3/3) in 792ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/healthz
+├ ƒ /api/identity/[operation]
+├ ƒ /api/v1/home/assets/[id]
+├ ƒ /api/v1/service-status
+├ ƒ /api/validation/home-assets/[id]
+├ ƒ /cms/collaboration
+├ ƒ /cms/system
+├ ƒ /login
+├ ƒ /member
+├ ƒ /member/devices
+├ ƒ /preferences/appearance
+└ ƒ /support/status
+
+
+ƒ  (Dynamic)  server-rendered on demand
+

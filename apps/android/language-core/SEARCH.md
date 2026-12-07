@@ -1,0 +1,2 @@
+# R23 native global search
+Uses the same MAIN public search contract (generation rebuild-20261206-1820, version 1.0.0), five known published source types, strict query parsing, literal phrases, facets, dialect, ordering and paging. PDS R2 controls, no private fallback, no WebView; explicit typed native navigation target, not arbitrary URL. Product host navigation and live API/emulator acceptance remain required. This extends the existing native feature library rather than creating another application.

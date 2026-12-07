@@ -35,6 +35,6 @@ export function SiteShell({config,revision,source,initial,hadCookie,hasSession,c
  </dialog>
  {source!=="published"&&<div role="status" className="config-note">{source==="last-valid"?"配置暫時無法更新，使用最近有效版本。":"未取得已發布配置，使用安全預設介面。"}</div>}
  {children}
- <footer><span>{config.brand.name}</span><nav aria-label="頁尾導覽">{navLinks()}</nav><small>{revision===null?"配置未確認":"配置版本 "+revision} · 測試環境</small></footer>
+ <footer><span>{config.brand.name}</span><nav aria-label="頁尾導覽">{navLinks()}<Link href="/support">服務與支援</Link></nav><small>{revision===null?"配置未確認":"配置版本 "+revision} · 測試環境</small></footer>
  </div></div></PrefContext.Provider>;
 }

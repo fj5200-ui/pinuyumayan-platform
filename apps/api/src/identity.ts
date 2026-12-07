@@ -12,6 +12,7 @@ import {registerNotificationPreferences} from "./notification-preferences.ts";
 import {registerCommunication} from "./communication.ts";
 import {registerSocial} from "./social.ts";
 import {registerModeration} from "./moderation.ts";
+import {registerSupport} from "./support.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -52,6 +53,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerCommunication(a,pool,actor,fail);
   registerSocial(a,pool,actor,fail);
   registerModeration(a,pool,actor,fail);
+  registerSupport(a,pool,actor,fail);
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();
@@ -100,7 +102,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const {space}=q.params as {space:string};
    if(space!=="collaboration"&&space!=="system")return fail(q,r,404,"NOT_FOUND");
-   const permitted=space==="collaboration"?["home","news","events","social"].some(scope=>allows(x.identity.grants,x.identity.level,"cms.collaboration.read",scope)):allows(x.identity.grants,x.identity.level,"cms.system.read","system");
+   const permitted=space==="collaboration"?["home","news","events","social","support"].some(scope=>allows(x.identity.grants,x.identity.level,"cms.collaboration.read",scope)):allows(x.identity.grants,x.identity.level,"cms.system.read","system");
    if(!permitted)return fail(q,r,403,"FORBIDDEN");
    const rows=await publicPool.query("SELECT (SELECT revision FROM platform_config.public_active) AS config_revision,(SELECT revision FROM platform_home.public_active) AS home_revision,(SELECT count(*) FROM platform_home.public_hero_assets) AS public_images,(SELECT count(*) FROM monitoring.service_observations WHERE checked_at>clock_timestamp()-interval '10 minutes') AS recent_samples");
    const row=rows.rows[0],records=space==="collaboration"?[{name:"已核定公開首頁圖片",value:Number(row.public_images)}]:[{name:"最近十分鐘實際監測紀錄",value:Number(row.recent_samples)}];

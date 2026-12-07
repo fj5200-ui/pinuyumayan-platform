@@ -1,0 +1,110 @@
+{
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "c409567661115df7fd332a6c539a03fb11acc749",
+  "sourceArchiveSha256": "2988cd9bf8af3b880a9c0160aa19c7e50fa3b25c343b485f9df4faa19ba5fedf",
+  "statusContractSha256": "1f70d7e663574c7d6d3e324ba1ff46c0de7748bed141f75736a41e6d6a4235f7",
+  "openapiSha256": "9c352128626e0cd09f063f3b8a6e307af990a8a425fd02256ec898de2053b992",
+  "verifiedAt": "2026-12-07T08:38:43.912498+08:00",
+  "postgresVersion": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "applicationRole": {
+    "superuser": false,
+    "createDatabase": false,
+    "createRole": false,
+    "createInMonitoringSchema": false,
+    "selectObservations": true,
+    "insertObservations": true,
+    "updateObservations": false,
+    "deleteObservations": false
+  },
+  "apiReadiness": {
+    "ready": true,
+    "generation": "rebuild-20261206-1820",
+    "service": "status-api",
+    "contractVersion": "1.0.0"
+  },
+  "containerHealth": "healthy",
+  "realObservationCounts": [
+    {
+      "state": "operational",
+      "detail": "readiness_passed",
+      "count": 10
+    },
+    {
+      "state": "unknown",
+      "detail": "invalid_evidence",
+      "count": 6
+    }
+  ],
+  "snapshot": {
+    "version": "1.0.0",
+    "generation": "rebuild-20261206-1820",
+    "environment": "validation",
+    "generatedAt": "2026-12-07T00:38:43.757Z",
+    "services": [
+      {
+        "id": "web",
+        "state": "operational",
+        "checkedAt": "2026-12-07T00:38:39.719Z",
+        "detail": "readiness_passed"
+      },
+      {
+        "id": "identity",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "content-search",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "gis",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "media",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "language",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "social-message",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "notification",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "object-storage",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      },
+      {
+        "id": "android-api",
+        "state": "unknown",
+        "checkedAt": null,
+        "detail": "not_monitored"
+      }
+    ]
+  },
+  "databasePublishedPorts": {
+    "5432/tcp": null
+  },
+  "scope": "isolated validation; only Web readiness is monitored, not all platform functionality"
+}

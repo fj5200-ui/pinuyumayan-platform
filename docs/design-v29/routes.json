@@ -4600,13 +4600,22 @@
       "ui:empty-state"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getServiceStatus",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "id": "service identifier",
+      "state": "evidence-derived state",
+      "checkedAt": "last observation UTC",
+      "detail": "public evidence category",
+      "generatedAt": "snapshot generation UTC"
+    },
+    "permissionAndPublication": "read-only sanitized validation API; no production publication",
+    "operationAndErrorEvidence": "R01 isolated Web SSR/BFF + Z1 PostgreSQL; refresh, missing data, upstream 503, recovery, 8 viewport/theme pairs, axe, no browser runtime errors",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-STATUS-20261207-R01",
+      "docs/verification/20261207-status-r01/browser-results.json"
+    ]
   },
   {
     "id": "web-incident",

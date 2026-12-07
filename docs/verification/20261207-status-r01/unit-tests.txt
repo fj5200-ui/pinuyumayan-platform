@@ -1,15 +1,15 @@
-✔ V2.9 700px container boundary (3.46193ms)
-✔ V2.9 timing (0.430862ms)
-✔ contrast sampled across RGB cube and all neutral tones (35.286962ms)
-✔ nav ends on actual theme backgrounds and stays legible (20.148995ms)
-✔ palette interpolation and input guards (0.598922ms)
-✔ unmonitored services never become healthy (2.855708ms)
-✔ stale, future and invalid observations degrade to unknown (0.614925ms)
-✔ duplicate IDs, extra private fields, wrong generation rejected (0.406558ms)
-✔ API client accepts contract only and preserves upstream request ID on error (49.271779ms)
-✔ timeout, abort and HTTP failure cannot become normal status (1.162362ms)
-✔ SSR and browser use a deterministic Taipei timestamp (1189.927824ms)
-✔ valid upstream request ID can be preserved by the BFF (1.676523ms)
+✔ V2.9 700px container boundary (3.253764ms)
+✔ V2.9 timing (0.358256ms)
+✔ contrast sampled across RGB cube and all neutral tones (22.096126ms)
+✔ nav ends on actual theme backgrounds and stays legible (17.613637ms)
+✔ palette interpolation and input guards (0.492475ms)
+✔ unmonitored services never become healthy (3.866862ms)
+✔ stale, future and invalid observations degrade to unknown (0.817683ms)
+✔ duplicate IDs, extra private fields, wrong generation rejected (0.486771ms)
+✔ API client accepts contract only and preserves upstream request ID on error (64.873919ms)
+✔ timeout, abort and HTTP failure cannot become normal status (1.266035ms)
+✔ SSR and browser use a deterministic Taipei timestamp (21.372664ms)
+✔ valid upstream request ID can be preserved by the BFF (1.230334ms)
 ℹ tests 12
 ℹ suites 0
 ℹ pass 12
@@ -17,4 +17,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1450.823809
+ℹ duration_ms 299.268505

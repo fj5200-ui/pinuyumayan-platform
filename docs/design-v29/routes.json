@@ -3174,13 +3174,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getOwnProfile / saveOwnProfile / previewOwnProfile / getPublicMemberProfile / listOwnBookmarks",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "account": "existing unified account display name; private profile metadata and versioned consent",
+      "public": "explicit opt-in visitor projection; no validation account, identity internals or private activity",
+      "bookmarks": "own references to live public five-source search projection"
+    },
+    "permissionAndPublication": "own active session/grant required by database procedures; public validation account exclusion verified",
+    "operationAndErrorEvidence": "R11 SQL migration and 13 rollback transaction checks, 56 units, full typecheck and offline Web build; authenticated API/browser acceptance not verified",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEMBER-20261207-R11",
+      "docs/verification/20261207-member-r11/database-receipt.json"
+    ]
   },
   {
     "id": "web-profile-edit",
@@ -3216,13 +3223,20 @@
       "ui:textarea"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getOwnProfile / saveOwnProfile / previewOwnProfile / getPublicMemberProfile / listOwnBookmarks",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "account": "existing unified account display name; private profile metadata and versioned consent",
+      "public": "explicit opt-in visitor projection; no validation account, identity internals or private activity",
+      "bookmarks": "own references to live public five-source search projection"
+    },
+    "permissionAndPublication": "own active session/grant required by database procedures; public validation account exclusion verified",
+    "operationAndErrorEvidence": "R11 SQL migration and 13 rollback transaction checks, 56 units, full typecheck and offline Web build; authenticated API/browser acceptance not verified",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEMBER-20261207-R11",
+      "docs/verification/20261207-member-r11/database-receipt.json"
+    ]
   },
   {
     "id": "web-profile",
@@ -3260,13 +3274,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getOwnProfile / saveOwnProfile / previewOwnProfile / getPublicMemberProfile / listOwnBookmarks",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "account": "existing unified account display name; private profile metadata and versioned consent",
+      "public": "explicit opt-in visitor projection; no validation account, identity internals or private activity",
+      "bookmarks": "own references to live public five-source search projection"
+    },
+    "permissionAndPublication": "own active session/grant required by database procedures; public validation account exclusion verified",
+    "operationAndErrorEvidence": "R11 SQL migration and 13 rollback transaction checks, 56 units, full typecheck and offline Web build; authenticated API/browser acceptance not verified",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEMBER-20261207-R11",
+      "docs/verification/20261207-member-r11/database-receipt.json"
+    ]
   },
   {
     "id": "web-profile-preview",
@@ -3304,13 +3325,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getOwnProfile / saveOwnProfile / previewOwnProfile / getPublicMemberProfile / listOwnBookmarks",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "account": "existing unified account display name; private profile metadata and versioned consent",
+      "public": "explicit opt-in visitor projection; no validation account, identity internals or private activity",
+      "bookmarks": "own references to live public five-source search projection"
+    },
+    "permissionAndPublication": "own active session/grant required by database procedures; public validation account exclusion verified",
+    "operationAndErrorEvidence": "R11 SQL migration and 13 rollback transaction checks, 56 units, full typecheck and offline Web build; authenticated API/browser acceptance not verified",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEMBER-20261207-R11",
+      "docs/verification/20261207-member-r11/database-receipt.json"
+    ]
   },
   {
     "id": "web-saved",
@@ -4043,13 +4071,20 @@
       "ui:checkbox"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "getOwnProfile / saveOwnProfile / previewOwnProfile / getPublicMemberProfile / listOwnBookmarks",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "account": "existing unified account display name; private profile metadata and versioned consent",
+      "public": "explicit opt-in visitor projection; no validation account, identity internals or private activity",
+      "bookmarks": "own references to live public five-source search projection"
+    },
+    "permissionAndPublication": "own active session/grant required by database procedures; public validation account exclusion verified",
+    "operationAndErrorEvidence": "R11 SQL migration and 13 rollback transaction checks, 56 units, full typecheck and offline Web build; authenticated API/browser acceptance not verified",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-MEMBER-20261207-R11",
+      "docs/verification/20261207-member-r11/database-receipt.json"
+    ]
   },
   {
     "id": "web-blocked",

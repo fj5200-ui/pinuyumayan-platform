@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-MEMBER-20261207-R11",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T12:19:21.871346+08:00",
+  "sourceCommit": "ea548768edf8c2e9082f24807193fd44efa52846",
+  "sourceArchiveSha256": "d1ca2deddf7ca59fa3e796abcec240fb557b4ed814ff9f3e2c9212654e5d0c5c",
+  "contractVersion": "1.0.0",
+  "contractSha256": "a787877fc4d85af356fde62ba389533830d9ef168c9e8a3776bbccff7d367bc8",
+  "openapiSha256": "228109aa8952c3e447907c067f85d8840374bd462cdf6a233b2e5aa117fa2846",
+  "migrationSha256": "ea3dbe3a0d85e6239d938cdc8c8421d032c9c377f3b69a2450e8f83732939c8d",
+  "backupSha256": "faca112e363daa7b8356eda7fffd6de19575642df00693d42dffea28f65c4fd5",
+  "webBuildId": "_RqsMGs4aLS73-tPo8zll",
+  "tests": {
+    "unitPassed": 56,
+    "unitTotal": 56,
+    "databasePassed": 13,
+    "databaseTotal": 13,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "authenticatedE2E": "NOT VERIFIED",
+    "runtimeDeployment": "NOT DEPLOYED; prior R06 tool restriction retained"
+  },
+  "databaseVerification": {
+    "status": "PASS",
+    "checks": [
+      "actual account projection defaults to private without creating a duplicate account",
+      "missing session denied by member database boundary",
+      "whole-profile privacy overrides per-field opt-ins",
+      "field-level visitor projection and validation-only public exclusion",
+      "unique and reserved handle constraints",
+      "opt-out immediately removes fields and visitor access",
+      "unique per-account references; unavailable target has no cached private title or body",
+      "bookmark storage uses exact millisecond cursor precision",
+      "account-scoped storage removal preserves another account reference",
+      "member audit immutable",
+      "procedure-only member mutations and public projection privileges",
+      "application public role sees zero profiles",
+      "all profile and bookmark fixtures rolled back; existing identity count preserved"
+    ],
+    "passed": 13,
+    "total": 13,
+    "scope": "isolated PostgreSQL rollback tests of default privacy, visitor projections, constraints, missing-session rejection, stored bookmark account scoping and audit; owner-created fixtures only; no authenticated positive API/SQL mutation acceptance",
+    "validationAccountsPreserved": 5,
+    "publicProfilesAfterRollback": 0,
+    "privateProfilesAfterRollback": 0,
+    "bookmarksAfterRollback": 0
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthy": true,
+    "apiObservedAt": "2026-12-07T12:18:21+08:00"
+  },
+  "decisions": [
+    "default private and independent consent for indigenous name, village and bio",
+    "immutable first handle until governance exists",
+    "validation-only accounts not publicly accessible",
+    "private collections only, five supported published sources; unavailable references contain no stale metadata",
+    "no public/follower-only collection or profile mode until social authorization exists"
+  ],
+  "aiCredentialIssue10": "Read current Z1 handoff; trusted Cue workload identity and secure provisioning not verified. No credential endpoint, delegation, key generation or secret transfer performed. Remains blocked.",
+  "remaining": [
+    "R06–R11 permitted actual runtime deployment and authenticated browser/API regression",
+    "S3 avatar/frame/cover, rename governance, personal data export/deletion request, public collections and approved follower privacy",
+    "learning, browsing, activity, social, notification and cross-device preference sync",
+    "native Android member/collections and complete PDS adoption",
+    "Cue verified workload identity/secure provisioning and production credential intake acceptance",
+    "independent acceptance and remote source publication"
+  ],
+  "productionWrites": 0,
+  "newPublicProfiles": 0,
+  "progressPolicy": "partial member work remains in progress; no new completed weight",
+  "evidenceFiles": {
+    "database-receipt.json": "06f84dfd60ffd9a4b08ce6aaa9f64aa2f42899a1a97d28dd94ac7069929a1629",
+    "README.md": "b7f1d04b14fa228cab3497d127517a7edb8136c3fd38a030b19243c859238399",
+    "unit-tests.txt": "4083c49372738e8d24a919cfb50b40a528940f4d9b52304b0124ab2dd26dfa33",
+    "offline-unit-tests.txt": "9fe36702c622d94807db2e86597b80d5858351870f6027947d7fe301eadb5bc9",
+    "offline-ci.txt": "bdab1c195e481300782f2d8db1d04b6e10cd4a7eb4fb5dbca688c6377f6a75c1",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "fba39cd3914bd1e5d99901439ed10e655d9de86555588bc4e6be825572e803e3",
+    "web-build.txt": "b05d0c74039af1e6a740815762262ae156d711b38ca773c08d929f4d49f382bc"
+  }
+}

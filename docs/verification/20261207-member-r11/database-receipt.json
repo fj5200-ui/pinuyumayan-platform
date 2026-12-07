@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "actual account projection defaults to private without creating a duplicate account",
+    "missing session denied by member database boundary",
+    "whole-profile privacy overrides per-field opt-ins",
+    "field-level visitor projection and validation-only public exclusion",
+    "unique and reserved handle constraints",
+    "opt-out immediately removes fields and visitor access",
+    "unique per-account references; unavailable target has no cached private title or body",
+    "bookmark storage uses exact millisecond cursor precision",
+    "account-scoped storage removal preserves another account reference",
+    "member audit immutable",
+    "procedure-only member mutations and public projection privileges",
+    "application public role sees zero profiles",
+    "all profile and bookmark fixtures rolled back; existing identity count preserved"
+  ],
+  "passed": 13,
+  "total": 13,
+  "scope": "isolated PostgreSQL rollback tests of default privacy, visitor projections, constraints, missing-session rejection, stored bookmark account scoping and audit; owner-created fixtures only; no authenticated positive API/SQL mutation acceptance",
+  "validationAccountsPreserved": 5,
+  "publicProfilesAfterRollback": 0,
+  "privateProfilesAfterRollback": 0,
+  "bookmarksAfterRollback": 0
+}

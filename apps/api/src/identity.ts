@@ -4,6 +4,7 @@ import {readFile} from "node:fs/promises";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
 import {allows,isToken,isLoginInput,isRevokeInput,isGrant,type Identity,type Grant,type Level} from "../../../packages/platform-contract/identity.ts";
 import {digest,newToken,sameSecret,passwordHash,verifyPassword,decryptTotp,verifyTotpStep} from "./identity-crypto.ts";
+import {registerHomeWorkflow} from "./home-workflow.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -36,6 +37,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
  let inFlight=0;
  await app.register(async a=>{
   a.addHook("onRequest",async(q,r)=>{r.header("cache-control","private, no-store");const key=q.headers["x-pinu-bff-key"];if(typeof key!=="string"||!sameSecret(key,bffKey))return fail(q,r,403,"FORBIDDEN");});
+  registerHomeWorkflow(a,pool,actor,fail);
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();

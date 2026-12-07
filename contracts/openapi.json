@@ -288,6 +288,78 @@
           }
         }
       }
+    },
+    "/api/v1/identity/home-workflow": {
+      "get": {
+        "operationId": "listHomeWorkflow",
+        "summary": "Read scoped private drafts and active presentation",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped workflow snapshot"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "applyHomeWorkflow",
+        "summary": "Apply versioned independent review workflow",
+        "security": [
+          {
+            "InternalBff": [],
+            "MemberSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed draft version and publication receipt"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials"
+          },
+          "403": {
+            "description": "Insufficient scope or BFF authentication"
+          },
+          "409": {
+            "description": "State or revision conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -719,6 +791,7 @@
                     "member",
                     "content-editor",
                     "content-reviewer",
+                    "content-publisher",
                     "system-operator"
                   ]
                 },
@@ -738,6 +811,70 @@
           },
           "validationOnly": {
             "const": true
+          }
+        }
+      },
+      "HomeMutation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "id",
+          "expectedVersion",
+          "note"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "create",
+              "save",
+              "submit",
+              "return",
+              "approve",
+              "publish",
+              "archive"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "edit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "summary",
+              "todayEnabled",
+              "servicesEnabled"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "todayEnabled": {
+                "type": "boolean"
+              },
+              "servicesEnabled": {
+                "type": "boolean"
+              }
+            }
           }
         }
       }

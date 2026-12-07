@@ -1,5 +1,5 @@
 export const AUTH_VERSION="1.0.0";
-export const ROLES=["member","content-editor","content-reviewer","system-operator"] as const;
+export const ROLES=["member","content-editor","content-reviewer","content-publisher","system-operator"] as const;
 export type Role=typeof ROLES[number];
 export type Level="password"|"totp"|"passkey";
 export type Grant={role:Role;scope:"self"|"home"|"system"};
@@ -12,7 +12,7 @@ export const isUuid=(s:unknown):s is string=>typeof s==="string"&&/^[0-9a-f]{8}-
 export const isToken=(s:unknown):s is string=>typeof s==="string"&&/^[A-Za-z0-9_-]{43}$/.test(s);
 const iso=(s:unknown):s is string=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(s)&&Number.isFinite(Date.parse(s));
 const levels:Level[]=["password","totp","passkey"];
-export function isGrant(x:unknown):x is Grant{return rec(x)&&exact(x,["role","scope"])&&((x.role==="member"&&x.scope==="self")||(["content-editor","content-reviewer"].includes(String(x.role))&&x.scope==="home")||(x.role==="system-operator"&&x.scope==="system"));}
+export function isGrant(x:unknown):x is Grant{return rec(x)&&exact(x,["role","scope"])&&((x.role==="member"&&x.scope==="self")||(["content-editor","content-reviewer","content-publisher"].includes(String(x.role))&&x.scope==="home")||(x.role==="system-operator"&&x.scope==="system"));}
 export function allows(grants:Grant[],level:Level,permission:Permission,scope:string):boolean{
  if(permission==="member.read")return scope==="self"&&grants.some(g=>g.role==="member"&&g.scope==="self");
  if(level!=="totp"&&level!=="passkey")return false;
@@ -22,7 +22,7 @@ export function allows(grants:Grant[],level:Level,permission:Permission,scope:st
 }
 export function isIdentity(x:unknown):x is Identity{return rec(x)&&exact(x,["id","displayName","level","grants","expiresAt","validationOnly"])&&isUuid(x.id)&&typeof x.displayName==="string"&&x.displayName.length>0&&x.displayName.length<=80&&levels.includes(x.level as Level)&&Array.isArray(x.grants)&&x.grants.length<=16&&x.grants.every(isGrant)&&iso(x.expiresAt)&&x.validationOnly===true;}
 export function isSessionItems(x:unknown):x is SessionItem[]{return Array.isArray(x)&&x.length<=20&&x.every(v=>rec(v)&&exact(v,["id","current","createdAt","lastSeenAt","expiresAt","level"])&&isUuid(v.id)&&typeof v.current==="boolean"&&iso(v.createdAt)&&iso(v.lastSeenAt)&&iso(v.expiresAt)&&levels.includes(v.level as Level));}
-export const RETURN_ROUTES=["/","/member","/member/devices","/cms/collaboration","/cms/system","/support/status","/preferences/appearance"] as const;
+export const RETURN_ROUTES=["/","/member","/member/devices","/cms/collaboration","/cms/system","/cms/home-config","/support/status","/preferences/appearance"] as const;
 export const safeReturnTo=(s:unknown)=>typeof s==="string"&&(RETURN_ROUTES as readonly string[]).includes(s)?s:"/member";
 export type LoginInput={identifier:string;password:string;otp?:string};
 export function isLoginInput(v:unknown):v is LoginInput{

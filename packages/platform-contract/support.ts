@@ -55,6 +55,7 @@ function isEvent(x:unknown,v:SupportView):x is SupportEvent{
 export function isSupportEnvelope(x:unknown,q:SupportQuery):x is SupportEnvelope{
  if(!rec(x)||!exact(x,["schemaVersion","generation","scope","context","view","data"])||x.schemaVersion!=="1.0.0"||x.generation!==GENERATION||x.scope!=="self"||!isContext(x.context)||x.view!==q.view||!rec(x.data)||!exact(x.data,["items","nextCursor","case","events","nextBefore"])||!Array.isArray(x.data.items)||!Array.isArray(x.data.events))return false;
  const d=x.data;
+ if(!Array.isArray(d.items)||!Array.isArray(d.events))return false;
  if(q.id!==null){if(d.items.length||d.nextCursor!==null||!isSupportCase(d.case,q.view)||d.case.id!==q.id||d.events.length>q.limit||!d.events.every(e=>isEvent(e,q.view)))return false;
   const rows=d.events as SupportEvent[],caseVersion=d.case.version;if(rows.some((e,i)=>e.version>caseVersion||(q.before!==null&&e.version>=q.before)||i>0&&rows[i-1].version<=e.version))return false;
   return d.nextBefore===null||rows.length===q.limit&&d.nextBefore===rows[rows.length-1].version;

@@ -8,11 +8,11 @@ DECLARE a uuid;b uuid;c uuid;d uuid;e uuid;sa uuid:=gen_random_uuid();sb uuid:=g
  cmd jsonb;j jsonb;r jsonb;denied boolean;
 BEGIN
  IF EXISTS(SELECT 1 FROM platform_support.cases) THEN RAISE EXCEPTION 'not fresh fixture';END IF;
- INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-a@validation.invalid','Fixture A','unusable-fixture') RETURNING id INTO a;
- INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-b@validation.invalid','Fixture B','unusable-fixture') RETURNING id INTO b;
- INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-c@validation.invalid','Fixture C','unusable-fixture') RETURNING id INTO c;
- INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-d@validation.invalid','Fixture D','unusable-fixture') RETURNING id INTO d;
- INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-e@validation.invalid','Fixture E','unusable-fixture') RETURNING id INTO e;
+ INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-a@validation.invalid','Fixture A','unusable-fixture') RETURNING identity.accounts.id INTO a;
+ INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-b@validation.invalid','Fixture B','unusable-fixture') RETURNING identity.accounts.id INTO b;
+ INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-c@validation.invalid','Fixture C','unusable-fixture') RETURNING identity.accounts.id INTO c;
+ INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-d@validation.invalid','Fixture D','unusable-fixture') RETURNING identity.accounts.id INTO d;
+ INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('r23-e@validation.invalid','Fixture E','unusable-fixture') RETURNING identity.accounts.id INTO e;
  INSERT INTO identity.grants(account_id,role,scope) VALUES(a,'member','self'),(b,'member','self'),(c,'member','self'),(d,'member','self'),(e,'member','self'),(c,'support-agent','support'),(d,'support-agent','support'),(e,'content-reviewer','social');
  INSERT INTO identity.sessions(id,account_id,token_hash,level) VALUES(sa,a,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'password'),(sb,b,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'password'),(sc,c,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'totp'),(sd,d,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'totp'),(se,e,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'totp'),(weak,c,md5(gen_random_uuid()::text)||md5(gen_random_uuid()::text),'password');
  cmd:=jsonb_build_object('view','mine','action','create','id',id,'opId',gen_random_uuid(),'expectedVersion',0,'category','language','subject','Fixture only','body','Fixture question','detail','南王','reference','Fixture source page','source',NULL,'consent',true);

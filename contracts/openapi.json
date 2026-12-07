@@ -87,6 +87,34 @@
           }
         }
       }
+    },
+    "/api/v1/home/public": {
+      "get": {
+        "operationId": "getPublicHome",
+        "summary": "Read published homepage configuration and rights-approved delivery-ready hero metadata",
+        "responses": {
+          "200": {
+            "description": "Published home",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeSnapshot"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No valid published homepage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -321,6 +349,154 @@
                   "enhancedLinks": {
                     "type": "boolean"
                   }
+                }
+              }
+            }
+          }
+        }
+      },
+      "HomeSnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "generation",
+          "revision",
+          "publishedAt",
+          "config",
+          "assets"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "summary",
+              "quickEntryIds",
+              "sections"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "quickEntryIds": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 8,
+                "maxItems": 8,
+                "items": {
+                  "enum": [
+                    "web-culture",
+                    "web-villages",
+                    "web-map",
+                    "web-learn",
+                    "web-events",
+                    "web-news",
+                    "web-media",
+                    "web-community"
+                  ]
+                }
+              },
+              "sections": {
+                "type": "array",
+                "minItems": 13,
+                "maxItems": 13,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "enabled"
+                  ],
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "announcement",
+                        "hero",
+                        "quick",
+                        "today",
+                        "news",
+                        "culture",
+                        "villages",
+                        "media",
+                        "language",
+                        "social",
+                        "personalized",
+                        "partners",
+                        "services"
+                      ]
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "assets": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "alt",
+                "credit",
+                "sha256",
+                "mime"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "credit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "mime": {
+                  "const": "image/webp"
                 }
               }
             }

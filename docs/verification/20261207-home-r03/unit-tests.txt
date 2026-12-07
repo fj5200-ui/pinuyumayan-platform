@@ -1,0 +1,28 @@
+✔ public config accepts only registered routes and bounded presentation data (2.717797ms)
+✔ reject draft/private keys, wrong generation, invalid preferences (0.53804ms)
+✔ cookie validation and safe defaults (1.372465ms)
+✔ ETag revalidation, request coalescing, bounded last-valid fallback (50.935497ms)
+✔ same revision mutation or revision downgrade rejected (1.766268ms)
+✔ exact approved eight quick entries and configured section registry (2.461624ms)
+✔ published home rejects draft, unknown fields, unsafe text and duplicate asset ids (1.134126ms)
+✔ preview enablement is explicit and generation scoped (0.232639ms)
+✔ V2.9 700px container boundary (2.736746ms)
+✔ V2.9 timing (0.302634ms)
+✔ contrast sampled across RGB cube and all neutral tones (44.148222ms)
+✔ nav ends on actual theme backgrounds and stays legible (22.157267ms)
+✔ palette interpolation and input guards (0.443647ms)
+✔ unmonitored services never become healthy (2.769659ms)
+✔ stale, future and invalid observations degrade to unknown (0.489395ms)
+✔ duplicate IDs, extra private fields, wrong generation rejected (0.311784ms)
+✔ API client accepts contract only and preserves upstream request ID on error (52.833264ms)
+✔ timeout, abort and HTTP failure cannot become normal status (1.373204ms)
+✔ SSR and browser use a deterministic Taipei timestamp (26.741933ms)
+✔ valid upstream request ID can be preserved by the BFF (1.776129ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.30194

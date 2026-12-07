@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {SAFE_HOME,QUICK_ENTRIES,HOME_SECTIONS,isHomeConfig,isHomeSnapshot,isPublicHeroAsset,PREVIEW_ASSETS,canUsePrivatePreview} from "../packages/platform-contract/home.ts";
+import {GENERATION} from "../packages/platform-contract/status.ts";
+const cfg=()=>structuredClone(SAFE_HOME);
+const snapshot=()=>({schemaVersion:"1.0.0",generation:GENERATION,revision:1,publishedAt:"2026-12-07T00:00:00.000Z",config:cfg(),assets:[]});
+test("exact approved eight quick entries and configured section registry",()=>{assert.ok(isHomeConfig(cfg()));assert.equal(QUICK_ENTRIES.length,8);assert.equal(HOME_SECTIONS.length,13);const c=cfg();c.quickEntryIds[0]="web-fake";assert.equal(isHomeConfig(c),false);const d=cfg();d.sections[1].enabled=false;assert.equal(isHomeConfig(d),false);});
+test("published home rejects draft, unknown fields, unsafe text and duplicate asset ids",()=>{assert.ok(isHomeSnapshot(snapshot()));assert.equal(isHomeSnapshot({...snapshot(),draft:true}),false);const c=cfg();c.title="<script>";assert.equal(isHomeConfig(c),false);const a={id:"approved-image",title:"Image",alt:"Description",credit:"Source",mime:"image/webp",sha256:"a".repeat(64)};assert.ok(isPublicHeroAsset(a));assert.equal(isHomeSnapshot({...snapshot(),assets:[a,a]}),false);assert.equal(isPublicHeroAsset({...a,id:"../private"}),false);assert.equal(isPublicHeroAsset({...a,rightsEvidence:"private"}),false);});
+test("preview enablement is explicit and generation scoped",()=>{assert.equal(PREVIEW_ASSETS.length,4);assert.equal(canUsePrivatePreview(undefined,"/preview"),false);assert.equal(canUsePrivatePreview("legacy","/preview"),false);assert.equal(canUsePrivatePreview(GENERATION,"../preview"),false);assert.equal(canUsePrivatePreview(GENERATION,"/preview"),true);});

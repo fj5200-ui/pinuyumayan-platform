@@ -1,0 +1,68 @@
+{
+  "title": "走進卑南，遇見生活的故事",
+  "summary": "從日常、土地、工藝與語言出發，走進卑南族的文化脈動。",
+  "quickEntryIds": [
+    "web-culture",
+    "web-villages",
+    "web-map",
+    "web-learn",
+    "web-events",
+    "web-news",
+    "web-media",
+    "web-community"
+  ],
+  "sections": [
+    {
+      "id": "announcement",
+      "enabled": true
+    },
+    {
+      "id": "hero",
+      "enabled": true
+    },
+    {
+      "id": "quick",
+      "enabled": true
+    },
+    {
+      "id": "today",
+      "enabled": true
+    },
+    {
+      "id": "news",
+      "enabled": true
+    },
+    {
+      "id": "culture",
+      "enabled": true
+    },
+    {
+      "id": "villages",
+      "enabled": true
+    },
+    {
+      "id": "media",
+      "enabled": true
+    },
+    {
+      "id": "language",
+      "enabled": true
+    },
+    {
+      "id": "social",
+      "enabled": true
+    },
+    {
+      "id": "personalized",
+      "enabled": true
+    },
+    {
+      "id": "partners",
+      "enabled": true
+    },
+    {
+      "id": "services",
+      "enabled": true
+    }
+  ]
+}

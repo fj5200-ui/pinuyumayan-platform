@@ -31,21 +31,60 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
  let range=parseSingleRange(req.headers.get("range"),item.bytes);
  const ifRange=req.headers.get("if-range");if(ifRange&&ifRange!==etag)range=null;
  if(range==="invalid")return error(416,{"content-range":"bytes */"+item.bytes});
- const headers:Record<string,string>={"accept-encoding":"identity"};
- if(range)headers.range="bytes="+range.start+"-"+range.end;
- else if(req.headers.get("if-none-match")===etag)headers["if-none-match"]=etag;
- try{
-  const r=await fetch(corpusUrl(item),{method:head?"HEAD":"GET",headers,cache:"no-store",redirect:"error",signal:AbortSignal.any([req.signal,AbortSignal.timeout(10000)])});
-  if(r.status===404)return error(404);
-  if(r.headers.get("etag")!==etag||r.headers.get("x-pinu-audio-sha256")!==item.sha256||r.headers.get("accept-ranges")!=="bytes")return error(503);
-  const common={...baseHeaders,"content-type":item.mime,"accept-ranges":"bytes","etag":etag,"x-pinu-audio-sha256":item.sha256,"x-pinu-audio-bytes":String(item.bytes)};
-  if(!range&&r.status===304&&headers["if-none-match"]===etag)return new Response(null,{status:304,headers:common});
-  const expected=range?206:200,n=range?range.end-range.start+1:item.bytes,cr=range?"bytes "+range.start+"-"+range.end+"/"+item.bytes:null;
-  if(r.status!==expected||r.headers.get("content-type")!==item.mime||r.headers.get("content-length")!==String(n)||(cr&&r.headers.get("content-range")!==cr)||r.headers.get("content-encoding"))return error(503);
-  const out={...common,"content-length":String(n),...(cr?{"content-range":cr}:{})};
-  if(head)return new Response(null,{status:expected,headers:out});
-  const data=await readExact(r,n);
-  if(!range&&createHash("sha256").update(new Uint8Array(data)).digest("hex")!==item.sha256)return error(503);
-  return new Response(data,{status:expected,headers:out});
- }catch{return error(503);}
+
+ const headers = new Headers({"accept-encoding":"identity"});
+ // The catalog's SHA-256 covers the whole validation clip, including bytes outside a requested range.
+ const upstreamRange = head ? range : null;
+ if (upstreamRange) headers.set("range", `bytes=${upstreamRange.start}-${upstreamRange.end}`);
+ if (!range && req.headers.get("if-none-match") === etag) headers.set("if-none-match", etag);
+
+ let upstream: Response | undefined;
+ try {
+  upstream = await fetch(corpusUrl(item), {
+   method: head ? "HEAD" : "GET",
+   headers,
+   cache: "no-store",
+   redirect: "error",
+   signal: AbortSignal.any([req.signal, AbortSignal.timeout(10000)]),
+  });
+  if (upstream.status === 404) return error(404);
+  if (upstream.headers.get("etag") !== etag ||
+      upstream.headers.get("x-pinu-audio-sha256") !== item.sha256 ||
+      upstream.headers.get("accept-ranges") !== "bytes") return error(503);
+
+  const common = {
+   ...baseHeaders,
+   "content-type": item.mime,
+   "accept-ranges": "bytes",
+   etag,
+   "x-pinu-audio-sha256": item.sha256,
+   "x-pinu-audio-bytes": String(item.bytes),
+  };
+  if (upstream.status === 304 && headers.has("if-none-match")) {
+   return new Response(null, {status: 304, headers: common});
+  }
+
+  const contentRange = range ? `bytes ${range.start}-${range.end}/${item.bytes}` : null;
+  const length = range ? range.end - range.start + 1 : item.bytes;
+  if (upstream.status !== (upstreamRange ? 206 : 200) ||
+      upstream.headers.get("content-type") !== item.mime ||
+      upstream.headers.get("content-length") !== String(upstreamRange ? length : item.bytes) ||
+      upstream.headers.get("content-range") !== (upstreamRange ? contentRange : null) ||
+      upstream.headers.get("content-encoding")) return error(503);
+
+  const responseHeaders = {...common, "content-length": String(length)};
+  const response = {
+   status: range ? 206 : 200,
+   headers: contentRange ? {...responseHeaders, "content-range": contentRange} : responseHeaders,
+  };
+  if (head) return new Response(null, response);
+
+  const data = Buffer.from(await readExact(upstream, item.bytes));
+  if (createHash("sha256").update(data).digest("hex") !== item.sha256) return error(503);
+  return new Response(data.subarray(range?.start ?? 0, range ? range.end + 1 : item.bytes), response);
+ } catch {
+  return error(503);
+ } finally {
+  if (upstream?.body && !upstream.body.locked) await upstream.body.cancel().catch(() => {});
+ }
 }

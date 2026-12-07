@@ -1,3 +1,4 @@
+import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
 import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
 import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
 import {writeFileSync} from "node:fs";
@@ -50,5 +51,16 @@ const searchKinds=["culture","places","language","events","news"];
 Object.assign(doc.paths,{
 "/api/v1/search/public":{get:{operationId:"searchPublishedContent",summary:"Live public-only cross-module search with literal terms and reviewed aliases",parameters:[...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"kind",schema:{enum:["all",...searchKinds]}},{in:"query",name:"dialect",schema:{enum:["all","Nanwang","Zhiben","Jianhe","Xiqun"]}},{in:"query",name:"sort",schema:{enum:["relevance","latest","oldest","name"]}}],responses:{"200":contentResponse("SearchResult"),...contentErrors}}},
 "/api/v1/search/related/{kind}/{id}":{get:{operationId:"listPublishedRelatedContent",summary:"Explicitly reviewed or editorial relationships, both endpoints currently public",parameters:[{in:"path",name:"kind",required:true,schema:{enum:searchKinds}},{in:"path",name:"id",required:true,schema:{type:"string",maxLength:64}}],responses:{"200":contentResponse("RelatedResult"),...contentErrors}}}
+});
+Object.assign(doc.components.schemas,memberSchemas);
+const memberSec=[{InternalBff:[],MemberSession:[]}];
+const memberGet=(operationId:string,schema:string,parameters:object[]=[])=>({operationId,security:memberSec,parameters,responses:{"200":contentResponse(schema),...contentErrors,...authResponses}});
+const memberPost=(operationId:string,input:string,schema:string)=>({operationId,security:memberSec,requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/"+input}}}},responses:{"200":contentResponse(schema),...contentErrors,...authResponses}});
+Object.assign(doc.paths,{
+"/api/v1/identity/member/profile":{get:memberGet("getOwnProfile","OwnProfile"),post:memberPost("saveOwnProfile","ProfileUpdate","OwnProfile")},
+"/api/v1/identity/member/preview":{get:memberGet("previewOwnProfile","VisitorPreview")},
+"/api/v1/identity/member/bookmark":{get:memberGet("getOwnBookmarkStatus","BookmarkStatus",[{in:"query",name:"kind",required:true,schema:{enum:searchKinds}},{in:"query",name:"id",required:true,schema:{type:"string",maxLength:64}}])},
+"/api/v1/identity/member/bookmarks":{get:memberGet("listOwnBookmarks","BookmarkResult",[{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"kind",schema:{enum:["all",...searchKinds]}},{in:"query",name:"sort",schema:{enum:["newest","oldest"]}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:50}},{in:"query",name:"cursor",schema:{type:"string",maxLength:61}}]),post:memberPost("mutateOwnBookmarks","BookmarkMutation","BookmarkReceipt")},
+"/api/v1/members/public/{handle}":{get:{operationId:"getPublicMemberProfile",parameters:[{in:"path",name:"handle",required:true,schema:{type:"string",minLength:3,maxLength:32}}],responses:{"200":contentResponse("VisitorProfile"),...contentErrors}}}
 });
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

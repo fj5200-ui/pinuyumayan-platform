@@ -10,6 +10,7 @@ import "./shell.css";
 import "./identity.css";
 import "./workflow.css";
 import "./search.css";
+import "./member.css";
 export const metadata:Metadata={title:"卑南族文化綜合平台",robots:{index:false,follow:false}};
 export default async function RootLayout({children}:{children:ReactNode}){
  const [snapshot,jar]=await Promise.all([readPublicConfig(),cookies()]);

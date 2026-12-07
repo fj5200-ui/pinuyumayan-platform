@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-07T23:19:28.276311+00:00",
+  "scope": "existing validation WAV only; no publication",
+  "catalogSha256": "bff32dfbe28cde45836113c632dbe893a4824f30f16edab89515a37f2f766f48",
+  "results": [
+    {
+      "ifRangeStaleStatus": 200,
+      "ifRangeStaleFullObject": true,
+      "dialect": "Jianhe",
+      "suffixRange": 206,
+      "explicitTailRange": 206,
+      "sameBytes": true,
+      "ifRangeMatchStatus": 206,
+      "ifRangeMatchBytes": 32
+    },
+    {
+      "ifRangeStaleStatus": 200,
+      "ifRangeStaleFullObject": true,
+      "dialect": "Nanwang",
+      "suffixRange": 206,
+      "explicitTailRange": 206,
+      "sameBytes": true,
+      "ifRangeMatchStatus": 206,
+      "ifRangeMatchBytes": 32
+    },
+    {
+      "ifRangeStaleStatus": 200,
+      "ifRangeStaleFullObject": true,
+      "dialect": "Xiqun",
+      "suffixRange": 206,
+      "explicitTailRange": 206,
+      "sameBytes": true,
+      "ifRangeMatchStatus": 206,
+      "ifRangeMatchBytes": 32
+    },
+    {
+      "ifRangeStaleStatus": 200,
+      "ifRangeStaleFullObject": true,
+      "dialect": "Zhiben",
+      "suffixRange": 206,
+      "explicitTailRange": 206,
+      "sameBytes": true,
+      "ifRangeMatchStatus": 206,
+      "ifRangeMatchBytes": 32
+    }
+  ],
+  "productionWrites": 0
+}

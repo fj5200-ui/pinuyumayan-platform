@@ -1,0 +1,12 @@
+✔ weekly calendar crosses year and month without timezone drift (3.482479ms)
+✔ monthly day, leap year, and navigation preserve filters (0.831279ms)
+✔ agenda uses week range and rejects malformed or conflicting parameters (0.67992ms)
+✔ calendar counts must cover each real day exactly once (0.695264ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.351954

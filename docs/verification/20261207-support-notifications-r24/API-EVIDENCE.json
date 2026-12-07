@@ -1,0 +1,132 @@
+{
+  "recordType": "api-validation-evidence",
+  "recordedAt": "2026-12-07T19:55:48.617972+08:00",
+  "sourceCommit": "fcb11760a7e078105dc0466e90c1b7337c3129a5",
+  "baselineCommit": "9733fe1f737e0582a8e5d9fd8306a14d2ea8b18a",
+  "returnTargetReview": {
+    "commit": "815bc47d6d24a929a1f828336287481828935920",
+    "identitySha256": "33d307dafcb027cb7b2337133742d49f8d5b8fea0cf8cc266e1b0f8105a05cd7",
+    "casesPassed": 20,
+    "blockingFindings": 0
+  },
+  "migration": {
+    "file": "019-support-notifications.sql",
+    "sha256": "cac383c023c2ae8e35f2ded73d36437865e0f75cf436aea23486b3f9c0311379",
+    "appliedTo": "disposable database only",
+    "existingDatabaseChanged": false
+  },
+  "contractVersions": {
+    "notificationInbox": "1.1.0",
+    "attentionSnapshot": "1.1.0"
+  },
+  "validation": {
+    "unitTests": {
+      "passed": 139,
+      "failed": 0,
+      "preContextStagePassed": 133
+    },
+    "apiTypecheck": "passed",
+    "supportSqlRegression": 13,
+    "supportNotificationSql": 13,
+    "existingPreferenceUpgrade": 1,
+    "concurrencyScenarios": 3,
+    "preferenceSessionContextHttpCases": 6
+  },
+  "initialHarnessFailures": [
+    {
+      "stage": "unit",
+      "cause": "existing media catalog omitted from test copy",
+      "resolution": "copied same-baseline fixture and reran full tests"
+    },
+    {
+      "stage": "database",
+      "cause": "PostGIS extension missing before existing migration009",
+      "resolution": "enabled extension, resumed009 through019;001 through008 not rerun"
+    }
+  ],
+  "cleanup": {
+    "at": "2026-12-07T19:46:14.669765+08:00",
+    "verifiedLabel": {
+      "pinu.test": "r24-notifications"
+    },
+    "scope": "Only R24 disposable test database, network and volume; no existing service or database touched.",
+    "objects": [
+      {
+        "kind": "container",
+        "name": "pinu-r24-notify-db",
+        "absent": true
+      },
+      {
+        "kind": "network",
+        "name": "pinu-r24-notify-net",
+        "absent": true
+      },
+      {
+        "kind": "volume",
+        "name": "pinu-r24-notify-data",
+        "absent": true
+      }
+    ]
+  },
+  "status": {
+    "sourceImplemented": true,
+    "isolatedDatabaseValidated": true,
+    "authenticatedBrowserValidation": "recorded separately by integration owner",
+    "formalDeployment": false,
+    "databaseDowngrade": "reviewed plan only; not executed or accepted"
+  },
+  "copiedEvidence": "Allowlisted execution summaries only; no credentials, tokens, database dumps or complete raw fixtures.",
+  "files": {
+    "preference-session-after.json": {
+      "sha256": "d6d81e5eb217335c9e9a964917036cfdc662931eb9934ca1a1819c04ef56371a",
+      "bytes": 315
+    },
+    "API-VALIDATION.md": {
+      "sha256": "963ab656c9fc536218cbdf77748656817d3f831faafd26f861aeb11b19cf937f",
+      "bytes": 10232
+    },
+    "api-unit-summary.txt": {
+      "sha256": "85cc34a69b0abcbfc8557d9cc8eb6cc1ebd869adbbe1fd0bb59baf3b93c5540b",
+      "bytes": 1308
+    },
+    "return-target-independent-review.txt": {
+      "sha256": "4b2969b059c1e87624f718f123e55bdf8fc6310970a320fb998297071249e897",
+      "bytes": 157
+    },
+    "upgrade-preferences.txt": {
+      "sha256": "bb8a06d715e13133dbd052d397f642aadedd191dc96ce47e62cf3320a455a6fc",
+      "bytes": 128
+    },
+    "fixture-cleanup.json": {
+      "sha256": "93b5237b0a9a9ddcf8e0ec5e3b2f12ecdb0ef126f971425a3493160098c0ec14",
+      "bytes": 528
+    },
+    "migration-019.txt": {
+      "sha256": "36a6dead751b43472da7f3f68172af178da9877394448f196d0c5b4fd93e639d",
+      "bytes": 180
+    },
+    "support-notifications.txt": {
+      "sha256": "1f4248a02cce2f946a641f660f5a5d2a014a17493c30c7969a8a7b78209a2657",
+      "bytes": 1962
+    },
+    "support-regression.txt": {
+      "sha256": "4ca42427bbc74d0b1f3a75bde04fabc115d2b355330243840b45dad3d337e71b",
+      "bytes": 1681
+    },
+    "concurrency.txt": {
+      "sha256": "79e44c65e0b9a72662d65962ff300efeb7c5492d7833da70c3bb0bec5679e2e0",
+      "bytes": 304
+    },
+    "preference-session-before.json": {
+      "sha256": "0d5cd3a33e40f1e6dd995f6e653c785db5187dffcfb66cfe3b200b5e695b5c6b",
+      "bytes": 218
+    }
+  },
+  "featureCommit": "2e48376ba08425b4bf3ceb8ed6248c82645ab4ec",
+  "preferenceContext": {
+    "before": "controlled Fastify HTTP mock reproduced A draft updating B under same version",
+    "after": "409 SESSION_CHANGED before preference SQL or current-session touch; fresh B snapshot accepted",
+    "databaseMigrationChanged": false,
+    "browserAcceptance": "separate integration evidence"
+  }
+}

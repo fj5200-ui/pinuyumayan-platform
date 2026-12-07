@@ -33,5 +33,13 @@
   },
   "cachePackageLockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
   "fixtureSeederAssertions": 4,
-  "postRollbackBaselineFingerprintVerified": true
+  "postRollbackBaselineFingerprintVerified": true,
+  "postUpgradeSanitizedSnapshotSha256": "64ad029ebd056c1236a4d3dd3e126d869bf22f4541d216d579495a74680f74ed",
+  "cleanup": {
+    "completedAt": "2026-12-07T21:36:28+08:00",
+    "temporaryListenerClosed": true,
+    "isolatedContainersVolumesAndNetworkRemoved": true,
+    "fixtureCredentialsRemoved": true,
+    "sharedRuntimeContainerIdsUnchanged": true
+  }
 }

@@ -11,6 +11,12 @@
   "seaweedfsServiceHealthChecksPassed": 4,
   "preservationLocks": ["audit-extended-window", "audit-session"],
   "ioPsiSome10s": 1.99,
+  "postCheck": {
+    "checkedAt": "2026-12-07T21:36:32+08:00",
+    "ioPsiSome10s": 1.6,
+    "seaweedfsServiceHealthChecksPassed": 4,
+    "originalPreservationLocksStillActive": 2
+  },
   "mediaObjectsRead": false,
   "storageOrSchedulesChanged": false
 }

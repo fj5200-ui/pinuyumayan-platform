@@ -15,6 +15,7 @@ GENERATION = "rebuild-20261206-1820"
 SHELL = "MAIN-V29-SHELL-20261207-R28"
 SOURCE = "MAIN-V29-SOURCE-AUDIT-20261207-R28"
 ACTIVITY = "MAIN-V29-SEARCH-20261207-R27"
+ACCEPTANCE = "MAIN-V29-ACCEPTANCE-20261207-R28"
 LEGACY = "MAIN-V29-SHELL-20261207-R02"
 EVIDENCE = "docs/verification/fixture/source-audit.json"
 
@@ -113,6 +114,44 @@ class ProgressReceiptTest(unittest.TestCase):
         result = self.script("build-progress-manifest.py")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("matching approved scope entry", result.stderr)
+
+    def test_exact_approvals_count_existing_non_engineering_rows(self):
+        rows = ["plan-01-01", "view-web-home", "PAI-V2-01"]
+        self.scope["acceptedScopeItems"] = dict.fromkeys(rows, ACCEPTANCE)
+        self.write("docs/progress/rebuild-scope-v1.json", self.scope)
+        self.receipt(ACCEPTANCE, rows)
+        self.commit("Approve three known non-engineering items with exact evidence")
+        result = self.script("build-progress-manifest.py")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        modules = json.loads(result.stdout)["modules"]
+        items = [item for module in modules for item in module["items"]]
+        self.assertEqual(sum(item["weight"] for item in items), 1110)
+        self.assertEqual({item["id"] for item in items if item["status"] == "completed"}, set(rows))
+        plan_group = next(item for item in items if item["id"] == rows[0])
+        self.assertEqual(plan_group["weight"], self.scope["sourceRows"][0][2][0][1])
+
+    def test_non_engineering_approval_rejects_unknown_or_uncovered_rows(self):
+        for item_id, declared, error in (
+            ("view-unknown-fixture", ["view-unknown-fixture"], "unknown non-engineering scope item"),
+            ("view-web-home", ["PAI-V2-01"], "does not cover view-web-home"),
+        ):
+            with self.subTest(item_id=item_id):
+                self.scope["acceptedScopeItems"] = {item_id: ACCEPTANCE}
+                self.write("docs/progress/rebuild-scope-v1.json", self.scope)
+                self.receipt(ACCEPTANCE, declared)
+                self.commit("Attempt unsupported non-engineering approval")
+                result = self.script("build-progress-manifest.py")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(error, result.stderr)
+
+    def test_duplicate_scope_approval_key_is_rejected(self):
+        path = self.root / "docs/progress/rebuild-scope-v1.json"
+        path.write_text(path.read_text().rstrip().removesuffix("}")
+                        + ', "acceptedScopeItems":{"view-web-home":"first","view-web-home":"second"}}')
+        self.commit("Reject shadowed approval keys")
+        result = self.script("build-progress-manifest.py")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("duplicate JSON key", result.stderr)
 
     def test_duplicate_activity_id_is_rejected(self):
         self.receipt(ACTIVITY, [])

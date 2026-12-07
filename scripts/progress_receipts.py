@@ -14,7 +14,7 @@ RECEIPT_ID = re.compile(r"MAIN-V29-([A-Z][A-Z0-9-]{0,35})-[0-9]{8}-R[0-9]+[A-Z]?
 COMMIT = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 EVIDENCE_PATH = re.compile(r"docs/verification/[A-Za-z0-9_-]+/[A-Za-z0-9_][A-Za-z0-9_.-]*")
-WORK_ITEM = re.compile(r"eng-[0-9]{2}-[0-9]{2}")
+WORK_ITEM = re.compile(r"(?:eng|plan)-[0-9]{2}-[0-9]{2}|view-[a-z0-9][a-z0-9-]*|PAI-V2-[0-9]{2}")
 METRICS = {
     "unit": "單元測試",
     "browser": "瀏覽器測試",
@@ -25,6 +25,7 @@ METRICS = {
     "database": "資料庫測試",
 }
 TOPICS = {
+    "ACCEPTANCE": (27, "正式範圍驗收", "依已核定清冊查核指定規劃、路由或 PAI 工作項目", "其餘範圍依正式驗收證據計分"),
     "SHELL": (2, "共用導覽入口", "搜尋、通知、會員與私訊共用入口驗證", "完整 CMS 共用框架與跨裝置體驗"),
     "SOURCE-AUDIT": (26, "主分支來源稽核", "GitHub 主支來源與 MAIN 工作區核對", "正式容器發布與環境切換"),
     "VALIDATION": (26, "跨端工程驗證", "Web、API、Android 與隔離升級回復演練", "正式環境切換與上線驗收"),
@@ -35,6 +36,18 @@ TOPICS = {
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], timeout=20)
+
+
+def load_unique_json(raw):
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {key!r}")
+            result[key] = value
+        return result
+
+    return json.loads(raw, object_pairs_hook=unique_object)
 
 
 def parse_timestamp(value):
@@ -88,7 +101,7 @@ def read_git_receipts(repo, head, now):
         if len(raw) > 250000:
             raise ValueError(f"receipt is too large: {receipt_id}")
         try:
-            body = json.loads(raw)
+            body = load_unique_json(raw)
             receipts[receipt_id] = validate_receipt(repo, head, now, receipt_id, match[1], body)
         except (TypeError, ValueError, KeyError, subprocess.SubprocessError) as error:
             raise ValueError(f"invalid tracked receipt {receipt_id}: {error}") from error

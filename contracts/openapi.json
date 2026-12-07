@@ -1,0 +1,152 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pinuyumayan platform — public service status",
+    "version": "1.0.0",
+    "description": "New generation rebuild-20261206-1820; validation only until release acceptance."
+  },
+  "paths": {
+    "/api/v1/service-status": {
+      "get": {
+        "operationId": "getServiceStatus",
+        "summary": "Read actual health observations; missing or stale evidence is unknown",
+        "responses": {
+          "200": {
+            "description": "Public status snapshot",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusSnapshot"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Monitoring unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StatusSnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "generation",
+          "environment",
+          "generatedAt",
+          "services"
+        ],
+        "properties": {
+          "version": {
+            "const": "1.0.0"
+          },
+          "generation": {
+            "const": "rebuild-20261206-1820"
+          },
+          "environment": {
+            "const": "validation"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "services": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "state",
+                "checkedAt",
+                "detail"
+              ],
+              "properties": {
+                "id": {
+                  "enum": [
+                    "web",
+                    "identity",
+                    "content-search",
+                    "gis",
+                    "media",
+                    "language",
+                    "social-message",
+                    "notification",
+                    "object-storage",
+                    "android-api"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "operational",
+                    "degraded",
+                    "partial",
+                    "outage",
+                    "maintenance",
+                    "unknown"
+                  ]
+                },
+                "checkedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "detail": {
+                  "enum": [
+                    "readiness_passed",
+                    "readiness_failed",
+                    "not_monitored",
+                    "stale",
+                    "invalid_evidence"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

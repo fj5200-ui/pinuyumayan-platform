@@ -1,0 +1,5 @@
+import {writeFileSync} from "node:fs";
+import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-contract/status.ts";
+const error={type:"object",additionalProperties:false,required:["code","requestId"],properties:{code:{type:"string"},requestId:{type:"string"}}};
+const doc={openapi:"3.1.0",info:{title:"Pinuyumayan platform — public service status",version:CONTRACT_VERSION,description:"New generation "+GENERATION+"; validation only until release acceptance."},paths:{"/api/v1/service-status":{get:{operationId:"getServiceStatus",summary:"Read actual health observations; missing or stale evidence is unknown",responses:{"200":{description:"Public status snapshot",headers:{"X-Request-ID":{schema:{type:"string"}}},content:{"application/json":{schema:{$ref:"#/components/schemas/StatusSnapshot"}}}},"503":{description:"Monitoring unavailable",content:{"application/json":{schema:{$ref:"#/components/schemas/ApiError"}}}}}}}},components:{schemas:{StatusSnapshot:statusSchema,ApiError:error}}};
+writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

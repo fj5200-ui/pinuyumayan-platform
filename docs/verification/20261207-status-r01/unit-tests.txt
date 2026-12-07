@@ -1,0 +1,18 @@
+✔ V2.9 700px container boundary (2.848679ms)
+✔ V2.9 timing (0.382933ms)
+✔ contrast sampled across RGB cube and all neutral tones (31.581839ms)
+✔ nav ends on actual theme backgrounds and stays legible (12.164019ms)
+✔ palette interpolation and input guards (0.48465ms)
+✔ unmonitored services never become healthy (3.129496ms)
+✔ stale, future and invalid observations degrade to unknown (0.521405ms)
+✔ duplicate IDs, extra private fields, wrong generation rejected (0.393703ms)
+✔ API client accepts contract only and preserves upstream request ID on error (67.241723ms)
+✔ timeout, abort and HTTP failure cannot become normal status (1.978956ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 485.082097

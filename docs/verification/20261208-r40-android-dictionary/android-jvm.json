@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "recordedAt": "2026-12-08T07:43:41+08:00",
+  "codeCommit": "cd4171aa63fc2f63e9b59896991e06800a31fff3",
+  "baseCommit": "d68ce4931f73d7f83ce15037625ce7f4a6c22301",
+  "inputModuleSha256": "f20e4091d79eca7b04fead91c78a2537389bd07fa1212ddfbd9a612d7b12ee48",
+  "vpsRole": "Android",
+  "gradle": "8.13",
+  "offline": true,
+  "job": "n4549mnuzm",
+  "elapsedSeconds": 103,
+  "gradleCache": {
+    "executed": 21,
+    "fromCache": 33
+  },
+  "results": {
+    "debug": {
+      "passed": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "dictionary": {
+        "suiteTests": 8,
+        "fixture": "changingOneFacetKeepsAppliedTextAndOtherFacets",
+        "suiteSha256": "1751d697c930fc3a1dace7aa1b52af12852725596fd2b70c25b697b7af5a1d16"
+      }
+    },
+    "release": {
+      "passed": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "dictionary": {
+        "suiteTests": 8,
+        "fixture": "changingOneFacetKeepsAppliedTextAndOtherFacets",
+        "suiteSha256": "33a455fd9f527d477dcd9cfba0c7ac704094c89e1f1f765ee456c0bec80aa24d"
+      }
+    }
+  },
+  "scope": "language-core JVM unit tests on the Android VPS; real published dictionary responses and product-host release need separate acceptance"
+}

@@ -2238,13 +2238,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchPublishedContent / listPublishedRelatedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "query": "bounded literal normalized terms; public five-source facets; deterministic ranking/pagination",
+      "relation": "explicit editorial and reviewed edges only; both endpoints public",
+      "discovery": "recent public content, no personal data"
+    },
+    "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
+    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SEARCH-20261207-R10",
+      "docs/verification/20261207-search-r10/database-receipt.json"
+    ]
   },
   {
     "id": "web-search",
@@ -2286,13 +2293,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchPublishedContent / listPublishedRelatedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "query": "bounded literal normalized terms; public five-source facets; deterministic ranking/pagination",
+      "relation": "explicit editorial and reviewed edges only; both endpoints public",
+      "discovery": "recent public content, no personal data"
+    },
+    "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
+    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SEARCH-20261207-R10",
+      "docs/verification/20261207-search-r10/database-receipt.json"
+    ]
   },
   {
     "id": "web-search-empty",
@@ -2331,13 +2345,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchPublishedContent / listPublishedRelatedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "query": "bounded literal normalized terms; public five-source facets; deterministic ranking/pagination",
+      "relation": "explicit editorial and reviewed edges only; both endpoints public",
+      "discovery": "recent public content, no personal data"
+    },
+    "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
+    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SEARCH-20261207-R10",
+      "docs/verification/20261207-search-r10/database-receipt.json"
+    ]
   },
   {
     "id": "web-discover",
@@ -2375,13 +2396,20 @@
       "svg:py-06-24-pin"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "searchPublishedContent / listPublishedRelatedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "query": "bounded literal normalized terms; public five-source facets; deterministic ranking/pagination",
+      "relation": "explicit editorial and reviewed edges only; both endpoints public",
+      "discovery": "recent public content, no personal data"
+    },
+    "permissionAndPublication": "live public views and procedure-only lookup; no private corpus or draft search",
+    "operationAndErrorEvidence": "R10 SQL migration and 13 rolled-back transaction checks, 51 units, full API typecheck and offline Web build passed; no live deployment/browser acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-SEARCH-20261207-R10",
+      "docs/verification/20261207-search-r10/database-receipt.json"
+    ]
   },
   {
     "id": "web-community",

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    "actual pending dictionary and heritage intake excluded from search",
+    "five real source projections, six fixture results and accurate facets",
+    "drafts, future publication, restricted geography and pending language excluded",
+    "exact name beats body or summary match",
+    "literal multi-term intersection and actual body excerpt",
+    "NFC matching preserves original spelling and dialect separation",
+    "deterministic pagination with no overlapping records",
+    "approved aliases only; revocation and private source gates immediate",
+    "reviewed and editorial relationships, reverse navigation and deduplication",
+    "content withdrawal, culture revocation and language withdrawal remove search and related results immediately",
+    "bounded database arguments and procedure-only read access",
+    "actual application role executes public search only",
+    "rollback removes every synthetic search fixture; actual public index remains empty"
+  ],
+  "passed": 13,
+  "total": 13,
+  "scope": "actual isolated PostgreSQL migration, public search and reviewed relation SQL; six synthetic published fixtures inside rolled-back transaction, not production content or HTTP acceptance",
+  "publicAfterRollback": 0,
+  "pendingLanguageRecords": 13000,
+  "pendingHeritageRightsRecords": 3605
+}

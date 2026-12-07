@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "receiptId": "MAIN-V29-SEARCH-20261207-R10",
+  "generation": "rebuild-20261206-1820",
+  "designVersion": "2.9",
+  "verifiedAt": "2026-12-07T12:04:12.886343+08:00",
+  "sourceCommit": "d23899de72be1ab92f3b14315675d45c98f0e3c5",
+  "sourceArchiveSha256": "94e25d0f7eb3796d5f85f395a7e4915509efa38b34804199026c0fee11150137",
+  "contractVersion": "1.0.0",
+  "contractSha256": "7481e00a5cf99265d1c80fe6c08b6fa6258dbaa1bf3d07e0393dde2144e04d0c",
+  "openapiSha256": "e2d2928c3be324919240e95d01f8ae93d0b742b0fb204af0cfc5d6eb8b366e29",
+  "migrationSha256": "2b66420ebb9559ca7431f923a30444ba0b97cb4127c2292b641ad66fd9167f57",
+  "backupSha256": "8354568edb531626d6c84cce43ac0f1fe57c2fd2501d8272f526a69faf6fb50f",
+  "webBuildId": "E4BiuojgYM18ewCBE9GwM",
+  "webOutputFileCount": 264,
+  "webOutputManifestSha256": "efff5d303ff9029227b9f92be07ac585c4b4908f41ca42a9f63124846d36e279",
+  "tests": {
+    "unitPassed": 51,
+    "unitTotal": 51,
+    "databasePassed": 13,
+    "databaseTotal": 13,
+    "offlineCi": "PASS",
+    "apiFullTypecheck": "PASS",
+    "webBuild": "PASS",
+    "apiDeployment": "NOT DEPLOYED; prior R06 restriction retained",
+    "webDeployment": "NOT DEPLOYED; preserve healthy R05",
+    "browserAcceptance": "NOT VERIFIED"
+  },
+  "databaseVerification": {
+    "status": "PASS",
+    "checks": [
+      "actual pending dictionary and heritage intake excluded from search",
+      "five real source projections, six fixture results and accurate facets",
+      "drafts, future publication, restricted geography and pending language excluded",
+      "exact name beats body or summary match",
+      "literal multi-term intersection and actual body excerpt",
+      "NFC matching preserves original spelling and dialect separation",
+      "deterministic pagination with no overlapping records",
+      "approved aliases only; revocation and private source gates immediate",
+      "reviewed and editorial relationships, reverse navigation and deduplication",
+      "content withdrawal, culture revocation and language withdrawal remove search and related results immediately",
+      "bounded database arguments and procedure-only read access",
+      "actual application role executes public search only",
+      "rollback removes every synthetic search fixture; actual public index remains empty"
+    ],
+    "passed": 13,
+    "total": 13,
+    "scope": "actual isolated PostgreSQL migration, public search and reviewed relation SQL; six synthetic published fixtures inside rolled-back transaction, not production content or HTTP acceptance",
+    "publicAfterRollback": 0,
+    "pendingLanguageRecords": 13000,
+    "pendingHeritageRightsRecords": 3605
+  },
+  "runtimePreserved": {
+    "web": "166113c5f840691b52efbc1f612455bc0d181d0a",
+    "api": "969c32ab7bdd2eb0534aac0791ccaaf22b4470c6",
+    "healthy": true,
+    "apiObservedAt": "2026-12-07T12:03:05+08:00"
+  },
+  "decisions": [
+    "five source types only, no private media validation or member/community records",
+    "live logical index instead of materialized stale cache, production-scale physical indexing/load verification pending",
+    "literal terms and explicitly reviewed aliases; no automatic fuzzy language corrections",
+    "explicit editorial/reviewed relations, no inferred cultural facts",
+    "nonpersonalized recent publication listing; no search history/behavior collected"
+  ],
+  "remaining": [
+    "R06-R10 authorized runtime replacement and browser/API end-to-end verification",
+    "all remaining public sources (media, community, profiles, services/navigation), source-specific search fields and real production-scale query tuning",
+    "CMS alias/relationship/index management and reviewed synonyms",
+    "full filters, local search history opt-in, actual anonymous popularity, native Android search",
+    "personalized preference/sync/feedback and editorial curation",
+    "independent acceptance and audited GitHub source publication"
+  ],
+  "productionWrites": 0,
+  "publicNewContent": 0,
+  "progressPolicy": "Existing scope denominator unchanged. Partial search and relation obligations remain in progress; no new completed weight.",
+  "evidenceFiles": {
+    "database-receipt.json": "f847ed565e1c4a1bd411491aff60d2375e315860208b729792408b711a7348c8",
+    "build-output-sha256.json": "efff5d303ff9029227b9f92be07ac585c4b4908f41ca42a9f63124846d36e279",
+    "README.md": "7f5c2028324846a628bf40ae578a3e8e1b80a8cd6ba5d25ec6614284c99d2a3f",
+    "design-adoption.json": "4f5c64812c5a3c72ee9803acc01c7aa8369b9fac98a67229323bd33f19f88017",
+    "offline-unit-tests.txt": "671919d300fe89220daf72f96bd8f380f9caa58b27210e2bbae2e8f37e4d5203",
+    "unit-tests-initial.txt": "6f76497aa90039ba9d2804f7e5ae72130f5182783f8430a97ef4779ece968174",
+    "offline-ci.txt": "672312c96a5d7fc470d0f719e80dc948d528b62d6652c02412d1c53a04c69b87",
+    "api-typecheck.txt": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "database-tests.txt": "43b02136902a1a971ffd94cc800c6b79cc4a02eea08620afb846424831d24277",
+    "web-build.txt": "a2021460daec3b1fd64c9aa89f707c32f334725cd24ea3add1b6b00374180b1f"
+  }
+}

@@ -176,8 +176,9 @@ try{
   const actual=links[index];
   return actual?.label===label&&actual.query.from===from&&actual.query.to===to&&actual.query.q==="快速日期"&&actual.query.category==="culture"&&actual.query.village==="Máta"&&actual.query.state==="upcoming"&&actual.query.sort==="latest"&&actual.query.page==="1"&&actual.query.limit==="1";
  }));
+ await ev("document.querySelector('input[name=from]').value='2000-01-01';document.querySelector('input[name=to]').value='2000-01-02';true");
  await ev(`document.querySelector(${quickSelector}+' a').click();true`);
- check("today is marked current and includes a Taipei cross-day event",await until(`document.querySelector(${quickSelector}+' [aria-current=page]')?.textContent==='今天'&&document.querySelector('input[name=from]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('.content-list-row h2')?.textContent==='快速日期跨日'&&document.querySelector('.content-results-count').textContent.startsWith('1 ')`));
+ check("today replaces draft dates, marks the preset current and includes a Taipei cross-day event",await until(`document.querySelector(${quickSelector}+' [aria-current=page]')?.textContent==='今天'&&document.querySelector('input[name=from]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('input[name=to]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('.content-list-row h2')?.textContent==='快速日期跨日'&&document.querySelector('.content-results-count').textContent.startsWith('1 ')`));
  await ev(`Array.from(document.querySelectorAll(${quickSelector}+' a')).find(a=>a.textContent==='清除日期').click();true`);
  check("clearing just dates retains the exact village and restores both events",await until("(()=>{const p=new URLSearchParams(location.search);return !p.has('from')&&!p.has('to')&&p.get('village')==='Máta'&&p.get('category')==='culture'&&p.get('q')==='快速日期'&&document.querySelector('.content-results-count')?.textContent.startsWith('2 ')})()"));
  check("no uncaught browser exceptions",errors.length===0);

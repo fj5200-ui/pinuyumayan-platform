@@ -4,16 +4,18 @@ package tw.pinuyumayan.identity
 import com.google.gson.Gson
 import java.net.HttpURLConnection
 import java.net.URI
-import java.net.URL
 import java.time.Duration
 data class TransportResponse(val status: Int, val body: String?)
 interface HttpTransport { fun execute(method: String, url: String, body: String?, headers: Map<String, String>): TransportResponse }
 class JdkHttpTransport(private val connectTimeout: Duration = Duration.ofSeconds(10), private val readTimeout: Duration = Duration.ofSeconds(20)) : HttpTransport {
  override fun execute(method: String, url: String, body: String?, headers: Map<String, String>): TransportResponse {
-  val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+  val endpoint = URI.create(url)
+  require(endpoint.scheme.equals("https", ignoreCase = true) && endpoint.host != null && endpoint.userInfo == null && endpoint.fragment == null) { "HTTPS identity endpoint required" }
+  val conn = (endpoint.toURL().openConnection() as HttpURLConnection).apply {
    connectTimeout = this@JdkHttpTransport.connectTimeout.toMillis().toInt()
    readTimeout = this@JdkHttpTransport.readTimeout.toMillis().toInt()
    requestMethod = method
+   instanceFollowRedirects = false
    headers.forEach { (k, v) -> setRequestProperty(k, v) }
    if (body != null && method != "GET" && method != "DELETE") {
     doOutput = true

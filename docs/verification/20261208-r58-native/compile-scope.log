@@ -1,0 +1,3 @@
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/identity/KeystoreBoxTest.kt:16:128: warning: check for instance is always 'true'.
+  try { k.open("a2", blob); fail("不同 alias 不應可解") } catch (e: Exception) { assertTrue(e is javax.crypto.AEADBadTagException || e is Exception) }
+                                                                                                                               ^^^^^^^^^^^^^^

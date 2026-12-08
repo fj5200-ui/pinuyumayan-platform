@@ -1,0 +1,222 @@
+{
+  "scope": "actual candidate browser against isolated synthetic loopback fixture; not real publication",
+  "checks": [
+    {
+      "name": "320px light no overflow",
+      "passed": true
+    },
+    {
+      "name": "320px seven date cells",
+      "passed": true
+    },
+    {
+      "name": "390px dark no overflow",
+      "passed": true
+    },
+    {
+      "name": "390px seven date cells",
+      "passed": true
+    },
+    {
+      "name": "768px light no overflow",
+      "passed": true
+    },
+    {
+      "name": "768px seven date cells",
+      "passed": true
+    },
+    {
+      "name": "1440px dark no overflow",
+      "passed": true
+    },
+    {
+      "name": "1440px seven date cells",
+      "passed": true
+    },
+    {
+      "name": "cross-year week and both published fixture rows",
+      "passed": true
+    },
+    {
+      "name": "cross-month calendar counts are real fixture responses",
+      "passed": true
+    },
+    {
+      "name": "unfiltered date counts still use month-only requests",
+      "passed": true
+    },
+    {
+      "name": "shared filter actually submits and reduces results",
+      "passed": true
+    },
+    {
+      "name": "both months request the same three applied filters",
+      "passed": true
+    },
+    {
+      "name": "cross-month filtered counts and agenda agree",
+      "passed": true
+    },
+    {
+      "name": "three active filters can be removed",
+      "passed": true
+    },
+    {
+      "name": "navigation retains filter",
+      "passed": true
+    },
+    {
+      "name": "agenda view groups the matching multi-day event without a date grid",
+      "passed": true
+    },
+    {
+      "name": "date jump keeps agenda and active filters",
+      "passed": true
+    },
+    {
+      "name": "removing one filter retains remaining filters, date and view",
+      "passed": true
+    },
+    {
+      "name": "agenda uses the full Taipei week, separates local dates and fits a narrow phone",
+      "passed": true
+    },
+    {
+      "name": "event is marked continuing on its second day and does not spill beyond the exclusive end",
+      "passed": true
+    },
+    {
+      "name": "the agenda indicates the unique event display limit and keeps the date and keyword when linking to all results",
+      "passed": true
+    },
+    {
+      "name": "month view honors the active event state for the grid and agenda",
+      "passed": true
+    },
+    {
+      "name": "long active search filter wraps on a narrow phone",
+      "passed": true
+    },
+    {
+      "name": "calendar lower navigation bound disabled",
+      "passed": true
+    },
+    {
+      "name": "month view has January days and selected daily agenda",
+      "passed": true
+    },
+    {
+      "name": "calendar outage is unknown rather than zero",
+      "passed": true
+    },
+    {
+      "name": "agenda outage not mistaken for empty data",
+      "passed": true
+    },
+    {
+      "name": "invalid date is rejected",
+      "passed": true
+    },
+    {
+      "name": "period export action carries exact calendar filters",
+      "passed": true
+    },
+    {
+      "name": "filtered period sends an uncached ICS attachment",
+      "passed": true
+    },
+    {
+      "name": "month download collects all available pages",
+      "passed": true
+    },
+    {
+      "name": "changing pagination totals fail without a partial download",
+      "passed": true
+    },
+    {
+      "name": "duplicated download query is rejected",
+      "passed": true
+    },
+    {
+      "name": "public event has a correctly dated Google Calendar draft link",
+      "passed": true
+    },
+    {
+      "name": "event download uses Taipei all-day start and exclusive end without withheld location",
+      "passed": true
+    },
+    {
+      "name": "canceled event remains readable but has no export action or file",
+      "passed": true
+    },
+    {
+      "name": "week visible village options include adjacent but distinct public labels",
+      "passed": true
+    },
+    {
+      "name": "selecting a village refetches grid and agenda with exact NFC scope",
+      "passed": true
+    },
+    {
+      "name": "cross-year count requests and facet date range carry the same selected period",
+      "passed": true
+    },
+    {
+      "name": "scoped ICS exports only the exact selected village",
+      "passed": true
+    },
+    {
+      "name": "date jump and switching view retain selected village",
+      "passed": true
+    },
+    {
+      "name": "calendar links to an equally scoped activity list",
+      "passed": true
+    },
+    {
+      "name": "activity list sends its selected village back to the calendar",
+      "passed": true
+    },
+    {
+      "name": "removing village restores all matching events",
+      "passed": true
+    },
+    {
+      "name": "selected option survives a page where its facet is absent",
+      "passed": true
+    },
+    {
+      "name": "later facet options are selectable and preserve the applied date range",
+      "passed": true
+    },
+    {
+      "name": "only the facet query receives the display page and date constraints",
+      "passed": true
+    },
+    {
+      "name": "unavailable facets preserve the active selection and allow clearing it",
+      "passed": true
+    },
+    {
+      "name": "out-of-scope upstream content cannot leak into a village export",
+      "passed": true
+    },
+    {
+      "name": "all quick date links use exact Taipei dates and retain the saved filters",
+      "passed": true
+    },
+    {
+      "name": "today replaces draft dates, marks the preset current and includes a Taipei cross-day event",
+      "passed": true
+    },
+    {
+      "name": "clearing just dates retains the exact village and restores both events",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

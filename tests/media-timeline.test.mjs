@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mediaRetryOffset,readAudioTimeline,waveformBarClass} from "../apps/web/lib/media-timeline.ts";
+import {audioNeedsPlaybackData,mediaRetryOffset,readAudioTimeline,waveformBarClass} from "../apps/web/lib/media-timeline.ts";
 
 function audioTiming(duration,currentTime,ranges=[]){
  return {duration,currentTime,buffered:{length:ranges.length,start:index=>ranges[index][0],end:index=>ranges[index][1]}};
@@ -28,4 +28,13 @@ test("media retry can restore real elapsed time only inside the newly decoded cl
  assert.equal(mediaRetryOffset(1.375,4),1.375);
  for(const elapsed of [0,-1,4,5,Infinity,NaN])assert.equal(mediaRetryOffset(elapsed,4),null);
  for(const duration of [0,-1,Infinity,NaN])assert.equal(mediaRetryOffset(1,duration),null);
+});
+
+test("buffering is reported only for active audio after metadata without future frames",()=>{
+ const media={paused:false,ended:false,error:null,HAVE_METADATA:1,HAVE_FUTURE_DATA:3};
+ assert.deepEqual([0,1,2,3,4].map(readyState=>audioNeedsPlaybackData({...media,readyState})),
+  [false,true,true,false,false]);
+ assert.equal(audioNeedsPlaybackData({...media,readyState:2,paused:true}),false);
+ assert.equal(audioNeedsPlaybackData({...media,readyState:2,ended:true}),false);
+ assert.equal(audioNeedsPlaybackData({...media,readyState:2,error:{code:2}}),false);
 });

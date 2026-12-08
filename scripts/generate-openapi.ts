@@ -80,6 +80,7 @@ Object.assign(doc.paths,{
 "/api/v1/heritage/places/clusters":{get:{operationId:"clusterPublishedHeritagePlaces",summary:"Group approved precise public places in a bounded WGS84 viewport grid",description:"Rows run south to north and columns west to east, both zero-based. Return one center and count per occupied cell. placeId is non-null only for a single visible place; aggregate centers are not place coordinates.",parameters:[
  {in:"query",name:"bbox",required:true,description:"Comma-separated WGS84 west,south,east,north. Boundary points are included. West must be less than east and south less than north.",schema:{type:"string",pattern:HERITAGE_BOUNDS_PATTERN}},
  {in:"query",name:"grid",description:"Cells along each axis",schema:{type:"integer",enum:[...HERITAGE_MAP_GRIDS],default:8}},
+ {in:"query",name:"markers",description:"Use 1 to include an approved title, indigenous title and category for singleton markers. The marker field is null for grouped cells. Omit to use the existing compact shape.",schema:{type:"string",enum:["1"]}},
  {in:"query",name:"q",schema:{type:"string",maxLength:100}},
  {in:"query",name:"category",schema:{enum:["all",...Object.keys(PLACE_CATEGORIES)]}},
 ],responses:{"200":contentResponse("HeritageClusterResult"),...contentErrors}}},

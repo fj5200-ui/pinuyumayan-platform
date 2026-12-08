@@ -11,8 +11,9 @@ export type HeritageBounds=[west:number,south:number,east:number,north:number];
 export type HeritageQuery={q:string;category:string;page:number;limit:number;bbox?:HeritageBounds};
 export const HERITAGE_MAP_GRIDS=[4,8,16] as const;
 type MapGrid=(typeof HERITAGE_MAP_GRIDS)[number];
-export type HeritageClusterQuery={q:string;category:string;bbox:HeritageBounds;grid:MapGrid};
-export type HeritageCluster={column:number;row:number;center:[number,number];count:number;placeId:string|null};
+export type HeritageClusterQuery={q:string;category:string;bbox:HeritageBounds;grid:MapGrid;markerDetails?:true};
+export type HeritageMarker={title:string;indigenousTitle:string|null;category:keyof typeof PLACE_CATEGORIES};
+export type HeritageCluster={column:number;row:number;center:[number,number];count:number;placeId:string|null;marker?:HeritageMarker|null};
 export type HeritageClusterResult={schemaVersion:typeof HERITAGE_VERSION;generation:typeof GENERATION;bbox:HeritageBounds;grid:MapGrid;total:number;clusters:HeritageCluster[]};
 const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,ks:string[])=>Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
@@ -49,11 +50,12 @@ export function parseHeritageQuery(kind:HeritageKind,x:unknown):HeritageQuery|nu
 }
 
 export function parseHeritageClusterQuery(value:unknown):HeritageClusterQuery|null{
- if(!rec(value)||Object.keys(value).some(key=>!["q","category","bbox","grid"].includes(key)))return null;
- const {grid:rawGrid="8",...filters}=value;
+ if(!rec(value)||Object.keys(value).some(key=>!["q","category","bbox","grid","markers"].includes(key)))return null;
+ const {grid:rawGrid="8",markers,...filters}=value;
+ if(markers!==undefined&&markers!=="1")return null;
  const grid=HERITAGE_MAP_GRIDS.find(size=>String(size)===rawGrid);
  const query=parseHeritageQuery("places",filters);
- return grid&&query?.bbox?{q:query.q,category:query.category,bbox:query.bbox,grid}:null;
+ return grid&&query?.bbox?{q:query.q,category:query.category,bbox:query.bbox,grid,...(markers==="1"?{markerDetails:true}:{})}:null;
 }
 
 export function matchesHeritageClusters(value:unknown,q:HeritageClusterQuery):value is HeritageClusterResult{
@@ -63,8 +65,9 @@ export function matchesHeritageClusters(value:unknown,q:HeritageClusterQuery):va
   !int(value.total,0,10000000)||!Array.isArray(value.clusters)||value.clusters.length>q.grid*q.grid)return false;
  let prior=-1,total=0;
  const singletonIds=new Set<string>();
+ const clusterKeys=["column","row","center","count","placeId",...(q.markerDetails?["marker"]:[])];
  for(const cluster of value.clusters){
-  if(!rec(cluster)||!exact(cluster,["column","row","center","count","placeId"])||
+  if(!rec(cluster)||!exact(cluster,clusterKeys)||
    !int(cluster.column,0,q.grid-1)||!int(cluster.row,0,q.grid-1)||!int(cluster.count,1,10000000)||
    !Array.isArray(cluster.center)||cluster.center.length!==2||
    !cluster.center.every(v=>typeof v==="number"&&Number.isFinite(v))||
@@ -72,7 +75,14 @@ export function matchesHeritageClusters(value:unknown,q:HeritageClusterQuery):va
   if(cluster.count===1){
    if(!isId(cluster.placeId)||singletonIds.has(cluster.placeId))return false;
    singletonIds.add(cluster.placeId);
-  }else if(cluster.placeId!==null)return false;
+   if(q.markerDetails){
+    const marker=cluster.marker;
+    if(!rec(marker)||!exact(marker,["title","indigenousTitle","category"])||!plain(marker.title,200,1)||
+     !(marker.indigenousTitle===null||plain(marker.indigenousTitle,160,1))||
+     typeof marker.category!=="string"||!Object.hasOwn(PLACE_CATEGORIES,marker.category)||
+     (q.category!=="all"&&marker.category!==q.category))return false;
+   }
+  }else if(cluster.placeId!==null||(q.markerDetails&&cluster.marker!==null))return false;
   const cell=cluster.row*q.grid+cluster.column;
   if(cell<=prior)return false;
   prior=cell;
@@ -93,6 +103,7 @@ export function heritageClusterQueryString(query:HeritageClusterQuery):string{
  params.delete("page");
  params.delete("limit");
  params.set("grid",String(query.grid));
+ if(query.markerDetails)params.set("markers","1");
  return params.toString();
 }
 export function isHeritageItem(x:unknown):x is HeritageItem{

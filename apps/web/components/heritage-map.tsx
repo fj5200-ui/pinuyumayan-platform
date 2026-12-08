@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type {HeritageClusterQuery,HeritageClusterResult,HeritageItem,HeritageQuery} from "../../../packages/platform-contract/heritage.ts";
+import {PLACE_CATEGORIES,type HeritageClusterQuery,type HeritageClusterResult,type HeritageItem,type HeritageQuery} from "../../../packages/platform-contract/heritage.ts";
 import {heritageMapCellBounds,heritageMapLink} from "../lib/heritage-map";
 
 const counts=new Intl.NumberFormat("zh-TW");
@@ -23,13 +23,17 @@ export function HeritageMap({query,viewport,result,items}:{query:HeritageQuery;v
       const cellBounds=heritageMapCellBounds(viewport,cluster);
       const cellName=`第 ${result.grid-cluster.row} 列、第 ${cluster.column+1} 欄`;
       const count=counts.format(cluster.count);
-      const label=cluster.placeId?names.get(cluster.placeId)??`查看地點，${cellName}`:
+      const marker=cluster.marker;
+      const markerCategory=marker?PLACE_CATEGORIES[marker.category]:null;
+      const markerLabel=marker?[marker.title,marker.indigenousTitle,markerCategory].filter(Boolean).join("，"):
+       names.get(cluster.placeId??"")??`查看地點，${cellName}`;
+      const label=cluster.placeId?markerLabel:
        cellBounds?`${count} 處地點，${cellName}，縮小範圍`:`${count} 處地點，查看目前範圍清單`;
       const href=cluster.placeId?"/map/"+cluster.placeId:
        cellBounds?heritageMapLink(query,cellBounds):"#place-results";
       return <li key={`${cluster.row}:${cluster.column}`} style={{gridColumn:cluster.column+1,gridRow:result.grid-cluster.row}}>
-       <Link href={href} prefetch={false} aria-label={label} title={label} className="heritage-map-marker">
-        {cluster.placeId?"地點":compactCounts.format(cluster.count)}
+       <Link href={href} prefetch={false} aria-label={label} title={label} className={marker?"heritage-map-marker heritage-map-marker-named":"heritage-map-marker"}>
+        {cluster.placeId?markerCategory??"地點":compactCounts.format(cluster.count)}
        </Link>
       </li>;
      })}

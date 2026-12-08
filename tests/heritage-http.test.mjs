@@ -126,3 +126,27 @@ test("cluster query validates its bounded grid and treats invalid aggregates as 
   await serve([{total:3,clusters}],async(app)=>assert.equal((await app.inject(`${clusterUrl}?bbox=${bbox}&grid=4`)).statusCode,503));
  }
 });
+
+test("marker metadata is an opt-in singleton projection with exact category and shape",async()=>{
+ const marker={title:"公開地標",indigenousTitle:"Test",category:"facility"};
+ const detailed=[{...cells[0],marker:null},{...cells[1],marker}];
+ const path=`${clusterUrl}?bbox=${bbox}&grid=4&category=facility`;
+ await serve([{total:3,clusters:detailed}],async(app,calls)=>{
+  const result=await app.inject(path+"&markers=1");
+  assert.equal(result.statusCode,200);
+  assert.deepEqual(result.json().clusters,detailed);
+  assert.match(calls[0][0],/jsonb_build_object\('title',min\(title\)/);
+  assert.equal((await app.inject(path+"&markers=0")).statusCode,400);
+  assert.equal((await app.inject(path+"&markers=1&markers=1")).statusCode,400);
+  assert.equal(calls.length,1);
+ });
+ await serve([{total:3,clusters:cells}],async(app,calls)=>{
+  assert.equal((await app.inject(path)).statusCode,200);
+  assert.doesNotMatch(calls[0][0],/jsonb_build_object\('title'/);
+  assert.equal((await app.inject(path+"&markers=1")).statusCode,503);
+ });
+ for(const clusters of [[{...detailed[0],marker},detailed[1]],[detailed[0],{...detailed[1],marker:{...marker,category:"historic"}}],
+  [detailed[0],{...detailed[1],marker:{...marker,privatePoint:[121,22]}}]]){
+  await serve([{total:3,clusters}],async app=>assert.equal((await app.inject(path+"&markers=1")).statusCode,503));
+ }
+});

@@ -1,0 +1,11 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS baseline account, session and three security events
+NOTICE:  PASS first poll returns three ascending events with unread 3 and latest cursor
+NOTICE:  PASS incremental poll returns only events after cursor
+NOTICE:  PASS read mutation reflects in poll unread and flags
+NOTICE:  PASS push token idempotent register, masked list, revoke and revive
+NOTICE:  PASS active push tokens capped at eight
+DO
+COMMIT

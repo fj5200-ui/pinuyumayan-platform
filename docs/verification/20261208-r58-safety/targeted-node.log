@@ -1,0 +1,27 @@
+✔ step-up input and receipt contracts (4.247722ms)
+✔ recovery code format and normalization (0.765234ms)
+✔ recovery status and codes receipts (0.665906ms)
+✔ session label input contract (0.544327ms)
+✔ login input accepts recovery-code variant (0.573257ms)
+✔ recovery code alphabet accepts every generated symbol in either case and rejects lookalikes (0.73415ms)
+✔ recovery consumption uses a keyed, account-bound normalized digest (18.570015ms)
+✔ register input accepts valid real-email registration (2.184612ms)
+✔ register input rejects wrong keys and shapes (0.524536ms)
+✔ register input rejects weak or malformed credentials (2.979557ms)
+✔ email identifier contract (0.274138ms)
+✔ otp resend and verify input contracts (0.545266ms)
+✔ register envelopes bind generation and shape exactly (0.541016ms)
+✔ registration OTP hashes are keyed and bind the identifier and code (29.040451ms)
+✔ log-only mail configuration never reports an accepted delivery (1.692267ms)
+✔ registration and recovery endpoints publish BFF and session boundaries and strict request schemas (2.92592ms)
+✔ recovery generation accepts only exact token body (0.563615ms)
+✔ register and login store the exact server-generated challenge returned to the client (148.86045ms)
+✔ malformed registration client data fails as 400 before database challenge consumption (9.773708ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.949779

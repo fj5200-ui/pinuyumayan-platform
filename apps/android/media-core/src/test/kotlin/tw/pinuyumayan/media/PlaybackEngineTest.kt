@@ -136,4 +136,20 @@ class PlaybackEngineTest {
         assertFalse(OfflinePlaybackPermission.mayPlayOffline(null, licenses, now))
         assertFalse(OfflinePlaybackPermission.mayPlayOffline(ok, emptyMap(), now))
     }
+    @Test fun offlineQuotaNeverOverflowsOrAcceptsNegativeUsage() {
+        val pub = OfflinePlaybackPermission.License(a, OfflinePlaybackPermission.Visibility.Public, OfflinePlaybackPermission.OfflineFlag.Allowed, 2_000L)
+        val reject = OfflinePlaybackPermission.StoreDecision.RejectQuota
+        assertEquals(reject, OfflinePlaybackPermission.decide(pub, 1_000, Long.MAX_VALUE, Long.MAX_VALUE, 1))
+        assertEquals(reject, OfflinePlaybackPermission.decide(pub, 1_000, -1, 10, 11))
+        assertEquals(reject, OfflinePlaybackPermission.decide(pub, 1_000, 11, 10, 0))
+        assertEquals(OfflinePlaybackPermission.StoreDecision.Accept, OfflinePlaybackPermission.decide(pub, 1_000, Long.MAX_VALUE - 1, Long.MAX_VALUE, 1))
+    }
+
+    @Test fun resumeRejectsFutureNegativeAndUnpersistableProgress() {
+        assertNull(PlaybackResume.resumePosition(PlaybackResume.Progress(a, 6_000, 100_000, 2_001), 2_000))
+        assertNull(PlaybackResume.resumePosition(PlaybackResume.Progress(a, 6_000, 100_000, Long.MIN_VALUE), Long.MAX_VALUE))
+        assertNull(PlaybackResume.resumePosition(PlaybackResume.Progress(a, 4_999, 100_000, 1_000), 2_000))
+        assertEquals(6_000L, PlaybackResume.resumePosition(PlaybackResume.Progress(a, 6_000, 100_000, 2_000), 2_000))
+    }
+
 }

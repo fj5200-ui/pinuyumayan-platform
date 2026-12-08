@@ -7,6 +7,11 @@ class FakeBridge : PasskeyBridge {
 }
 class PasskeyCoordinatorTest {
  private val good = """{"challenge":"${"d".repeat(64)}","rpId":"pinuyumayan.tw","timeout":60000}"""
+ @Test fun registrationRequiresServerOptions() {
+  val c = PasskeyCoordinator("pinuyumayan.tw", FakeBridge())
+  try { c.register("""{"rpId":"pinuyumayan.tw"}"""); fail("missing challenge") } catch (_: IllegalArgumentException) {}
+  assertTrue(c.register(good).contains("attestationObject"))
+ }
  @Test fun registerReceiptValidation() {
   val c = PasskeyCoordinator("pinuyumayan.tw", FakeBridge())
   assertTrue(c.handleRegisterReceipt("""{"schemaVersion":"1.0.0","generation":"g","status":"registered","credentialId":"${"k".repeat(48)}","deviceLabel":"手機"}"""))

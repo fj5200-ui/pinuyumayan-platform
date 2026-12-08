@@ -2,10 +2,10 @@
 // 網路投遞一律在交易外執行，避免長時間持有鎖；投遞結果於獨立短交易記錄。
 import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
 import type pg from "pg";
-import {randomBytes} from "node:crypto";
+import {randomBytes,createHmac} from "node:crypto";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
 import {isRegisterInput,isOtpResendInput,isOtpVerifyInput,isRegisterStarted,isRegisterVerified} from "../../../packages/platform-contract/identity.ts";
-import {digest,passwordHash} from "./identity-crypto.ts";
+import {digest,passwordHash,sameSecret} from "./identity-crypto.ts";
 import {deliverMail} from "./mail-delivery.ts";
 type DB=Pick<pg.Pool,"query">;
 type Bucket=(key:string,width:number,limit:number)=>Promise<boolean>;
@@ -15,12 +15,15 @@ const OTP_TTL=600,RESEND_COOLDOWN=60,MAX_RESENDS=5,MAX_ATTEMPTS=5;
 const started=()=>{const v={schemaVersion:"1.0.0" as const,generation:GENERATION,resendAfter:RESEND_COOLDOWN};if(!isRegisterStarted(v))throw Error("register contract mismatch");return v;};
 const verified=()=>{const v={schemaVersion:"1.0.0" as const,generation:GENERATION,verified:true as const};if(!isRegisterVerified(v))throw Error("register verified contract mismatch");return v;};
 const otpCode=()=>{let v=0;do{v=randomBytes(4).readUInt32BE(0);}while(v>=4294000000);return String(v%1000000).padStart(6,"0");};
-const otpHash=(code:string,identifier:string)=>digest("register-otp|"+identifier+"|"+code);
+// Separate the OTP verifier key from the existing identity encryption context.
+export function deriveRegistrationOtpKey(root:Buffer){if(root.length!==32)throw Error("invalid OTP key");return createHmac("sha256",root).update("pinu-registration-otp-key-v1").digest();}
+export function registrationOtpHash(key:Buffer,identifier:string,code:string){if(key.length!==32)throw Error("invalid OTP key");return createHmac("sha256",key).update("pinu-register-otp-v1\0").update(identifier).update("\0").update(code).digest("hex");}
 async function sendOtp(pool:pg.Pool,identifier:string,code:string,requestId:string):Promise<boolean>{
  const result=await deliverMail(pool,{purpose:"register-otp",recipient:identifier,requestId,subject:"Pinuyumayan 平台會員註冊驗證碼",text:`您的會員註冊驗證碼為 ${code}，10 分鐘內有效。若非您本人操作請忽略本信。`});
  return result.status==="accepted";
 }
-export function registerIdentityRegistration(app:FastifyInstance,pool:pg.Pool,bucket:Bucket,audit:Audit){
+export function registerIdentityRegistration(app:FastifyInstance,pool:pg.Pool,bucket:Bucket,audit:Audit,otpKey:Buffer){
+ const otpHash=(code:string,identifier:string)=>registrationOtpHash(otpKey,identifier,code);
  app.post("/register",async(q,r)=>{
   r.header("cache-control","private, no-store");
   if(!isRegisterInput(q.body))return fail(q,r,400,"INVALID_INPUT");
@@ -108,13 +111,11 @@ export function registerIdentityRegistration(app:FastifyInstance,pool:pg.Pool,bu
    if(!p)return deny();
    if(p.otp_attempts>=MAX_ATTEMPTS){await audit(c,"otp_locked",q,null,null);await c.query("COMMIT");c.release();return fail(q,r,429,"OTP_LOCKED");}
    if(new Date(p.otp_expires_at).getTime()<Date.now()){await c.query("DELETE FROM identity.pending_registrations WHERE id=$1",[p.id]);return deny();}
-   if(digest(code)!==p.otp_hash){
+   if(!sameSecret(otpHash(code,identifier),p.otp_hash)){
     await c.query("UPDATE identity.pending_registrations SET otp_attempts=otp_attempts+1 WHERE id=$1",[p.id]);
     return deny();
    }
-   const acc=(await c.query("INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES($1,$2,$3) RETURNING id",[identifier,p.display_name,p.password_hash])).rows[0];
-   await c.query("INSERT INTO identity.grants(account_id,role,scope) VALUES($1,'member','self')",[acc.id]);
-   await c.query("UPDATE identity.pending_registrations SET completed_at=clock_timestamp(),completed_account=$1 WHERE id=$2",[acc.id,p.id]);
+   const acc=(await c.query("SELECT identity.complete_registration($1,$2) AS id",[p.id,otpHash(code,identifier)])).rows[0];
    await audit(c,"otp_verified",q,acc.id,null);
    await audit(c,"register_verified",q,acc.id,null);
    await c.query("COMMIT");

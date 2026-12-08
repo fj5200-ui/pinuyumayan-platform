@@ -1,0 +1,16 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS baseline admin and member accounts created
+NOTICE:  PASS non-admin denied on list_members
+NOTICE:  PASS non-admin denied on assign_role
+NOTICE:  PASS member directory lists with masked identifiers
+NOTICE:  PASS member detail exposes full identifier and grants
+NOTICE:  PASS role assignment with duplicate rejection
+NOTICE:  PASS invalid role scope pair rejected
+NOTICE:  PASS self modification protection
+NOTICE:  PASS role revocation with base membership protection
+NOTICE:  PASS suspension revokes sessions and restore reactivates
+NOTICE:  PASS audit read with event and member filters
+DO
+COMMIT

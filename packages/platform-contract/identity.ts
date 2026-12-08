@@ -101,7 +101,7 @@ export type SessionLabelInput={sessionId:string;label:string};
 const STEP_UP_PURPOSES=["device-approve","profile-privacy","passkey-manage","recovery-view"] as const;
 export const isStepUpPurpose=(x:unknown):x is StepUpPurpose=>typeof x==="string"&&(STEP_UP_PURPOSES as readonly string[]).includes(x);
 export const normalizeRecoveryCode=(x:string)=>x.toUpperCase().replace(/[^A-Z0-9]/g,"");
-export const isRecoveryCodeFormat=(x:unknown):x is string=>typeof x==="string"&&normalizeRecoveryCode(x).length===8&&RECOVERY_CODE_ALPHABET.split("").every(c=>true)&&/^[2-9A-HJKMNP-Za-zkmnpz]{4}-?[2-9A-HJKMNP-Za-zkmnpz]{4}$/.test(x.trim());
+export const isRecoveryCodeFormat=(x:unknown):x is string=>typeof x==="string"&&(x.length===8||x.length===9)&&/^[2-9A-HJKMNP-Z]{4}-?[2-9A-HJKMNP-Z]{4}$/i.test(x)&&[...normalizeRecoveryCode(x)].every(c=>RECOVERY_CODE_ALPHABET.includes(c));
 export function isStepUpInput(v:unknown):v is StepUpInput{
  if(!rec(v)||!exact(v,["password","purpose"]))return false;
  return typeof v.password==="string"&&v.password.length>=12&&v.password.length<=128&&isStepUpPurpose(v.purpose);
@@ -238,3 +238,5 @@ export function isAdminAuditList(v:unknown):v is AdminAuditList{
  if(!(v.nextCursor===null||(typeof v.nextCursor==="string"&&v.nextCursor.length>=1&&v.nextCursor.length<=32)))return false;
  return v.entries.every(e=>rec(e)&&exact(e,["id","event","accountId","sessionId","requestId","at"])&&typeof e.id==="number"&&Number.isSafeInteger(e.id)&&e.id>0&&typeof e.event==="string"&&e.event.length>=1&&e.event.length<=60&&(e.accountId===null||isUuid(e.accountId))&&(e.sessionId===null||isUuid(e.sessionId))&&typeof e.requestId==="string"&&e.requestId.length>=1&&e.requestId.length<=64&&iso(e.at));
 }
+
+export const isRecoveryGenerateInput=(v:unknown):v is {stepUpToken:string}=>rec(v)&&exact(v,["stepUpToken"])&&isToken(v.stepUpToken);

@@ -20,7 +20,7 @@ object OfflinePlaybackPermission {
         if (license.visibility != Visibility.Public) return StoreDecision.RejectNotPublic
         if (license.offlineFlag != OfflineFlag.Allowed) return StoreDecision.RejectFlagDenied
         if (license.expiresAtMs <= nowMs) return StoreDecision.RejectExpired
-        if (currentUsageBytes + neededBytes > quotaBytes) return StoreDecision.RejectQuota
+        if (currentUsageBytes < 0 || currentUsageBytes > quotaBytes || neededBytes > quotaBytes - currentUsageBytes) return StoreDecision.RejectQuota
         return StoreDecision.Accept
     }
 

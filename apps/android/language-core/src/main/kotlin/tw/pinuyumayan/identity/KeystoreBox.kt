@@ -22,10 +22,10 @@ class AesGcmKeyBox(private val keyRing: MutableMap<String, SecretKey> = mutableM
  }
  override fun open(alias: String, blob: ByteArray): ByteArray {
   if (!keyRing.containsKey(alias)) throw IllegalArgumentException("unknown-alias")
-  if (blob.size < 13) throw IllegalArgumentException("blob-too-short")
+  if (blob.size < 28) throw IllegalArgumentException("blob-too-short")
   val iv = blob.copyOfRange(0, 12); val ct = blob.copyOfRange(12, blob.size)
   val c = Cipher.getInstance("AES/GCM/NoPadding")
-  c.init(Cipher.DECRYPT_MODE, keyFor(alias), GCMParameterSpec(128, iv))
+  c.init(Cipher.DECRYPT_MODE, keyRing.getValue(alias), GCMParameterSpec(128, iv))
   return c.doFinal(ct)
  }
  override fun exists(alias: String): Boolean = keyRing.containsKey(alias)

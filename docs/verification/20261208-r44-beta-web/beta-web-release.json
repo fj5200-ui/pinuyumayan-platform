@@ -1,0 +1,122 @@
+{
+  "scope": "R44 current Beta Web artifact and reversible upstream attachment verification",
+  "sourceCommit": "5159d741227ecc68a84d67b122a33c608d518542",
+  "webBuildSourceCommit": "72a783bb9eeea14689aac9f636bbb6b502d9bd3e",
+  "webBuildId": "bR4RyKBw2wgZYLNWDSqs7",
+  "sourceParity": {
+    "paths": [
+      "apps/web",
+      "apps/api/package.json",
+      "packages",
+      "package.json",
+      "package-lock.json",
+      "deploy/release"
+    ],
+    "gitTreeSha256": "315da3b74cd28a428d8da58a23ceaf6dc2968f0123e3b3fbd2b79b9baf389f9b"
+  },
+  "dependencyLockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+  "releaseBaseImageId": "sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448",
+  "jobs": {
+    "packaging": "c3me6yir0m",
+    "shadowCaddy": "pvldd6ed3l",
+    "correctedPreflights": {
+      "vmrexw6h91": "Switched to explicit Bash for the package runner",
+      "6ypvy4o16y": "Resolved the active Caddy image by retained digest after its tag was removed"
+    }
+  },
+  "buildInputs": {
+    "compiledFiles": 418,
+    "compiledTreeSha256": "7e6e55196fc9bd15b34c8d1d94a586ab0a0ed058bf394fd44ca85cae15339198",
+    "productionLockPackagesVerified": 23
+  },
+  "host": "W1",
+  "imageArchive": {
+    "bytes": 179840747,
+    "gzipVerified": true,
+    "path": "/srv/pinuyumayan-validation/main-r44-beta-web.cYenBvU3/image.tar.gz",
+    "sha256": "6b3107163862066a7090870f7d6c485efe376bcd75d0a394a893d644ab72bb48"
+  },
+  "imageId": "sha256:a9684675fa13e395fd3bf3f372f92f963eb5768ac423902abd023149a43ffd26",
+  "imageTag": "pinu-main-beta-web:5159d741227e-cyenbvu3",
+  "immutableImageSmoke": {
+    "checks": {
+      "asset": 200,
+      "disconnectedStatusBff": 503,
+      "health": 200,
+      "home": 200,
+      "login": 200,
+      "privateApi": 401,
+      "privatePage": 307,
+      "statusPage": 200
+    },
+    "node": "v24.23.0",
+    "passed": true,
+    "releasePort": 3281,
+    "uid": 1000
+  },
+  "packageCleanup": {
+    "exitCode": 0,
+    "remainingContainers": 0
+  },
+  "packagingVerifiedAtTaipei": "2026-12-08T08:48:40+08:00",
+  "remotePath": "/srv/pinuyumayan-validation/main-r44-beta-web.cYenBvU3",
+  "sha256": {
+    "image-build.log": "a96090cb4752d8dcbb365c7432bb1eca495edea5a5cf7ad9a76241306d8420f8",
+    "image.tar.gz": "6b3107163862066a7090870f7d6c485efe376bcd75d0a394a893d644ab72bb48",
+    "package-web.sh": "1ed53d9289764d35c0f007dcb3c36b9aa53a8bd3fa072b285c777764ffd7cae3",
+    "shadow-cleanup.json": "bb4b1e2cf684945ae0564c3b24622b9d76e25c296b3e76688bc1926fcf563502",
+    "shadow.Caddyfile": "ca217b87e48920db8aa47a935192fb31bc91cbb079eba801effef0ccb4eec6a6",
+    "shadow.json": "2f46e8090295af0707419531300b0093f48d89d27f1c4e68c67a770cae86bc1b",
+    "shadow.sh": "a7027bf7b26ad67f564cd698901c75e32660ee695a372771a1074d4c40f59e8f",
+    "smoke.json": "7ec609ccc862d0e7bb7baf394458379d0a60e0e8742c8be9766bd3eaf0a3114c",
+    "smoke.mjs": "ba8cc899776e00784d0c6a36012929ddbb5e62417b7dd653fb26711821ddff62"
+  },
+  "shadowCaddy": {
+    "afterAliasHealth": 200,
+    "afterAliasPrivateBffAnonymous": 401,
+    "afterAliasStatusBffWithoutApi": 503,
+    "afterAliasStatusPage": 200,
+    "afterDetachHealth": 502,
+    "beforeAliasHealth": 502,
+    "candidateImageId": "sha256:a9684675fa13e395fd3bf3f372f92f963eb5768ac423902abd023149a43ffd26",
+    "internalNetwork": true,
+    "portsPublished": [],
+    "publicIngressModified": false,
+    "sameCaddyImageId": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "upstream": "web:3100"
+  },
+  "shadowCleanup": {
+    "exitCode": 0,
+    "remainingResources": 0
+  },
+  "shadowVerifiedAtTaipei": "2026-12-08T08:49:41+08:00",
+  "liveBetaOrigin": {
+    "checkedAtTaipei": "2026-12-08T08:45:42+08:00",
+    "route": "https://beta.pinuyumayan.tw/api/v1/service-status",
+    "edgeStatus": 502,
+    "localTlsOriginStatus": 502,
+    "localCertificateVerificationPassed": true,
+    "caddyContainer": "pinuyumayan-next-beta-w1-caddy-1",
+    "caddyfile": "/srv/pinuyumayan-next-20261204/infra/next-beta/Caddyfile.w1",
+    "caddyfileSha256": "fcaa95c4f480275233887f36378eb5930af112f0ec5c5553d3501f636b7be804",
+    "configuredUpstream": "web:3100",
+    "dockerEdge": "pinu_next_beta_web_edge",
+    "configuredWebAliasCurrentlyExists": false,
+    "separateProtectedProductionAlias": "production-web"
+  },
+  "verifiedRollback": {
+    "appliedOnlyToShadow": true,
+    "change": "Detach only the candidate container from the isolated upstream bridge",
+    "healthStatusAfterDetach": 502,
+    "publicCaddyfileChanged": false
+  },
+  "publicReleasePending": {
+    "compatibleBetaDataServiceAndRestoreProof": true,
+    "pairedWebApiStatusAndIdentityWithAuthorizedIsolatedBetaData": true,
+    "scopedWebAndApiIngressReadinessAndRollbackChecks": true
+  },
+  "publicDeploymentPerformed": false,
+  "existingServicesModified": false,
+  "realDatabaseUsed": false,
+  "scheduleCreated": false
+}

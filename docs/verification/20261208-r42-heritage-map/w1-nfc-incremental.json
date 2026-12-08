@@ -1,0 +1,24 @@
+{
+  "verifiedAtTaipei": "2026-12-08T08:20:06+08:00",
+  "host": "W1",
+  "job": "ojbmvo81qy",
+  "exitCode": 0,
+  "sourceCommit": "cdb891884e7508f823278815023ac61c05450868",
+  "reusedDependencyLock": true,
+  "networkMode": "none",
+  "checks": {
+    "targetedNodePassed": 23,
+    "targetedNodeTotal": 23,
+    "apiTypecheck": true,
+    "openApiRegenerationClean": true,
+    "webProductionBuild": true,
+    "mapBrowserPassed": 15,
+    "mapBrowserTotal": 15
+  },
+  "artifactSha256": {
+    "api-delta.log": "4f37734e0d22d2c5a6818c6a662ea089a312252ef8f6c6a5c86031ce398bdf45",
+    "map-browser-delta.log": "ecec7d2223d600cf67eac10c58e746d9351b56d9cf27a0b4227393e1b8c2a03a",
+    "web-delta.log": "2792cbfd5aea1e1246d67b18de194163892fd41ef4f5d9023c894f4e34cda722",
+    "heritage-map-browser.json": "40a852e63d7100d971c0bcf0e56b9032bf575fd9a37e604d41fa2fddfe40c7ce"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "baseCommit": "511146be96119cfc838b828d41486c9b1b94aa4a",
+  "sourceCommit": "a2c45e3f2f146790094f51a480045d5307150c07",
+  "verifiedAt": "2026-12-08T11:16:13.207360+08:00",
+  "scope": "isolated Web content BFF stream boundary; no product deployment or independent acceptance",
+  "baselineInitial": {
+    "passed": 2,
+    "failed": 3,
+    "total": 5,
+    "note": "invalid UTF-8 fixture refined after initial baseline"
+  },
+  "focused": {
+    "passed": 28,
+    "total": 28
+  },
+  "regression": {
+    "apiDependencyImage": {
+      "passed": 250,
+      "total": 251,
+      "failure": "git binary absent in runtime image"
+    },
+    "gitEnabledImage": {
+      "passed": 1,
+      "total": 1,
+      "test": "verify-changed.test.mjs"
+    },
+    "distinctPassedAcrossEnvironments": 251,
+    "distinctTotal": 251
+  },
+  "logsSha256": {
+    "before.log": "b857afc88ed1250b6c1d10be29eda5fd722df6d30dc1ac075df940c32c2ab94c",
+    "after.log": "4645057968282417b5362ecabb166b2114aeb87c3fe56efc38b46404407bedbf",
+    "full.log": "2f1f6b4aabaeb16519a5c0a3e7751e095b51e1772fb4575272e9eeb5cdb3f55f",
+    "full-with-deps.log": "24d97d1fac5a85e73d49c79cc8c65ec6ac5604384599d35bf5def69bac1d3939",
+    "git-regression.log": "2234a83f8bcb31713ca224dd0d5424bacc3023420b6215f20dda3bc5f928a295"
+  },
+  "testImages": [
+    "pinuyumayan-validation:20261205-node24-media",
+    "pinu-main-beta-api:eec0390dc578-aqwtjg1n"
+  ],
+  "fixtureOnly": true,
+  "remaining": [
+    "Web production build and live HTTP/E2E on exact source",
+    "independent validation",
+    "production release"
+  ],
+  "completedWorkItems": []
+}

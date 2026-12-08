@@ -1,0 +1,1 @@
+SDK API 36 Kotlin compilation: exit 0; AndroidKeystoreBox.class exists. Not device or APK test.

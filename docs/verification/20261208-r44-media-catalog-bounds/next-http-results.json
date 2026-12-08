@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "be4257f2d42c9098d376f4652a7945099659d23e",
+  "checkedAt": "2026-12-08T00:49:48.150Z",
+  "node": "v24.23.0",
+  "scope": "Local Next route with synthetic catalog and WAV origin hooks; no egress",
+  "evidence": [
+    {
+      "name": "32 KiB split catalog enables the verified synthetic WAV range",
+      "passed": true,
+      "originAudioRequests": 1,
+      "body": "RIFF",
+      "http": 206
+    },
+    {
+      "name": "stream-exceeds",
+      "passed": true,
+      "upstreamCanceled": true,
+      "streamChunksRead": 3,
+      "originAudioRequests": 0,
+      "http": 503
+    },
+    {
+      "name": "advertised-exceeds",
+      "passed": true,
+      "upstreamCanceled": true,
+      "streamChunksRead": 0,
+      "originAudioRequests": 0,
+      "http": 503
+    },
+    {
+      "name": "wrong-mime",
+      "passed": true,
+      "upstreamCanceled": true,
+      "streamChunksRead": 0,
+      "originAudioRequests": 0,
+      "http": 503
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

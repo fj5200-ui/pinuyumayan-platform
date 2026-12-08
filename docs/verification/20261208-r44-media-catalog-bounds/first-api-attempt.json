@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "be4257f2d42c9098d376f4652a7945099659d23e",
+  "checkedAt": "2026-12-08T00:48:12.411Z",
+  "node": "v24.23.0",
+  "scope": "Local Next route with synthetic catalog and WAV origin hooks; no egress",
+  "evidence": [],
+  "passed": 0,
+  "total": 4
+}

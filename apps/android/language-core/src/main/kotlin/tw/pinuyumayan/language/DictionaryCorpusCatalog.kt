@@ -19,10 +19,14 @@ import tw.pinuyumayan.pds.PdsButton
 import tw.pinuyumayan.pds.PdsButtonKind
 
 @Composable
-internal fun DictionaryCorpusCatalog(result: DictionaryResult, onSelect: (DictionaryCount) -> Unit) {
+internal fun DictionaryCorpusCatalog(
+    result: DictionaryResult,
+    modifier: Modifier = Modifier,
+    onSelect: (DictionaryCount) -> Unit
+) {
     var showCatalog by rememberSaveable { mutableStateOf(false) }
 
-    PdsButton("查看公開語料來源", { showCatalog = true }, kind = PdsButtonKind.Outline)
+    PdsButton("查看公開語料來源", { showCatalog = true }, modifier, kind = PdsButtonKind.Outline)
     PdsBottomSheet(visible = showCatalog, onDismiss = { showCatalog = false }) {
         val sources = remember(result.counts) { result.catalogSources() }
         val number = remember { NumberFormat.getIntegerInstance(Locale.TAIWAN) }

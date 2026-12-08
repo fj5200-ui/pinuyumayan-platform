@@ -25,9 +25,11 @@ data class DictionaryQuery(val text:String="",val dialect:Dialect?=null,val sour
   audio: AudioFilter = this.audio
  ): DictionaryQuery = copy(dialect = dialect, source = source, audio = audio, page = 1)
 
+ internal fun normalizedText() = Normalizer.normalize(text.trim(), Normalizer.Form.NFC)
+
  fun path():String{
   fun enc(s:String)=URLEncoder.encode(s,"UTF-8")
-  return "/api/v1/language/public?"+listOf("q" to Normalizer.normalize(text.trim(),Normalizer.Form.NFC),"dialect" to (dialect?.name?:"all"),"source" to (source?.wire?:"all"),"audio" to audio.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){enc(it.first)+"="+enc(it.second)}
+  return "/api/v1/language/public?"+listOf("q" to normalizedText(),"dialect" to (dialect?.name?:"all"),"source" to (source?.wire?:"all"),"audio" to audio.wire,"page" to page.toString(),"limit" to limit.toString()).joinToString("&"){enc(it.first)+"="+enc(it.second)}
  }
 }
 data class DictionaryWord(val id:String,val dialect:Dialect,val source:Source,val sourceRecordId:String,val sourcePath:String,val sourceSha256:String,val sourceCommit:String,val original:String,val standard:String,val originalPhonetic:String?,val standardPhonetic:String?,val zh:List<String>,val en:List<String>,val citation:String,val audioReferences:Int){

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R65",
+  "verifiedAt": "2026-12-09T04:08:40.352008+08:00",
+  "sourceCommit": "45ecdbeda9fcea7ccd751a940361fcccf574aec6",
+  "evidenceCommit": "bc511ff930e48c993b7b2c88b89fce7c7c74bc21",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r65-learn-sync/android-after.log": "8f6c7106b137425d5495230e39e92cc04e86fc2947f8d40ccf0d7c3800ab69e2",
+    "docs/verification/20261209-r65-learn-sync/android-before.log": "e1e709914c4b215f2461c812996baf3e2d901d2bd8c2fc8514f73bf49d0d9469",
+    "docs/verification/20261209-r65-learn-sync/scope.txt": "16f9e8a71da989b4c73d04fc3879844715ef42d63c3ec03132fd4ff82b7fc97e"
+  },
+  "testCounts": {
+    "nativeJvmPassed": 160,
+    "nativeJvmTotal": 160
+  }
+}

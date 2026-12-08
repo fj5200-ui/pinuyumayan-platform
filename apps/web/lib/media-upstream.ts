@@ -20,6 +20,25 @@ export async function readMediaCatalog():Promise<MediaCatalog|null>{
 }
 const baseHeaders={"cache-control":"private, no-store","x-content-type-options":"nosniff"};
 const error=(status:number,extra:Record<string,string>={})=>new Response(null,{status,headers:{...baseHeaders,...extra}});
+function matchesIfNoneMatch(value: string | null, etag: string) {
+ if (value === null) return false;
+ if (value.trim() === "*") return true;
+ const tokens = value.match(/(?:W\/)?"[\x21\x23-\x7e\x80-\xff]*"|,|[ \t]+/g);
+ if (!tokens || tokens.join("") !== value) return false;
+ let needsComma = false;
+ let matches = false;
+ for (const token of tokens) {
+  if (token === ",") {
+   needsComma = false;
+   continue;
+  }
+  if (token[0] === " " || token[0] === "\t") continue;
+  if (needsComma) return false;
+  needsComma = true;
+  if (token === etag || token === `W/${etag}`) matches = true;
+ }
+ return matches;
+}
 async function readBoundedBytes(response:Response,n:number){
  const reader=response.body?.getReader();if(!reader)throw Error("empty body");
  const result=new Uint8Array(n);let used=0;
@@ -33,15 +52,19 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
  const catalog=await readMediaCatalog();if(!catalog)return error(503);
  const item=catalog.items.find(i=>i.id===id);if(!item)return error(404);
  const etag='"'+item.sha256+'"';
- let range=parseSingleRange(req.headers.get("range"),item.bytes);
- const ifRange=req.headers.get("if-range");if(ifRange&&ifRange!==etag)range=null;
+ // Revalidate the selected representation before resolving its requested range.
+ const revalidate = matchesIfNoneMatch(req.headers.get("if-none-match"), etag);
+ const ifRange = req.headers.get("if-range");
+ const range = revalidate || (ifRange !== null && ifRange !== etag)
+  ? null
+  : parseSingleRange(req.headers.get("range"), item.bytes);
  if(range==="invalid")return error(416,{"content-range":"bytes */"+item.bytes});
 
  const headers = new Headers({"accept-encoding":"identity"});
  // The catalog's SHA-256 covers the whole validation clip, including bytes outside a requested range.
  const upstreamRange = head ? range : null;
  if (upstreamRange) headers.set("range", `bytes=${upstreamRange.start}-${upstreamRange.end}`);
- if (!range && req.headers.get("if-none-match") === etag) headers.set("if-none-match", etag);
+ if (revalidate) headers.set("if-none-match", etag);
 
  let upstream: Response | undefined;
  try {
@@ -65,8 +88,9 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
    "x-pinu-audio-sha256": item.sha256,
    "x-pinu-audio-bytes": String(item.bytes),
   };
-  if (upstream.status === 304 && headers.has("if-none-match")) {
-   return new Response(null, {status: 304, headers: common});
+  const notModified = () => new Response(null, {status: 304, headers: common});
+  if (upstream.status === 304 && revalidate) {
+   return notModified();
   }
 
   const contentRange = range ? `bytes ${range.start}-${range.end}/${item.bytes}` : null;
@@ -82,11 +106,12 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
    status: range ? 206 : 200,
    headers: contentRange ? {...responseHeaders, "content-range": contentRange} : responseHeaders,
   };
-  if (head) return new Response(null, response);
+  if (head) return revalidate ? notModified() : new Response(null, response);
 
   const data = await readBoundedBytes(upstream, item.bytes);
   if (data.length !== item.bytes || createHash("sha256").update(data).digest("hex") !== item.sha256) return error(503);
   if (inspectValidationWav(data)?.durationMs !== item.durationMs) return error(503);
+  if (revalidate) return notModified();
   return new Response(data.subarray(range?.start ?? 0, range ? range.end + 1 : item.bytes), response);
  } catch {
   return error(503);

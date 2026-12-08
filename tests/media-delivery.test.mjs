@@ -161,7 +161,7 @@ test("oversize or mislabeled catalog is canceled without issuing any audio reque
 
 test("validation Range GET slices a locally verified whole clip and keeps 206 metadata", async (t) => {
   const calls = mockCorpus(t, () => wholeClip());
-  const result = await deliverMedia(request({ range: "bytes=-4", "if-range": etag, "if-none-match": etag }), item.id);
+  const result = await deliverMedia(request({ range: "bytes=-4", "if-range": etag, "if-none-match": '"older,clip"' }), item.id);
 
   assert.equal(calls.length, 1);
   assert.equal(calls[0].headers.has("range"), false);
@@ -239,4 +239,43 @@ test("validation delivery preserves stale If-Range, ETag revalidation and unsati
   assert.equal(invalid.headers.get("content-range"), "bytes */96");
   assert.equal(invalid.body, null);
   assert.equal(calls.length, 2);
+});
+
+test("matching ETag validators are evaluated before requested or unsatisfiable ranges", async (t) => {
+  const calls = mockCorpus(t, () => new Response(null, { status: 304, headers: originHeaders }));
+
+  const exact = await deliverMedia(request({range:"bytes=0-3","if-none-match":etag}), item.id);
+  const weakList = await deliverMedia(request({range:"bytes=96-","if-none-match":`"old,clip", W/${etag}`}), item.id);
+  const anyCurrent = await deliverMedia(request({range:"bytes=0-3","if-none-match":"*"}, "HEAD"), item.id, true);
+  for (const result of [exact, weakList, anyCurrent]) {
+    assert.equal(result.status, 304);
+    assert.equal(result.headers.get("etag"), etag);
+    assert.equal(result.headers.has("content-range"), false);
+    assert.equal(result.body, null);
+  }
+  assert.deepEqual(calls.map(({method,headers})=>[method,headers.get("if-none-match"),headers.get("range")]),
+    [["GET",etag,null],["GET",etag,null],["HEAD",etag,null]]);
+});
+
+test("malformed ETag lists cannot produce a 304 or bypass ordinary range checks", async (t) => {
+  const calls = mockCorpus(t, () => wholeClip());
+  const result = await deliverMedia(request({range:"bytes=96-","if-none-match":`"old"${etag}`}), item.id);
+  assert.equal(result.status, 416);
+  assert.equal(result.headers.get("content-range"), "bytes */96");
+  assert.equal(calls.length, 0);
+});
+
+test("a CDN 200 still requires a verified representation before validation can return 304", async (t) => {
+  const corrupt = wav.slice();
+  corrupt[95] ^= 1;
+  const wrongIdentity = new Response(null, {status:304,headers:{...originHeaders,etag:'"unrecognized"'}});
+  const queue=[wholeClip(),wholeClip(corrupt),wrongIdentity,new Response(null,{status:404})];
+  const calls = mockCorpus(t, () => queue.shift());
+  const condition = request({range:"bytes=0-3","if-none-match":etag});
+  for (const status of [304,503,503,404]) {
+    const result=await deliverMedia(condition,item.id);
+    assert.equal(result.status,status);
+    assert.equal(result.body,null);
+  }
+  assert.equal(calls.length,4);
 });

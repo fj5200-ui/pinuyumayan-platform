@@ -8,7 +8,7 @@ import {join} from "node:path";
 // main (back control, not-found, skeleton, media lifecycle, offline banner),
 // outage (a real API outage renders the graceful degraded status honestly),
 // recover (after the API returns, the page recovers with a fresh snapshot).
-const phase=process.argv[2]?"main";
+const phase=process.argv[2] ?? "main";
 assert.ok(["main","outage","recover"].includes(phase),"explicit phase required");
 const origin="http://127.0.0.1:3281";
 const chromePath=process.env.R49_CHROME_BIN??"/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell";
@@ -21,10 +21,10 @@ async function evaluate(expression){const r=await send("Runtime.evaluate",{expre
 async function waitFor(fn,label){for(let i=0;i<120;i++){try{if(await fn())return;}catch{}await pause(150);}throw Error("Timed out: "+label);}
 function check(name,value,detail){assert.ok(value,name);results.push({name,result:"PASS",...(detail?{detail}:{})});console.log("PASS "+name);}
 function wavDataUri(){
- const rate=44100,samples=Math.floor(rate/4),body=Buffer.alloc(samples,128);
+ const rate=44100,samples=rate,body=Buffer.alloc(samples*2);
  const h=Buffer.alloc(44);h.write("RIFF",0);h.writeUInt32LE(36+body.length,4);h.write("WAVE",8);
  h.write("fmt ",12);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);
- h.writeUInt32LE(rate,24);h.writeUInt32LE(rate,28);h.writeUInt16LE(1,32);h.writeUInt16LE(8,34);
+ h.writeUInt32LE(rate,24);h.writeUInt32LE(rate*2,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);
  h.write("data",36);h.writeUInt32LE(body.length,40);
  return "data:audio/wav;base64,"+Buffer.concat([h,body]).toString("base64");
 }
@@ -71,7 +71,7 @@ try{
   check("slow network exposes route loading skeleton",sawSkeleton);
   await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await waitDoc("document.querySelector('.site-header')&&document.readyState==='complete'");
-  await evaluate(`(()=>{const a=document.createElement("audio");a.dataset.r49="1";a.loop=true;a.src=${JSON.stringify(wavDataUri())};document.documentElement.appendChild(a);return a.play().then(()=>a.paused===false).catch(()=>false);})()`);
+  await evaluate(`(()=>{const a=document.createElement("audio");a.dataset.r49="1";a.loop=true;a.muted=true;a.src=${JSON.stringify(wavDataUri())};document.body.appendChild(a);return a.play().then(()=>a.paused===false).catch(()=>false);})()`);
   await waitFor(async()=>await evaluate("(()=>{const a=document.querySelector('audio[data-r49]');return !!a&&!a.paused;})()"),"probe audio playing");
   await clickNav("/preferences/appearance");
   await waitFor(async()=>await evaluate("location.pathname==='/preferences/appearance'"),"appearance route");

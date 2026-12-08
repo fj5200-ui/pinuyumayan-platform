@@ -16,6 +16,7 @@ import {registerPublicProfiles} from "./member.ts";
 const app=createPlatformApi();
 const password=(await readFile(process.env.DB_PASSWORD_FILE??"/run/secrets/status-db-password","utf8")).trim();
 const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"status_reader_writer",password,max:4,connectionTimeoutMillis:2500,statement_timeout:2500});
+pool.on("error",()=>console.error("idle status database connection closed"));
 const webProbe=process.env.WEB_READINESS_URL;
 if(!webProbe)throw Error("WEB_READINESS_URL is required for validation");
 const parsedProbe=new URL(webProbe);

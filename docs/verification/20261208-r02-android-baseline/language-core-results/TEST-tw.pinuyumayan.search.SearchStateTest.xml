@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="tw.pinuyumayan.search.SearchStateTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-08T09:02:22.161Z" hostname="vps3628187" time="0.016">
+  <properties/>
+  <testcase name="historyRequiresOptInAndDisablingErasesIt" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="restoreFilterAndPageDoNotRenewHistoryOrCreateEntries" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="removingEachFilterPreservesOtherAppliedConditions" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="queryRestoresEveryExecutedField" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="firstFilterCanRunWithoutSubmittingAnyDraft" classname="tw.pinuyumayan.search.SearchStateTest" time="0.0"/>
+  <testcase name="persistenceStoresOnlyVersionOptInQueryAndTime" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="deletingOneOrAllRecordsKeepsOtherChoices" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="invalidSavedStateCannotCreateRequest" classname="tw.pinuyumayan.search.SearchStateTest" time="0.0"/>
+  <testcase name="filtersKeepAppliedKeywordAndLimitButResetPage" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="expiredAndFutureRecordsAreRemoved" classname="tw.pinuyumayan.search.SearchStateTest" time="0.0"/>
+  <testcase name="historyIsBoundedAndRecentFirst" classname="tw.pinuyumayan.search.SearchStateTest" time="0.006"/>
+  <testcase name="canonicalTermsDeduplicateWithoutChangingOriginalSpelling" classname="tw.pinuyumayan.search.SearchStateTest" time="0.0"/>
+  <testcase name="malformedOrUnexpectedPersistenceDoesNotEnableHistory" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <testcase name="emptySearchAndInvalidQueriesDoNotEnterHistory" classname="tw.pinuyumayan.search.SearchStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

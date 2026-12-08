@@ -60,7 +60,7 @@ TOPICS = {
     "ANDROID-DICTIONARY-SHARE": (29, "Android 辭典詞條分享", "從已核對公開詞條開啟原生分享並帶入詞條連結", "正式公開詞條與 App 發布驗收"),
     "ANDROID-DICTIONARY-RELATED": (29, "Android 辭典相關詞彙", "按需顯示審閱公開的相關詞彙，支援開啟詞條與返回原頁", "正式公開詞彙資料與 App 發布驗收"),
     "ANDROID-DICTIONARY-CATALOG": (29, "Android 公開語料來源", "查看公開資料來源統計並依方言與來源篩選，保留已提交的搜尋", "正式公開語料、裝置與 App 發布驗收"),
-    "ANDROID-DICTIONARY-HISTORY": (29, "Android 辭典最近搜尋", "支援裝置端選擇啟用、重查、個別刪除及全清，搜尋紀錄與全站搜尋分開保存", "正式裝置、公開語料及 App 發布驗收"),
+    "ANDROID-DICTIONARY-HISTORY": (29, "Android 辭典最近搜尋", "驗證裝置端預設停用、成功手動查詢留存，以及草稿與畫面重建的保存邊界", "重查與刪除的裝置操作、正式語料及 App 發布驗收"),
     "BETA-WEB-RECOVERY": (26, "Beta Web 映像復原候選", "以歷史已校驗的執行檔重封裝，隔離查驗首頁、工作區登入邊界與靜態資源", "Web 與 API 及資料接線驗證、Beta 入口恢復"),
     "BETA-STATUS-BRIDGE": (26, "新版 Web 與 API 狀態接線", "隔離驗證新版服務配對、狀態讀取及 API 暫停後的回復", "發布映像封裝、授權正式資料與 Beta 入口驗收"),
     "BETA-WEB-ROUTING-CANDIDATE": (26, "新版 Beta Web 映像與入口候選", "封裝釘定 MAIN 來源的 Web 映像，隔離驗證既有 Beta 上游名稱及移除復原", "新版 API、相容 Beta 資料及公開入口切換"),

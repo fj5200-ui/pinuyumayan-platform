@@ -5,37 +5,80 @@ data class SyncOp(val opId: String, val kind: String, val seq: Long, val clientA
 
 data class SyncResult(val accepted: List<String>, val duplicates: List<String>, val nextCursor: Long)
 
-class SyncJournal(private val capacity: Int = 512) {
-    init { require(capacity > 0) { "capacity must be positive" } }
+class SyncJournal(
+    private val capacity: Int = 512,
+    private val persistence: SyncJournalPersistence? = null,
+) {
     private val ops = LinkedHashMap<String, SyncOp>()
     private var maxSeq = 0L
+    private var writeUncertain = false
 
-    fun push(op: SyncOp): Boolean {
-        require(op.opId.isNotBlank()) { "operation ID required" }
+    init {
+        require(capacity > 0) { "capacity must be positive" }
+        persistence?.load()?.let { snapshot ->
+            require(snapshot.highWater >= 0 && snapshot.pending.size <= capacity)
+            snapshot.pending.forEach { op ->
+                validate(op)
+                require(op.seq <= snapshot.highWater && !ops.containsKey(op.opId)) { "invalid journal snapshot" }
+                ops[op.opId] = op
+            }
+            maxSeq = snapshot.highWater
+        }
+    }
+
+    private fun validate(op: SyncOp) {
+        require(op.opId.isNotBlank() && op.opId.length <= 256) { "operation ID required or too long" }
         require(op.kind in KINDS) { "unknown op kind" }
         require(op.seq >= 0 && op.clientAtMs >= 0) { "seq and time must be non-negative" }
         require(op.payloadJson.length <= 8_192) { "payload too large" }
+    }
+
+    private fun ensureAvailable() {
+        check(!writeUncertain) { "journal write failed; reopen before continuing" }
+    }
+
+    private fun persist(next: Collection<SyncOp>, highWater: Long) {
+        try {
+            persistence?.save(SyncJournalSnapshot(highWater, next.toList()))
+        } catch (failure: Exception) {
+            // Commit may have reached storage before an I/O error. Do not overwrite
+            // or send stale in-memory state; reopen and inspect the durable snapshot.
+            writeUncertain = true
+            throw failure
+        }
+    }
+
+    @Synchronized fun push(op: SyncOp): Boolean {
+        ensureAvailable()
+        validate(op)
         if (ops.containsKey(op.opId)) return false
-        // Backpressure rather than silently discarding an unacknowledged operation.
-        // The caller must retry after acknowledgement or persist the new operation separately.
         check(ops.size < capacity) { "sync journal full; acknowledgement required" }
+        val highWater = maxOf(maxSeq, op.seq)
+        persist(ops.values + op, highWater)
         ops[op.opId] = op
-        if (op.seq > maxSeq) maxSeq = op.seq
+        maxSeq = highWater
         return true
     }
 
-    /** 重放未確認操作（重連後）：依 seq 升冪，最多 limit 筆；回傳批次與下一游標。 */
-    fun replay(limit: Int = 64, kind: String? = null): List<SyncOp> =
-        ops.values.filter { kind == null || it.kind == kind }.sortedBy { it.seq }.take(limit)
-
-    fun ack(opIds: List<String>): Int {
-        var n = 0
-        opIds.forEach { if (ops.remove(it) != null) n++ }
-        return n
+    /** Replay unacknowledged operations only after the durable commit. */
+    @Synchronized fun replay(limit: Int = 64, kind: String? = null): List<SyncOp> {
+        ensureAvailable()
+        return ops.values.filter { kind == null || it.kind == kind }.sortedBy { it.seq }.take(limit)
     }
 
-    fun size(): Int = ops.size
-    fun lastSeq(): Long = maxSeq
+    @Synchronized fun ack(opIds: List<String>): Int {
+        ensureAvailable()
+        val ids = opIds.toSet()
+        val next = ops.values.filterNot { it.opId in ids }
+        val removed = ops.size - next.size
+        if (removed == 0) return 0
+        persist(next, maxSeq)
+        ids.forEach { ops.remove(it) }
+        return removed
+    }
+
+    @Synchronized fun size(): Int { ensureAvailable(); return ops.size }
+    @Synchronized fun lastSeq(): Long { ensureAvailable(); return maxSeq }
 
     companion object {
         val KINDS = listOf("learning.progress", "community.post.read", "dm.send", "dm.read", "notification.read")

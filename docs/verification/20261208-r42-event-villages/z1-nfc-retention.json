@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "b631b541baa93c6d63d2283fd3cf5d2cff9d52f8",
+  "verifiedAtAsiaTaipei": "2026-12-08T08:17:58+08:00",
+  "host": "Z1",
+  "jobId": "xdsh6x63nt",
+  "jobExitCode": 0,
+  "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r42-villages-nfc.lMCKpTGs",
+  "remoteEvidenceSha256": {
+    "test.log": "a706799fa7526547e02a7ee516d04bf07ecd1de287b02a8262adc3cfecd72ec3",
+    "migrations.log": "30aea092e6c3fee2b4eaecc0a87032551d9201ef43ce9aa3f1f5c853454e93d9",
+    "candidate.tgz": "4f33e30a3d2578846bb86874f4152872138091663fcc5ad5b8a691a40293f1a4"
+  },
+  "changedRuntimeSourceSha256": {
+    "packages/platform-contract/content.ts": "0277fb1ceb86b53ab39b0ea1310bc131de401e0cde53f9c51f73dd792304d0b0",
+    "packages/platform-contract/content-schema.ts": "9b8724bd243d736b539b9198230b1e5b5f18f11e5ea505941145864eb48a6c53",
+    "tests/content-http.test.mjs": "caa0b746c0df8254edd27e3049bcf31abf7cfe15c650bdc6a72397985524c6f4",
+    "tests/events-calendar-database.mjs": "53ce4ea4c09107a2efc2e2e0c624af2803ee150e8273c19c58e2c4031f67d32b"
+  },
+  "runtime": {
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "node": "24.23.0",
+    "cachedR42RuntimeImagesReused": true,
+    "productMigrationsApplied": 24,
+    "appDbRole": "status_reader_writer",
+    "publishedPorts": [],
+    "retiredDatabaseContainerAndNetwork": true,
+    "removedTemporaryFixtureCredential": true
+  },
+  "checks": {
+    "nodeTestsPassed": 19,
+    "nodeTestsTotal": 19,
+    "storedVillageLabelPolicyUtf16Units": 120,
+    "nfcTransportLimitUtf16Units": 480,
+    "legacyExpandingFixtureStoredUtf16Units": 120,
+    "legacyExpandingFixtureFacetUtf16Units": 239,
+    "bothOriginalAndNormalizedLabelSelectSamePublicListRow": true,
+    "canonicalFacetLabelMatchesTaipeiCalendar": true,
+    "publicListPreservesOriginalStoredLabel": true,
+    "fixtureRollbackVerified": true
+  }
+}

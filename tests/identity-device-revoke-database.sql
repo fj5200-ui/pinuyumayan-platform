@@ -124,3 +124,80 @@ DO $$BEGIN
  RAISE NOTICE 'PASS rollback removes all eng-devdec fixtures';
 END$$;
 ROLLBACK;
+
+-- R64: actual runtime role, credential-bound session issuance and scoped revocation.
+-- Fixture transaction is always rolled back. The briefly disabled insert trigger
+-- is used only to construct a legacy pre-040 row inside this disposable test DB.
+BEGIN;
+SET LOCAL statement_timeout='15s';
+SET LOCAL lock_timeout='3s';
+INSERT INTO identity.accounts(id,identifier,display_name,password_hash) VALUES
+ ('6d640000-0000-4000-8000-000000000001','r64-owner@example.invalid','fixture','fixture-only'),
+ ('6d640000-0000-4000-8000-000000000002','r64-other@example.invalid','fixture','fixture-only');
+INSERT INTO identity.grants(account_id,role,scope) VALUES
+ ('6d640000-0000-4000-8000-000000000001','member','self'),
+ ('6d640000-0000-4000-8000-000000000002','member','self');
+INSERT INTO identity.passkey_credentials(account_id,credential_id,public_key) VALUES
+ ('6d640000-0000-4000-8000-000000000001',repeat('R',43),repeat('A',88)),
+ ('6d640000-0000-4000-8000-000000000001',repeat('S',43),repeat('B',88)),
+ ('6d640000-0000-4000-8000-000000000002',repeat('T',43),repeat('C',88));
+INSERT INTO identity.sessions(id,account_id,token_hash,level) VALUES
+ ('6d640000-0000-4000-8000-000000000011','6d640000-0000-4000-8000-000000000001',repeat('1',64),'password');
+ALTER TABLE identity.sessions DISABLE TRIGGER passkey_session_source_required;
+INSERT INTO identity.sessions(account_id,token_hash,level) VALUES
+ ('6d640000-0000-4000-8000-000000000001',repeat('2',64),'passkey'),
+ ('6d640000-0000-4000-8000-000000000002',repeat('3',64),'passkey');
+ALTER TABLE identity.sessions ENABLE TRIGGER passkey_session_source_required;
+INSERT INTO identity.step_ups(token_hash,session_id,account_id,purpose,expires_at)
+ VALUES(repeat('a',64),'6d640000-0000-4000-8000-000000000011','6d640000-0000-4000-8000-000000000001','device-approve',clock_timestamp()+interval '5 minutes');
+SET LOCAL ROLE pinu_identity_runtime;
+DO $$
+DECLARE a uuid:='6d640000-0000-4000-8000-000000000001';
+ b uuid:='6d640000-0000-4000-8000-000000000002';
+ actor uuid:='6d640000-0000-4000-8000-000000000011';
+ k bigint;l bigint;m bigint;v jsonb;denied boolean:=false;
+BEGIN
+ SELECT id INTO k FROM identity.passkey_credentials WHERE credential_id=repeat('R',43);
+ SELECT id INTO l FROM identity.passkey_credentials WHERE credential_id=repeat('S',43);
+ SELECT id INTO m FROM identity.passkey_credentials WHERE credential_id=repeat('T',43);
+ IF has_column_privilege(current_user,'identity.sessions','passkey_credential_id','INSERT')
+ OR has_column_privilege(current_user,'identity.sessions','passkey_credential_id','UPDATE') THEN RAISE EXCEPTION 'direct source mutation granted';END IF;
+ BEGIN
+  INSERT INTO identity.sessions(account_id,token_hash,level) VALUES(a,repeat('9',64),'passkey');
+ EXCEPTION WHEN check_violation THEN denied:=true; END;
+ IF NOT denied THEN RAISE EXCEPTION 'unbound passkey session accepted';END IF;
+ RAISE NOTICE 'PASS runtime cannot create unbound or change credential source';
+ INSERT INTO identity.passkey_challenges(challenge,account_id,kind) VALUES
+  (repeat('x',43),a,'login'),(repeat('y',43),a,'login'),(repeat('z',43),b,'login');
+ v:=identity.complete_passkey_login(a,k,0,1,repeat('x',43),repeat('4',64));
+ IF v->>'ok' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'first session failed';END IF;
+ v:=identity.complete_passkey_login(a,l,0,1,repeat('y',43),repeat('5',64));
+ IF v->>'ok' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'second session failed';END IF;
+ v:=identity.complete_passkey_login(b,m,0,1,repeat('z',43),repeat('6',64));
+ IF v->>'ok' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'other session failed';END IF;
+ IF NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('4',64) AND account_id=a AND passkey_credential_id=k AND revoked_at IS NULL)
+ OR NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('5',64) AND account_id=a AND passkey_credential_id=l AND revoked_at IS NULL)
+ OR NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('6',64) AND account_id=b AND passkey_credential_id=m AND revoked_at IS NULL)
+ THEN RAISE EXCEPTION 'credential linkage missing';END IF;
+ RAISE NOTICE 'PASS credential source bound at atomic login';
+ BEGIN
+  v:=identity.decide_member_device(a,actor,repeat('R',43),repeat('a',64),'revoked','r64-test-rollback');
+  IF v->>'ok' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'rollback setup failed';END IF;
+  RAISE EXCEPTION USING ERRCODE='P6401',MESSAGE='fixture rollback';
+ EXCEPTION WHEN SQLSTATE 'P6401' THEN NULL;END;
+ IF NOT EXISTS(SELECT 1 FROM identity.passkey_credentials WHERE id=k)
+ OR NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('4',64) AND passkey_credential_id=k AND revoked_at IS NULL)
+ THEN RAISE EXCEPTION 'rollback did not restore credential/session';END IF;
+ RAISE NOTICE 'PASS rollback restores credential and session together';
+ v:=identity.decide_member_device(a,actor,repeat('R',43),repeat('a',64),'revoked','r64-test-revoke');
+ IF v->>'ok' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'revoke failed';END IF;
+ IF NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('4',64) AND revoked_at IS NOT NULL)
+ OR NOT EXISTS(SELECT 1 FROM identity.sessions WHERE token_hash=repeat('2',64) AND revoked_at IS NOT NULL)
+ THEN RAISE EXCEPTION 'bound or legacy session still active';END IF;
+ RAISE NOTICE 'PASS removed credential and same-account legacy passkey sessions revoked';
+ IF (SELECT count(*) FROM identity.sessions WHERE token_hash IN(repeat('1',64),repeat('3',64),repeat('5',64),repeat('6',64)) AND revoked_at IS NULL)<>4
+ THEN RAISE EXCEPTION 'unrelated session revoked';END IF;
+ RAISE NOTICE 'PASS password, other credential and other-account sessions unaffected';
+END$$;
+RESET ROLE;
+ROLLBACK;

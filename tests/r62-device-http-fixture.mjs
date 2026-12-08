@@ -115,8 +115,12 @@ try{
  check(await req("/member/devices/"+requested.deviceId+"/approve","POST",{stepUpToken:deviceStep.token},token),403,"device approval step-up replay denied");
  const revokeStep=check(await req("/auth/step-up","POST",{password,purpose:"device-approve"},token),200,"request revoke step-up");
  check(await req("/member/devices/"+requested.deviceId+"/revoke","POST",{stepUpToken:revokeStep.token},token),200,"device request revoked");
+ const activeOpt=check(await req("/login/passkey/options","POST",{identifier}),200,"second passkey options");
+ const activePasskey=check(await req("/login/passkey","POST",assertion(activeOpt.challenge,2)),200,"second passkey session issued");
+ check(await req("/me","GET",undefined,activePasskey.token),200,"second passkey session active before credential revoke");
  const keyStep=check(await req("/auth/step-up","POST",{password,purpose:"device-approve"},token),200,"credential revoke step-up");
  check(await req("/member/devices/"+id+"/revoke","POST",{stepUpToken:keyStep.token},token),200,"passkey credential revoked");
+ check(await req("/me","GET",undefined,activePasskey.token),401,"active passkey session revoked with credential");
  check(await req("/member/devices/"+id+"/revoke","POST",{stepUpToken:keyStep.token},token),403,"credential revoke replay denied");
  check(await req("/login/passkey/options","POST",{identifier}),401,"revoked credential cannot issue login options");
  const inventoryAfter=check(await req("/member/devices","GET",undefined,token),200,"inventory after revoke");

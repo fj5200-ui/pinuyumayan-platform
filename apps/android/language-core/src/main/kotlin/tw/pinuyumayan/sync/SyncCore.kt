@@ -6,18 +6,19 @@ data class SyncOp(val opId: String, val kind: String, val seq: Long, val clientA
 data class SyncResult(val accepted: List<String>, val duplicates: List<String>, val nextCursor: Long)
 
 class SyncJournal(private val capacity: Int = 512) {
+    init { require(capacity > 0) { "capacity must be positive" } }
     private val ops = LinkedHashMap<String, SyncOp>()
     private var maxSeq = 0L
 
     fun push(op: SyncOp): Boolean {
+        require(op.opId.isNotBlank()) { "operation ID required" }
         require(op.kind in KINDS) { "unknown op kind" }
         require(op.seq >= 0 && op.clientAtMs >= 0) { "seq and time must be non-negative" }
         require(op.payloadJson.length <= 8_192) { "payload too large" }
         if (ops.containsKey(op.opId)) return false
-        while (ops.size >= capacity) {
-            val oldest = ops.keys.first()
-            ops.remove(oldest)
-        }
+        // Backpressure rather than silently discarding an unacknowledged operation.
+        // The caller must retry after acknowledgement or persist the new operation separately.
+        check(ops.size < capacity) { "sync journal full; acknowledgement required" }
         ops[op.opId] = op
         if (op.seq > maxSeq) maxSeq = op.seq
         return true

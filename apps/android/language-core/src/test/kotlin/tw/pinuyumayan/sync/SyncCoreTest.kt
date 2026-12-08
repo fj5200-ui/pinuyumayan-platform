@@ -7,17 +7,27 @@ class SyncCoreTest {
     private fun op(id: String, seq: Long, kind: String = "learning.progress") =
         SyncOp(id, kind, seq, 1_700_000_000_000L + seq, "{}")
 
-    @Test fun journalPushDedupesAndCaps() {
+    @Test fun journalPushDedupesAndPreservesUnacknowledgedAtCapacity() {
         val j = SyncJournal(capacity = 3)
         assertTrue(j.push(op("a", 1)))
         assertFalse(j.push(op("a", 1)))
         assertTrue(j.push(op("b", 2)))
         assertTrue(j.push(op("c", 3)))
+        try { j.push(op("d", 4)); fail("unacknowledged operation silently evicted") } catch (e: IllegalStateException) {}
+        assertEquals(listOf("a", "b", "c"), j.replay().map { it.opId })
+        assertEquals(3L, j.lastSeq())
+        assertEquals(1, j.ack(listOf("a")))
         assertTrue(j.push(op("d", 4)))
-        assertEquals(3, j.size())
+        assertEquals(listOf("b", "c", "d"), j.replay().map { it.opId })
         assertEquals(4L, j.lastSeq())
         try { j.push(op("e", 5, kind = "bogus")); fail("unknown kind accepted") } catch (e: IllegalArgumentException) {}
     }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun journalRejectsZeroCapacity() { SyncJournal(0) }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun journalRejectsBlankId() { SyncJournal().push(op(" ", 1)) }
 
     @Test fun journalReplayAckRoundTrip() {
         val j = SyncJournal()

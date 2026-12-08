@@ -25,6 +25,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
  if(!/^[a-f0-9]{64}$/.test(bffKey)||!/^[a-f0-9]{64}$/.test(totpKeyHex))throw Error("invalid identity key");
  const totpKey=Buffer.from(totpKeyHex,"hex");
  const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"pinu_identity_runtime",password,max:5,connectionTimeoutMillis:2500,statement_timeout:3500});
+ pool.on("error",()=>console.error("idle identity database connection closed"));
  const dummy=await passwordHash(newToken()+newToken());
  await pool.query("SELECT 1");app.addHook("onClose",async()=>{await pool.end();});
  async function grants(db:DB,id:string):Promise<Grant[]>{const r=await db.query("SELECT role,scope FROM identity.grants WHERE account_id=$1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at>clock_timestamp()) ORDER BY role,scope",[id]);return r.rows.filter(isGrant);}

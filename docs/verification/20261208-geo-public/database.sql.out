@@ -1,0 +1,7 @@
+psql:<stdin>:129: NOTICE:  PASS tribes, layers, audit tables and public_read function present
+psql:<stdin>:129: NOTICE:  PASS approval gate: unapproved and unpublished tribes read back as empty, stored coordinates only
+psql:<stdin>:129: NOTICE:  PASS places KNN ordering, radius, limit, bbox and privacy gate
+psql:<stdin>:129: NOTICE:  PASS layers visibility gate with GeoJSON bounds and legend source
+psql:<stdin>:129: NOTICE:  PASS query whitelist rejects unknown kind, unapproved enumeration and malformed limits
+psql:<stdin>:129: NOTICE:  PASS audit whitelist and immutable audit records
+psql:<stdin>:129: NOTICE:  PASS anonymous app role reads via public_read only, direct enumeration denied

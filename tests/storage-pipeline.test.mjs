@@ -23,7 +23,7 @@ test("MIME 白名單：宣告型別必須與嗅探同族",()=>{
 });
 test("隔離路徑與還原",()=>{
  assert.equal(quarantinePath("inbox/a.wav","mime-mismatch"),"_quarantine/mime-mismatch/inbox/a.wav");
- assert.equal(quarantinePath("/x.png","oversize"),"_quarantine/oversize/x.png");
+ assert.throws(()=>quarantinePath("/x.png","oversize"),/invalid-key/);
  assert.throws(()=>quarantinePath("a","bogus-reason"));
  assert.throws(()=>quarantinePath("","mime-mismatch"));
  assert.equal(isQuarantined("_quarantine/scan-failed/x"),true);

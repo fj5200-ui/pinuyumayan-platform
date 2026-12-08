@@ -14,6 +14,7 @@ function walkUp(match:(dir:string)=>string|null):string|null{
 }
 const routesPath=walkUp(d=>{const p=resolve(d,"docs/design-v29/routes.json");return existsSync(p)?p:null;})
  ?? walkUp(d=>{const p=resolve(d,"docs/design-v29/routes.json");return p;});
+if(!routesPath)throw new Error("docs/design-v29/routes.json not found from cwd upward walk");
 const allRoutes=JSON.parse(readFileSync(routesPath,"utf8")) as RouteEntry[];
 export const CMS_ROUTES:RouteEntry[]=allRoutes.filter(r=>r.surface==="cms");
 export type WorkspaceSpace="collaboration"|"system";

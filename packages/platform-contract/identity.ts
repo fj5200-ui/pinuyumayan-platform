@@ -185,8 +185,10 @@ export function isDeviceActionInput(v:unknown):v is {stepUpToken:string}{
 }
 const PASSKEY_LOGIN_INPUT_KEYS=["identifier","credential"];
 const PASSKEY_CRED_KEYS=["id","rawId","type","response"];
-const PASSKEY_RESP_KEYS=["clientDataJSON","attestationObject"];
-export function isPasskeyLoginInput(v:unknown):v is {identifier:string;credential:{id:string;rawId:string;type:string;response:{clientDataJSON:string;attestationObject:string}}}{
+// 登入斷言採真實驗證器形狀（WebAuthn L3 AuthenticationResponseJSON）：
+// authenticatorData+signature 為必要欄位；attestationObject 僅屬註冊回應，不得出現在登入斷言。
+const PASSKEY_RESP_KEYS=["clientDataJSON","authenticatorData","signature","userHandle"];
+export function isPasskeyLoginInput(v:unknown):v is {identifier:string;credential:{id:string;rawId:string;type:string;response:{clientDataJSON:string;authenticatorData:string;signature:string;userHandle:string|null}}}{
  if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
  if(Object.keys(x).some(k=>!PASSKEY_LOGIN_INPUT_KEYS.includes(k)))return false;
  if(typeof x.identifier!=="string"||x.identifier.length<3||x.identifier.length>254)return false;
@@ -195,7 +197,10 @@ export function isPasskeyLoginInput(v:unknown):v is {identifier:string;credentia
  if(typeof cr.id!=="string"||cr.id.length===0||typeof cr.rawId!=="string"||cr.rawId.length===0||cr.type!=="public-key")return false;
  const rs=cr.response;if(typeof rs!=="object"||rs===null)return false;const rp=rs as Record<string,unknown>;
  if(Object.keys(rp).some(k=>!PASSKEY_RESP_KEYS.includes(k)))return false;
- return typeof rp.clientDataJSON==="string"&&rp.clientDataJSON.length>0&&typeof rp.attestationObject==="string"&&rp.attestationObject.length>0;
+ return typeof rp.clientDataJSON==="string"&&rp.clientDataJSON.length>0
+  &&typeof rp.authenticatorData==="string"&&rp.authenticatorData.length>0
+  &&typeof rp.signature==="string"&&rp.signature.length>0
+  &&(rp.userHandle===null||typeof rp.userHandle==="string");
 }
 // 角色與會員管理契約（eng-14-04）
 export type AdminMemberSummary={id:string;identifier:string;displayName:string;active:boolean;createdAt:string;roles:{role:string;scope:string}[]};

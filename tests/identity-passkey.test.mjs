@@ -52,9 +52,16 @@ test("device decision receipt and inputs",()=>{
  assert.equal(isDeviceActionInput({stepUpToken:"short"}),false);
  assert.equal(isDeviceActionInput({stepUpToken:TOKEN,extra:1}),false);
 });
-test("passkey login input contract",()=>{
- const c={id:CRED,rawId:CRED,type:"public-key",response:{clientDataJSON:"x",attestationObject:"y"}};
+test("passkey login input contract (real authenticator assertion shape)",()=>{
+ // WebAuthn L3 登入斷言：clientDataJSON+authenticatorData+signature 必要；userHandle 可為 null。
+ const c={id:CRED,rawId:CRED,type:"public-key",response:{clientDataJSON:"x",authenticatorData:"y",signature:"z",userHandle:null}};
  assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:c}),true);
+ assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{...c,response:{...c.response,userHandle:"u"}}}),true);
+ // 註冊形狀（attestationObject）不得通過登入守衛。
+ assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{id:CRED,rawId:CRED,type:"public-key",response:{clientDataJSON:"x",attestationObject:"y"}}}),false);
+ // 缺任何必要欄位皆拒絕。
+ assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{...c,response:{clientDataJSON:"x",authenticatorData:"y",userHandle:null}}}),false);
+ assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{...c,response:{clientDataJSON:"x",signature:"z",userHandle:null}}}),false);
  assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{...c,response:{}}}),false);
  assert.equal(isPasskeyLoginInput({identifier:"",credential:c}),false);
  assert.equal(isPasskeyLoginInput({identifier:"user@pinuyumayan.tw",credential:{...c,extra:1}}),false);

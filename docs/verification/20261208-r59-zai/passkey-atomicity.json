@@ -1,0 +1,11 @@
+{
+  "workPackage": "eng-14-03 (passkey counter/session atomicity + real authenticator assertion shape)",
+  "generation": "rebuild-20261206-1820",
+  "base": "df515af (absorb main eb813e2)",
+  "verifiedAt": "2026-12-08T23:03:51+08:00",
+  "change": "login completion is now one transaction: challenge single-use DELETE + optimistic-lock counter UPDATE (WHERE sign_count=prev) + session INSERT, all-or-nothing; clone guard rejects newCounter<=prev except both-zero; contract isPasskeyLoginInput now requires authenticatorData+signature (real WebAuthn L3 assertion) and rejects registration-shaped attestationObject; failed verification no longer burns the challenge",
+  "sha256": {"apps/api/src/identity-passkey.ts":"e221e9930eeaaddc5cbe9c83a39f638eef4c002ebdba22491b69822c0596f09a","packages/platform-contract/identity.ts":"9707f4d498df6d5fe9d0baa9b5b552c634cb77798f347257a6c210b47f945725","tests/identity-passkey-atomicity.test.mjs":"91947056b9d27a2e4cbc99a06de836ccde9fa40a220a840c3e61fdb883721f37","tests/identity-passkey.test.mjs":"6370d83a534e5001a51b77874d9ac23002c5bde5cfd2d008ef7746294ba7a9e0"},
+  "tests": {"suite":"node --test tests/*.test.mjs","pass":347,"fail":0,"skipped":0,"newCoverage":"6 passkey completion/contract cases incl. clone guard, counter race rollback, challenge preservation on denial"},
+  "apiTypecheckExit": 0,
+  "limitations": ["unit/route contract tests with in-memory SQL adapter; no real WebAuthn authenticator or database E2E in this round"]
+}

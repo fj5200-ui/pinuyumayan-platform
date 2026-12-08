@@ -53,15 +53,24 @@ const contentResponse=(name:string)=>({description:"Versioned content response",
 const contentKind={in:"path",name:"kind",required:true,schema:{enum:["news","events","knowledge"]}};
 const contentErrors={"400":{description:"Invalid request"},"403":{description:"Permission or publication condition denied"},"404":{description:"Not found"},"409":{description:"Version or state conflict"},"503":{description:"Content unavailable"}};
 const pageParams=[{in:"query",name:"page",schema:{type:"integer",minimum:1,maximum:2000}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:50}}];
+const villageParam={in:"query",name:"village",description:"Events only. Exact published source label after NFC normalization. An empty value or omission matches all labels.",schema:{type:"string",maxLength:120}};
 Object.assign(doc.paths,{
-"/api/v1/content/{kind}":{get:{operationId:"listPublishedContent",parameters:[contentKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}},{in:"query",name:"from",schema:{type:"string",format:"date"}},{in:"query",name:"to",schema:{type:"string",format:"date"}},{in:"query",name:"sort",schema:{enum:["latest","oldest","upcoming"]}},{in:"query",name:"state",schema:{enum:["all","pending","upcoming","ongoing","ended","postponed","cancelled"]}}],responses:{"200":contentResponse("PublicContentResult"),...contentErrors}}},
+"/api/v1/content/{kind}":{get:{operationId:"listPublishedContent",parameters:[contentKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}},{in:"query",name:"from",schema:{type:"string",format:"date"}},{in:"query",name:"to",schema:{type:"string",format:"date"}},{in:"query",name:"sort",schema:{enum:["latest","oldest","upcoming"]}},{in:"query",name:"state",schema:{enum:["all","pending","upcoming","ongoing","ended","postponed","cancelled"]}},villageParam],responses:{"200":contentResponse("PublicContentResult"),...contentErrors}}},
 "/api/v1/content/{kind}/{slug}":{get:{operationId:"getPublishedContent",parameters:[contentKind,{in:"path",name:"slug",required:true,schema:{type:"string"}}],responses:{"200":contentResponse("PublicContentItem"),...contentErrors}}},
 "/api/v1/events/calendar":{get:{operationId:"getEventCalendar",summary:"Count filtered published events on each Taipei calendar day",parameters:[
  {in:"query",name:"month",required:true,schema:{type:"string",pattern:"^(?!0000)\\d{4}-(0[1-9]|1[0-2])$"}},
  {in:"query",name:"q",schema:{type:"string",maxLength:100}},
  {in:"query",name:"category",schema:{enum:["all",...Object.keys(CATEGORIES.events)]}},
  {in:"query",name:"state",description:"Unscheduled and postponed events are not assigned to calendar dates.",schema:{enum:["all","pending","upcoming","ongoing","ended","postponed","cancelled"]}},
+ villageParam,
 ],responses:{"200":contentResponse("EventCalendar"),...contentErrors}}},
+"/api/v1/events/villages":{get:{operationId:"listPublicEventVillageLabels",summary:"Page published event source labels by filtered event count",description:"Counts distinct events for each nonempty normalized source label. Sort by count descending and then label. A source label does not assert a canonical community identifier.",parameters:[
+ ...pageParams,
+ {in:"query",name:"q",schema:{type:"string",maxLength:100}},
+ {in:"query",name:"category",schema:{enum:["all",...Object.keys(CATEGORIES.events)]}},
+ {in:"query",name:"state",schema:{enum:["all","pending","upcoming","ongoing","ended","postponed","cancelled"]}},
+ {in:"query",name:"from",schema:{type:"string",format:"date"}},{in:"query",name:"to",schema:{type:"string",format:"date"}},
+],responses:{"200":contentResponse("EventVillages"),...contentErrors}}},
 "/api/v1/identity/content/{kind}":{get:{operationId:"listContentWorkflow",parameters:[contentKind,...pageParams,{in:"query",name:"id",schema:{type:"string",format:"uuid"}}],security:[{InternalBff:[],MemberSession:[]}],responses:{"200":contentResponse("ContentWorkflowResult"),...contentErrors,...authResponses}},post:{operationId:"mutateContentWorkflow",parameters:[contentKind],security:[{InternalBff:[],MemberSession:[]}],requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/ContentMutation"}}}},responses:{"200":contentResponse("ContentMutationReceipt"),...contentErrors,...authResponses}}}
 });
 Object.assign(doc.components.schemas,heritageSchemas);

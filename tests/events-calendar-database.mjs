@@ -59,15 +59,15 @@ try{
     CASE WHEN $4='withdrawn' THEN now() END)`,[id,reviewer,publisher,schedule]);
   return id;
  }
- const multi=await event("taipei-cross-month",{event:{startsAt:before,endsAt:after}});
- await event("other-category",{category:"course"});
- await event("other-text",{title:"Má x 活動"});
- await event("cancelled",{event:{override:"cancelled"}});
- await event("postponed",{event:{override:"postponed"}});
- await event("unscheduled",{event:{dateState:"pending",startsAt:null,endsAt:null,allDay:false}});
- await event("restricted",{event:{participation:"restricted",participationNotes:"Fixture only"}});
- await event("withdrawn",{},"withdrawn");
- await event("future-publication",{},"future");
+ const multi=await event("taipei-cross-month",{villageLabel:"Máta",event:{startsAt:before,endsAt:after}});
+ await event("other-category",{villageLabel:"Ma\u0301ta",category:"course"});
+ await event("other-text",{villageLabel:"Máta北",title:"Má x 活動"});
+ await event("cancelled",{villageLabel:"Máta",event:{override:"cancelled"}});
+ await event("postponed",{villageLabel:"Fixture postponed",event:{override:"postponed"}});
+ await event("unscheduled",{villageLabel:"Fixture undated",event:{dateState:"pending",startsAt:null,endsAt:null,allDay:false}});
+ await event("restricted",{villageLabel:"Fixture restricted",event:{participation:"restricted",participationNotes:"Fixture only"}});
+ await event("withdrawn",{villageLabel:"Fixture withdrawn"},"withdrawn");
+ await event("future-publication",{villageLabel:"Fixture future"},"future");
  await db.query("SET LOCAL ROLE status_reader_writer");
  const {rows:[role]}=await db.query("SELECT current_user AS name,has_table_privilege(current_user,'platform_content.revisions','SELECT') AS can_read_private");
  assert.deepEqual(role,{name:"status_reader_writer",can_read_private:false});
@@ -86,18 +86,39 @@ try{
   assert.equal(agenda.total,count);
   assert.deepEqual(agenda.items.map(({slug})=>slug),["taipei-cross-month"]);
  }
+ const dates={from:"2024-02-28",to:"2024-02-29"};
+ const facetPath="/api/v1/events/villages";
+ const villages=await get(facetPath,dates);
+ assert.equal(villages.total,2);
+ assert.deepEqual(villages.items,[{label:"Máta",count:3},{label:"Máta北",count:1}]);
+ assert.deepEqual((await get(facetPath,{...dates,limit:"1",page:"2"})).items,[{label:"Máta北",count:1}]);
+ const beyond=await get(facetPath,{...dates,limit:"1",page:"3"});
+ assert.equal(beyond.total,2);
+ assert.deepEqual(beyond.items,[]);
+ assert.deepEqual((await get(facetPath,{...dates,...filters})).items,[{label:"Máta",count:1}]);
+ const exact={village:"Ma\u0301ta",state:"ended"};
+ const list=await get("/api/v1/content/events",{...dates,...exact});
+ assert.deepEqual(new Set(list.items.map(({slug})=>slug)),new Set(["taipei-cross-month","other-category"]));
+ assert.equal(list.total,2);
+ assert.deepEqual(await calendar("2024-02",exact),[["2024-02-28",1],["2024-02-29",2]]);
+ assert.deepEqual(await calendar("2024-02",{village:"Máta北",state:"ended"}),[["2024-02-29",1]]);
  assert.deepEqual(await calendar("9999-12"),[]);
  await db.query("RESET ROLE");
  await db.query("UPDATE platform_content.publications SET withdrawn_at=now() WHERE document_id=$1",[multi]);
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.deepEqual(await calendar("2024-02",filters),[]);
  assert.deepEqual(await calendar("2024-03",filters),[]);
+ const updated=await get(facetPath,dates);
+ assert.deepEqual(updated.items,[{label:"Máta",count:2},{label:"Máta北",count:1}]);
+ assert.deepEqual(await calendar("2024-02",exact),[["2024-02-29",1]]);
  await db.query("ROLLBACK");
  assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_content.documents")).rows[0].total,0);
  console.log(JSON.stringify({scope:"Isolated Z1 Fastify and PostgreSQL synthetic fixtures",...version,role:role.name,
   roleCannotReadPrivateRevisions:true,unfiltered,filtered,adjacentMonth,countMatchesAgenda:true,
   literalNfcKeyword:true,categoryAndState:true,postponedPendingAndRestrictedExcluded:true,
-  withdrawnAndFuturePublicationExcluded:true,withdrawalImmediatelyReflected:true,rollbackVerified:true}));
+  withdrawnAndFuturePublicationExcluded:true,withdrawalImmediatelyReflected:true,rollbackVerified:true,
+  villages:{publicOnly:true,nfcMergedLabels:true,exactSelectionWithoutPrefixMatch:true,monthAndAgendaParity:true,
+   beforeWithdrawal:villages.items,afterWithdrawal:updated.items,boundedPagination:true,queryCategoryAndState:true}}));
 }finally{
  await app.close();
  await db.end();

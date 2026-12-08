@@ -17,11 +17,17 @@ export type WorkflowDetail=WorkflowItem&{payload:DocumentPayload;note:string;rig
 export type WorkflowResult={schemaVersion:"1.0.0";generation:typeof GENERATION;identity:Identity;kind:Kind;total:number;page:number;limit:number;items:WorkflowItem[];detail:WorkflowDetail|null;context?:string};
 export type PublicItem={id:string;kind:Kind;slug:string;revision:number;publishedAt:string;updatedAt:string;payload:DocumentPayload;featuredActive:boolean;announcementActive:boolean;eventState:"pending"|"upcoming"|"ongoing"|"ended"|"postponed"|"cancelled"|null;registrationState:"none"|"unconfigured"|"not-open"|"open"|"closed"|null};
 export type PublicResult={schemaVersion:"1.0.0";generation:typeof GENERATION;kind:Kind;total:number;page:number;limit:number;items:PublicItem[]};
-export type PublicQuery={kind:Kind;q:string;category:string;page:number;limit:number;from:string|null;to:string|null;sort:"latest"|"oldest"|"upcoming";state:"all"|"pending"|"upcoming"|"ongoing"|"ended"|"postponed"|"cancelled"};
+export type PublicQuery={kind:Kind;q:string;category:string;page:number;limit:number;from:string|null;to:string|null;sort:"latest"|"oldest"|"upcoming";state:"all"|"pending"|"upcoming"|"ongoing"|"ended"|"postponed"|"cancelled";village?:string};
+export type EventVillageResult={schemaVersion:typeof CONTENT_VERSION;generation:typeof GENERATION;total:number;page:number;limit:number;items:{label:string;count:number}[]};
 const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,keys:string[])=>Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const integer=(x:unknown,min:number,max=Number.MAX_SAFE_INTEGER):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=min&&x<=max;
 const text=(x:unknown,max:number,min=0):x is string=>typeof x==="string"&&x.length>=min&&x.length<=max&&x===x.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(x);
+const eventVillageLabel=(x:unknown):string|null=>{
+ if(!text(x,120))return null;
+ const normalized=x.normalize("NFC");
+ return text(normalized,120)?normalized:null;
+};
 export const isKind=(x:unknown):x is Kind=>x==="news"||x==="events"||x==="knowledge";
 export const isSlug=(x:unknown):x is string=>typeof x==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)&&x.length<=100;
 export const isInstant=(x:unknown):x is string=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x.replace(/Z$/,x.includes(".")?"Z":".000Z");
@@ -95,12 +101,34 @@ export function isPublicItem(x:unknown):x is PublicItem{
 export function isPublicResult(x:unknown):x is PublicResult{return rec(x)&&exact(x,["schemaVersion","generation","kind","total","page","limit","items"])&&x.schemaVersion===CONTENT_VERSION&&x.generation===GENERATION&&isKind(x.kind)&&integer(x.total,0)&&integer(x.page,1,2000)&&integer(x.limit,1,50)&&Array.isArray(x.items)&&x.items.length<=x.limit&&x.items.every(isPublicItem)&&new Set(x.items.map(i=>i.id)).size===x.items.length&&x.items.every(i=>i.kind===x.kind);}
 function number(s:unknown,def:number,max:number){if(s===undefined)return def;return typeof s==="string"&&/^[1-9]\d{0,4}$/.test(s)&&integer(Number(s),1,max)?Number(s):null;}
 export function parsePublicQuery(kind:Kind,x:unknown):PublicQuery|null{
- if(!rec(x)||Object.keys(x).some(k=>!["q","category","page","limit","from","to","sort","state"].includes(k)))return null;
+ if(!rec(x)||Object.keys(x).some(k=>!["q","category","page","limit","from","to","sort","state","village"].includes(k)))return null;
+ const village=x.village===undefined?"":eventVillageLabel(x.village);
+ if(village===null||(kind!=="events"&&x.village!==undefined))return null;
  const q=x.q??"",c=x.category??"all",p=number(x.page,1,2000),l=number(x.limit,20,50),from=x.from||null,to=x.to||null,sort=x.sort??(kind==="events"?"upcoming":"latest"),state=x.state??"all";
  if(!text(q,100)||typeof c!=="string"||c!=="all"&&!Object.hasOwn(CATEGORIES[kind],c)||p===null||l===null||!(from===null||isDay(from))||!(to===null||isDay(to))||from&&to&&from>to||!(sort==="latest"||sort==="oldest"||sort==="upcoming"&&kind==="events")||!(state==="all"||kind==="events"&&eventStates.includes(String(state))))return null;
- return {kind,q:q.normalize("NFC"),category:c,page:p,limit:l,from,to,sort,state:state as PublicQuery["state"]};
+ return {kind,q:q.normalize("NFC"),category:c,page:p,limit:l,from,to,sort,state:state as PublicQuery["state"],...(village?{village}:{})};
 }
-export const queryString=(q:PublicQuery)=>new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit),sort:q.sort,state:q.state,...(q.from?{from:q.from}:{}),...(q.to?{to:q.to}:{})}).toString();
+export const queryString=(q:PublicQuery)=>new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit),sort:q.sort,state:q.state,...(q.from?{from:q.from}:{}),...(q.to?{to:q.to}:{}),...(q.village?{village:q.village}:{})}).toString();
+export const matchesEventVillage=(x:PublicItem,q:PublicQuery):boolean=>
+ !q.village||(x.kind==="events"&&eventVillageLabel(x.payload.villageLabel)===q.village);
+export function parseEventVillagesQuery(x:unknown):PublicQuery|null{
+ if(!rec(x)||Object.entries(x).some(([k,v])=>!["q","category","state","from","to","page","limit"].includes(k)||typeof v!=="string"))return null;
+ return parsePublicQuery("events",x);
+}
+export function matchesEventVillagesResult(x:unknown,q:PublicQuery):x is EventVillageResult{
+ if(!rec(x)||!exact(x,["schemaVersion","generation","total","page","limit","items"])||
+  x.schemaVersion!==CONTENT_VERSION||x.generation!==GENERATION||x.page!==q.page||x.limit!==q.limit||
+  !integer(x.total,0)||!Array.isArray(x.items)||x.items.length!==Math.min(q.limit,Math.max(0,x.total-(q.page-1)*q.limit)))return false;
+ const seen=new Set<string>();
+ let priorCount=Number.MAX_SAFE_INTEGER;
+ for(const item of x.items){
+  if(!rec(item)||!exact(item,["label","count"])||typeof item.label!=="string"||!item.label||
+   eventVillageLabel(item.label)!==item.label||seen.has(item.label)||!integer(item.count,1,priorCount))return false;
+  seen.add(item.label);
+  priorCount=item.count;
+ }
+ return true;
+}
 export function parseWorkflowQuery(x:unknown):{page:number;limit:number;id:string|null}|null{
  if(!rec(x)||Object.keys(x).some(k=>!["page","limit","id"].includes(k)))return null;const p=number(x.page,1,2000),l=number(x.limit,20,50),id=x.id??null;
  return p!==null&&l!==null&&(id===null||isUuid(id))?{page:p,limit:l,id}:null;

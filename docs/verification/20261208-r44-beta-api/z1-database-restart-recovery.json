@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "bed40a06fd3c28fa2405d7234faadf9086cc9b26",
+  "changes": [
+    "公開與身分連線池在閒置 PostgreSQL 連線中斷時記錄固定訊息，讓 API 程序繼續執行。"
+  ],
+  "sourceArchiveSha256": "dc7672f6b636668c7da1ee6845110cb9b639f350915f767f2c5cda4cf5c6187d",
+  "sourceSha256": {
+    "apps/api/src/server.ts": "b69bfdf0380d7bc23b7ad481849ce522c84473f882713e243a22279e2b5ea18f",
+    "apps/api/src/identity.ts": "95293bee088598f30de1989642e03a2062e9e9d2b568befaed836f68d37dd5a7",
+    "package-lock.json": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec"
+  },
+  "candidate": {
+    "tag": "pinu-r44-beta-api:bed40a06fd3c",
+    "manifestDigest": "sha256:17a704c21cab5c233d17dd8b96e67759bde82bca3c9ddb8301ea0551e5f61cf1",
+    "configDigest": "sha256:43731ce4b5787ca4f8dc48f8994864d2cf1c5f41647bb64e8d6e844050eec638",
+    "archiveFile": "candidate-image.tar.gz",
+    "archiveSha256": "d3f8713e0185cf08cd2326444e28d6a1e20c8e764e435c60df2a4e8b6a82aaa5",
+    "archiveBytes": 87776883,
+    "canonicalSourceManifestSha256": "60e2aff8b01ce9ec2af1b111d8f5cfbcc0c8187c5ce7e10e269fe06d532e6ee3",
+    "buildJob": "0p54y4z70k",
+    "buildJobExitCode": 0,
+    "buildVerifiedAtTaipei": "2026-12-08T08:52:18+08:00"
+  },
+  "z1RestartRegression": {
+    "job": "36bq8s3782",
+    "jobExitCode": 0,
+    "verifiedAtTaipei": "2026-12-08T08:53:28+08:00",
+    "postgres": "17.12",
+    "postgis": "3.7.0",
+    "migrationsApplied": 24,
+    "databaseProcessReopened": true,
+    "originalObservationPersisted": true,
+    "healthWhileDatabaseStopped": 503,
+    "healthAfterDatabaseRestart": 200,
+    "generationBeforeAndAfter": "rebuild-20261206-1820",
+    "apiContainerRestartCount": 0,
+    "sameApiProcess": true,
+    "publicPoolIdleHandlerObserved": true,
+    "identityPoolIdleHandlerObserved": true,
+    "privateSessionQueryWithFixtureBffAndNoMatchingAccount": 401,
+    "shadowCaddyPublicStatus": 200,
+    "shadowCaddyNoindexHeader": true,
+    "remainingTemporaryContainers": 0,
+    "namedVolumeRemoved": true,
+    "isolatedNetworkRemoved": true,
+    "temporaryCredentialsRemoved": true,
+    "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r44-api-recovery.VKaspjLp",
+    "remoteEvidenceSha256": {
+      "verify.sh": "9f23d8568e1b72855631c3af6c3d4c7806b3adb20348f0c59d6e0d24d56d0ec8",
+      "build.sh": "0a48455c2bb6bb243b35de49fd7027b4304c54e9c0f86c1c18d2229d88fe282d",
+      "smoke-migrations.log": "acb6c0fcd4fdf9e325a143ad028584da7db94fa0637f9a1a1fe42849d7654d7e",
+      "restart-outage.json": "b5a14c2cd839e37c3cfe4eed4a3990094182b9fdc7b3d5bf4292440b1da29a6a",
+      "restart-health.json": "b37ff1fad697c00fca619be014ebfba5dc0eb7a505df7a56f485b8db30a87f29",
+      "restart-database.json": "8b654752ef805b2f0414709921d04639fbb5c2bd4f6b36bcec113a0a2b3b0422",
+      "restart-recovery.json": "d778ffa722fa0694c81a414410c9ec1def0e42e8d3c98dba8987a282007415df",
+      "restart-idle-events.json": "8296c418724ee05c81e8cc313a301f7114cf0bad1b055ec2c5e61b87161e7b3c",
+      "cleanup.json": "513a6d0662fde5b30204cc17ee42608acb26cabc92dae83b2b6e5257b5a62d3e"
+    }
+  },
+  "w1TypecheckAndContract": {
+    "job": "wpv72b441t",
+    "jobExitCode": 0,
+    "verifiedAtTaipei": "2026-12-08T08:54:25+08:00",
+    "node": "24.23.0",
+    "typescript": "5.9.3",
+    "cachedDevLockMatched": true,
+    "typecheckPassed": true,
+    "regeneratedOpenApiIsByteIdentical": true,
+    "openApiSha256": "2e814940672fb5c06dca4d865ca73ce482a23cc0f0a8fe9c157a9161e186f93d",
+    "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r44-api-type.jEGKANBB",
+    "remoteEvidenceSha256": {
+      "typecheck.log": "fcd9bd19a9e6316fee2c3a0c04ac8cc6f2bf46bcc37eb15bc3a778ea921b31ac",
+      "openapi.log": "cdf91450e1c8352c52e5b999acaf6e316d6ecffa9f16fe051dff8e9c36764dc4",
+      "source.sha256": "5678413af955daa8054b8e4691d64f6fc4dcdbfee0bf712d0c9377f9be87e21f"
+    }
+  },
+  "scope": "隔離持久卷與合成資料。正式 Beta 資料還原及文化公開投影仍須另行驗證。"
+}

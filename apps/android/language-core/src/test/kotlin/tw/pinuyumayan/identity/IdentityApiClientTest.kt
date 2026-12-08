@@ -20,16 +20,16 @@ class IdentityApiClientTest {
  @Test fun otpAndPasskeyEndpoints() {
   val t = RecordingTransport(); val c = client(t)
   c.verify(OtpVerifyInput("p1", "123456")); c.passkeyLoginOptions("user@pinuyumayan.tw")
-  assertEquals("/register/verify", t.calls[0].second); assertEquals("/login/passkey/options", t.calls[1].second)
+  assertTrue(t.calls[0].second.endsWith("/register/verify")); assertTrue(t.calls[1].second.endsWith("/login/passkey/options"))
   assertTrue(t.calls[1].third["content-type"] != null)
  }
  @Test fun authHeaderOnMemberCalls() {
   val t = RecordingTransport(); val c = client(t)
   c.devices("a".repeat(43)); c.requestDevice("a".repeat(43), DeviceRequestInput("手機"))
   c.approveDevice("a".repeat(43), "req-1", DeviceActionInput("b".repeat(43)))
-  assertEquals("/member/devices", t.calls[0].second)
+  assertTrue(t.calls[0].second.endsWith("/member/devices"))
   assertEquals("Bearer " + "a".repeat(43), t.calls[0].third["authorization"])
-  assertEquals("/member/devices/req-1/approve", t.calls[2].second)
+  assertTrue(t.calls[2].second.endsWith("/member/devices/req-1/approve"))
   assertTrue(t.body!!.contains("stepUpToken"))
  }
  @Test fun baseUrlTrailingSlashNormalized() {

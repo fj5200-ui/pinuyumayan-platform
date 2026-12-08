@@ -11,7 +11,7 @@ object IdentityContract {
  const val DEVICES = "/member/devices"
  fun deviceApprove(id: String) = "/member/devices/$id/approve"
  fun deviceRevoke(id: String) = "/member/devices/$id/revoke"
- private val EMAIL = Regex("^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+$")
+ private val EMAIL = Regex("^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+\\.[a-z]{2,}$")
  fun isEmail(v: String): Boolean = v.length in 3..254 && EMAIL.matches(v)
  fun isToken(v: String): Boolean = v.length in 43..256 && v.all { it.isLetterOrDigit() || it == '-' || it == '_' }
  fun isOtp(v: String): Boolean = v.length == 6 && v.all { it.isDigit() }

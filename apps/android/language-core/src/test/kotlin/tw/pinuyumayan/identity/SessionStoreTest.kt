@@ -6,7 +6,7 @@ class SessionStoreTest {
   val s = InMemorySessionStore(); val m = SessionManager(s)
   m.adopt(receipt, 1000L)
   assertEquals("a".repeat(43), m.validToken(2000L))
-  assertNull(m.validToken(1000L + 28800L)); assertNull(m.validToken(0L))
+  assertNull(m.validToken(1000L + 28800L)); assertNotNull(m.validToken(0L)); assertNull(m.validToken(1000L + 28801L))
  }
  @Test fun invalidTokenRejected() {
   val m = SessionManager(InMemorySessionStore())

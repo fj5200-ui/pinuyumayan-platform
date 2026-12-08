@@ -21,6 +21,7 @@ class AesGcmKeyBox(private val keyRing: MutableMap<String, SecretKey> = mutableM
   return iv + ct
  }
  override fun open(alias: String, blob: ByteArray): ByteArray {
+  if (!keyRing.containsKey(alias)) throw IllegalArgumentException("unknown-alias")
   if (blob.size < 13) throw IllegalArgumentException("blob-too-short")
   val iv = blob.copyOfRange(0, 12); val ct = blob.copyOfRange(12, blob.size)
   val c = Cipher.getInstance("AES/GCM/NoPadding")

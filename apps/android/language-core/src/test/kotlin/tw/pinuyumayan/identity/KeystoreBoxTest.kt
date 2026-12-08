@@ -4,7 +4,7 @@ class KeystoreBoxTest {
  @Test fun sealOpenRoundtrip() {
   val k = AesGcmKeyBox(); val plain = "會員重驗權杖種子".toByteArray()
   val blob = k.seal("stepup", plain)
-  assertFalse(blob.contentEquals(plain)); assertEquals(plain.size + 12, blob.size)
+  assertFalse(blob.contentEquals(plain)); assertEquals(plain.size + 12 + 16, blob.size)
   assertArrayEquals(plain, k.open("stepup", blob))
  }
  @Test fun uniqueIvPerSeal() {

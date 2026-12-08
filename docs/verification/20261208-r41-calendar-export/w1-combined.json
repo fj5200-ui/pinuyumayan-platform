@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "c504bf1888a0ff1a789c120080514ec3bf951925",
+  "verifiedAt": "2026-12-08T08:02:58+08:00",
+  "job": "anzh9e0bs4",
+  "environment": "W1 isolated production-mode build and Chromium against synthetic public event HTTP data",
+  "runtime": {
+    "node": "24.23.0",
+    "npm": "11.21.3",
+    "next": "16.4.6",
+    "dependencyLockMatched": true,
+    "network": "none"
+  },
+  "checks": {
+    "node": {
+      "passed": 216,
+      "total": 216
+    },
+    "progressPython": {
+      "passed": 7,
+      "total": 7
+    },
+    "browser": {
+      "passed": 35,
+      "total": 35
+    },
+    "apiTypecheck": true,
+    "webOptimizedBuild": true,
+    "openApiRegenerationClean": true
+  },
+  "standards": {
+    "iCalendar": "RFC 5545",
+    "link": "https://datatracker.ietf.org/doc/html/rfc5545"
+  },
+  "artifactSha256": {
+    "regression.log": "5ba9927b1e129e6ea2e1c2f9478364bab6a823ca89507de8f5653cbffb30ac83",
+    "api-typecheck.log": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "web-build.log": "ac37da1ae64a60979966aa3195efe6981f5c67bcb616252689a639b55df0bc9f",
+    "progress-python.log": "df6ad60a29982368bd0e6b73292bad8855ff06cfc2ad056af611f0ed59608adf",
+    "calendar-browser-results.json": "f2a270f21d1da3b489addb6e1741783e83acbe4226a0df74fbb80c1dc6d8bb3b",
+    "source-commit.txt": "182154fc082935ef0a7f33be8bde22e0992c3581976bf795a5cbf298a27bb64e"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "R41 read-only beta routing diagnosis",
+  "checkedAtTaipei": "2026-12-08T08:00:27+08:00",
+  "web": {
+    "publicOrigin": "https://beta.pinuyumayan.tw",
+    "publicStatus": {
+      "/support/status": 502,
+      "/api/v1/service-status": 502
+    },
+    "edgeServer": "cloudflare",
+    "originIngress": "W1 Caddy running",
+    "configuredProductUpstream": "web:3100",
+    "configuredUpstreamAttached": false,
+    "observedCaddyFailure": "lookup web",
+    "separateR01HealthPath": "/api/healthz",
+    "separateR01HealthStatus": 200
+  },
+  "api": {
+    "publicOrigin": "https://beta-api.pinuyumayan.tw",
+    "publicStatus": {
+      "/api/v1/service-status": 502
+    },
+    "edgeServer": "cloudflare",
+    "originIngress": "Z1 Caddy running",
+    "configuredBetaUpstream": "api:4100",
+    "configuredUpstreamAttached": false,
+    "observedCaddyFailure": "lookup api",
+    "legacyRestoreNetwork": "none",
+    "separateR01HealthPath": "/healthz",
+    "separateR01HealthStatus": 200
+  },
+  "historicalBetaDeployment": {
+    "web": {
+      "sourceCommit": "fc6ad0c81ef34f7dc5df72708d886ce08c8ef045",
+      "imageDigest": "sha256:9e454652e206754cb16bb0516bba63303e607172c20c912febb0ff8ce9eaa7f8",
+      "imageTag": "pinuyumayan-next-beta/web:20261206-pds-fc6ad0c81ef3",
+      "deploymentCompletedAtTaipei": "2026-12-06T12:47:02.358683+08:00",
+      "historicalDeploymentStatus": "PASS",
+      "observedInLaterApiDeploymentHandoff": true,
+      "digestPresentInCurrentW1DockerInventory": false
+    },
+    "api": {
+      "sourceCommit": "4732ccbaae3dbfda95402191b68be7edff54420b",
+      "imageDigest": "sha256:e4a6ceb66d519104bf22f63d32c1e399df6838c5b158744134f6f7fe18641d87",
+      "deploymentCompletedAtTaipei": "2026-12-06T15:05:25.565585+08:00",
+      "historicalDeploymentStatus": "beta_api_healthy",
+      "digestPresentInCurrentZ1DockerInventory": true,
+      "formalAcceptanceRecorded": false
+    },
+    "pdsBranchRetirementChangedRuntime": false,
+    "runtimeRemovalReasonVerified": false,
+    "presentReadyToRestartAsPair": false
+  },
+  "productionServicesAreSeparate": true,
+  "recoveryPerformed": false
+}

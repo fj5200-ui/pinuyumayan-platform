@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import Fastify from 'fastify';
 import {registerContentPublic} from '../apps/api/src/content-public.ts';
-import {blankPayload} from '../packages/platform-contract/content.ts';
+import {blankPayload,CONTENT_VILLAGE_LABEL_MAX_LENGTH,EVENT_VILLAGE_FILTER_MAX_LENGTH} from '../packages/platform-contract/content.ts';
 const stamp='2026-12-07T00:00:00.000Z';
 const item={id:'0f8065e1-8cc4-4282-b93b-54ec3fe3f46c',kind:'news',slug:'fixture',revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...blankPayload('news'),title:'Fixture',summary:'Fixture',blocks:[{type:'paragraph',text:'Fixture'}],publisher:'Fixture',sourceName:'Fixture',license:'Fixture'},featuredActive:false,announcementActive:false,eventState:null,registrationState:null};
 async function serve(rows,fn){const app=Fastify({logger:false}),calls=[];registerContentPublic(app,{query:async(...a)=>{calls.push(a);return {rows,rowCount:rows.length};}});try{await app.ready();await fn(app,calls);}finally{await app.close();}}
@@ -66,4 +66,27 @@ test("event village facet validates scope, page counts and canonical unique labe
  for(const items of [[entries[0],entries[0]],[{label:"Ma\u0301ta",count:4},entries[1]],[{label:"Other",count:0},entries[1]],entries.slice().reverse()]){
   await serve([{total:2,items}],async(app)=>assert.equal((await app.inject(endpoint)).statusCode,503));
  }
+});
+
+test("a legal saved village label can expand during NFC and still round-trip",async()=>{
+ const stored="部"+"\u0344".repeat(CONTENT_VILLAGE_LABEL_MAX_LENGTH-1);
+ const normalized=stored.normalize("NFC");
+ assert.ok(normalized.length>CONTENT_VILLAGE_LABEL_MAX_LENGTH);
+ const event={...item,kind:"events",payload:{...item.payload,category:"ritual",villageLabel:stored,
+  event:{...blankPayload("events").event,organizer:"Fixture"}},eventState:"pending",registrationState:"unconfigured"};
+ await serve([{total:1,items:[{label:normalized,count:1}]}],async app=>{
+  const reply=await app.inject("/api/v1/events/villages");
+  assert.equal(reply.statusCode,200);
+  assert.equal(reply.json().items[0].label,normalized);
+ });
+ await serve([{total:1,items:[event]}],async(app,calls)=>{
+  const endpoint="/api/v1/content/events?";
+  for(const village of [stored,normalized]){
+   assert.equal((await app.inject(endpoint+new URLSearchParams({village}))).statusCode,200);
+  }
+  assert.deepEqual(calls.map(call=>call[1][6]),[normalized,normalized]);
+  const tooLong="A".repeat(EVENT_VILLAGE_FILTER_MAX_LENGTH+1);
+  assert.equal((await app.inject(endpoint+new URLSearchParams({village:tooLong}))).statusCode,400);
+  assert.equal(calls.length,2);
+ });
 });

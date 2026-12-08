@@ -3,7 +3,7 @@ import {randomUUID} from "node:crypto";
 import Fastify from "fastify";
 import pg from "pg";
 import {registerContentPublic} from "../apps/api/src/content-public.ts";
-import {blankPayload} from "../packages/platform-contract/content.ts";
+import {blankPayload,CONTENT_VILLAGE_LABEL_MAX_LENGTH} from "../packages/platform-contract/content.ts";
 
 // A disposable database on the private calendar fixture network, with product migrations applied.
 assert.equal(process.env.PGHOST,"r40-calendar-db");
@@ -102,6 +102,23 @@ try{
  assert.equal(list.total,2);
  assert.deepEqual(await calendar("2024-02",exact),[["2024-02-28",1],["2024-02-29",2]]);
  assert.deepEqual(await calendar("2024-02",{village:"Máta北",state:"ended"}),[["2024-02-29",1]]);
+ await db.query("RESET ROLE");
+ const stored="部"+"\u0344".repeat(CONTENT_VILLAGE_LABEL_MAX_LENGTH-1);
+ const expanded=stored.normalize("NFC");
+ assert.ok(expanded.length>CONTENT_VILLAGE_LABEL_MAX_LENGTH);
+ await event("legacy-expansion",{villageLabel:stored,title:"Legacy label fixture",event:{
+  startsAt:"2024-03-04T16:00:00.000Z",endsAt:"2024-03-05T16:00:00.000Z",
+ }});
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ const legacyDates={from:"2024-03-05",to:"2024-03-05"};
+ const legacyFacet=await get(facetPath,legacyDates);
+ assert.deepEqual(legacyFacet.items,[{label:expanded,count:1}]);
+ for(const village of [stored,legacyFacet.items[0].label]){
+  const legacyList=await get("/api/v1/content/events",{...legacyDates,village});
+  assert.deepEqual(legacyList.items.map(({slug})=>slug),["legacy-expansion"]);
+  assert.equal(legacyList.items[0].payload.villageLabel,stored);
+  assert.deepEqual(await calendar("2024-03",{village}),[["2024-03-05",1]]);
+ }
  assert.deepEqual(await calendar("9999-12"),[]);
  await db.query("RESET ROLE");
  await db.query("UPDATE platform_content.publications SET withdrawn_at=now() WHERE document_id=$1",[multi]);
@@ -118,7 +135,8 @@ try{
   literalNfcKeyword:true,categoryAndState:true,postponedPendingAndRestrictedExcluded:true,
   withdrawnAndFuturePublicationExcluded:true,withdrawalImmediatelyReflected:true,rollbackVerified:true,
   villages:{publicOnly:true,nfcMergedLabels:true,exactSelectionWithoutPrefixMatch:true,monthAndAgendaParity:true,
-   beforeWithdrawal:villages.items,afterWithdrawal:updated.items,boundedPagination:true,queryCategoryAndState:true}}));
+   beforeWithdrawal:villages.items,afterWithdrawal:updated.items,boundedPagination:true,queryCategoryAndState:true,
+   legacyExpandingLabelRoundTrip:true,legacyStoredUtf16Units:stored.length,legacyFacetUtf16Units:expanded.length}}));
 }finally{
  await app.close();
  await db.end();

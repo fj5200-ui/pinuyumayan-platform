@@ -16,6 +16,10 @@ import {registerSocial} from "./social.ts";
 import {registerModeration} from "./moderation.ts";
 import {registerSearchGovernance} from "./search-governance.ts";
 import {registerSupport} from "./support.ts";
+import {registerIdentityRegistration} from "./identity-register.ts";
+import {registerIdentityRecovery,consumeRecoveryCode} from "./identity-recovery.ts";
+import {registerIdentityPasskey} from "./identity-passkey.ts";
+import {registerIdentityAdmin} from "./identity-admin.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -63,6 +67,30 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   a.post("/login",async(q,r)=>{
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();
+   if("recoveryCode" in b){
+    if(inFlight>=3)return r.header("retry-after","10").code(429).send({code:"TRY_LATER",requestId:q.id});
+    inFlight++;
+    try{
+     if(!(await bucket("global",60,45))||!(await bucket("account:"+digest(identifier),600,8)))return r.header("retry-after","600").code(429).send({code:"TRY_LATER",requestId:q.id});
+     const c=await pool.connect();
+     try{
+      await c.query("BEGIN");
+      const x=(await c.query("SELECT id,display_name,active,validation_only FROM identity.accounts WHERE identifier=$1 FOR UPDATE",[identifier])).rows[0];
+      const g=x?.active&&x.validation_only?await grants(c,x.id):[];
+      if(!x||!x.active||!x.validation_only||g.some(y=>y.role!=="member")||!(await consumeRecoveryCode(c,x.id,b.recoveryCode))){
+       await audit(c,"recovery_denied",q,x?.id??null,null);
+       await c.query("COMMIT");
+       return fail(q,r,401,"INVALID_CREDENTIALS");
+      }
+      const token=newToken();
+      const s=(await c.query("INSERT INTO identity.sessions(account_id,token_hash,level) VALUES($1,$2,'password') RETURNING id,expires_at",[x.id,digest(token)])).rows[0];
+      await audit(c,"recovery_used",q,x.id,s.id);
+      await c.query("COMMIT");
+      const identity:Identity={id:x.id,displayName:x.display_name,level:"password",grants:g,expiresAt:s.expires_at.toISOString(),validationOnly:true};
+      return {identity,token};
+     }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
+    }finally{inFlight--;}
+   }
    if(inFlight>=3)return r.header("retry-after","10").code(429).send({code:"TRY_LATER",requestId:q.id});
    inFlight++;
    try{
@@ -91,7 +119,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   a.get("/me",async(q,r)=>{const x=await actor(q);return x?x.identity:fail(q,r,401,"AUTH_REQUIRED");});
   a.get("/sessions",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
-   const list=await pool.query("SELECT id,created_at,last_seen_at,expires_at,level FROM identity.sessions WHERE account_id=$1 AND revoked_at IS NULL AND expires_at>clock_timestamp() AND last_seen_at>clock_timestamp()-interval '30 minutes' ORDER BY (id=$2) DESC,created_at DESC LIMIT 20",[x.identity.id,x.sessionId]);
+   const list=await pool.query("SELECT id,created_at,last_seen_at,expires_at,level,device_label AS \"deviceLabel\" FROM identity.sessions WHERE account_id=$1 AND revoked_at IS NULL AND expires_at>clock_timestamp() AND last_seen_at>clock_timestamp()-interval '30 minutes' ORDER BY (id=$2) DESC,created_at DESC LIMIT 20",[x.identity.id,x.sessionId]);
    return list.rows.map(v=>({id:v.id,current:v.id===x.sessionId,createdAt:v.created_at.toISOString(),lastSeenAt:v.last_seen_at.toISOString(),expiresAt:v.expires_at.toISOString(),level:v.level}));
   });
   a.post("/logout",async(q,r)=>{
@@ -104,6 +132,10 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    if(q.body.sessionId===x.sessionId)return fail(q,r,409,"USE_LOGOUT");
    const c=await pool.connect();try{await c.query("BEGIN");const result=await c.query("UPDATE identity.sessions SET revoked_at=clock_timestamp() WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL RETURNING id",[q.body.sessionId,x.identity.id]);if(result.rowCount!==1){await c.query("ROLLBACK");return fail(q,r,404,"NOT_FOUND");}await audit(c,"session_revoked",q,x.identity.id,q.body.sessionId);await c.query("COMMIT");return {ok:true};}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
   });
+  registerIdentityRegistration(a,pool,bucket,audit);
+  registerIdentityRecovery(a,pool,actor,bucket,audit);
+  registerIdentityPasskey(a,pool,actor,audit);
+  registerIdentityAdmin(a,pool,actor,fail,audit);
   a.get("/cms/:space",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const {space}=q.params as {space:string};

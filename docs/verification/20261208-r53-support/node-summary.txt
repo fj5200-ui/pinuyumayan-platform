@@ -1,0 +1,12 @@
+✔ database error classes map to exact stable HTTP codes (30.537815ms)
+✔ HTTP idempotent replay of a committed claim returns the recorded receipt unchanged (6.398584ms)
+✔ query string round trip and client error guidance stay stable (1.219724ms)
+✔ changed-worktree verification selects affected builds and falls back for shared inputs (899.413041ms)
+ℹ tests 273
+ℹ suites 0
+ℹ pass 273
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7433.513278

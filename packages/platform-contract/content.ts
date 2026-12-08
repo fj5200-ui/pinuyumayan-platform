@@ -2,6 +2,10 @@ import {GENERATION} from "./status.ts";
 import {isUuid,isIdentity,type Identity} from "./identity.ts";
 import {KNOWLEDGE_CATEGORIES,isKnowledgeMetadata,type KnowledgeMetadata} from "./knowledge-metadata.ts";
 export const CONTENT_VERSION="1.0.0";
+export const CONTENT_VILLAGE_LABEL_MAX_LENGTH=120;
+// Canonical decomposition can expand existing labels. Keep the storage cap and
+// allow the normalized facet label to round-trip as a query.
+export const EVENT_VILLAGE_FILTER_MAX_LENGTH=CONTENT_VILLAGE_LABEL_MAX_LENGTH*4;
 export const CATEGORIES={news:{"village":"部落消息","culture":"文化消息","language":"族語消息","ritual":"祭儀紀事","public":"公共資訊","platform":"平台公告"},events:{"ritual":"歲時祭儀","culture":"文化活動","course":"課程講座","performance":"展覽演出"},knowledge:KNOWLEDGE_CATEGORIES} as const;
 export type Kind=keyof typeof CATEGORIES;
 export type Window={from:string;until:string;rank:number};
@@ -24,9 +28,9 @@ const exact=(x:Record<string,unknown>,keys:string[])=>Object.keys(x).length===ke
 const integer=(x:unknown,min:number,max=Number.MAX_SAFE_INTEGER):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=min&&x<=max;
 const text=(x:unknown,max:number,min=0):x is string=>typeof x==="string"&&x.length>=min&&x.length<=max&&x===x.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(x);
 const eventVillageLabel=(x:unknown):string|null=>{
- if(!text(x,120))return null;
+ if(!text(x,EVENT_VILLAGE_FILTER_MAX_LENGTH))return null;
  const normalized=x.normalize("NFC");
- return text(normalized,120)?normalized:null;
+ return text(normalized,EVENT_VILLAGE_FILTER_MAX_LENGTH)?normalized:null;
 };
 export const isKind=(x:unknown):x is Kind=>x==="news"||x==="events"||x==="knowledge";
 export const isSlug=(x:unknown):x is string=>typeof x==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)&&x.length<=100;
@@ -50,7 +54,7 @@ export function isEventInfo(x:unknown):x is EventInfo{
 }
 export function isPayload(x:unknown,kind:Kind):x is DocumentPayload{
  if(!rec(x)||!exact(x,["title","indigenousTitle","summary","blocks","category","publisher","villageLabel","tags","sourceName","sourceUrl","license","featured","announcement","event","relatedEventId",...(kind==="knowledge"?["knowledge"]:[])]))return false;
- return text(x.title,160,1)&&text(x.indigenousTitle,160)&&text(x.summary,500,1)&&Array.isArray(x.blocks)&&x.blocks.length>=1&&x.blocks.length<=30&&x.blocks.every(b=>rec(b)&&exact(b,["type","text"])&&["heading","paragraph"].includes(String(b.type))&&text(b.text,b.type==="heading"?160:2000,1))&&x.blocks.reduce((n,b)=>n+b.text.length,0)<=10000&&typeof x.category==="string"&&Object.hasOwn(CATEGORIES[kind],x.category)&&text(x.publisher,120,1)&&text(x.villageLabel,120)&&Array.isArray(x.tags)&&x.tags.length<=12&&new Set(x.tags).size===x.tags.length&&x.tags.every(t=>text(t,40,1))&&text(x.sourceName,200,1)&&(x.sourceUrl===null||url(x.sourceUrl))&&text(x.license,200,1)&&(x.featured===null||window(x.featured))&&(kind==="news"?(x.announcement===null||window(x.announcement))&&x.event===null&&(x.relatedEventId===null||isUuid(x.relatedEventId)):kind==="knowledge"?x.featured===null&&x.announcement===null&&x.event===null&&x.relatedEventId===null&&isKnowledgeMetadata(x.knowledge,x.blocks.length):x.announcement===null&&isEventInfo(x.event)&&x.relatedEventId===null);
+ return text(x.title,160,1)&&text(x.indigenousTitle,160)&&text(x.summary,500,1)&&Array.isArray(x.blocks)&&x.blocks.length>=1&&x.blocks.length<=30&&x.blocks.every(b=>rec(b)&&exact(b,["type","text"])&&["heading","paragraph"].includes(String(b.type))&&text(b.text,b.type==="heading"?160:2000,1))&&x.blocks.reduce((n,b)=>n+b.text.length,0)<=10000&&typeof x.category==="string"&&Object.hasOwn(CATEGORIES[kind],x.category)&&text(x.publisher,120,1)&&text(x.villageLabel,CONTENT_VILLAGE_LABEL_MAX_LENGTH)&&Array.isArray(x.tags)&&x.tags.length<=12&&new Set(x.tags).size===x.tags.length&&x.tags.every(t=>text(t,40,1))&&text(x.sourceName,200,1)&&(x.sourceUrl===null||url(x.sourceUrl))&&text(x.license,200,1)&&(x.featured===null||window(x.featured))&&(kind==="news"?(x.announcement===null||window(x.announcement))&&x.event===null&&(x.relatedEventId===null||isUuid(x.relatedEventId)):kind==="knowledge"?x.featured===null&&x.announcement===null&&x.event===null&&x.relatedEventId===null&&isKnowledgeMetadata(x.knowledge,x.blocks.length):x.announcement===null&&isEventInfo(x.event)&&x.relatedEventId===null);
 }
 export function isMutation(x:unknown):x is Mutation{
  if(!rec(x)||!isUuid(x.id)||!isKind(x.kind)||!ACTIONS.includes(x.action as Action)||!integer(x.expectedVersion,0,2147483647)||!text(x.note,400))return false;

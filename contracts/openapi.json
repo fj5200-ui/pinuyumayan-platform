@@ -819,10 +819,10 @@
           {
             "in": "query",
             "name": "village",
-            "description": "Events only. Exact published source label after NFC normalization. An empty value or omission matches all labels.",
+            "description": "Events only. Exact published source label after NFC normalization. An empty value or omission matches all labels. The limit is measured in UTF-16 code units before and after normalization.",
             "schema": {
               "type": "string",
-              "maxLength": 120
+              "maxLength": 480
             }
           }
         ],
@@ -963,10 +963,10 @@
           {
             "in": "query",
             "name": "village",
-            "description": "Events only. Exact published source label after NFC normalization. An empty value or omission matches all labels.",
+            "description": "Events only. Exact published source label after NFC normalization. An empty value or omission matches all labels. The limit is measured in UTF-16 code units before and after normalization.",
             "schema": {
               "type": "string",
-              "maxLength": 120
+              "maxLength": 480
             }
           }
         ],
@@ -11576,7 +11576,7 @@
                 "label": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 120
+                  "maxLength": 480
                 },
                 "count": {
                   "type": "integer",

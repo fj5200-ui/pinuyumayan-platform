@@ -87,3 +87,28 @@ test("jump rejects invalid indexes",()=>{
  assert.equal(jump(q,-1),q);
  assert.equal(jump(q,0).index,0);
 });
+
+test("duplicate entries do not consume capacity or accept malformed duration",()=>{
+ const q=enqueue(emptyQueue(),[...Array.from({length:MAX_QUEUE},()=>mk("a",1000)),mk("b",2000),mk("bad",NaN),mk("negative",-1),mk("",100)]);
+ assert.deepEqual(q.items.map(x=>x.id),["a","b"]);
+});
+test("segments cannot extend beyond the media duration or duplicate a segment ID",()=>{
+ const q=enqueue(emptyQueue(),[mk("a",1000)]);
+ assert.equal(setSegments(q,"a",[{id:"s",startMs:0,endMs:1001}]),q);
+ assert.equal(setSegments(q,"a",[{id:"s",startMs:0,endMs:500},{id:"s",startMs:500,endMs:1000}]),q);
+});
+test("preloading is bounded and never repeats current or already listed tracks",()=>{
+ const q=enqueue(emptyQueue("loop-all"),[mk("a",1000),mk("b",2000)]);
+ assert.deepEqual(preloadOrder(q,5),["b"]);
+ assert.deepEqual(preloadOrder(q,0),[]);
+ assert.deepEqual(preloadOrder(q,Infinity),[]);
+ assert.deepEqual(preloadOrder(setMode(q,"loop-one"),0),[]);
+});
+test("queue state handles inherited object names as item IDs",()=>{
+ let q=enqueue(emptyQueue(),[mk("constructor",1000),mk("__proto__",1000)]);
+ q=recordFailure(q,"constructor");
+ assert.equal(q.failures.constructor,1);
+ q=savePosition(q,"__proto__",500);
+ assert.equal(q.positions["__proto__"],500);
+ assert.equal(failedBeyondRetry(q,"__proto__"),false);
+});

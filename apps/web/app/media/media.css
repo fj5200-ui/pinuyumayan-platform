@@ -2,3 +2,9 @@
 .wave-bars>span:not(.played):not(.buffered){opacity:.4}
 .wave-bars>span.buffered{background:transparent;box-shadow:inset 0 0 0 1px var(--muted);opacity:1}
 .media-time{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.media-queue{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.media-queue-btn{background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;min-height:44px;padding:0 14px;cursor:pointer}
+.media-queue-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.media-queue-btn:disabled{opacity:.5;cursor:default}
+.media-queue-position{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:6.5em}
+@media(max-width:700px){.media-queue{width:100%;justify-content:space-between}}

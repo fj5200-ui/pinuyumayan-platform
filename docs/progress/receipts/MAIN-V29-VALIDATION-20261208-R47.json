@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R47",
+  "verifiedAt": "2026-12-08T10:28:36.729677+08:00",
+  "sourceCommit": "fcf0124bb2ebe8999ba261861151466464e1dd01",
+  "evidenceCommit": "dd89c08cd4fe6ab6450e24437e5d3893472d359b",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r47-progress-json/receipt-parser-regression.json": "01bb4abeb9311efc8fb8882c528ed3c88d6888099aa0ab5066133b5b620daeef"
+  },
+  "testCounts": {
+    "unitPassed": 8,
+    "unitTotal": 8
+  }
+}

@@ -1,0 +1,7 @@
+RESTORE_STAGE=/srv/pinuyumayan-validation/main-r63-z1-tests.tK2Vhk7C/pinu-restore.iuEBLYI3
+RESTORED_TABLE_COUNTS=50
+psql:<stdin>:34: NOTICE:  PASS fk orphan scan clean across 68 constraints
+psql:<stdin>:58: NOTICE:  PASS live sessions belong to active validation accounts
+psql:<stdin>:58: NOTICE:  PASS every member account carries base member/self grant
+psql:<stdin>:58: NOTICE:  PASS audit integrity with event whitelist present
+SOURCE_HASH_UNCHANGED; NO_PRODUCTION_DATABASE_WRITES; ACL_NOT_TESTED

@@ -1,0 +1,62 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {isNotificationPoll,isUnreadCount,isPushTokenInput,isPushDeviceList,isPushReceipt,isPushRevokeReceipt} from "../packages/platform-contract/notifications.ts";
+import {GENERATION} from "../packages/platform-contract/status.ts";
+const base={schemaVersion:"1.1.0",generation:GENERATION,scope:"self"};
+const ev=(id,at="2026-12-08T02:00:00.123Z",event="publish")=>({id,event,category:event.startsWith("support")?"support":"system",occurredAt:at,read:false,hidden:false,target:{kind:"news",id:"7c9e6679-7425-40de-944b-e07fc1f90ae7"}});
+const CUR_A="2026-12-08T02:00:00.123Z~c:12";
+const CUR_B="2026-12-08T02:00:05.456Z~c:13";
+test("notification poll receipt contract",()=>{
+ assert.equal(isNotificationPoll({...base,unread:2,latest:CUR_B,events:[ev("c:12","2026-12-08T02:00:00.123Z"),ev("c:13","2026-12-08T02:00:05.456Z")],nextCursor:CUR_B}),true);
+ assert.equal(isNotificationPoll({...base,unread:0,latest:null,events:[],nextCursor:null}),true);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[ev("c:13","2026-12-08T02:00:05.456Z")],nextCursor:CUR_B}),true);
+ assert.equal(isNotificationPoll({...base,unread:-1,latest:null,events:[],nextCursor:null}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:null,events:[ev("c:13","2026-12-08T02:00:05.456Z")],nextCursor:CUR_B}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[ev("c:13","2026-12-08T02:00:05.456Z"),ev("c:12","2026-12-08T02:00:06.456Z")],nextCursor:CUR_B}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[ev("c:13")],nextCursor:null}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[ev("c:13")],nextCursor:CUR_A}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[],nextCursor:CUR_B}),false);
+ assert.equal(isNotificationPoll({...base,unread:1,latest:CUR_B,events:[ev("c:13")],extra:1}),false);
+ assert.equal(isNotificationPoll({...base,scope:"other",unread:0,latest:null,events:[],nextCursor:null}),false);
+ assert.equal(isNotificationPoll(null),false);
+});
+test("unread count receipt contract",()=>{
+ assert.equal(isUnreadCount({...base,unread:3}),true);
+ assert.equal(isUnreadCount({...base,unread:0}),true);
+ assert.equal(isUnreadCount({...base,unread:"3"}),false);
+ assert.equal(isUnreadCount({...base,unread:3,extra:1}),false);
+ assert.equal(isUnreadCount({schemaVersion:"1.0.0",generation:GENERATION,scope:"self",unread:3}),false);
+ assert.equal(isUnreadCount(null),false);
+});
+test("push token input contract",()=>{
+ const tok="f".repeat(152);
+ assert.equal(isPushTokenInput({token:tok,platform:"android"}),true);
+ assert.equal(isPushTokenInput({token:tok,platform:"ios",label:"主打瓦裡置"}),true);
+ assert.equal(isPushTokenInput({token:tok,platform:"web"}),true);
+ assert.equal(isPushTokenInput({token:"short",platform:"android"}),false);
+ assert.equal(isPushTokenInput({token:"x".repeat(4097),platform:"android"}),false);
+ assert.equal(isPushTokenInput({token:tok,platform:"blackberry"}),false);
+ assert.equal(isPushTokenInput({token:tok,platform:"android",label:"  "} ),false);
+ assert.equal(isPushTokenInput({token:tok,platform:"android",label:"a\nb"}),false);
+ assert.equal(isPushTokenInput({token:tok,platform:"android",extra:1}),false);
+ assert.equal(isPushTokenInput({token:123,platform:"android"}),false);
+ assert.equal(isPushTokenInput(null),false);
+});
+test("push device list receipt contract",()=>{
+ const d={platform:"android",label:"主打瓦裡置",tokenHash:"abcdef0123456789",registeredAt:"2026-12-08T02:00:00.123Z",lastSeenAt:"2026-12-08T03:00:00.123Z"};
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[d]}),true);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[{...d,label:null}]}),true);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[{...d,tokenHash:"FULLHASH"}]}),false);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[{...d,platform:"winphone"}]}),false);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:new Array(9).fill(d)}),false);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[{...d,registeredAt:"bad"}]}),false);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION,devices:[]}),true);
+ assert.equal(isPushDeviceList({schemaVersion:"1.1.0",generation:GENERATION}),false);
+});
+test("push receipt contracts",()=>{
+ assert.equal(isPushReceipt({schemaVersion:"1.1.0",generation:GENERATION,registered:3}),true);
+ assert.equal(isPushReceipt({schemaVersion:"1.1.0",generation:GENERATION,registered:9}),false);
+ assert.equal(isPushReceipt({schemaVersion:"1.1.0",generation:GENERATION,scope:"self",registered:3}),false);
+ assert.equal(isPushRevokeReceipt({schemaVersion:"1.1.0",generation:GENERATION,revoked:1}),true);
+ assert.equal(isPushRevokeReceipt({schemaVersion:"1.1.0",generation:GENERATION,revoked:0}),true);
+ assert.equal(isPushRevokeReceipt({schemaVersion:"1.1.0",generation:GENERATION,revoked:-1}),false);
+});

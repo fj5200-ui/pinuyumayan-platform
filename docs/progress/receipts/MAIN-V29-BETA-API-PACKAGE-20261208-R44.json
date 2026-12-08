@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-BETA-API-PACKAGE-20261208-R44",
+  "verifiedAt": "2026-12-08T08:54:25+08:00",
+  "sourceCommit": "bed40a06fd3c28fa2405d7234faadf9086cc9b26",
+  "evidenceCommit": "125012981263951bf343177af76c8bfa036fdb5b",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r44-beta-api/z1-api-candidate.json": "6bd76a2ee9f0f6e11853bf6b1a972954dbe392d0af523c007ed64187949a3670",
+    "docs/verification/20261208-r44-beta-api/z1-beta-data-source-compatibility.json": "aa816f1b8f889221558a3adf4312a363dd1833fc15d8f02e9e1bd84b8990ab80",
+    "docs/verification/20261208-r44-beta-api/z1-database-restart-recovery.json": "a8de96669da6ee9f1e0e2b18fc4c929edf66186c4479d6c092a041c971d1e011",
+    "docs/verification/20261208-r44-beta-api/z1-database-restart.json": "e9c5944c87c36867a2d6f6b7550d2ffa3465c4802fe5c647b940d7091b14d8ca"
+  }
+}

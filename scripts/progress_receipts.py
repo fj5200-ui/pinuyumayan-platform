@@ -64,7 +64,7 @@ TOPICS = {
     "BETA-WEB-RECOVERY": (26, "Beta Web 映像復原候選", "以歷史已校驗的執行檔重封裝，隔離查驗首頁、工作區登入邊界與靜態資源", "Web 與 API 及資料接線驗證、Beta 入口恢復"),
     "BETA-STATUS-BRIDGE": (26, "新版 Web 與 API 狀態接線", "隔離驗證新版服務配對、狀態讀取及 API 暫停後的回復", "發布映像封裝、授權正式資料與 Beta 入口驗收"),
     "BETA-WEB-ROUTING-CANDIDATE": (26, "新版 Beta Web 映像與入口候選", "封裝釘定 MAIN 來源的 Web 映像，隔離驗證既有 Beta 上游名稱及移除復原", "新版 API、相容 Beta 資料及公開入口切換"),
-    "BETA-API-PACKAGE": (26, "新版 Beta API 映像與資料相容查核", "封裝釘定 MAIN 來源的 API 映像，在隔離 PostGIS 與 Caddy 驗證並核對舊資料庫差異", "可保留公開權利的資料移轉、掛載與公開入口驗收"),
+    "BETA-API-PACKAGE": (26, "新版 Beta API 映像與資料相容查核", "封裝新版 API 映像，驗證 PostgreSQL 重開後原程序恢復，以及舊資料庫差異", "可保留公開權利的資料移轉、掛載與公開入口驗收"),
     "MEMBER-WORKSPACE-VERIFICATION": (15, "會員中心與隱私流程", "實際驗證登入、本人資料修改、訪客預覽及本人其他工作階段撤銷", "正式會員資料與公開個人頁面驗收"),
 }
 

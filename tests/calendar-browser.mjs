@@ -11,6 +11,11 @@ function event(id,slug,title,category,startsAt,endsAt,villageLabel=""){
  return {id,kind:"events",slug,revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...payload,title,summary:"隔離工程測試",blocks:[{type:"paragraph",text:"非文化資料"}],category,villageLabel,publisher:"測試",sourceName:"測試",license:"工程測試限定",event:{...payload.event,dateState:"confirmed",allDay:true,startsAt,endsAt,organizer:"測試"}},featuredActive:false,announcementActive:false,eventState:"upcoming",registrationState:"unconfigured"};
 }
 const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z","Ma\u0301ta"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z","Máta北")];
+const timedWeek=event("81b26171-9976-442e-acfc-d8dca50ff6fa","timed-week","週曆時段合成活動","culture","2027-01-01T15:30:00Z","2027-01-01T16:30:00Z");
+timedWeek.payload.event.allDay=false;
+const pendingRitual=event("5edcdf71-1c0a-4593-b5e6-dcbbcc9049ae","pending-ritual","日期待確認祭儀","ritual",null,null);
+pendingRitual.eventState="pending";
+Object.assign(pendingRitual.payload.event,{dateState:"pending",allDay:false,recordingNotes:"合成攝影限制"});
 const cancelled=event("f06eb969-8b85-41ea-bab8-92cdef1a5730","cancelled-event","合成取消活動","culture","2027-01-02T16:00:00Z","2027-01-03T16:00:00Z");
 cancelled.eventState="cancelled";cancelled.payload.event.override="cancelled";
 const batch=Array.from({length:52},(_,index)=>event("90000000-2026-4fc3-9b00-"+(index+1).toString(16).padStart(12,"0"),
@@ -26,7 +31,7 @@ const quickEvents=[
  event("80000000-2026-4fc3-9b00-000000000102","quick-future","快速日期後續","culture",taipeiDateAt(8),taipeiDateAt(9),"Máta"),
  event("80000000-2026-4fc3-9b00-000000000103","quick-other-village","快速日期其他部落","culture",taipeiDateAt(0),taipeiDateAt(1),"Máta北"),
 ];
-const publicRows=search=>search.get("q")==="快速日期"?quickEvents:[...items,...manyVillages];
+const publicRows=search=>search.get("q")==="快速日期"?quickEvents:search.get("q")==="週曆時段"?[timedWeek]:[...items,...manyVillages];
 const overlap=(e,from,to)=>(!from||Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00"))&&(!to||Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000);
 const matching=(e,p)=>(!p.get("q")||e.payload.title.includes(p.get("q")))
  &&((p.get("category")??"all")==="all"||e.payload.category===p.get("category"))
@@ -38,7 +43,7 @@ const fixture=createServer((req,res)=>{
  if(u.pathname==="/api/v1/events/calendar"){
   const month=p.get("month");if(month==="2027-02"){res.statusCode=503;return res.end("{}");}
   calendarRequests.push(Object.fromEntries(p));
-  const selected=items.filter(e=>matching(e,p));
+  const selected=(p.get("q")==="週曆時段"?[timedWeek]:items).filter(e=>matching(e,p));
   const n=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate();
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,month,timezone:"Asia/Taipei",days:Array.from({length:n},(_,i)=>{const date=month+"-"+String(i+1).padStart(2,"0");return{date,count:selected.filter(e=>overlap(e,date,date)).length};})}));
  }
@@ -63,7 +68,7 @@ const fixture=createServer((req,res)=>{
  }
  if(u.pathname.startsWith("/api/v1/content/events/")){
   const slug=u.pathname.split("/").at(-1);
-  const item=[...items,cancelled].find(event=>event.slug===slug);
+  const item=[...items,cancelled,pendingRitual].find(event=>event.slug===slug);
   if(item)return res.end(JSON.stringify(item));
   res.statusCode=404;return res.end("{}");
  }
@@ -92,15 +97,19 @@ try{
   check(w+"px "+theme+" no overflow",await ev("document.documentElement.scrollWidth<=innerWidth+1"));
   check(w+"px seven date cells",await ev("document.querySelectorAll('.calendar-grid>a').length===7"));
  }
- check("cross-year week and both published fixture rows",await ev("document.querySelector('.calendar-head h2').textContent==='2026-12-27 至 2027-01-02'&&document.querySelectorAll('.content-list-row').length===2"));
+ check("cross-year week groups both published events by their Taipei dates",await ev("document.querySelector('.calendar-head h2').textContent==='2026-12-27 至 2027-01-02'&&document.querySelectorAll('.calendar-agenda-days .content-list-row').length===3&&document.querySelector('section[aria-labelledby=calendar-agenda-title] [role=status]').textContent.startsWith('2 項')"));
  check("cross-month calendar counts are real fixture responses",await ev("[...document.querySelectorAll('.calendar-grid>a')].filter(a=>a.textContent.includes('1 項')).length===3"));
  check("unfiltered date counts still use month-only requests",calendarRequests.some(p=>p.month==="2026-12"&&Object.keys(p).length===1));
  await ev("document.querySelector('.content-filter input[name=q]').value='跨年';document.querySelector('.content-filter select[name=category]').value='culture';document.querySelector('.content-filter select[name=state]').value='upcoming';document.querySelector('form.content-filter').requestSubmit();true");
- check("shared filter actually submits and reduces results",await until("location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('.content-list-row').textContent.includes('跨年測試活動')"));
+ check("shared filter actually submits and reduces results",await until("location.search.includes('category=culture')&&document.querySelectorAll('.calendar-agenda-days .content-list-row').length===2&&document.querySelector('section[aria-labelledby=calendar-agenda-title] [role=status]').textContent.startsWith('1 項')&&document.querySelector('.content-list-row').textContent.includes('跨年測試活動')"));
  check("both months request the same three applied filters",["2026-12","2027-01"].every(month=>calendarRequests.some(p=>p.month===month&&p.q==="跨年"&&p.category==="culture"&&p.state==="upcoming")));
  check("cross-month filtered counts and agenda agree",await ev("[...document.querySelectorAll('.calendar-grid>a')].filter(a=>a.textContent.includes('1 項')).length===2&&!!document.querySelector('.calendar-grid [aria-label=\"2027-01-02，0 項活動\"]')"));
  check("three active filters can be removed",await ev("document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a').length===3"));
  check("navigation retains filter",await ev("new URL(document.querySelector('.calendar-head a:nth-of-type(2)').href).searchParams.get('category')==='culture'"));
+ await ev("document.querySelector('.calendar-grid [aria-label=\"2027-01-02，0 項活動\"]').click();true");
+ check("clicking a cross-year weekday keeps the week view and filters and focuses an empty day",await until("(()=>{const p=new URLSearchParams(location.search);const h=document.querySelector('#agenda-2027-01-02[aria-current=date]');return p.get('view')==='week'&&p.get('day')==='2027-01-02'&&p.get('q')==='跨年'&&p.get('state')==='upcoming'&&p.get('category')==='culture'&&location.hash==='#agenda-2027-01-02'&&document.querySelector('.calendar-grid [aria-current=date]')?.getAttribute('aria-label')==='2027-01-02，0 項活動'&&h?.parentElement.textContent.includes('這一天沒有符合條件')&&document.querySelectorAll('.calendar-agenda-days .content-list-row').length===2})()"));
+ await ev("document.querySelector('.calendar-grid [aria-label=\"2027-01-01，1 項活動\"]').click();true");
+ check("clicking a populated weekday restores its own agenda and updates the date control",await until("document.querySelector('#agenda-2027-01-01[aria-current=date]')?.parentElement.textContent.includes('跨年測試活動')&&document.querySelector('input[type=date]').value==='2027-01-01'&&new URLSearchParams(location.search).get('view')==='week'"));
  await ev("[...document.querySelectorAll('.calendar-views a')].find(a=>a.textContent==='議程').click();true");
  check("agenda view groups the matching multi-day event without a date grid",await until("location.search.includes('view=agenda')&&!document.querySelector('.calendar-grid')&&document.querySelectorAll('.calendar-agenda-days h3').length===2&&document.querySelectorAll('.calendar-agenda-days .content-list-row h4').length===2"));
  await ev("document.querySelector('form[aria-label=\"跳至指定日期\"] input[name=day]').value='2027-01-01';document.querySelector('form[aria-label=\"跳至指定日期\"]').requestSubmit();true");
@@ -151,7 +160,7 @@ try{
  await nav(path);
  check("week visible village options include adjacent but distinct public labels",await ev("[...document.querySelector('select[name=village]').options].map(o=>o.value).join('/')==='/Máta/Máta北'"));
  await ev("document.querySelector('select[name=village]').value='Máta';document.querySelector('form.content-filter').requestSubmit();true");
- check("selecting a village refetches grid and agenda with exact NFC scope",await until("new URLSearchParams(location.search).get('village')==='Máta'&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('.content-list-row h2').textContent==='跨年測試活動'"));
+ check("selecting a village refetches grid and agenda with exact NFC scope",await until("new URLSearchParams(location.search).get('village')==='Máta'&&document.querySelectorAll('.calendar-agenda-days .content-list-row h4').length===2&&document.querySelector('.content-list-row h4').textContent==='跨年測試活動'&&document.querySelector('section[aria-labelledby=calendar-agenda-title] [role=status]').textContent.startsWith('1 項')"));
  check("cross-year count requests and facet date range carry the same selected period",["2026-12","2027-01"].every(month=>calendarRequests.some(p=>p.month===month&&p.village==="Máta"))&&facetRequests.some(p=>p.from==="2026-12-27"&&p.to==="2027-01-02"&&!p.village));
  const villageIcsUrl=await ev("document.querySelector('a[href*=\"export.ics\"]').href");
  const villageIcs=await fetch(villageIcsUrl),villageBody=await villageIcs.text();
@@ -187,6 +196,10 @@ try{
  check("today replaces draft dates, marks the preset current and includes a Taipei cross-day event",await until(`document.querySelector(${quickSelector}+' [aria-current=page]')?.textContent==='今天'&&document.querySelector('input[name=from]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('input[name=to]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('.content-list-row h2')?.textContent==='快速日期跨日'&&document.querySelector('.content-results-count').textContent.startsWith('1 ')`));
  await ev(`Array.from(document.querySelectorAll(${quickSelector}+' a')).find(a=>a.textContent==='清除日期').click();true`);
  check("clearing just dates retains the exact village and restores both events",await until("(()=>{const p=new URLSearchParams(location.search);return !p.has('from')&&!p.has('to')&&p.get('village')==='Máta'&&p.get('category')==='culture'&&p.get('q')==='快速日期'&&document.querySelector('.content-results-count')?.textContent.startsWith('2 ')})()"));
+ await nav("/events/calendar?view=week&day=2027-01-02&q="+encodeURIComponent("週曆時段"));
+ check("weekly daily groups show the real Taiwan times for a timed event crossing midnight",await ev("(()=>{const first=document.querySelector('#agenda-2027-01-01')?.parentElement.textContent,second=document.querySelector('#agenda-2027-01-02[aria-current=date]')?.parentElement.textContent;return first?.includes('23:30')&&first.includes('00:30')&&second?.includes('跨日延續')&&second.includes('00:30')})()"));
+ await nav("/events/pending-ritual");
+ check("an undated public ritual shows no invented schedule or export and suppresses the location",await ev("(()=>{const details=document.querySelector('.event-facts');return details?.textContent.includes('日期待確認')&&details.textContent.includes('地點未公開')&&details.textContent.includes('合成攝影限制')&&!document.querySelector('nav[aria-label=\"匯出活動行事曆\"]')})()"));
  check("no uncaught browser exceptions",errors.length===0);
 }catch(e){console.error(e);process.exitCode=1;}
 finally{ws?.close();chrome?.kill();web?.kill();fixture.close();await writeFile("/out/calendar-browser-results.json",JSON.stringify({scope:"actual candidate browser against isolated synthetic loopback fixture; not real publication",checks,errors},null,2));}

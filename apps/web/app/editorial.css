@@ -5,3 +5,4 @@
 .event-village-field{min-width:0;scroll-margin-top:6rem}.event-village-field select{max-width:100%}.event-village-field nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.event-village-field nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}.event-village-field small{color:var(--muted)}.content-row-meta{min-width:0;overflow-wrap:anywhere}
 
 .calendar-agenda-days{display:grid;gap:var(--pds-card-gap)}.calendar-agenda-days h3{margin:0 0 var(--pds-control-gap);font-size:1rem}
+.calendar-agenda-days h3[aria-current=date]{padding-inline-start:.6rem;border-inline-start:3px solid var(--focus);scroll-margin-top:6rem}

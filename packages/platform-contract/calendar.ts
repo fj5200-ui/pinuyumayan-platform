@@ -2,11 +2,24 @@ import {isDay,parsePublicQuery,type PublicQuery} from "./content.ts";
 export type CalendarView="month"|"week"|"agenda";
 export type CalendarQuery={view:CalendarView;day:string;month:string;from:string;to:string;filter:PublicQuery;week:string[]};
 const boundedDay=(x:unknown):x is string=>isDay(x)&&Number(x.slice(0,4))>=1901&&Number(x.slice(0,4))<=9998;
+const taipeiDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"});
+export const taipeiCalendarDay=(now=Date.now())=>taipeiDate.format(now);
 export function shiftCalendarDay(day:string,days:number):string{
  const d=new Date(day+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);
 }
 export function shiftCalendarMonth(month:string,n:number):string{
  const d=new Date(month+"-01T00:00:00Z");d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);
+}
+const firstDayOfWeek=(day:string)=>shiftCalendarDay(day,-new Date(day+"T00:00:00Z").getUTCDay());
+const calendarMonthRange=(month:string)=>({from:month+"-01",to:shiftCalendarDay(shiftCalendarMonth(month,1)+"-01",-1)});
+export function eventQuickDateRanges(today:string){
+ const weekStart=firstDayOfWeek(today);
+ return [
+  {id:"today",label:"今天",from:today,to:today},
+  {id:"week",label:"本週",from:weekStart,to:shiftCalendarDay(weekStart,6)},
+  {id:"month",label:"本月",...calendarMonthRange(today.slice(0,7))},
+  {id:"upcoming",label:"近期 30 天",from:today,to:shiftCalendarDay(today,29)},
+ ];
 }
 export function calendarQuery(raw:Record<string,unknown>,today:string):CalendarQuery|null{
  if(!boundedDay(today)||Object.keys(raw).some(k=>!["view","month","day","q","category","state","village"].includes(k)))return null;
@@ -16,7 +29,7 @@ export function calendarQuery(raw:Record<string,unknown>,today:string):CalendarQ
  const month=typeof raw.month==="string"?raw.month:typeof raw.day==="string"?raw.day.slice(0,7):today.slice(0,7);
  const day=typeof raw.day==="string"?raw.day:today.startsWith(month+"-")?today:month+"-01";
  if(day.slice(0,7)!==month)return null;
- const start=shiftCalendarDay(day,-new Date(day+"T00:00:00Z").getUTCDay());
+ const start=firstDayOfWeek(day);
  const week=Array.from({length:7},(_,i)=>shiftCalendarDay(start,i));
  const from=v==="month"?day:week[0],to=v==="month"?day:week[6];
  const {q,category,state,village}=raw;
@@ -31,7 +44,7 @@ export function calendarHref(q:CalendarQuery,view:CalendarView=q.view,day=q.day)
 }
 export function calendarPeriodFilter(q:CalendarQuery):PublicQuery{
  if(q.view!=="month")return q.filter;
- return {...q.filter,from:q.month+"-01",to:shiftCalendarDay(shiftCalendarMonth(q.month,1)+"-01",-1)};
+ return {...q.filter,...calendarMonthRange(q.month)};
 }
 export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"?[q.month]:q.view==="week"?[...new Set(q.week.map(d=>d.slice(0,7)))]:[];}
 

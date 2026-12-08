@@ -3,6 +3,7 @@ import {createServer} from "node:http";
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
 import {blankPayload} from "../packages/platform-contract/content.ts";
+import {eventQuickDateRanges,shiftCalendarDay,taipeiCalendarDay} from "../packages/platform-contract/calendar.ts";
 const delay=ms=>new Promise(r=>setTimeout(r,ms)),checks=[],errors=[];
 const stamp="2026-12-07T00:00:00Z",generation="rebuild-20261206-1820";
 function event(id,slug,title,category,startsAt,endsAt,villageLabel=""){
@@ -18,6 +19,14 @@ const manyVillages=Array.from({length:22},(_,index)=>{
  const suffix=String(index+1).padStart(2,"0");
  return event("80000000-2026-4fc3-9b00-"+suffix.padStart(12,"0"),"village-"+suffix,"分頁部落活動 "+suffix,"culture","2027-06-01T16:00:00Z","2027-06-02T16:00:00Z","合成部落 "+suffix);
 });
+const taipeiToday=taipeiCalendarDay();
+const taipeiDateAt=offset=>new Date(shiftCalendarDay(taipeiToday,offset)+"T00:00:00+08:00").toISOString();
+const quickEvents=[
+ event("80000000-2026-4fc3-9b00-000000000101","quick-today","快速日期跨日","culture",taipeiDateAt(-1),taipeiDateAt(1),"Máta"),
+ event("80000000-2026-4fc3-9b00-000000000102","quick-future","快速日期後續","culture",taipeiDateAt(8),taipeiDateAt(9),"Máta"),
+ event("80000000-2026-4fc3-9b00-000000000103","quick-other-village","快速日期其他部落","culture",taipeiDateAt(0),taipeiDateAt(1),"Máta北"),
+];
+const publicRows=search=>search.get("q")==="快速日期"?quickEvents:[...items,...manyVillages];
 const overlap=(e,from,to)=>(!from||Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00"))&&(!to||Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000);
 const matching=(e,p)=>(!p.get("q")||e.payload.title.includes(p.get("q")))
  &&((p.get("category")??"all")==="all"||e.payload.category===p.get("category"))
@@ -37,7 +46,7 @@ const fixture=createServer((req,res)=>{
   facetRequests.push(Object.fromEntries(p));
   if(p.get("q")==="部落選項故障"){res.statusCode=503;return res.end("{}");}
   const page=Number(p.get("page")),limit=Number(p.get("limit")),counts=new Map();
-  for(const row of [...items,...manyVillages].filter(e=>matching(e,p)&&overlap(e,p.get("from"),p.get("to")))){
+  for(const row of publicRows(p).filter(e=>matching(e,p)&&overlap(e,p.get("from"),p.get("to")))){
    const label=row.payload.villageLabel.normalize("NFC");
    counts.set(label,(counts.get(label)??0)+1);
   }
@@ -49,7 +58,7 @@ const fixture=createServer((req,res)=>{
   const page=Number(p.get("page")),limit=Number(p.get("limit"));
   const a=p.get("q")==="分頁異動"?batch.slice(0,page===2?-1:batch.length):
    p.get("q")==="多頁"?batch:p.get("q")==="村落範圍舊結果"?[items[1]]:
-   [...items,...manyVillages].filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
+   publicRows(p).filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,kind:"events",total:a.length,page,limit,items:a.slice((page-1)*limit,page*limit)}));
  }
  if(u.pathname.startsWith("/api/v1/content/events/")){
@@ -159,6 +168,18 @@ try{
  check("unavailable facets preserve the active selection and allow clearing it",await ev("document.querySelector('#event-village-filter [role=status]').textContent.includes('暫時無法')&&document.querySelector('select[name=village]').value==='Máta'&&!!document.querySelector('nav[aria-label=\"已套用的部落篩選\"] a')"));
  const staleVillage=await fetch(origin+"/events/calendar/export.ics?"+new URLSearchParams({day:"2027-01-01",q:"村落範圍舊結果",village:"Máta"}));
  check("out-of-scope upstream content cannot leak into a village export",staleVillage.status===503&&!staleVillage.headers.has("content-disposition"));
+ await nav("/events?"+new URLSearchParams({q:"快速日期",category:"culture",state:"upcoming",village:"Máta",sort:"latest",page:"2",limit:"1"}));
+ const quickNav="nav[aria-label=\"活動日期快速篩選\"]";
+ const quickSelector=JSON.stringify(quickNav);
+ const links=await ev(`Array.from(document.querySelectorAll(${quickSelector}+' a')).map(a=>({label:a.textContent,query:Object.fromEntries(new URL(a.href).searchParams)}))`);
+ check("all quick date links use exact Taipei dates and retain the saved filters",eventQuickDateRanges(taipeiToday).every(({label,from,to},index)=>{
+  const actual=links[index];
+  return actual?.label===label&&actual.query.from===from&&actual.query.to===to&&actual.query.q==="快速日期"&&actual.query.category==="culture"&&actual.query.village==="Máta"&&actual.query.state==="upcoming"&&actual.query.sort==="latest"&&actual.query.page==="1"&&actual.query.limit==="1";
+ }));
+ await ev(`document.querySelector(${quickSelector}+' a').click();true`);
+ check("today is marked current and includes a Taipei cross-day event",await until(`document.querySelector(${quickSelector}+' [aria-current=page]')?.textContent==='今天'&&document.querySelector('input[name=from]').value===${JSON.stringify(taipeiToday)}&&document.querySelector('.content-list-row h2')?.textContent==='快速日期跨日'&&document.querySelector('.content-results-count').textContent.startsWith('1 ')`));
+ await ev(`Array.from(document.querySelectorAll(${quickSelector}+' a')).find(a=>a.textContent==='清除日期').click();true`);
+ check("clearing just dates retains the exact village and restores both events",await until("(()=>{const p=new URLSearchParams(location.search);return !p.has('from')&&!p.has('to')&&p.get('village')==='Máta'&&p.get('category')==='culture'&&p.get('q')==='快速日期'&&document.querySelector('.content-results-count')?.textContent.startsWith('2 ')})()"));
  check("no uncaught browser exceptions",errors.length===0);
 }catch(e){console.error(e);process.exitCode=1;}
 finally{ws?.close();chrome?.kill();web?.kill();fixture.close();await writeFile("/out/calendar-browser-results.json",JSON.stringify({scope:"actual candidate browser against isolated synthetic loopback fixture; not real publication",checks,errors},null,2));}

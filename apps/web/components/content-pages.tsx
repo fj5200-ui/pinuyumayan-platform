@@ -8,6 +8,7 @@ import {calendarLinkFilters} from "../../../packages/platform-contract/calendar.
 import {calendarEvent,googleCalendarLink} from "../../../packages/platform-contract/event-calendar-export.ts";
 import {readContent,readContentDetail,readEventVillages} from "../lib/content-upstream";
 import {EventVillageField,eventVillagePage} from "./event-village-field";
+import {EventQuickDates} from "./event-quick-dates";
 type ContentPageKind=Exclude<Kind,"knowledge">;
 export const names={news:"最新消息",events:"活動消息"};
 const eventNames:Record<string,string>={pending:"日期待確認",upcoming:"即將舉行",ongoing:"活動進行中",ended:"活動結束",postponed:"延期／改期",cancelled:"活動取消"};
@@ -31,6 +32,7 @@ export async function ContentList({kind,searchParams,subscriptions}:{kind:Conten
  const listHref="/"+kind+"?"+queryString(filter);
  return <main id="main" className="content editorial-page"><div className="heading"><div><nav className="crumb" aria-label="目前位置"><Link href="/">首頁</Link> / {names[kind]}</nav><h1>{names[kind]}</h1><p>{kind==="news"?"正式公告、部落資訊與文化報導。":"活動時間、地點、參與資訊及文化行事曆。"}</p></div>{kind==="events"&&<Link className="auth-secondary" href={"/events/calendar?"+new URLSearchParams(calendarLinkFilters(filter))}>文化行事曆</Link>}</div>
  {kind==="news"&&subscriptions&&<nav className="news-subscriptions" aria-label="最新消息訂閱"><span>使用閱讀器訂閱最新消息</span><a className="auth-secondary" href={subscriptions.rss} type="application/rss+xml">RSS</a><a className="auth-secondary" href={subscriptions.atom} type="application/atom+xml">Atom</a></nav>}
+ {q?.kind==="events"&&<EventQuickDates query={q}/>}
  <form action={"/"+kind} method="get" role="search" className="content-filter"><label>搜尋<input type="search" name="q" maxLength={100} defaultValue={filter.q}/></label><label>分類<select name="category" defaultValue={filter.category}><option value="all">全部分類</option>{Object.entries(CATEGORIES[kind]).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>{kind==="events"&&<label>活動狀態<select name="state" defaultValue={filter.state}><option value="all">全部狀態</option>{Object.entries(eventNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>}
  {kind==="events"&&q&&<EventVillageField selected={q.village} result={villages} href={listHref}/>}
  <label>{kind==="news"?"發布日期起":"活動日期起"}<input name="from" type="date" defaultValue={filter.from??""}/></label><label>日期迄<input name="to" type="date" defaultValue={filter.to??""}/></label><label>排序<select name="sort" defaultValue={filter.sort}>{kind==="events"&&<option value="upcoming">活動時間</option>}<option value="latest">最新發布</option><option value="oldest">最早發布</option></select></label><button className="auth-primary" type="submit">查詢</button></form>

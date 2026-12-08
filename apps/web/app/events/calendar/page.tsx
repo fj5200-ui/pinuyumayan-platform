@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {calendarQuery,calendarHref,calendarMonths,calendarPeriodFilter,shiftCalendarDay,shiftCalendarMonth,type CalendarView} from "../../../../../packages/platform-contract/calendar.ts";
+import {calendarQuery,calendarHref,calendarMonths,calendarPeriodFilter,shiftCalendarDay,shiftCalendarMonth,taipeiCalendarDay,type CalendarView} from "../../../../../packages/platform-contract/calendar.ts";
 import {calendarExportHref} from "../../../../../packages/platform-contract/event-calendar-export.ts";
 import {CATEGORIES,queryString} from "../../../../../packages/platform-contract/content.ts";
 import {readCalendar,readContent,readEventVillages} from "../../../lib/content-upstream";
@@ -12,7 +12,7 @@ const views:{id:CalendarView;label:string}[]=[{id:"month",label:"月曆"},{id:"w
 const states={all:"全部狀態",pending:"日期待確認",upcoming:"即將舉行",ongoing:"活動進行中",ended:"活動結束",postponed:"延期／改期",cancelled:"活動取消"};
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const {villagePage,...raw}=Object.fromEntries(Object.entries(await searchParams).filter(([,v])=>v!==undefined));
- const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10),q=calendarQuery(raw,today);
+ const today=taipeiCalendarDay(),q=calendarQuery(raw,today);
  if(!q)return <main id="main" className="content editorial-page"><h1>文化行事曆</h1><p role="alert">日期或篩選條件無效。</p><Link href="/events/calendar">重設行事曆</Link></main>;
  const {day,month,view,filter}=q;
  const [months,agenda,villages]=await Promise.all([

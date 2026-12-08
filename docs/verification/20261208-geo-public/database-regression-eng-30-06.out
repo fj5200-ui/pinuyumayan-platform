@@ -1,0 +1,6 @@
+psql:<stdin>:65: NOTICE:  PASS postgis extension present
+psql:<stdin>:65: NOTICE:  PASS geo places with KNN ordering
+psql:<stdin>:65: NOTICE:  PASS trigram indexes with pattern search on places and documents
+psql:<stdin>:65: NOTICE:  PASS job enqueue, claim and complete
+psql:<stdin>:65: NOTICE:  PASS job failure retry with exponential requeue and final failure
+psql:<stdin>:65: NOTICE:  PASS invalid job kind rejected

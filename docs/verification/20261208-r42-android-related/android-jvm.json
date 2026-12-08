@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "recordedAt": "2026-12-08T08:13:47+08:00",
+  "codeCommit": "a61ce07e29a57c99d58fab5f0722b58a6a452454",
+  "baseCommit": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "inputModuleSha256": "f5c27fac816d8ab9f1ee8729aa5524d987b8870cd98f113b19d93bd3df93dbc3",
+  "vpsRole": "Android",
+  "gradle": "8.13",
+  "offline": true,
+  "job": "kehhpvvge0",
+  "elapsedSeconds": 85,
+  "gradleCache": {
+    "executed": 20,
+    "fromCache": 34
+  },
+  "results": {
+    "debug": {
+      "passed": 47,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "regressions": {
+        "relatedWordsShareThePublicProjectionAndKeepOnlyReviewedVocabulary": {
+          "suiteTests": 10,
+          "suiteSha256": "dd877d2d9db93b847e981c1705f68b57e6741a0a67843d2eb14ad6c30e873292"
+        },
+        "dictionaryAdmitsOnlyTheReviewedLanguageRelationRoute": {
+          "suiteTests": 4,
+          "suiteSha256": "222d3a46a0596a5389e4058662483e6526aaad4a77a1c774a7b6250745ee5c4e"
+        }
+      }
+    },
+    "release": {
+      "passed": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "regressions": {
+        "relatedWordsShareThePublicProjectionAndKeepOnlyReviewedVocabulary": {
+          "suiteTests": 10,
+          "suiteSha256": "46d56a131cb7fde49a989f860369425ed011e76d2e15e10b456499730905c680"
+        },
+        "dictionaryAdmitsOnlyTheReviewedLanguageRelationRoute": {
+          "suiteTests": 4,
+          "suiteSha256": "f770eac682d5a41cf7426b79e023179c8f7aa85ca099b00a7431d0942b9af2bd"
+        }
+      }
+    }
+  },
+  "scope": "language-core JVM on Android VPS, including exact reviewed relation source/envelope and route. Published service and Android production-host acceptance are separate."
+}

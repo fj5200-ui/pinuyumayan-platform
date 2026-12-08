@@ -42,6 +42,7 @@ fun PublicDictionaryScreen(
  var result by remember{mutableStateOf<DictionaryResult?>(null)}
  var state by remember{mutableStateOf("loading")}
  var selected by rememberSaveable(initialWordId){mutableStateOf<String?>(initialWordId)}
+ var previousWords by rememberSaveable(initialWordId){mutableStateOf(arrayListOf<String>())}
  var loadList by rememberSaveable(initialWordId){mutableStateOf(initialWordId==null)}
  var detail by remember(selected){mutableStateOf<DictionaryWord?>(null)}
  var detailState by remember(selected){mutableStateOf("loading")}
@@ -84,8 +85,10 @@ fun PublicDictionaryScreen(
   } catch (e: CancellationException) {
    throw e
   } catch (_: WordUnavailable) {
+   coroutineContext.ensureActive()
    detailState = "missing"
   } catch (_: Exception) {
+   coroutineContext.ensureActive()
    detailState = "error"
   }
  }
@@ -110,7 +113,10 @@ fun PublicDictionaryScreen(
   }
  }
  fun closeDetail() {
-  if (onCloseDetail != null) onCloseDetail() else {
+  if (previousWords.isNotEmpty()) {
+   selected = previousWords.last()
+   previousWords = ArrayList(previousWords.dropLast(1))
+  } else if (onCloseDetail != null) onCloseDetail() else {
    selected = null
    loadList = true
    result = null
@@ -118,10 +124,22 @@ fun PublicDictionaryScreen(
    requestVersion++ // Recheck the public projection after reading detail; do not retain withdrawn words.
   }
  }
- BackHandler(enabled = selected != null && onCloseDetail == null) { closeDetail() }
+ fun openRelated(id: String) {
+  val from = selected ?: return
+  if (id == from) return
+  val earlier = previousWords.indexOf(id)
+  previousWords = ArrayList(if (earlier >= 0) previousWords.take(earlier) else (previousWords + from).takeLast(20))
+  selected = id
+ }
+ BackHandler(enabled = selected != null && (previousWords.isNotEmpty() || onCloseDetail == null)) { closeDetail() }
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(selected!=null){
-   PdsButton(if(onCloseDetail!=null)"返回搜尋結果" else "返回辭典",{closeDetail()},kind=PdsButtonKind.Secondary)
+   val backLabel = when {
+    previousWords.isNotEmpty() -> "返回上一個詞彙"
+    onCloseDetail != null -> "返回搜尋結果"
+    else -> "返回辭典"
+   }
+   PdsButton(backLabel,{closeDetail()},kind=PdsButtonKind.Secondary)
    if(detailState=="ready"&&shareLink!=null){
     PdsButton("分享詞彙連結",{
      shareFailed = !context.openPublicLinkShareChooser(shareLink,"分享詞彙連結")
@@ -134,6 +152,7 @@ fun PublicDictionaryScreen(
     else->detail?.let{x->LazyColumn(verticalArrangement=Arrangement.spacedBy(16.dp)){
      item{Text(x.original,style=MaterialTheme.typography.headlineMedium);Text(x.dialect.label+"方言 · "+x.source.label,color=LocalPds.current.muted)}
      item{PdsCard{Text(x.zh.joinToString("；"),style=MaterialTheme.typography.titleLarge);if(x.standard!=x.original)Text("來源標準拼寫："+x.standard);x.originalPhonetic?.let{Text("原始音標："+it)};x.standardPhonetic?.let{Text("標準音標："+it)};if(x.en.isNotEmpty())Text(x.en.joinToString("；"));Text(if(x.audioReferences>0)"有來源音訊索引，播放對應待核對。" else "來源無音訊索引。",color=LocalPds.current.muted)}}
+     item("related:${x.id}"){DictionaryRelatedWords(client,x.id,::openRelated)}
      item{PdsCard{Text("來源與授權",style=MaterialTheme.typography.titleMedium);Text(x.citation);Text(x.source.license);Text(x.licenseUrl,color=LocalPds.current.link);PdsButton("開啟官方授權說明",{uriHandler.openUri(x.licenseUrl)},kind=PdsButtonKind.Secondary);Text("來源版本："+x.sourceCommit);Text("來源記錄："+x.sourceRecordId)}}
     }}
    }

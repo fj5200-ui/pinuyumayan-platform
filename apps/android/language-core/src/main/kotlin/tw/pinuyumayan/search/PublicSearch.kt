@@ -76,11 +76,39 @@ private fun parseHit(x:JsonObject):SearchHit{
  if(kind==SearchKind.knowledge)require(category in setOf("platform","account","culture","map","media","language","events","community","communication","privacy","android","accessibility")&&t!=null)
  return SearchHit(target,x.str("title",300,1),x.str("excerpt",500),category,d,t,x.n("score",0,100000).toInt())
 }
+private fun parseRoot(raw: String, maxBytes: Int): JsonObject {
+ require(raw.toByteArray(Charsets.UTF_8).size <= maxBytes)
+ val reader = JsonReader(StringReader(raw)).apply { strictness = Strictness.STRICT }
+ val parsed = JsonParser.parseReader(reader)
+ require(reader.peek() == JsonToken.END_DOCUMENT && parsed.isJsonObject)
+ return parsed.asJsonObject
+}
+
+internal fun parseDictionaryRelations(raw: String, sourceId: String): List<SearchHit> {
+ require(hash.matches(sourceId))
+ val root = parseRoot(raw, 65_536)
+ root.fields("schemaVersion", "generation", "scope", "sourceKind", "sourceId", "items")
+ require(root.str("schemaVersion", 16) == "1.1.0" &&
+     root.str("generation", 40) == "rebuild-20261206-1820" &&
+     root.str("scope", 16) == "public" &&
+     root.str("sourceKind", 16) == "language" &&
+     root.str("sourceId", 64) == sourceId)
+ val seen = mutableSetOf<Pair<SearchKind, String>>()
+ return root.array("items", 8).mapNotNull { entry ->
+  val relation = entry.asJsonObject
+  relation.fields("item", "reason")
+  val hit = parseHit(relation["item"].asJsonObject)
+  val reason = relation.str("reason", 20)
+  require(reason == "reviewed" || reason == "editorial-event")
+  require(hit.target.kind != SearchKind.language || hit.target.id != sourceId)
+  require(seen.add(hit.target.kind to hit.target.id))
+  hit.takeIf { it.target.kind == SearchKind.language && reason == "reviewed" }
+ }
+}
+
 object PublicSearchParser {
  fun parse(raw:String,q:SearchQuery):PublicSearchResult{
-  require(raw.toByteArray(Charsets.UTF_8).size<=300000)
-  val r=JsonReader(StringReader(raw));r.strictness=Strictness.STRICT;val parsed=JsonParser.parseReader(r);require(r.peek()==JsonToken.END_DOCUMENT&&parsed.isJsonObject)
-  val x=parsed.asJsonObject;x.fields("schemaVersion","generation","scope","total","page","limit","facets","items")
+  val x=parseRoot(raw, 300000);x.fields("schemaVersion","generation","scope","total","page","limit","facets","items")
   val version=x.str("schemaVersion",16);require(version in setOf("1.0.0","1.1.0")&&x.str("generation",40)=="rebuild-20261206-1820"&&x.str("scope",16)=="public")
   val supportedKinds=if(version=="1.0.0")SearchKind.entries.filter{it!=SearchKind.knowledge}.toSet() else SearchKind.entries.toSet()
   require(q.kind==null||q.kind in supportedKinds)

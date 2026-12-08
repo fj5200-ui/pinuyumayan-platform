@@ -37,7 +37,8 @@ internal object PublicApiRequests {
     fun dictionary(origin: URI, path: String): URI {
         val uri = relative(path)
         require((uri.rawPath == "/api/v1/language/public" && uri.rawQuery != null) ||
-            (Regex("/api/v1/language/public/[a-f0-9]{64}").matches(uri.rawPath) && uri.rawQuery == null))
+            (Regex("/api/v1/(?:language/public|search/related/language)/[a-f0-9]{64}").matches(uri.rawPath) &&
+                uri.rawQuery == null))
         return origin.resolve(uri)
     }
 }

@@ -9,6 +9,8 @@ import java.net.URI
 import java.net.URLEncoder
 import java.text.Normalizer
 import tw.pinuyumayan.navigation.verifyPublicWebOrigin
+import tw.pinuyumayan.search.SearchHit
+import tw.pinuyumayan.search.parseDictionaryRelations
 
 private val bad=Regex("[\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]")
 private val idPattern=Regex("[a-f0-9]{64}")
@@ -95,4 +97,8 @@ class PublicDictionaryClient(private val transport:PublicDictionaryTransport){
  private suspend fun <T> checked(block:suspend ()->T):T=try{block()}catch(e:CancellationException){throw e}catch(e:WordUnavailable){throw e}catch(e:Exception){throw LanguageUnavailable()}
  suspend fun search(q:DictionaryQuery):DictionaryResult=checked{PublicDictionaryParser.result(body(transport.get(q.path())),q)}
  suspend fun detail(id:String):DictionaryWord=checked{require(idPattern.matches(id));PublicDictionaryParser.detail(body(transport.get("/api/v1/language/public/"+id),true),id)}
+ internal suspend fun relatedWords(id: String): List<SearchHit> = checked {
+  require(idPattern.matches(id))
+  parseDictionaryRelations(body(transport.get("/api/v1/search/related/language/$id")), id)
+ }
 }

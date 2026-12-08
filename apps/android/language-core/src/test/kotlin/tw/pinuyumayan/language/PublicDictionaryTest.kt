@@ -27,6 +27,34 @@ class PublicDictionaryTest{
   assertThrows(IllegalArgumentException::class.java) { word.shareLink(URI("https://beta.pinuyumayan.tw?token=fixture")) }
   assertThrows(IllegalArgumentException::class.java) { word.shareLink(URI("https://pinuyumayan.tw")) }
  }
+ @Test fun relatedWordsShareThePublicProjectionAndKeepOnlyReviewedVocabulary() = runBlocking {
+  val wordId = "d".repeat(64)
+  val reviewed = """{"item":{"kind":"language","id":"$wordId","routeKey":"$wordId","title":"隔離測試詞彙","excerpt":"","category":"epark","dialect":"Jianhe","publishedAt":null,"score":0},"reason":"reviewed"}"""
+  val publicCultureId = "e".repeat(64)
+  val culture = """{"item":{"kind":"culture","id":"$publicCultureId","routeKey":"$publicCultureId","title":"隔離測試文化資料","excerpt":"","category":"fixture","dialect":null,"publishedAt":null,"score":0},"reason":"reviewed"}"""
+  fun envelope(items: String, source: String = id, scope: String = "public") =
+   """{"schemaVersion":"1.1.0","generation":"rebuild-20261206-1820","scope":"$scope","sourceKind":"language","sourceId":"$source","items":[$items]}"""
+  val requests = mutableListOf<String>()
+  fun client(payload: String) = PublicDictionaryClient { path ->
+   requests += path
+   LanguageHttp(200, "application/json", payload)
+  }
+  val visible = client(envelope("$culture,$reviewed")).relatedWords(id)
+  assertEquals(wordId, visible.single().target.id)
+  assertEquals(listOf("/api/v1/search/related/language/$id"), requests)
+  assertTrue(client(envelope(culture)).relatedWords(id).isEmpty())
+  for (payload in listOf(
+   envelope(reviewed, source = wordId),
+   envelope(reviewed, scope = "validation"),
+   envelope(reviewed.replace(wordId, id)),
+   envelope("$reviewed,$reviewed")
+  )) {
+   try {
+    client(payload).relatedWords(id)
+    fail("Invalid or mismatched public relation accepted")
+   } catch (_: LanguageUnavailable) {}
+  }
+ }
  @Test fun rejectsPrivateAndPending(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(scope="validation"),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result().replace("\"cultureState\":\"approved\"","\"cultureState\":\"pending\""),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.detail(w.replace("\"audioReferences\":1","\"audioReferences\":1,\"privateAudio\":\"fixture\""),id)}}
  @Test fun scopeAndPage(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(),DictionaryQuery(dialect=Dialect.Nanwang))};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(),DictionaryQuery(page=2))};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result("["+w+","+w+"]",2),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(total=0),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.detail(w,"d".repeat(64))}}
  @Test fun rejectsMissingRowsAndInconsistentCounts(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(items="[]"),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result().replace("\"count\":1","\"count\":0"),DictionaryQuery())}}

@@ -115,4 +115,12 @@ BEGIN
 END;
 $$;
 
+\if :{?emit_destination_projection}
+\pset format unaligned
+\pset tuples_only on
+SELECT row_to_json(item)::text
+FROM platform_heritage.public_items item
+WHERE id = repeat('1', 64);
+\endif
+
 ROLLBACK;

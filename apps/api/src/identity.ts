@@ -17,8 +17,8 @@ import {registerSocial} from "./social.ts";
 import {registerModeration} from "./moderation.ts";
 import {registerSearchGovernance} from "./search-governance.ts";
 import {registerSupport} from "./support.ts";
-import {registerIdentityRegistration} from "./identity-register.ts";
-import {registerIdentityRecovery,consumeRecoveryCode} from "./identity-recovery.ts";
+import {registerIdentityRegistration,deriveRegistrationOtpKey} from "./identity-register.ts";
+import {registerIdentityRecovery,consumeRecoveryCode,deriveRecoveryKey} from "./identity-recovery.ts";
 import {registerIdentityPasskey} from "./identity-passkey.ts";
 import {registerIdentityAdmin} from "./identity-admin.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
@@ -29,6 +29,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
  const [password,bffKey,totpKeyHex]=await Promise.all([readSecret(process.env.IDENTITY_DB_PASSWORD_FILE),readSecret(process.env.IDENTITY_BFF_KEY_FILE),readSecret(process.env.IDENTITY_TOTP_KEY_FILE)]);
  if(!/^[a-f0-9]{64}$/.test(bffKey)||!/^[a-f0-9]{64}$/.test(totpKeyHex))throw Error("invalid identity key");
  const totpKey=Buffer.from(totpKeyHex,"hex");
+ const recoveryKey=deriveRecoveryKey(totpKey);
  const pool=new pg.Pool({host:process.env.DB_HOST??"status-db",port:5432,database:"pinu_status",user:"pinu_identity_runtime",password,max:5,connectionTimeoutMillis:2500,statement_timeout:3500});
  pool.on("error",()=>console.error("idle identity database connection closed"));
  const dummy=await passwordHash(newToken()+newToken());
@@ -79,7 +80,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
       await c.query("BEGIN");
       const x=(await c.query("SELECT id,display_name,active,validation_only FROM identity.accounts WHERE identifier=$1 FOR UPDATE",[identifier])).rows[0];
       const g=x?.active&&x.validation_only?await grants(c,x.id):[];
-      if(!x||!x.active||!x.validation_only||g.some(y=>y.role!=="member")||!(await consumeRecoveryCode(c,x.id,b.recoveryCode))){
+      if(!x||!x.active||!x.validation_only||g.some(y=>y.role!=="member")||!(await consumeRecoveryCode(c,x.id,b.recoveryCode,recoveryKey))){
        await audit(c,"recovery_denied",q,x?.id??null,null);
        await c.query("COMMIT");
        return fail(q,r,401,"INVALID_CREDENTIALS");
@@ -122,7 +123,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   a.get("/sessions",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const list=await pool.query("SELECT id,created_at,last_seen_at,expires_at,level,device_label AS \"deviceLabel\" FROM identity.sessions WHERE account_id=$1 AND revoked_at IS NULL AND expires_at>clock_timestamp() AND last_seen_at>clock_timestamp()-interval '30 minutes' ORDER BY (id=$2) DESC,created_at DESC LIMIT 20",[x.identity.id,x.sessionId]);
-   return list.rows.map(v=>({id:v.id,current:v.id===x.sessionId,createdAt:v.created_at.toISOString(),lastSeenAt:v.last_seen_at.toISOString(),expiresAt:v.expires_at.toISOString(),level:v.level}));
+   return list.rows.map(v=>({id:v.id,current:v.id===x.sessionId,createdAt:v.created_at.toISOString(),lastSeenAt:v.last_seen_at.toISOString(),expiresAt:v.expires_at.toISOString(),level:v.level,deviceLabel:v.deviceLabel??null}));
   });
   a.post("/logout",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
@@ -134,8 +135,8 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    if(q.body.sessionId===x.sessionId)return fail(q,r,409,"USE_LOGOUT");
    const c=await pool.connect();try{await c.query("BEGIN");const result=await c.query("UPDATE identity.sessions SET revoked_at=clock_timestamp() WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL RETURNING id",[q.body.sessionId,x.identity.id]);if(result.rowCount!==1){await c.query("ROLLBACK");return fail(q,r,404,"NOT_FOUND");}await audit(c,"session_revoked",q,x.identity.id,q.body.sessionId);await c.query("COMMIT");return {ok:true};}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
   });
-  registerIdentityRegistration(a,pool,bucket,audit);
-  registerIdentityRecovery(a,pool,actor,bucket,audit);
+  registerIdentityRegistration(a,pool,bucket,audit,deriveRegistrationOtpKey(totpKey));
+  registerIdentityRecovery(a,pool,actor,bucket,audit,recoveryKey);
   registerIdentityPasskey(a,pool,actor,audit);
   registerIdentityAdmin(a,pool,actor,fail,audit);
   a.get("/cms/:space",async(q,r)=>{

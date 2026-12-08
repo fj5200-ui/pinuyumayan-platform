@@ -58,11 +58,12 @@ const resend:Attempt=async m=>{
  if(r.status===401||r.status===403)throw Object.assign(Error("resend_auth"),{code:"AUTH"});
  return {ok:false,errorCode:"RESEND_REJECTED"+(r.status===429?"_RATE":"")};
 };
-const log:Attempt=async m=>({ok:true,messageId:"log-"+createHash("sha256").update(m.purpose+"|"+m.recipient+"|"+m.subject+"|"+m.requestId).digest("hex").slice(0,32)});
+const log:Attempt=async()=>({ok:false,errorCode:"NO_DELIVERY_PROVIDER"});
 const ADAPTERS:Record<Provider,Attempt>={graph,brevo,mailjet,resend,log};
 export async function deliverMail(db:Pick<pg.Pool,"query">,m:Message):Promise<DeliveryResult>{
  const record=async(r:DeliveryResult)=>{await db.query("INSERT INTO identity.mail_deliveries(purpose,recipient_hash,recipient_domain,provider,status,message_id,error_code,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",[m.purpose,recipientHash(m.recipient),recipientDomain(m.recipient),r.provider,r.status,r.messageId??null,r.errorCode??null,m.requestId]);return r;};
  for(const provider of providerChain()){
+  if(provider==="log"){await record({provider,status:"skipped",errorCode:"NO_DELIVERY_PROVIDER"});continue;}
   try{const a=await ADAPTERS[provider](m);const r:DeliveryResult=a.ok?{provider,status:"accepted",messageId:a.messageId}:{provider,status:"rejected",errorCode:a.errorCode};await record(r);if(a.ok)return r;if(a.permanent)continue;}
   catch(e){const code=(e as {code?:string}).code;const r:DeliveryResult={provider,status:code==="MISSING_SECRET"?"skipped":"failed",errorCode:code??((e as Error).name==="TimeoutError"?"TIMEOUT":"PROVIDER_ERROR")};await record(r);}
  }

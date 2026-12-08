@@ -156,7 +156,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const body=q.body as {stepUpToken:string};
   const c=await pool.connect();
   try{await c.query("BEGIN");
-   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING id",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
+   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING token_hash",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
    if(step.rowCount!==1){await c.query("COMMIT");return fail(q,r,403,"step-up-required");}
    const dec=await c.query("UPDATE identity.device_requests SET status='approved',decided_at=clock_timestamp(),decided_by=$3 WHERE id=$1 AND account_id=$2 AND status='pending' RETURNING id",[q.params.id,x.identity.id,x.identity.id]);
    if(dec.rowCount!==1){await c.query("COMMIT");return fail(q,r,404,"device-not-pending");}
@@ -173,7 +173,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const body=q.body as {stepUpToken:string};
   const c=await pool.connect();
   try{await c.query("BEGIN");
-   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING id",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
+   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING token_hash",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
    if(step.rowCount!==1){await c.query("COMMIT");return fail(q,r,403,"step-up-required");}
    const dec=await c.query("UPDATE identity.device_requests SET status='revoked',decided_at=clock_timestamp(),decided_by=$3 WHERE id=$1 AND account_id=$2 AND status IN ('pending','approved') RETURNING id",[q.params.id,x.identity.id,x.identity.id]);
    let receipt:{schemaVersion:string;generation:string;deviceId:string;status:"approved"|"denied"|"revoked"};

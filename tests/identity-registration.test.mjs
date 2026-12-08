@@ -50,3 +50,23 @@ test("register envelopes bind generation and shape exactly",()=>{
  assert.equal(isRegisterVerified({schemaVersion:"1.0.0",generation:GENERATION,verified:false}),false);
  assert.equal(isRegisterVerified({schemaVersion:"1.0.0",generation:GENERATION,verified:true,token:"x"}),false);
 });
+
+test("registration OTP hashes are keyed and bind the identifier and code",async()=>{
+ const {deriveRegistrationOtpKey,registrationOtpHash}=await import("../apps/api/src/identity-register.ts");
+ const key=deriveRegistrationOtpKey(Buffer.alloc(32,7)), other=deriveRegistrationOtpKey(Buffer.alloc(32,8));
+ const expected=registrationOtpHash(key,"member@example.com","123456");
+ assert.match(expected,/^[a-f0-9]{64}$/);
+ assert.equal(registrationOtpHash(key,"member@example.com","123456"),expected);
+ assert.notEqual(registrationOtpHash(key,"other@example.com","123456"),expected);
+ assert.notEqual(registrationOtpHash(key,"member@example.com","123457"),expected);
+ assert.notEqual(registrationOtpHash(other,"member@example.com","123456"),expected);
+});
+test("log-only mail configuration never reports an accepted delivery",async()=>{
+ const {deliverMail}=await import("../apps/api/src/mail-delivery.ts");
+ const previous=process.env.MAIL_PROVIDERS;process.env.MAIL_PROVIDERS="log";
+ const records=[];
+ try{
+  const r=await deliverMail({query:async(_sql,params)=>{records.push(params);return {rows:[]};}},{purpose:"register-otp",recipient:"member@example.com",requestId:"fixture",subject:"fixture",text:"fixture"});
+  assert.notEqual(r.status,"accepted");assert.ok(records.length>0);assert.ok(records.every(x=>x[4]!=="accepted"));assert.equal(records[0][4],"skipped");
+ }finally{if(previous===undefined)delete process.env.MAIL_PROVIDERS;else process.env.MAIL_PROVIDERS=previous;}
+});

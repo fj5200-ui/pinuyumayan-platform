@@ -45,3 +45,22 @@ test("login input accepts recovery-code variant",()=>{
  assert.equal(isLoginInput({identifier:"user@example.com",password:"correct-horse-battery"}),true);
  assert.equal(isLoginInput({identifier:"user@example.com",recoveryCode:"ABCD-2345",password:"correct-horse-battery"}),false);
 });
+test("recovery code alphabet accepts every generated symbol in either case and rejects lookalikes",()=>{
+ for(const c of "23456789ABCDEFGHJKMNPQRSTUVWXYZ"){
+  assert.equal(isRecoveryCodeFormat(c.repeat(4)+"-2345"),true);
+  assert.equal(isRecoveryCodeFormat(c.toLowerCase().repeat(4)+"-2345"),true);
+ }
+ for(const c of "01ILOilo")assert.equal(isRecoveryCodeFormat(c.repeat(4)+"-2345"),false);
+ assert.equal(isRecoveryCodeFormat("ABCD-2345\n"),false);
+});
+test("recovery consumption uses a keyed, account-bound normalized digest",async()=>{
+ const {deriveRecoveryKey,consumeRecoveryCode}=await import("../apps/api/src/identity-recovery.ts");
+ const key=deriveRecoveryKey(Buffer.alloc(32,1)),other=deriveRecoveryKey(Buffer.alloc(32,2));
+ let hash="";
+ const db={query:async(_sql,params)=>{hash=params[1];return {rowCount:1};}};
+ assert.equal(await consumeRecoveryCode(db,"a","ABCD-2345",key),true);
+ const first=hash;
+ await consumeRecoveryCode(db,"a","abcd2345",key);assert.equal(hash,first);
+ await consumeRecoveryCode(db,"b","ABCD-2345",key);assert.notEqual(hash,first);
+ await consumeRecoveryCode(db,"a","ABCD-2345",other);assert.notEqual(hash,first);
+});

@@ -6,8 +6,23 @@ async function get(path:string){
  const u=new URL(process.env.STATUS_API_ORIGIN??"");
  if(!["http:","https:"].includes(u.protocol)||u.username||u.password||u.pathname!=="/"||u.search||u.hash)throw Error("invalid origin");
  const r=await fetch(new URL(path,u),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000),headers:{accept:"application/json"}});
- if(!r.ok)return {status:r.status,data:null};
- const raw=await r.text();if(raw.length>3000000)throw Error("oversized result");return {status:r.status,data:JSON.parse(raw) as unknown};
+ const maxBytes=3000000;
+ try{
+  if(!r.ok)return {status:r.status,data:null};
+  if(Number(r.headers.get("content-length"))>maxBytes)throw Error("oversized result");
+  const reader=r.body?.getReader();if(!reader)throw Error("empty result");
+  const decoder=new TextDecoder("utf-8",{fatal:true});
+  const parts:string[]=[];let used=0;
+  try{
+   for(;;){
+    const {done,value}=await reader.read();if(done)break;
+    used+=value.byteLength;if(used>maxBytes)throw Error("oversized result");
+    parts.push(decoder.decode(value,{stream:true}));
+   }
+   parts.push(decoder.decode());
+   return {status:r.status,data:JSON.parse(parts.join("")) as unknown};
+  }finally{await reader.cancel().catch(()=>{});}
+ }finally{if(r.body&&!r.body.locked)await r.body.cancel().catch(()=>{});}
 }
 export async function readContent(q:PublicQuery):Promise<PublicResult|null>{try{const r=await get("/api/v1/content/"+q.kind+"?"+queryString(q));return r.status===200&&isPublicResult(r.data)&&r.data.kind===q.kind&&r.data.page===q.page&&r.data.limit===q.limit&&r.data.items.length===Math.min(q.limit,Math.max(0,r.data.total-(q.page-1)*q.limit))&&r.data.items.every(item=>matchesEventVillage(item,q))?r.data:null;}catch{return null;}}
 export async function readContentDetail(kind:Kind,slug:string):Promise<{status:number;item:PublicItem|null}>{try{const r=await get("/api/v1/content/"+kind+"/"+encodeURIComponent(slug));return {status:r.status,item:r.status===200&&isPublicItem(r.data)&&r.data.kind===kind&&r.data.slug===slug?r.data:null};}catch{return {status:503,item:null};}}

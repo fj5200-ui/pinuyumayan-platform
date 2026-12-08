@@ -26,3 +26,7 @@ export function waveformBarClass(index: number, count: number, timeline: AudioTi
  if (timeline.buffered.some(([start, end]) => position >= start && position < end)) return "buffered";
  return undefined;
 }
+
+export function mediaRetryOffset(elapsed: number, duration: number): number | null {
+ return Number.isFinite(elapsed) && Number.isFinite(duration) && elapsed > 0 && elapsed < duration ? elapsed : null;
+}

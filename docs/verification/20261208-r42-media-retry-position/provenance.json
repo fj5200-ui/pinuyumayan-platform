@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "round": "R42",
+  "moduleId": 3,
+  "baselineCommit": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "sourceCommit": "005cd696698812a92114ed50c8b59cb989a9504c",
+  "verifiedAt": "2026-12-08T08:12:40.413+08:00",
+  "verification": {
+    "host": "W1",
+    "job": "r7xyg5bpps",
+    "exitCode": 0,
+    "runtime": "Node 24.23.0",
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "next": "16.4.6 (webpack dev route compilation)",
+    "scope": "Isolated 390 px Chromium with generated PCM WAVs through the actual validation routes; controlled audio error on a playing element, real reload and seeking, and switching clips without inheriting the previous position",
+    "liveNetworkDisruptionTested": false,
+    "network": "Docker network none",
+    "dependencyCache": "Read-only prior W1 dependency tree with identical package-lock.json",
+    "browserChecksPassed": 18,
+    "browserChecksTotal": 18,
+    "nodeMediaChecksPassed": 13,
+    "nodeMediaChecksTotal": 13
+  },
+  "s3ReadOnlyHealth": {
+    "observedAt": "2026-12-08T08:09:51+08:00",
+    "load1m": 0.09,
+    "ioPsiSomeAvg10": 0.49,
+    "ioPsiFullAvg10": 0.46,
+    "healthyStorageContainers": 4,
+    "contentObjectsRead": 0,
+    "writesPerformed": 0
+  },
+  "sha256": {
+    "browserResults": "c7e0af8eb3a97853060ee2001323b059e80c1ebb02554172bb36ff575b917958",
+    "mediaUnitLog": "1970180c99847aece97cdd23ce8395076390ba8f9f1ac673462fe043988eea9b",
+    "browserHarness": "a8112e8f3767f4859c74b0c78f04fc9c8a3a30d982c180a479a4e2d66046b34f",
+    "syntheticWavFixture": "4eefb1ba23d0de56025831e9c64cff389cbd14b888e2e70a243ec4668f34369f",
+    "apps/web/app/media/view.tsx": "021d7ea13e7dfb3cd523a58a7c8467c8ffb5be942781287f3806e0524ba4f79a",
+    "apps/web/lib/media-timeline.ts": "a054d9b08a5c4d69c5ad5d8007de3227206064605378383df380348c7a3ec2f6",
+    "tests/media-timeline.test.mjs": "12dce4284c82384bcd15460397a71c03f37174ee341ce0c7246497e6408c54bf"
+  },
+  "completedWorkItems": []
+}

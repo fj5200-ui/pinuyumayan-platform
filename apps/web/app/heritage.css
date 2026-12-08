@@ -16,4 +16,5 @@
 .heritage-map-grid li {display:grid;place-items:center;min-width:0}
 .heritage-map-marker {position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 .25rem;border:1px solid currentColor;border-radius:8px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .heritage-map-marker:hover,.heritage-map-marker:focus-visible {outline:2px solid var(--focus);outline-offset:2px;z-index:1}
+.heritage-map-marker-named {font-size:.875rem;text-align:center;white-space:normal}
 #place-results {scroll-margin-top:6rem}

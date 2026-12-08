@@ -23,11 +23,11 @@ const paginatedPlaces=(source:string,viewport="")=>`WITH filtered AS MATERIALIZE
 ), page AS (SELECT * FROM filtered ORDER BY "publishedAt" DESC,id LIMIT $4 OFFSET $5)
 SELECT (SELECT count(*)::integer FROM filtered) AS total,
  COALESCE((SELECT jsonb_agg(to_jsonb(p) ORDER BY p."publishedAt" DESC,p.id) FROM page p),'[]'::jsonb) AS items`;
-const clusteredPlaces=(source:string,viewport="")=>`WITH coordinates AS (
- SELECT id,(point->>0)::double precision AS lng,(point->>1)::double precision AS lat
+const clusteredPlaces=(source:string,viewport="",markerDetails=false)=>`WITH coordinates AS (
+ SELECT id,(point->>0)::double precision AS lng,(point->>1)::double precision AS lat${markerDetails?',title,"indigenousTitle",category':""}
  FROM ${source} WHERE ${where}${viewport}
 ), cells AS (
- SELECT id,lng,lat,
+ SELECT *,
   LEAST($8-1,GREATEST(0,floor((lng-$4::double precision)/($6::double precision-$4)*$8)::integer)) AS "column",
   LEAST($8-1,GREATEST(0,floor((lat-$5::double precision)/($7::double precision-$5)*$8)::integer)) AS "row"
  FROM coordinates
@@ -35,7 +35,8 @@ const clusteredPlaces=(source:string,viewport="")=>`WITH coordinates AS (
  SELECT "column","row",count(*)::integer AS count,
   jsonb_build_array(
    GREATEST($4,LEAST($6,avg(lng))),GREATEST($5,LEAST($7,avg(lat)))
-  ) AS center,CASE WHEN count(*)=1 THEN min(id) ELSE NULL END AS "placeId"
+  ) AS center,CASE WHEN count(*)=1 THEN min(id) ELSE NULL END AS "placeId"${markerDetails?`,
+  CASE WHEN count(*)=1 THEN jsonb_build_object('title',min(title),'indigenousTitle',min("indigenousTitle"),'category',min(category)) ELSE NULL END AS marker`:""}
  FROM cells GROUP BY "row","column"
 )
 SELECT COALESCE(sum(count)::integer,0) AS total,
@@ -47,7 +48,8 @@ export function registerHeritage(app:FastifyInstance,pool:pg.Pool){
   if(!query)return reply.code(400).send({code:"INVALID_QUERY",requestId:req.id});
   const {q,category,bbox,grid}=query;
   try{
-   const {rows:[counts]}=await readViewport(pool,clusteredPlaces,["places",q,category,...bbox,grid],4);
+   const build=(source:string,viewport?:string)=>clusteredPlaces(source,viewport,query.markerDetails);
+   const {rows:[counts]}=await readViewport(pool,build,["places",q,category,...bbox,grid],4);
    const result={schemaVersion:"1.0.0",generation:GENERATION,bbox,grid,total:counts?.total,clusters:counts?.clusters};
    if(!matchesHeritageClusters(result,query))throw Error("invalid public place clusters");
    return result;

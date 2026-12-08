@@ -10,8 +10,17 @@ async function get(path:string){
 export async function readHeritage(kind:HeritageKind,q:HeritageQuery):Promise<HeritageResult|null>{try{const r=await get("/api/v1/heritage/"+kind+"?"+heritageQueryString(q));return r.status===200&&matchesHeritageQuery(r.data,kind,q)?r.data:null;}catch{return null;}}
 export async function readHeritageClusters(query:HeritageClusterQuery):Promise<HeritageClusterResult|null>{
  try {
-  const result=await get("/api/v1/heritage/places/clusters?"+heritageClusterQueryString(query));
-  return result.status===200&&matchesHeritageClusters(result.data,query)?result.data:null;
+  const endpoint="/api/v1/heritage/places/clusters?";
+  const detailed:HeritageClusterQuery={...query,markerDetails:true};
+  let result=await get(endpoint+heritageClusterQueryString(detailed));
+  if(result.status===400){
+   // A previous API version rejects the new opt-in query flag.
+   const legacy={...query};
+   delete legacy.markerDetails;
+   result=await get(endpoint+heritageClusterQueryString(legacy));
+   return result.status===200&&matchesHeritageClusters(result.data,legacy)?result.data:null;
+  }
+  return result.status===200&&matchesHeritageClusters(result.data,detailed)?result.data:null;
  } catch {
   return null;
  }

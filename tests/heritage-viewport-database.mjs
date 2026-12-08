@@ -39,6 +39,7 @@ try{
  await db.query("SET ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
  assert.equal((await get(cluster)).total,0);
+ assert.deepEqual((await get(cluster+"&markers=1")).clusters,[]);
  await db.query("RESET ROLE");
  await db.query(await readFile(new URL("../apps/api/migrations/022-heritage-viewport.sql",import.meta.url),"utf8"));
  const fn=(await db.query(`SELECT p.prosrc AS body,
@@ -106,8 +107,8 @@ try{
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,2);
  await db.query("RESET ROLE");
  await db.query(`INSERT INTO platform_heritage.publication_versions(
-  id,revision,rights_id,kind,title,category,summary,visibility,public_geom,spatial_approved,spatial_evidence,effective_at
- ) VALUES($1,1,$2,'places','Viewport close neighbor','facility','Fixture','precise',ST_Point(121.15,22.87,4326),true,'fixture',now()-interval '2 hours')`,[id("e"),approved]);
+  id,revision,rights_id,kind,title,indigenous_title,category,summary,visibility,public_geom,spatial_approved,spatial_evidence,effective_at
+ ) VALUES($1,1,$2,'places','Viewport close neighbor','Fixture name','facility','Fixture','precise',ST_Point(121.15,22.87,4326),true,'fixture',now()-interval '2 hours')`,[id("e"),approved]);
  await db.query("SET LOCAL ROLE status_reader_writer");
  const coarse=await get(cluster+"&grid=4&q=Viewport&category=facility");
  assert.equal(coarse.total,3);
@@ -120,6 +121,14 @@ try{
  const fine=await get(cluster+"&grid=16");
  assert.equal(fine.total,(await get(`${list}?bbox=${bbox}&limit=1`)).total);
  assert.deepEqual(fine.clusters.map(({count,placeId})=>[count,placeId]),[[1,id("1")],[1,id("e")],[1,id("2")]]);
+ assert.ok(fine.clusters.every(cell=>!Object.hasOwn(cell,"marker")));
+ const detailed=await get(cluster+"&grid=16&markers=1");
+ const named=detailed.clusters.find(cell=>cell.placeId===id("e"));
+ assert.deepEqual(named.marker,{title:"Viewport close neighbor",indigenousTitle:"Fixture name",category:"facility"});
+ assert.ok(!Object.hasOwn(named.marker,"point"));
+ const display=await get(cluster+"&grid=4&markers=1");
+ assert.equal(display.clusters[0].marker,null);
+ assert.deepEqual(display.clusters[1].marker,{title:"Viewport boundary",indigenousTitle:null,category:"facility"});
  assert.equal((await get(cluster+"&category=village")).total,0);
  assert.equal((await get(cluster+"&q=close+neighbor")).total,1);
  await db.query("RESET ROLE");
@@ -127,6 +136,7 @@ try{
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
  assert.deepEqual((await get(cluster)).clusters,[]);
+ assert.deepEqual((await get(cluster+"&markers=1")).clusters,[]);
  await db.query("ROLLBACK");
  assert.equal((await db.query("SELECT count(*)::integer AS total FROM platform_heritage.rights_records")).rows[0].total,0);
  console.log(JSON.stringify({scope:"isolated PostGIS/Fastify synthetic fixture",...version,role:role.rows[0].name,
@@ -135,6 +145,7 @@ try{
   unboundedPreservesApproximate:true,cultureRevocationRemovesResults:true,rollbackVerified:true,
   clusters:{preMigrationFallback:true,publicOnly:true,coarseCounts:coarse.clusters.map(c=>c.count),
    fineCounts:fine.clusters.map(c=>c.count),listTotalMatches:true,keywordAndCategoryFilters:true,
+   markerDetailsOptIn:true,approvedNamesAndCategory:true,groupedCellHasNoMarker:true,legacyShapeUnchanged:true,
    includesBoundaryPoint:true,cultureRevocationClearsClusters:true},
   spatialQueryPlan:{outsideRows:scale,indexNames:[...new Set(nodes.flatMap(n=>n["Index Name"]?[n["Index Name"]]:[]))],executionMs:details["Execution Time"],sharedHitBlocks:details.Plan["Shared Hit Blocks"]}}));
 }finally{

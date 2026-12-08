@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "verifiedAt": "2026-12-08T08:38:26+08:00",
+  "cleanupAt": "2026-12-08T08:38:29+08:00",
+  "codeCommit": "eb36fce9b1a14266064de602b2ae01e253066e3f",
+  "vpsRole": "Android",
+  "job": "jnao57a493",
+  "androidApi": 36,
+  "host": "isolated validation lab",
+  "viewportDpApproximate": 411,
+  "isolatedNetwork": "loopback only",
+  "internetPermission": false,
+  "inputAndInstalledApkSha256": "1616c651fd7380b25fec4645b0a7ee73958e77521183a4621bd3248f26c1d09c",
+  "checksPassed": 4,
+  "checks": [
+    "A zero-hit query retains the public source catalog, with no extra request",
+    "Dismissing the source sheet neither changes nor submits the search",
+    "Choosing a source applies the exact dialect/source, keeping the prior keyword and audio index",
+    "The unfinished keyword is sent only when the user submits it"
+  ],
+  "instrumentationExit": 0,
+  "cleanup": "verified",
+  "apkBuildElapsedSeconds": 29,
+  "apkBuildCache": {
+    "executed": 4,
+    "upToDate": 73
+  },
+  "firstAttempt": {
+    "job": "967y74q3g5",
+    "jobExit": 1,
+    "checksPassed": 0,
+    "failure": "Pointer/focus helper timeout before the first query action",
+    "cleanupAt": "2026-12-08T08:33:32+08:00",
+    "logSha256": "91a203cfc8e716ce609e6e50e4a6b56071747472d79b39d1fae689f65e92c795",
+    "retryChange": "Lab runner only. App-local Compose accessibility actions for primary window and inspected semantics for PDS modal."
+  },
+  "fixtureAndLogSha256": {
+    "instrumentation.log": "88f7a39b1b58a46afb8149cfd5e83c264ec3c568c5ce89d2da4223910a4c7769",
+    "emulator-r43-catalog.sh": "2ae29809e23140f1bb66940ca773dd67ec117eab61cbfe8e3bf410b20103d73c",
+    "NativeLiveActivity.kt": "22f9e311605cd837176b52cc7a1536d8a1bef8f6b5266c3cba8e97821673783a",
+    "NativeLiveProofRunner.kt": "37311fbc2aa9ea32d09f4d4d295e64d19719973f792c2a48e53f3d0a944a4e34",
+    "retry-proof.py": "4b8a447947648dc448a12454e040149ec530dced2d154edfdf84c65000895044"
+  },
+  "scope": "real Android Compose accessibility actions against synthetic in-process dictionary transport; live corpus and production host acceptance require separate evidence"
+}

@@ -9,7 +9,7 @@ import {notificationSchemas} from "../packages/platform-contract/notification-sc
 import {memberSchemas} from "../packages/platform-contract/member-schema.ts";
 import {searchSchemas} from "../packages/platform-contract/search-schema.ts";
 import {heritageSchemas} from "../packages/platform-contract/heritage-schema.ts";
-import {HERITAGE_BOUNDS_PATTERN} from "../packages/platform-contract/heritage.ts";
+import {HERITAGE_BOUNDS_PATTERN,HERITAGE_MAP_GRIDS,PLACE_CATEGORIES} from "../packages/platform-contract/heritage.ts";
 import {writeFileSync} from "node:fs";
 import {statusSchema,CONTRACT_VERSION,GENERATION} from "../packages/platform-contract/status.ts";
 import {publishedConfigSchema} from "../packages/platform-contract/config.ts";
@@ -68,6 +68,12 @@ Object.assign(doc.components.schemas,heritageSchemas);
 const heritageKind={in:"path",name:"kind",required:true,schema:{enum:["culture","places"]}};
 Object.assign(doc.paths,{
 "/api/v1/heritage/{kind}":{get:{operationId:"listPublishedHeritage",parameters:[heritageKind,...pageParams,{in:"query",name:"q",schema:{type:"string",maxLength:100}},{in:"query",name:"category",schema:{type:"string"}},{in:"query",name:"bbox",description:"Places only. Comma-separated WGS84 west,south,east,north in decimal degrees. Use −180 to 180 for longitude and −90 to 90 for latitude. West must be less than east and south less than north. Boundary points are included. The result counts and returns only locations with approved public coordinates within the bounds.",schema:{type:"string",pattern:HERITAGE_BOUNDS_PATTERN},example:"120.8,22.6,121.3,23.1"}],responses:{"200":contentResponse("HeritageResult"),...contentErrors}}},
+"/api/v1/heritage/places/clusters":{get:{operationId:"clusterPublishedHeritagePlaces",summary:"Group approved precise public places in a bounded WGS84 viewport grid",description:"Rows run south to north and columns west to east, both zero-based. Return one center and count per occupied cell. placeId is non-null only for a single visible place; aggregate centers are not place coordinates.",parameters:[
+ {in:"query",name:"bbox",required:true,description:"Comma-separated WGS84 west,south,east,north. Boundary points are included. West must be less than east and south less than north.",schema:{type:"string",pattern:HERITAGE_BOUNDS_PATTERN}},
+ {in:"query",name:"grid",description:"Cells along each axis",schema:{type:"integer",enum:[...HERITAGE_MAP_GRIDS],default:8}},
+ {in:"query",name:"q",schema:{type:"string",maxLength:100}},
+ {in:"query",name:"category",schema:{enum:["all",...Object.keys(PLACE_CATEGORIES)]}},
+],responses:{"200":contentResponse("HeritageClusterResult"),...contentErrors}}},
 "/api/v1/heritage/{kind}/{id}":{get:{operationId:"getPublishedHeritage",parameters:[heritageKind,{in:"path",name:"id",required:true,schema:{type:"string",pattern:"^[a-f0-9]{64}$"}}],responses:{"200":contentResponse("HeritageItem"),...contentErrors}}}
 });
 Object.assign(doc.components.schemas,searchSchemas);

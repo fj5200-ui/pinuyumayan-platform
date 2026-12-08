@@ -1,10 +1,15 @@
 import {GENERATION} from "./status.ts";
 import {LICENSES} from "./rights.ts";
-import {CULTURE_CATEGORIES,PLACE_CATEGORIES} from "./heritage.ts";
+import {CULTURE_CATEGORIES,PLACE_CATEGORIES,HERITAGE_MAP_GRIDS} from "./heritage.ts";
 const obj=(properties:Record<string,unknown>)=>({type:"object",additionalProperties:false,required:Object.keys(properties),properties});
 const txt=(maxLength:number,minLength=0)=>({type:"string",minLength,maxLength});
 const opt=(schema:object)=>({anyOf:[schema,{type:"null"}]});
 const rightState={enum:["pending","approved","denied"]};
 const rights=obj({code:{enum:[...Object.keys(LICENSES),"UNKNOWN"]},rawLabel:txt(300),version:opt(txt(20,1)),officialUri:opt({type:"string",format:"uri"}),labelState:{enum:["unknown","reported","verified"]},sourceTitle:txt(300,1),sourceUri:{type:"string",format:"uri"},provider:txt(300,1),creator:opt(txt(500,1)),rightsHolder:opt(txt(500,1)),attribution:opt(txt(1600,1)),sourceVersion:opt(txt(300,1)),adaptation:{enum:["none","modified","unknown"]},modificationNote:opt(txt(1000,1)),rightsState:rightState,cultureState:rightState,sourceChecked:{type:"boolean"},conditionsChecked:{type:"boolean"},markerVerified:{type:"boolean"}});
 const item=obj({id:{type:"string",pattern:"^[a-f0-9]{64}$"},kind:{enum:["culture","places"]},title:txt(200,1),indigenousTitle:opt(txt(160,1)),category:{enum:[...Object.keys(CULTURE_CATEGORIES),...Object.keys(PLACE_CATEGORIES)]},summary:txt(1000,1),body:{type:"array",maxItems:30,items:txt(2000,1)},tribes:{type:"array",maxItems:20,items:txt(100,1)},area:opt(txt(160,1)),visibility:{enum:["precise","approximate","content"]},point:opt({type:"array",minItems:2,maxItems:2,prefixItems:[{type:"number",minimum:-180,maximum:180},{type:"number",minimum:-90,maximum:90}]}),rights:{$ref:"#/components/schemas/RightsNotice"},publishedAt:{type:"string",format:"date-time"}});
-export const heritageSchemas={RightsNotice:rights,HeritageItem:item,HeritageResult:obj({schemaVersion:{const:"1.0.0"},generation:{const:GENERATION},kind:{enum:["culture","places"]},total:{type:"integer",minimum:0},page:{type:"integer",minimum:1,maximum:2000},limit:{type:"integer",minimum:1,maximum:50},items:{type:"array",maxItems:50,items:{$ref:"#/components/schemas/HeritageItem"}}})};
+const longitude={type:"number",minimum:-180,maximum:180};
+const latitude={type:"number",minimum:-90,maximum:90};
+const coordinateTuple=(prefixItems:object[])=>({type:"array",minItems:prefixItems.length,maxItems:prefixItems.length,prefixItems});
+const cluster=obj({column:{type:"integer",minimum:0,maximum:15},row:{type:"integer",minimum:0,maximum:15},center:coordinateTuple([longitude,latitude]),count:{type:"integer",minimum:1,maximum:10000000},placeId:opt({type:"string",pattern:"^[a-f0-9]{64}$"})});
+const clusterResult=obj({schemaVersion:{const:"1.0.0"},generation:{const:GENERATION},bbox:coordinateTuple([longitude,latitude,longitude,latitude]),grid:{enum:[...HERITAGE_MAP_GRIDS]},total:{type:"integer",minimum:0,maximum:10000000},clusters:{type:"array",maxItems:256,items:cluster}});
+export const heritageSchemas={RightsNotice:rights,HeritageItem:item,HeritageResult:obj({schemaVersion:{const:"1.0.0"},generation:{const:GENERATION},kind:{enum:["culture","places"]},total:{type:"integer",minimum:0},page:{type:"integer",minimum:1,maximum:2000},limit:{type:"integer",minimum:1,maximum:50},items:{type:"array",maxItems:50,items:{$ref:"#/components/schemas/HeritageItem"}}}),HeritageClusterResult:clusterResult};

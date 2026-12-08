@@ -8,7 +8,6 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 class AndroidKeystoreBox(private val keystore: String = "AndroidKeyStore") : KeyBox {
- private val rng = java.security.SecureRandom()
  private fun keyFor(alias: String): SecretKey {
   val ks = KeyStore.getInstance(keystore).apply { load(null) }
   (ks.getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
@@ -19,15 +18,20 @@ class AndroidKeystoreBox(private val keystore: String = "AndroidKeyStore") : Key
   return g.generateKey()
  }
  override fun seal(alias: String, plain: ByteArray): ByteArray {
-  val iv = ByteArray(12); rng.nextBytes(iv)
   val c = Cipher.getInstance("AES/GCM/NoPadding")
-  c.init(Cipher.ENCRYPT_MODE, keyFor(alias), GCMParameterSpec(128, iv))
+  c.init(Cipher.ENCRYPT_MODE, keyFor(alias))
+  val iv = c.iv
+  require(iv.size == 12) { "invalid-iv" }
   return iv + c.doFinal(plain)
  }
  override fun open(alias: String, blob: ByteArray): ByteArray {
+  require(blob.size >= 28) { "blob-too-short" }
+  val ks = KeyStore.getInstance(keystore).apply { load(null) }
+  val key = (ks.getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.secretKey
+   ?: throw IllegalArgumentException("unknown-alias")
   val iv = blob.copyOfRange(0, 12); val ct = blob.copyOfRange(12, blob.size)
   val c = Cipher.getInstance("AES/GCM/NoPadding")
-  c.init(Cipher.DECRYPT_MODE, keyFor(alias), GCMParameterSpec(128, iv))
+  c.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
   return c.doFinal(ct)
  }
  override fun exists(alias: String): Boolean {

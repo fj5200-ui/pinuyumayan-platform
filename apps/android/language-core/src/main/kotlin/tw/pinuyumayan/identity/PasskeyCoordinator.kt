@@ -7,14 +7,13 @@ class PasskeyCoordinator(private val rpId: String, private val bridge: PasskeyBr
   val m = gson.fromJson(optionsJson, Map::class.java) as Map<*, *>
   val ch = m["challenge"] as? String ?: throw IllegalArgumentException("missing-challenge")
   if (ch.length < 32) throw IllegalArgumentException("weak-challenge")
-  val rp = m["rpId"] as? String
-  if (rp != null && rp != rpId) throw IllegalArgumentException("rp-id-mismatch")
+  val rp = (m["rpId"] as? String) ?: ((m["rp"] as? Map<*, *>)?.get("id") as? String)
+  if (rp != rpId) throw IllegalArgumentException("rp-id-mismatch")
   return m
  }
- fun register(): String {
-  val options = gson.toJson(mapOf("rpId" to rpId, "purpose" to "register"))
-  // 實機上由平台 API 產生真挑戰：此處 Bridge 收到的 options 由呼叫端以伺服器回覆覆寫
-  return bridge.create(options)
+ fun register(optionsJson: String): String {
+  validateOptions(optionsJson)
+  return bridge.create(optionsJson)
  }
  fun handleRegisterReceipt(receiptJson: String): Boolean {
   val m = gson.fromJson(receiptJson, Map::class.java) as Map<*, *>

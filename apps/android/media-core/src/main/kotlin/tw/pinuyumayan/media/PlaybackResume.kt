@@ -19,8 +19,9 @@ object PlaybackResume {
 
     fun resumePosition(progress: Progress?, nowMs: Long): Long? {
         if (progress == null) return null
-        if (progress.positionMs <= 0 || progress.durationMs <= 0) return null
+        if (progress.positionMs < MIN_POSITION_MS || progress.durationMs <= 0) return null
         if (progress.positionMs >= progress.durationMs * COMPLETED_RATIO) return null
+        if (nowMs < 0 || progress.updatedAtMs < 0 || progress.updatedAtMs > nowMs) return null
         if (nowMs - progress.updatedAtMs > MAX_STALENESS_MS) return null
         return progress.positionMs
     }

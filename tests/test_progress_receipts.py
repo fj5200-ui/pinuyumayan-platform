@@ -158,6 +158,21 @@ class ProgressReceiptTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("duplicate JSON key", result.stderr)
 
+    def test_legacy_export_rejects_duplicate_json_keys(self):
+        legacy = json.dumps(self.legacy_activity())
+        for raw in (
+            legacy.replace('"schema": 1', '"schema": 2, "schema": 1', 1),
+            legacy.replace('"receiptId":', '"receiptId": "shadowed", "receiptId":', 1),
+        ):
+            with self.subTest(raw=raw):
+                self.assertNotEqual(raw, legacy)
+                result = subprocess.run(
+                    ["python3", str(self.root / "scripts" / "merge-progress-activity.py")],
+                    input=raw, text=True, capture_output=True, check=False,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("duplicate JSON key", result.stderr)
+
     def test_duplicate_activity_id_is_rejected(self):
         self.receipt(ACTIVITY, [])
         self.commit("Add a Git activity receipt")

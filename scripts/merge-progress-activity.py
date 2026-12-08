@@ -6,7 +6,7 @@ import json
 import pathlib
 import sys
 
-from progress_receipts import GENERATION, git, parse_timestamp, read_git_receipts
+from progress_receipts import GENERATION, git, load_unique_json, parse_timestamp, read_git_receipts
 
 
 def merge(repo, legacy, now):
@@ -38,6 +38,6 @@ def merge(repo, legacy, now):
 
 if __name__ == "__main__":
     repo = pathlib.Path(__file__).resolve().parents[1]
-    legacy = json.load(sys.stdin)
+    legacy = load_unique_json(sys.stdin.read())
     result = merge(repo, legacy, dt.datetime.now(dt.timezone.utc))
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False))

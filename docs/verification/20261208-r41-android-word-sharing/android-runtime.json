@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "verifiedAt": "2026-12-08T08:04:50+08:00",
+  "cleanupAt": "2026-12-08T08:04:53+08:00",
+  "codeCommit": "2ee3b05bdf0fd87b7e40854208fa4207a18deb6d",
+  "vpsRole": "Android",
+  "job": "dahw4hs1eg",
+  "androidApi": 36,
+  "host": "isolated validation lab",
+  "viewportDpApproximate": 411,
+  "isolatedNetwork": "loopback only",
+  "internetPermission": false,
+  "inputAndInstalledApkSha256": "e0a1accd70b760c704629f6bb2de551836cda5346d1fe5fb12eb5b19e2e65e24",
+  "checksPassed": 5,
+  "checks": [
+    "Existing search sharing still sends its expected public URL via the shared chooser",
+    "A dictionary word cannot be shared while public detail validation is pending",
+    "The platform chooser receives exactly the public word permalink",
+    "Unavailable public detail has no stale word-share action",
+    "A host outside the verified origin policy cannot offer a word link"
+  ],
+  "instrumentationExit": 0,
+  "cleanup": "verified",
+  "apkBuildElapsedSeconds": 32,
+  "apkBuildCache": {
+    "executed": 32,
+    "fromCache": 23,
+    "upToDate": 22
+  },
+  "fixtureAndLogSha256": {
+    "instrumentation.log": "e8c21ef94d70e45b5717e1359ede9d80e07c183c8cf4f01af6ed4217d93c92b7",
+    "emulator-r41-word-sharing.sh": "f48dba46250c503c7350f54f75f68a032e9cfe40bf5c48a256c789c926e3d2d2",
+    "SearchProofActivity.kt": "83ede78b33f08d42e84a370b49b288750fe8ddf85d1873ac4a23494cc8a0d8b0",
+    "NativeSearchProofRunner.kt": "1f199c0af93b178020904eee8d4ab5b75b0d33113ae2c731dfb66e47a12e0ee1"
+  },
+  "scope": "actual Android Compose and system chooser with synthetic in-process public dictionary and search transports; no recipient selected; deployed public Web/data and host release wait for separate acceptance"
+}

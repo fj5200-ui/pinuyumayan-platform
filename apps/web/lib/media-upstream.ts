@@ -1,6 +1,7 @@
 import "server-only";
 import {createHash} from "node:crypto";
 import {corpusUrl,isMediaCatalog,mediaValidationEnabled,parseSingleRange,type MediaCatalog} from "../../../packages/platform-contract/media.ts";
+import {inspectValidationWav} from "../../../packages/platform-contract/validation-wav.ts";
 const mediaCatalogLimitBytes=32*1024;
 export const mediaEnabled=()=>mediaValidationEnabled(process.env.MEDIA_VALIDATION_GENERATION);
 export async function readMediaCatalog():Promise<MediaCatalog|null>{
@@ -85,6 +86,7 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
 
   const data = await readBoundedBytes(upstream, item.bytes);
   if (data.length !== item.bytes || createHash("sha256").update(data).digest("hex") !== item.sha256) return error(503);
+  if (inspectValidationWav(data)?.durationMs !== item.durationMs) return error(503);
   return new Response(data.subarray(range?.start ?? 0, range ? range.end + 1 : item.bytes), response);
  } catch {
   return error(503);

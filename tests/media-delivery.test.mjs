@@ -4,6 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { corpusUrl } from "../packages/platform-contract/media.ts";
 import { GENERATION } from "../packages/platform-contract/status.ts";
+import { inspectValidationWav } from "../packages/platform-contract/validation-wav.ts";
 
 const serverOnlyHook = registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -14,14 +15,30 @@ const serverOnlyHook = registerHooks({
 });
 const { deliverMedia,readMediaCatalog } = await import("../apps/web/lib/media-upstream.ts").finally(() => serverOnlyHook.deregister());
 
-const wav = Uint8Array.from({ length: 96 }, (_, index) => index);
+function pcmWav(frameCount) {
+  const result=Buffer.alloc(44+frameCount*2);
+  result.write("RIFF",0);
+  result.writeUInt32LE(result.length-8,4);
+  result.write("WAVEfmt ",8);
+  result.writeUInt32LE(16,16);
+  result.writeUInt16LE(1,20);
+  result.writeUInt16LE(1,22);
+  result.writeUInt32LE(16000,24);
+  result.writeUInt32LE(32000,28);
+  result.writeUInt16LE(2,32);
+  result.writeUInt16LE(16,34);
+  result.write("data",36);
+  result.writeUInt32LE(frameCount*2,40);
+  return result;
+}
+const wav = new Uint8Array(pcmWav(26));
 const item = {
   id: "a".repeat(64),
   dialect: "Jianhe",
   mime: "audio/wav",
   bytes: wav.byteLength,
   sha256: createHash("sha256").update(wav).digest("hex"),
-  durationMs: 1,
+  durationMs: 2,
   waveform: Array(48).fill(0),
   rightsState: "source-review-required",
 };
@@ -59,6 +76,51 @@ function mockCorpus(t, createOriginResponse, createCatalogResponse=()=>Response.
 function wholeClip(body = wav) {
   return new Response(body, { headers: { ...originHeaders, "content-length": String(item.bytes) } });
 }
+
+test("PCM validation walks padded chunks and measures complete frames from a bounded WAV",()=>{
+ const synthetic=pcmWav(64000);
+ const junk=Buffer.from([0x4a,0x55,0x4e,0x4b,3,0,0,0,1,2,3,0]);
+ const padded=Buffer.concat([synthetic.subarray(0,36),junk,synthetic.subarray(36)]);
+ padded.writeUInt32LE(padded.length-8,4);
+ const expected={sampleRateHz:16000,channels:1,frameCount:64000,durationMs:4000};
+ assert.deepEqual(inspectValidationWav(synthetic),expected);
+ assert.deepEqual(inspectValidationWav(padded),expected);
+ assert.equal(createHash("sha256").update(synthetic).digest("hex"),"f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809");
+ assert.equal(createHash("sha256").update(padded).digest("hex"),"65cfcadde2179021d04aab1ea95358c1b99b0c62757b78afd77480f450335dc2");
+});
+
+test("PCM validation rejects incomplete frames and inconsistent container or format metadata",()=>{
+ const synthetic=pcmWav(64000);
+ assert.equal(inspectValidationWav(synthetic.subarray(0,synthetic.length-2)),null);
+ const partialFrame=Buffer.from(synthetic.subarray(0,synthetic.length-2));
+ partialFrame.writeUInt32LE(partialFrame.length-8,4);
+ partialFrame.writeUInt32LE(partialFrame.length-45,40);
+ assert.equal(inspectValidationWav(partialFrame),null);
+ const wrongByteRate=Buffer.from(synthetic);
+ wrongByteRate.writeUInt32LE(1,28);
+ assert.equal(inspectValidationWav(wrongByteRate),null);
+});
+
+test("PCM validation accepts the extensible integer subtype when its format fields agree",()=>{
+ const synthetic=pcmWav(64000);
+ const extension=Buffer.from([22,0,16,0,0,0,0,0,1,0,0,0,0,0,0x10,0,0x80,0,0,0xaa,0,0x38,0x9b,0x71]);
+ const extensible=Buffer.concat([synthetic.subarray(0,36),extension,synthetic.subarray(36)]);
+ extensible.writeUInt32LE(extensible.length-8,4);
+ extensible.writeUInt32LE(40,16);
+ extensible.writeUInt16LE(0xfffe,20);
+ assert.deepEqual(inspectValidationWav(extensible),{sampleRateHz:16000,channels:1,frameCount:64000,durationMs:4000});
+ extensible[44]=3;
+ assert.equal(inspectValidationWav(extensible),null);
+});
+
+test("the validation route withholds a hash-verified clip whose decoded duration disagrees",async(t)=>{
+ const origin=mockCorpus(t,()=>wholeClip(),()=>Response.json({...catalog,items:[{...item,durationMs:item.durationMs+1}]}));
+ const result=await deliverMedia(request({range:"bytes=0-3"}),item.id);
+ assert.equal(origin.length,1);
+ assert.equal(result.status,503);
+ assert.equal(result.headers.has("content-range"),false);
+ assert.equal(result.body,null);
+});
 
 function catalogStream(chunks, headers={}) {
  const tracker={received:0,canceled:false};

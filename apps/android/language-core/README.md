@@ -7,3 +7,5 @@ Published scope, approval, dialect, source, audio-index, paging and response bou
 The native dictionary vocabulary detail exposes Android Share only after the public detail has been validated and the host supplies the verified beta Web origin. The chooser receives only the `/learn/dictionary/<id>` link. The search workspace passes its existing optional Web origin through. Public deployment and the production host's origin configuration have separate acceptance.
 
 The related vocabulary panel loads the existing public reviewed relation projection only when opened. It checks the requested source identifier and shows reviewed language targets only. Opening a related target fetches its public dictionary detail again, and Back returns to the previous word. Unavailable and empty relation results are displayed separately.
+
+The public corpus source sheet uses the catalog counts from the validated result snapshot, including when the active query returns no matches. Selecting a dialect and source applies those filters without submitting any unfinished text.

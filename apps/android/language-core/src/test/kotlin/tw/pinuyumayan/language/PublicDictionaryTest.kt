@@ -9,6 +9,23 @@ class PublicDictionaryTest{
  private val w="""{"id":"ID","dialect":"Jianhe","source":"epark","sourceRecordId":"fixture-only","sourcePath":"fixture.xml","sourceSha256":"SHA","sourceCommit":"COMMIT","original":"e\u0301-test","standard":"fixture","originalPhonetic":null,"standardPhonetic":null,"zh":["僅契約測試"],"en":[],"citation":"Fixture only","declaredLicense":"CC BY-NC-SA 4.0","sourceRights":"approved","cultureState":"approved","audioReferences":1}""".replace("ID",id).replace("SHA","b".repeat(64)).replace("COMMIT","c".repeat(40))
  private fun result(items:String="["+w+"]",total:Int=1,scope:String="public")="""{"schemaVersion":"1.0.0","generation":"rebuild-20261206-1820","scope":"SCOPE","total":TOTAL,"page":1,"limit":20,"items":ITEMS,"counts":[{"dialect":"Jianhe","source":"epark","count":TOTAL}]}""".replace("SCOPE",scope).replace("TOTAL",total.toString()).replace("ITEMS",items)
  @Test fun publicPathAndNfc(){val path=DictionaryQuery(" e\u0301 & ",Dialect.Jianhe,Source.EPARK,AudioFilter.Referenced).path();assertTrue(path.startsWith("/api/v1/language/public?"));assertTrue(path.contains("q=%C3%A9+%26"));assertTrue(path.contains("dialect=Jianhe"));assertFalse(path.contains("validation"))}
+ @Test fun publicCatalogCountsRemainAvailableWhenTheAppliedQueryHasNoHits() {
+  val query = DictionaryQuery(text = "fixture-draft-applied", dialect = Dialect.Jianhe, audio = AudioFilter.Referenced)
+  val catalog = listOf(
+   DictionaryCount(Dialect.Nanwang, Source.EPARK, 2),
+   DictionaryCount(Dialect.Jianhe, Source.ILRDF, 3),
+   DictionaryCount(Dialect.Xiqun, Source.ILRDF, 1)
+  )
+  val json = """{"schemaVersion":"1.0.0","generation":"rebuild-20261206-1820","scope":"public","total":0,"page":1,"limit":20,"items":[],"counts":[{"dialect":"Xiqun","source":"ilrdf","count":1},{"dialect":"Jianhe","source":"epark","count":0},{"dialect":"Jianhe","source":"ilrdf","count":3},{"dialect":"Nanwang","source":"epark","count":2}]}"""
+  val parsed = PublicDictionaryParser.result(json, query)
+  assertEquals(0, parsed.total)
+  assertEquals(catalog, parsed.catalogSources())
+  val chosen = parsed.catalogSources().first()
+  assertEquals(
+   DictionaryQuery("fixture-draft-applied", Dialect.Nanwang, Source.EPARK, AudioFilter.Referenced),
+   query.copy(page = 2).withFacets(dialect = chosen.dialect, source = chosen.source)
+  )
+ }
  @Test fun changingOneFacetKeepsAppliedTextAndOtherFacets() {
   val applied = DictionaryQuery(" e\u0301 & ", Dialect.Jianhe, Source.EPARK, AudioFilter.Referenced, 3, 10)
   val newDialect = applied.withFacets(dialect = Dialect.Nanwang)

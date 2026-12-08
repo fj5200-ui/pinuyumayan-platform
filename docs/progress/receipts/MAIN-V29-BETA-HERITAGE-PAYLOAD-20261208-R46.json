@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-BETA-HERITAGE-PAYLOAD-20261208-R46",
+  "verifiedAt": "2026-12-08T09:42:05+08:00",
+  "sourceCommit": "f49c69f3860c559e7b5e064317a171889cc500bd",
+  "evidenceCommit": "75b8f5b7a9ffbac45c71d7046e42d9a9efeb2e3d",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r46-beta-heritage/z1-destination-preflight.json": "75546ad0ed92247e869ba3f66d834c203d93fbd4e3a4b3e2be6865927f2ba5bc"
+  },
+  "testCounts": {
+    "unitPassed": 7,
+    "unitTotal": 7
+  }
+}

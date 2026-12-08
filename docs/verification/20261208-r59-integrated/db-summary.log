@@ -1,0 +1,20 @@
+HTTP_STAGE=/srv/pinuyumayan-validation/main-r59-geo-gate.leNtTQex/http.Ug8fKr3g
+MIGRATIONS=35
+TEST r57-transaction-authorization-database.sql
+PASS
+TEST notifications-realtime-database.sql
+PASS
+TEST identity-admin-database.sql
+PASS
+TEST identity-registration-database.sql
+PASS
+TEST r53-registration-isolated.sql
+PASS
+TEST r54-recovery-isolated.sql
+PASS
+TEST geo-public-database.sql
+PASS
+TEST geo-search-jobs-database.sql
+PASS
+TEST r59-geo-place-default-database.sql
+PASS

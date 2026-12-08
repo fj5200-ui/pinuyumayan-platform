@@ -1,0 +1,23 @@
+PASS BFF boundary 403
+PASS register accepted without delivery claim 200
+PASS no-provider delivery not accepted
+PASS wrong OTP 400
+PASS correct fixture OTP 200
+PASS OTP replay rejected 400
+PASS registered member password login 200
+PASS member session 200
+PASS member cannot access system CMS 403
+PASS member profile 200
+PASS member notifications 200
+PASS member social feed 200
+PASS member support 200
+PASS recovery step-up 200
+PASS extra recovery property rejected 400
+PASS generate recovery codes 200
+PASS step-up replay rejected 403
+PASS recovery status 200
+PASS recovery login 200
+PASS recovery replay rejected 401
+PASS logout 200
+PASS revoked session denied 401
+HTTP_GROUPS_PASSED=22

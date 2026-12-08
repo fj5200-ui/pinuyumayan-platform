@@ -1,0 +1,8 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS omitted visibility stays private and excluded
+NOTICE:  PASS explicit published projection remains readable through controlled function only
+NOTICE:  PASS runtime direct reads, publication and table privileges denied
+DO
+ROLLBACK

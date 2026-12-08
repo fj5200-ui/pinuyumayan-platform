@@ -1,0 +1,34 @@
+{
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "e64b4c58d8dbdabc91d87c565e0e5e370381d210",
+  "mainBase": "e6df40af11a2b31b9b45eb569729e519393ad6f7",
+  "candidateBase": "7f29d6b92d1c36e15cfa3be76b34bef3642a3edf",
+  "verifiedAt": "2026-12-08T22:39:19.503649+08:00",
+  "job": "xc4yhiesb3",
+  "node": {
+    "pass": 341,
+    "fail": 0,
+    "skipped": 0
+  },
+  "migrations": 35,
+  "sqlGroupsPassed": 9,
+  "httpPassed": 22,
+  "apiTypecheckExit": 0,
+  "fixtureCleanup": [
+    "fixture_exit=0",
+    "fixture_exit=0"
+  ],
+  "priorManagerReview": "https://github.com/fj5200-ui/pinuyumayan-platform/issues/12#issuecomment-7519908320",
+  "limitations": [
+    "No real email/FCM or WebAuthn device verification",
+    "No new Android or browser E2E or production deployment acceptance",
+    "New private default preserves existing explicit public rows; full location/content/cultural approval mapping still pending"
+  ],
+  "files": {
+    "db-summary.log": "d5b766cb2d099b2b65b2243ee6c99df18ff57b080d599508b747457e60553152",
+    "geo-default.log": "15b73c7100bd454a10044c5881dc315b32789087f3f9e97f16afb8fbd5bfe353",
+    "http.log": "5f25a4c8ee6ffe4465d5522c6c9c176f5a24197eb13d15604f78ae82388f52de",
+    "migrations.log": "3cb859cc2957dc1b4cdca5fdc9a9c8f8e7e368ff81d0f100a13d6e7218e93df2",
+    "node.log": "ad08f7c5aaa0641e621746253a1ee23f436a8c543c86c6e144ebc598fc67e057"
+  }
+}

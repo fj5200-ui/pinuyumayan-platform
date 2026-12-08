@@ -19,6 +19,7 @@ import {registerSupport} from "./support.ts";
 import {registerIdentityRegistration} from "./identity-register.ts";
 import {registerIdentityRecovery,consumeRecoveryCode} from "./identity-recovery.ts";
 import {registerIdentityPasskey} from "./identity-passkey.ts";
+import {registerIdentityAdmin} from "./identity-admin.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -134,6 +135,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerIdentityRegistration(a,pool,bucket,audit);
   registerIdentityRecovery(a,pool,actor,bucket,audit);
   registerIdentityPasskey(a,pool,actor,audit);
+  registerIdentityAdmin(a,pool,actor,fail,audit);
   a.get("/cms/:space",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const {space}=q.params as {space:string};

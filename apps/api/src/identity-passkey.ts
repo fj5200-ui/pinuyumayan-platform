@@ -3,7 +3,7 @@
 import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
 import type pg from "pg";
 import {generateRegistrationOptions,verifyRegistrationResponse,generateAuthenticationOptions,verifyAuthenticationResponse} from "@simplewebauthn/server";
-import type {RegistrationResponseJSON,AuthenticationResponseJSON} from "@simplewebauthn/server";
+import type {RegistrationResponseJSON,AuthenticationResponseJSON,AuthenticatorTransportFuture} from "@simplewebauthn/server";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
 import {isPasskeyLoginInput,isPasskeyOptionsReceipt,isPasskeyRegisteredReceipt,isPasskeyLoginReceipt,isDeviceListReceipt,isDeviceDecisionReceipt,isDeviceLabelInput,isDeviceActionInput,type Identity} from "../../../packages/platform-contract/identity.ts";
 import {digest,newToken} from "./identity-crypto.ts";
@@ -43,7 +43,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const options=await generateRegistrationOptions({
    rpName:"pinuyumayan",rpID:RP_ID,userName:x.identity.id,userID:unb64(Buffer.from(x.identity.id).toString("base64")),
    attestationType:"none",
-   excludeCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as string[]|null)??undefined})),
+   excludeCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined})),
    authenticatorSelection:{residentKey:"preferred",userVerification:"preferred"}});
   await issueChallenge(pool,x.identity.id,"register");
   const receipt={schemaVersion:"1.0.0",generation:GENERATION,purpose:"register" as const,challenge:options.challenge,rpId:RP_ID,timeout:options.timeout??60000};
@@ -85,7 +85,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const creds=(await pool.query("SELECT credential_id,transports FROM identity.passkey_credentials WHERE account_id=$1",[acc.id])).rows;
   if(creds.length===0)return fail(q,r,401,"passkey-login-denied");
   const options=await generateAuthenticationOptions({rpID:RP_ID,userVerification:"preferred",timeout:60000,
-   allowCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as string[]|null)??undefined}))});
+   allowCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined}))});
   await issueChallenge(pool,acc.id,"login");
   const receipt={schemaVersion:"1.0.0",generation:GENERATION,purpose:"login" as const,challenge:options.challenge,rpId:RP_ID,timeout:options.timeout??60000};
   if(!isPasskeyOptionsReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
@@ -93,7 +93,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
  });
  app.post("/login/passkey",async(q,r)=>{
   if(!isPasskeyLoginInput(q.body))return fail(q,r,400,"invalid-input");
-  const body=q.body as {identifier:string;credential:AuthenticationResponseJSON};
+  const body=q.body as unknown as {identifier:string;credential:AuthenticationResponseJSON};
   const acc=(await pool.query("SELECT id FROM identity.accounts WHERE identifier=$1 AND active",[body.identifier.toLowerCase()])).rows[0];
   if(!acc)return fail(q,r,401,"passkey-login-denied");
   const clientData=JSON.parse(Buffer.from(body.credential.response.clientDataJSON,"base64url").toString("utf8")) as {challenge?:string};
@@ -104,7 +104,7 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   if(!row)return fail(q,r,401,"passkey-login-denied");
   try{
    const v=await verifyAuthenticationResponse({response:body.credential,expectedChallenge:clientData.challenge,expectedOrigin:ORIGIN,expectedRPID:RP_ID,
-    credential:{id:row.credential_id as string,publicKey:unb64(row.public_key as string),counter:Number(row.sign_count),transports:(row.transports as string[]|null)??undefined},
+    credential:{id:row.credential_id as string,publicKey:unb64(row.public_key as string),counter:Number(row.sign_count),transports:(row.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined},
     requireUserVerification:false});
    if(!v.verified)return fail(q,r,401,"passkey-login-denied");
    const token=newToken();

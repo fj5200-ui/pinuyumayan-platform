@@ -197,3 +197,44 @@ export function isPasskeyLoginInput(v:unknown):v is {identifier:string;credentia
  if(Object.keys(rp).some(k=>!PASSKEY_RESP_KEYS.includes(k)))return false;
  return typeof rp.clientDataJSON==="string"&&rp.clientDataJSON.length>0&&typeof rp.attestationObject==="string"&&rp.attestationObject.length>0;
 }
+// 角色與會員管理契約（eng-14-04）
+export type AdminMemberSummary={id:string;identifier:string;displayName:string;active:boolean;createdAt:string;roles:{role:string;scope:string}[]};
+export type AdminMemberList={schemaVersion:"1.0.0";generation:typeof GENERATION;members:AdminMemberSummary[];nextCursor:string|null};
+export type AdminMemberDetail={schemaVersion:"1.0.0";generation:typeof GENERATION;member:{id:string;identifier:string;displayName:string;active:boolean;createdAt:string;activeSessions:number;roles:{role:string;scope:string}[]};recentAudit:{event:string;at:string}[]};
+export type AdminMemberActiveInput={active:boolean;reason:string};
+export type AdminRoleAssignInput={role:string;scope:string;expiresInDays?:number};
+export type AdminAuditEntry={id:number;event:string;accountId:string|null;sessionId:string|null;requestId:string;at:string};
+export type AdminAuditList={schemaVersion:"1.0.0";generation:typeof GENERATION;entries:AdminAuditEntry[];nextCursor:string|null};
+const adminRolePairs=(role:string,scope:string):boolean=>role!=="member"&&scope!=="self"&&((["content-editor","content-reviewer","content-publisher"].includes(role)&&["home","news","events","knowledge"].includes(scope))||(role==="content-reviewer"&&scope==="social")||(role==="system-operator"&&scope==="system")||(role==="support-agent"&&scope==="support"));
+export function isAdminRoleAssignInput(v:unknown):v is AdminRoleAssignInput{
+ if(!rec(v))return false;
+ if(!exact(v,["role","scope"])&&!exact(v,["role","scope","expiresInDays"]))return false;
+ if(typeof v.role!=="string"||typeof v.scope!=="string"||!adminRolePairs(v.role,v.scope))return false;
+ if(v.expiresInDays===undefined)return true;
+ return typeof v.expiresInDays==="number"&&Number.isSafeInteger(v.expiresInDays)&&v.expiresInDays>=1&&v.expiresInDays<=3650;
+}
+export const isAdminMemberActiveInput=(v:unknown):v is AdminMemberActiveInput=>rec(v)&&exact(v,["active","reason"])&&typeof v.active==="boolean"&&typeof v.reason==="string"&&v.reason.length>=1&&v.reason.length<=200&&v.reason===v.reason.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v.reason);
+const adminGrantRows=(x:unknown):x is {role:string;scope:string}[]=>Array.isArray(x)&&x.length<=16&&x.every(g=>rec(g)&&exact(g,["role","scope"])&&typeof g.role==="string"&&g.role.length<=40&&typeof g.scope==="string"&&g.scope.length<=20);
+export function isAdminMemberSummary(x:unknown):x is AdminMemberSummary{
+ if(!rec(x)||!exact(x,["id","identifier","displayName","active","createdAt","roles"]))return false;
+ return isUuid(x.id)&&typeof x.identifier==="string"&&x.identifier.length>=3&&x.identifier.length<=64&&typeof x.displayName==="string"&&x.displayName.length>=1&&x.displayName.length<=80&&typeof x.active==="boolean"&&iso(x.createdAt)&&adminGrantRows(x.roles);
+}
+export function isAdminMemberList(v:unknown):v is AdminMemberList{
+ if(!rec(v)||!exact(v,["schemaVersion","generation","members","nextCursor"])||v.schemaVersion!=="1.0.0"||v.generation!==GENERATION)return false;
+ if(!Array.isArray(v.members)||v.members.length>50||!v.members.every(isAdminMemberSummary))return false;
+ return v.nextCursor===null||(typeof v.nextCursor==="string"&&v.nextCursor.length>=1&&v.nextCursor.length<=128);
+}
+export function isAdminMemberDetail(v:unknown):v is AdminMemberDetail{
+ if(!rec(v)||!exact(v,["schemaVersion","generation","member","recentAudit"])||v.schemaVersion!=="1.0.0"||v.generation!==GENERATION)return false;
+ const m=v.member;
+ if(!rec(m)||!exact(m,["id","identifier","displayName","active","createdAt","activeSessions","roles"]))return false;
+ if(!(isUuid(m.id)&&typeof m.identifier==="string"&&m.identifier.length>=3&&m.identifier.length<=120&&typeof m.displayName==="string"&&m.displayName.length>=1&&m.displayName.length<=80&&typeof m.active==="boolean"&&iso(m.createdAt)&&typeof m.activeSessions==="number"&&Number.isSafeInteger(m.activeSessions)&&m.activeSessions>=0&&m.activeSessions<=5&&adminGrantRows(m.roles)))return false;
+ if(!Array.isArray(v.recentAudit)||v.recentAudit.length>12)return false;
+ return v.recentAudit.every(a=>rec(a)&&exact(a,["event","at"])&&typeof a.event==="string"&&a.event.length>=1&&a.event.length<=60&&iso(a.at));
+}
+export function isAdminAuditList(v:unknown):v is AdminAuditList{
+ if(!rec(v)||!exact(v,["schemaVersion","generation","entries","nextCursor"])||v.schemaVersion!=="1.0.0"||v.generation!==GENERATION)return false;
+ if(!Array.isArray(v.entries)||v.entries.length>100)return false;
+ if(!(v.nextCursor===null||(typeof v.nextCursor==="string"&&v.nextCursor.length>=1&&v.nextCursor.length<=32)))return false;
+ return v.entries.every(e=>rec(e)&&exact(e,["id","event","accountId","sessionId","requestId","at"])&&typeof e.id==="number"&&Number.isSafeInteger(e.id)&&e.id>0&&typeof e.event==="string"&&e.event.length>=1&&e.event.length<=60&&(e.accountId===null||isUuid(e.accountId))&&(e.sessionId===null||isUuid(e.sessionId))&&typeof e.requestId==="string"&&e.requestId.length>=1&&e.requestId.length<=64&&iso(e.at));
+}

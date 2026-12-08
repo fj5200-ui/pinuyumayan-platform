@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R58",
+  "verifiedAt": "2026-12-08T21:20:50.638403+08:00",
+  "sourceCommit": "248427534952defa36a40a79b71d92286b792691",
+  "evidenceCommit": "85672fedaab536beea49c2a4026e23435072efab",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r58-receipt-repair/progress-check.json": "063aee2a0a7ff0308c8489fac2248950d9c4f8896a0e404754a41a7c978e5bc9",
+    "docs/verification/20261208-r58-receipt-repair/receipt-preservation.json": "7ddc44fa2551f85f1901e3a880bdd87f466f9e1e1c910a8b1f3b2f07da618456",
+    "docs/verification/20261208-r58-receipt-repair/validator-tests.txt": "6efcb964a95b9cfdd6fe3bc100794b88f68ae737591b7502c533675cb08908db"
+  },
+  "testCounts": {
+    "unitPassed": 8,
+    "unitTotal": 8
+  }
+}

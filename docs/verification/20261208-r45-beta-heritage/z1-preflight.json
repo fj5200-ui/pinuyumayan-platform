@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "2afdefad69f10ccbfb6b059e120a694b0dd8eb25",
+  "baseCommit": "08f3cd6bbae2e9cfc2b1813eb6e21fdb60fa419e",
+  "host": "Z1",
+  "verifiedAtTaipei": "2026-12-08T09:10:44+08:00",
+  "jobId": "fv7mkqbn7n",
+  "jobExitCode": 0,
+  "scope": "舊 Beta 文化與地理資料對照預檢。使用合成的清單、審閱對照及全新隔離 PostGIS。",
+  "sourceSha256": {
+    "scripts/preflight-beta-heritage.ts": "943448f8a09884f133237b448d40c200dfd2f169221f657c22c90730ed421c27",
+    "tests/beta-heritage-preflight.test.mjs": "5f7b4b2e8eed269e16cd49429447a9f2113e6e00abd50ed6bfd878cfc8a300d7",
+    "tests/beta-heritage-preflight-isolated.sql": "8704b40af8a20522929c3157bdd032d3a76b15d51640d9b1499fafc83c6fad80",
+    "apps/api/migrations/009-heritage-rights.sql": "ee5844388e0a9b37f7393af103732b576031464799b018f3d7617dad2fcf9f68",
+    "apps/api/migrations/022-heritage-viewport.sql": "7c24ff45e1549a466db39018f8b87153ec63101ea020105b15cab8dbfd81775b"
+  },
+  "runtime": {
+    "node": "24.23.0",
+    "nodeImageId": "sha256:17a704c21cab5c233d17dd8b96e67759bde82bca3c9ddb8301ea0551e5f61cf1",
+    "postgres": "17.12",
+    "postgis": "3.7.0",
+    "postgresImageId": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+    "migrationsApplied": 24,
+    "publishedPorts": [],
+    "isolatedNetworkAndTemporaryCredentialsRemoved": true
+  },
+  "cliChecks": {
+    "passed": 3,
+    "receiptFingerprintBindingRequired": true,
+    "partiallyEligibleSyntheticBatch": {"eligibleForIsolatedRehearsal": 1,"held": 13},
+    "ambiguousMappingRejected": true,
+    "restrictedUnknownOrIncreasedVisibilityHeld": true,
+    "independentRightsCultureAndSpatialEvidenceRequired": true,
+    "stdoutContainsAggregateOnly": true,
+    "recordsWritten": 0,
+    "recordsPublished": 0
+  },
+  "postgresChecks": {
+    "sourceLicenseAndLegacyPublicFlagDoNotPublish": true,
+    "rightsApprovalDoesNotSubstituteForCultureApproval": true,
+    "pendingDeniedAndRestrictedRemainOutsidePublicView": true,
+    "onlyExplicitlyApprovedPublicPointReturned": true,
+    "readerCannotReadBasePublicationTable": true,
+    "fixtureRecordsRemainingAfterRollback": 0
+  },
+  "limits": [
+    "預檢比對外部核對過的備份收據雜湊、檔案所列記錄指紋與審閱證據參照。證據內容及其真實性仍由原審閱程序核對。",
+    "正式 Beta 仍需完成相容的持久資料還原、逐筆文化權利與公開座標核對，以及另行處理僅供驗證帳號使用的身分契約。"
+  ],
+  "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r45-heritage-preflight.0w7J4ZB7",
+  "remoteEvidenceSha256": {
+    "candidate.tgz": "ed528b275e4f9a24cbbc4b6a4db6c90364d0247031af223dfb9c1be7874f554f",
+    "verify.sh": "be0f0e28f1cd121f5fe5a50e8508d550d70fdbb765449c364002a51eeb9838e7",
+    "node.log": "ec71fc252a5aac779c94ce928d230956f68042a9925c3693b930cbb65bd28ce9",
+    "postgis.log": "c9bceea83201d0bd1187cdd4e96387cce993e08d50abbd1480c97a255f247933",
+    "migrations.log": "acb6c0fcd4fdf9e325a143ad028584da7db94fa0637f9a1a1fe42849d7654d7e",
+    "rollback.json": "35abaa5b49ab368ba4c3599b74d07ab248d1b487ba8b5aa706fdd4bc2ac6154c"
+  }
+}

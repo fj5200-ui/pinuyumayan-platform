@@ -1,0 +1,1 @@
+{"receiptSchema":"pinu.receipt/1","id":"eng-30-05-rehearsal","title":"備份復原演練與資料一致性","status":"passed","at":"20261208-112238","dump":{"bytes":1763160,"sha256":"e836a824cb76b8e9e02bb0505b7d8870168a0f4f6ba58684c2acaaf864e1cf32","path":"z1:/srv/pinuyumayan/backups/pinu_status-20261208-112238.dump"},"tables":47,"rowCountMismatches":0,"consistencyPassBlocks":4}

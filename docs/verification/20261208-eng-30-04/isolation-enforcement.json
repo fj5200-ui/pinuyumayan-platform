@@ -1,0 +1,29 @@
+{
+ "generatedAt": "2026-12-08T10:29:06Z",
+ "item": "eng-30-04",
+ "probes": {
+  "scannerOutput": "PASS inbox/audio/probe.wav (audio|audio/wav);PASS inbox/audio/sample.wav (audio|audio/wav);QUARANTINED inbox/photo.jpg -> mime-mismatch;",
+  "inboxAfterScan": "inbox/audio/probe.wav,inbox/audio/sample.wav,",
+  "anonGetPrivate": "403",
+  "anonGetPublished": "403",
+  "anonPolicy": "SeaweedFS 不採用無憑證匿名身份；S3 維持預設拒絕，公開物件經 apps/api 媒體代理（pinuyumayan-application 身份）出站",
+  "signedHeadPrivateBytes": 176478,
+  "revokedObjectState": "deleted",
+  "transcodeOutput": "eng-30-04-sample.m4a + .opus 上傳、原始 WAV 保留"
+ },
+ "incident": {
+  "what": "wave2b 未限定範圍掃描將 112 個 corpus playback 物件誤移 _quarantine/unknown-format/",
+  "restore": "RESTORED=112 FAILED=0、_quarantine 清零（2026-12-08）",
+  "lesson": "scanner 永久限定 inbox/ 暫存前綴；誤移路徑可由 restorePath 規則反推"
+ },
+ "policy": {
+  "scannerScope": "inbox/ staging prefix only",
+  "privateDelivery": "signed S3 only (pinuyumayan-private)",
+  "transcode": "WAV -> AAC 256k + Opus 96k, original kept"
+ },
+ "buckets": [
+  "pinuyumayan-published",
+  "pinuyumayan-private",
+  "pinuyumayan-quarantine"
+ ]
+}

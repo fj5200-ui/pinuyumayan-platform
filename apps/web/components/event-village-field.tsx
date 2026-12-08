@@ -14,7 +14,7 @@ export function EventVillageField({selected,result,href}:{selected?:string;resul
  const options=result?.items??[];
  const visible=selected&&!options.some(item=>item.label===selected)?[{label:selected,count:null},...options]:options;
  return <div id="event-village-filter" className="event-village-field">
-  <label>部落<select key={selected??""} name="village" defaultValue={selected??""}>
+  <label>部落<select key={`${selected??""}:${result?.page??0}`} name="village" defaultValue={selected??""}>
    <option value="">全部部落</option>
    {visible.map(({label,count})=><option key={label} value={label}>{label}{count===null?"":`（${count}）`}</option>)}
   </select></label>

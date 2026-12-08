@@ -88,6 +88,13 @@ export function heritageQueryString(q:HeritageQuery):string{
  }).join(","));
  return params.toString();
 }
+export function heritageClusterQueryString(query:HeritageClusterQuery):string{
+ const params=new URLSearchParams(heritageQueryString({...query,page:1,limit:20}));
+ params.delete("page");
+ params.delete("limit");
+ params.set("grid",String(query.grid));
+ return params.toString();
+}
 export function isHeritageItem(x:unknown):x is HeritageItem{
  if(!rec(x)||!exact(x,["id","kind","title","indigenousTitle","category","summary","body","tribes","area","visibility","point","rights","publishedAt"])||!isId(x.id)||!isKind(x.kind)||!plain(x.title,200,1)||!(x.indigenousTitle===null||plain(x.indigenousTitle,160,1))||typeof x.category!=="string"||!Object.hasOwn(x.kind==="culture"?CULTURE_CATEGORIES:PLACE_CATEGORIES,x.category)||!plain(x.summary,1000,1)||!Array.isArray(x.body)||x.body.length>30||!x.body.every(b=>plain(b,2000,1))||!Array.isArray(x.tribes)||x.tribes.length>20||!x.tribes.every(t=>plain(t,100,1))||!(x.area===null||plain(x.area,160,1))||!isRightsNotice(x.rights)||!mayPublish(x.rights)||typeof x.publishedAt!=="string"||!Number.isFinite(Date.parse(x.publishedAt)))return false;
  if(x.visibility==="content")return x.point===null&&x.area===null;

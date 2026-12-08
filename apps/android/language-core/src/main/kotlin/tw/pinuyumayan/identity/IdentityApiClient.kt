@@ -1,20 +1,34 @@
-// 原生 API client（eng-29-03）：以可注入 Transport 支撐單元測試；預設 JDK HttpClient 實作。
+// 原生 API client（eng-29-03）：以可注入 Transport 支撐單元測試；預設 HttpsURLConnection 實作（Android 相容）。
+// eng-08-04 修正：原 JdkHttpTransport 使用 java.net.http（Android 無此 API），改為 HttpURLConnection，介面不變。
 package tw.pinuyumayan.identity
 import com.google.gson.Gson
+import java.net.HttpURLConnection
 import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
+import java.net.URL
 import java.time.Duration
 data class TransportResponse(val status: Int, val body: String?)
 interface HttpTransport { fun execute(method: String, url: String, body: String?, headers: Map<String, String>): TransportResponse }
-class JdkHttpTransport(private val client: HttpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()) : HttpTransport {
+class JdkHttpTransport(private val connectTimeout: Duration = Duration.ofSeconds(10), private val readTimeout: Duration = Duration.ofSeconds(20)) : HttpTransport {
  override fun execute(method: String, url: String, body: String?, headers: Map<String, String>): TransportResponse {
-  val b = HttpRequest.newBuilder().uri(URI.create(url)).timeout(Duration.ofSeconds(20))
-  headers.forEach { (k, v) -> b.header(k, v) }
-  when (method) { "POST" -> b.POST(HttpRequest.BodyPublishers.ofString(body ?: "")); "PUT" -> b.PUT(HttpRequest.BodyPublishers.ofString(body ?: "")); "DELETE" -> b.DELETE(); else -> b.GET() }
-  val r = client.send(b.build(), HttpResponse.BodyHandlers.ofString())
-  return TransportResponse(r.statusCode(), r.body())
+  val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+   connectTimeout = this@JdkHttpTransport.connectTimeout.toMillis().toInt()
+   readTimeout = this@JdkHttpTransport.readTimeout.toMillis().toInt()
+   requestMethod = method
+   headers.forEach { (k, v) -> setRequestProperty(k, v) }
+   if (body != null && method != "GET" && method != "DELETE") {
+    doOutput = true
+    setRequestProperty("content-length", body.toByteArray(Charsets.UTF_8).size.toString())
+   }
+  }
+  try {
+   if (body != null && method != "GET" && method != "DELETE") conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+   val status = conn.responseCode
+   val stream = if (status in 200..299) conn.inputStream else conn.errorStream
+   val text = stream?.use { it.readBytes().toString(Charsets.UTF_8) }
+   return TransportResponse(status, text)
+  } finally {
+   conn.disconnect()
+  }
  }
 }
 class IdentityApiClient(

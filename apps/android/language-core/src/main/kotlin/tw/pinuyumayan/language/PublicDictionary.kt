@@ -14,7 +14,6 @@ import tw.pinuyumayan.search.parseDictionaryRelations
 
 private val bad=Regex("[\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]")
 private val idPattern=Regex("[a-f0-9]{64}")
-enum class Dialect(val label:String){Nanwang("南王"),Zhiben("知本"),Jianhe("建和"),Xiqun("西群")}
 enum class Source(val wire:String,val label:String,val license:String){ILRDF("ilrdf","ILRDF 辭典","CC BY-NC 4.0"),EPARK("epark","族語 E 樂園","CC BY-NC-SA 4.0")}
 enum class AudioFilter(val wire:String,val label:String){All("all","不限"),Referenced("referenced","有來源音訊索引"),Missing("missing","無來源音訊索引")}
 data class DictionaryQuery(val text:String="",val dialect:Dialect?=null,val source:Source?=null,val audio:AudioFilter=AudioFilter.All,val page:Int=1,val limit:Int=20){

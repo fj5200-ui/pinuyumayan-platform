@@ -2,7 +2,7 @@
 
 import {memo,useCallback,useEffect,useRef,useState} from "react";
 import {DIALECTS,PLAYBACK_SPEEDS,type MediaCatalog,type MediaItem} from "../../../../packages/platform-contract/media.ts";
-import {readAudioTimeline,waveformBarClass,type AudioTimeline} from "../../lib/media-timeline.ts";
+import {mediaRetryOffset,readAudioTimeline,waveformBarClass,type AudioTimeline} from "../../lib/media-timeline.ts";
 import {bindAudioSession,setAudioSessionState} from "../../lib/playback-system-controls.ts";
 
 const MediaRow=memo(function MediaRow({item,loading,playing,timeline,toggle}:{
@@ -30,11 +30,26 @@ const MediaRow=memo(function MediaRow({item,loading,playing,timeline,toggle}:{
 
 export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
  const audio=useRef<HTMLAudioElement>(null),current=useRef(""),pending=useRef(false),operation=useRef(0);
+ const lastPlaybackTime=useRef(0),restoreTime=useRef<number|null>(null);
  const [selected,setSelected]=useState(""),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1);
  const [timeline,setTimeline]=useState<AudioTimeline|null>(null),[message,setMessage]=useState(""),[loading,setLoading]=useState(false);
 
  function updateTimeline(a:HTMLAudioElement){
-  if(current.current&&a.currentSrc===a.src&&a.readyState>=1)setTimeline(readAudioTimeline(a));
+  if(!current.current||a.currentSrc!==a.src||a.readyState<1||a.error||restoreTime.current!==null)return;
+  const snapshot=readAudioTimeline(a);
+  if(snapshot)lastPlaybackTime.current=snapshot.elapsed;
+  setTimeline(snapshot);
+ }
+ function restoreOnMetadata(a:HTMLAudioElement){
+  if(!current.current||a.currentSrc!==a.src||a.readyState<1||a.error)return;
+  const elapsed=restoreTime.current;
+  restoreTime.current=null;
+  const target=elapsed===null?null:mediaRetryOffset(elapsed,a.duration);
+  if(target!==null){
+   try{a.currentTime=target;}
+   catch{/* Keep regular playback when the browser refuses a seek. */}
+  }
+  updateTimeline(a);
  }
 
  useEffect(()=>{
@@ -47,13 +62,15 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
  },[]);
  const toggle=useCallback(async function toggle(id:string){
   const a=audio.current;if(!a)return;
-  if(current.current===id&&(pending.current||(!a.paused&&!a.ended))){
+  if(current.current===id&&(pending.current||(!a.error&&!a.paused&&!a.ended))){
    const cancelLoading=pending.current;
    operation.current++;
    pending.current=false;
    a.pause();
    if(cancelLoading){
     current.current="";
+    restoreTime.current=null;
+    lastPlaybackTime.current=0;
     a.removeAttribute("src");
     a.load();
     setSelected("");
@@ -67,11 +84,13 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
   setMessage("");setLoading(true);setPlaying(false);
   if(current.current!==id){
    a.pause();
+   restoreTime.current=null;
+   lastPlaybackTime.current=0;
    current.current=id;setSelected(id);setTimeline(null);
    a.src="/api/validation/media/"+id;
   }else if(a.error){
+   restoreTime.current=lastPlaybackTime.current>0?lastPlaybackTime.current:null;
    a.load();
-   setTimeline(null);
   }else if(a.ended){
    a.currentTime=0;
    setTimeline(readAudioTimeline(a));
@@ -81,7 +100,7 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
    await a.play();
    if(op===operation.current)setPlaying(!a.paused&&!a.ended);
   }catch{
-   if(op===operation.current){setPlaying(false);setMessage("無法播放來源音訊，請再次點擊波紋重試。");}
+   if(op===operation.current){restoreTime.current=null;setPlaying(false);setMessage("無法播放來源音訊，請再次點擊波紋重試。");}
   }finally{
    if(op===operation.current){pending.current=false;setLoading(false);}
   }
@@ -106,7 +125,7 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
  <audio ref={audio} preload="none"
   onPause={e=>{if(e.currentTarget.paused){setPlaying(false);updateTimeline(e.currentTarget);}}}
   onEnded={e=>{if(e.currentTarget.ended){setPlaying(false);updateTimeline(e.currentTarget);}}}
-  onLoadedMetadata={e=>updateTimeline(e.currentTarget)}
+  onLoadedMetadata={e=>restoreOnMetadata(e.currentTarget)}
   onDurationChange={e=>updateTimeline(e.currentTarget)}
   onProgress={e=>updateTimeline(e.currentTarget)}
   onTimeUpdate={e=>updateTimeline(e.currentTarget)}

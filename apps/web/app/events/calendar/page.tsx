@@ -3,7 +3,7 @@ import {calendarQuery,calendarHref,calendarMonths,calendarPeriodFilter,shiftCale
 import {calendarExportHref} from "../../../../../packages/platform-contract/event-calendar-export.ts";
 import {CATEGORIES,queryString} from "../../../../../packages/platform-contract/content.ts";
 import {readCalendar,readContent,readEventVillages} from "../../../lib/content-upstream";
-import {ContentRow} from "../../../components/content-pages";
+import {CalendarAgenda} from "../../../components/calendar-agenda";
 import {EventVillageField,eventVillagePage} from "../../../components/event-village-field";
 import "../../editorial.css";
 export const dynamic="force-dynamic";
@@ -25,7 +25,6 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const pad=view==="month"?new Date(month+"-01T00:00:00Z").getUTCDay():0;
  const previousHref=calendarQuery({view,day:previous},today)?calendarHref(q,view,previous):null,nextHref=calendarQuery({view,day:next},today)?calendarHref(q,view,next):null;
  const period=view==="month"?month.slice(0,4)+" 年 "+Number(month.slice(5))+" 月":q.from+" 至 "+q.to;
- const fullHref="/events?"+queryString({...filter,page:1,limit:20});
  const filters=[
   ...(filter.q?[{label:"搜尋 "+filter.q,key:"q",value:""}]:[]),
   ...(filter.category!=="all"?[{label:"分類 "+CATEGORIES.events[filter.category as keyof typeof CATEGORIES.events],key:"category",value:"all"}]:[]),
@@ -44,5 +43,5 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  <form action="/events/calendar" method="get" className="content-filter" aria-label="跳至指定日期"><input type="hidden" name="view" value={view}/><input type="hidden" name="q" value={filter.q}/><input type="hidden" name="category" value={filter.category}/><input type="hidden" name="state" value={filter.state}/>{filter.village&&<input type="hidden" name="village" value={filter.village}/>}<label>跳至日期<input type="date" name="day" min="1901-01-01" max="9998-12-31" defaultValue={day} required/></label><button type="submit" className="auth-secondary">前往日期</button></form>
  <section className="auth-card event-calendar"><div className="calendar-head">{previousHref?<Link href={previousHref} aria-label={view==="month"?"上個月":"上一週"}>{view==="month"?"上一月":"上一週"}</Link>:<span aria-disabled="true">已達起始日期</span>}<h2>{period}</h2>{nextHref?<Link href={nextHref} aria-label={view==="month"?"下個月":"下一週"}>{view==="month"?"下一月":"下一週"}</Link>:<span aria-disabled="true">已達結束日期</span>}<Link href={calendarHref(q,view,today)}>今天</Link></div>
  {view!=="agenda"&&<><p className="auth-note">{filters.length>0?"日期格顯示符合目前篩選的活動數量。":"日期格顯示公開活動數量。"}{months.some(m=>m===null)?" 部分日期數量暫時無法取得。":""}</p><div className="calendar-grid">{weekdays.map(w=><div className="calendar-weekday" key={w}>{w}</div>)}{Array.from({length:pad},(_,i)=><div key={"blank"+i}/>)}{dates.map(d=>{const count=counts.get(d);return <Link key={d} href={calendarHref(q,"month",d)} aria-current={d===day?"date":undefined} aria-label={d+"，"+(count===undefined?"活動數量未知":count+" 項活動")}><strong>{view==="week"?Number(d.slice(5,7))+"/":""}{Number(d.slice(8))}</strong>{count===undefined?<small>未知</small>:count>0&&<small>{count} 項</small>}</Link>;})}</div></>}
- </section><section><h2>{view==="month"?day:q.from+" 至 "+q.to} 活動議程</h2>{!agenda?<p role="status">無法取得選定期間的活動。</p>:agenda.total===0?<p>此期間沒有符合條件的已發布活動。</p>:<><p role="status">{agenda.total} 項符合條件的活動</p><div className="content-editorial-list">{agenda.items.map(x=><ContentRow key={x.id} item={x}/>)}</div>{agenda.total>agenda.items.length&&<Link href={fullHref}>查看全部 {agenda.total} 項活動</Link>}</>}</section></main>;
+ </section><CalendarAgenda query={q} result={agenda}/></main>;
 }

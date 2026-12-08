@@ -19,9 +19,9 @@ export function EventDates({item}:{item:PublicItem}){
  if(e.dateState==="pending")return <span>日期待確認</span>;
  return <span>{date(e.startsAt!,!e.allDay)}{e.allDay?" 至 "+date(new Date(Date.parse(e.endsAt!)-1).toISOString()):" – "+date(e.endsAt!,true)}{e.allDay?"（全天）":""}</span>;
 }
-export function ContentRow({item}:{item:PublicItem}){
+export function ContentRow({item,heading:Heading="h2",continues=false}:{item:PublicItem;heading?:"h2"|"h4";continues?:boolean}){
  const p=item.payload;
- return <article className="content-list-row"><div className="content-row-main"><p className="eyebrow">{(CATEGORIES[item.kind] as Record<string,string>)[p.category]}{item.announcementActive?" · 重要公告":""}{item.featuredActive?" · 精選":""}</p><h2><Link href={"/"+item.kind+"/"+item.slug}>{p.title}</Link></h2>{p.indigenousTitle&&<p lang="pyu">{p.indigenousTitle}</p>}<p>{p.summary}</p>{item.kind==="events"&&<p><EventDates item={item}/> · {eventNames[item.eventState!]}</p>}</div><div className="content-row-meta"><span>{p.publisher}</span>{p.villageLabel&&<span>{p.villageLabel}</span>}{item.kind==="events"&&p.event?.place&&<span>{p.event.place}</span>}<time dateTime={item.publishedAt}>發布 {date(item.publishedAt)}</time></div></article>;
+ return <article className="content-list-row"><div className="content-row-main"><p className="eyebrow">{(CATEGORIES[item.kind] as Record<string,string>)[p.category]}{item.announcementActive?" · 重要公告":""}{item.featuredActive?" · 精選":""}</p><Heading className="content-list-title"><Link href={"/"+item.kind+"/"+item.slug}>{p.title}</Link></Heading>{p.indigenousTitle&&<p lang="pyu">{p.indigenousTitle}</p>}<p>{p.summary}</p>{item.kind==="events"&&<p>{continues&&<>跨日延續 · </>}<EventDates item={item}/> · {eventNames[item.eventState!]}</p>}</div><div className="content-row-meta"><span>{p.publisher}</span>{p.villageLabel&&<span>{p.villageLabel}</span>}{item.kind==="events"&&p.event?.place&&<span>{p.event.place}</span>}<time dateTime={item.publishedAt}>發布 {date(item.publishedAt)}</time></div></article>;
 }
 export async function ContentList({kind,searchParams,subscriptions}:{kind:ContentPageKind;searchParams:Record<string,string|string[]|undefined>;subscriptions?:{rss:string;atom:string}|null}){
  const raw=Object.fromEntries(Object.entries(searchParams).filter(([,v])=>v!==undefined));

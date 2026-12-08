@@ -1,4 +1,4 @@
-import {isDay,parsePublicQuery,type PublicQuery} from "./content.ts";
+import {isDay,parsePublicQuery,type PublicItem,type PublicQuery} from "./content.ts";
 export type CalendarView="month"|"week"|"agenda";
 export type CalendarQuery={view:CalendarView;day:string;month:string;from:string;to:string;filter:PublicQuery;week:string[]};
 const boundedDay=(x:unknown):x is string=>isDay(x)&&Number(x.slice(0,4))>=1901&&Number(x.slice(0,4))<=9998;
@@ -47,6 +47,24 @@ export function calendarPeriodFilter(q:CalendarQuery):PublicQuery{
  return {...q.filter,...calendarMonthRange(q.month)};
 }
 export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"?[q.month]:q.view==="week"?[...new Set(q.week.map(d=>d.slice(0,7)))]:[];}
+
+export function calendarAgendaDays(days:readonly string[],items:readonly PublicItem[]){
+ const events:{item:PublicItem;allDay:boolean;start:number;first:string;last:string}[]=[];
+ for(const item of items){
+  const event=item.payload.event;
+  if(item.kind!=="events"||event?.dateState!=="confirmed"||event.override==="postponed"||item.eventState==="postponed")return null;
+  const start=Date.parse(event.startsAt??""),end=Date.parse(event.endsAt??"");
+  if(!Number.isFinite(start)||!Number.isFinite(end)||start>=end)return null;
+  const first=taipeiCalendarDay(start),last=taipeiCalendarDay(end-1);
+  if(!days.some(day=>first<=day&&day<=last))return null;
+  events.push({item,allDay:event.allDay,start,first,last});
+ }
+ events.sort((a,b)=>Number(b.allDay)-Number(a.allDay)||a.start-b.start);
+ return days.flatMap(day=>{
+  const matches=events.filter(({first,last})=>first<=day&&day<=last);
+  return matches.length?[{day,entries:matches.map(({item,first})=>({item,continues:first<day}))}]:[];
+ });
+}
 
 export const isEventCalendarMonth=(value:unknown):value is string=>
  typeof value==="string"&&/^\d{4}-\d{2}$/.test(value)&&!value.startsWith("0000")&&isDay(value+"-01");

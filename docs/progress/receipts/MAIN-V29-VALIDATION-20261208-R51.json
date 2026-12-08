@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261208-R51",
+  "verifiedAt": "2026-12-08T14:15:49.843820+08:00",
+  "sourceCommit": "801d1668042b95f99744508f1481b84269d622ca",
+  "evidenceCommit": "c2d90a13e774e9a3493ef6dca5f3acb5c629a85d",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r51-shell-harness/cleanup.txt": "499e930b0aec661e63540060dbf653a96b809a0a0e9231414655b18ff0239052",
+    "docs/verification/20261208-r51-shell-harness/r49-shell-browser-results-main.json": "d095383203567f4eb35948d3f6aac30208b18608d2dd67152f48852d0f407607",
+    "docs/verification/20261208-r51-shell-harness/r49-shell-browser-results-outage.json": "f4efbe612dcd1e8fa42f6ee8f55b586f6897fb916195060bd52024cfb064d451",
+    "docs/verification/20261208-r51-shell-harness/r49-shell-browser-results-recover.json": "f3fee8d80f6849a6eb9780098885b9bd417e640c6c8d3935d10d6cb5fe7baffd",
+    "docs/verification/20261208-r51-shell-harness/review.json": "79d8783b8289e2ed78bebff2aa7085a0d382c501a2267038e35cc493977c2afa"
+  },
+  "testCounts": {
+    "browserPassed": 12,
+    "browserTotal": 12
+  }
+}

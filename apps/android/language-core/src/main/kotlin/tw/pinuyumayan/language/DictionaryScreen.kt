@@ -18,6 +18,10 @@ import androidx.compose.ui.unit.dp
 import java.net.URI
 import tw.pinuyumayan.navigation.openPublicLinkShareChooser
 import tw.pinuyumayan.pds.*
+import tw.pinuyumayan.search.DeviceSearchHistory
+import tw.pinuyumayan.search.RecentSearchPolicy
+import tw.pinuyumayan.search.RecentSearchState
+import tw.pinuyumayan.search.SearchHistoryScope
 import kotlinx.coroutines.CancellationException
 
 private val DictionaryQuerySaver=listSaver<DictionaryQuery,Any>(save={listOf(it.text,it.dialect?.name?:"",it.source?.name?:"",it.audio.name,it.page,it.limit)},restore={DictionaryQuery(it[0] as String,(it[1] as String).takeIf(String::isNotEmpty)?.let(Dialect::valueOf),(it[2] as String).takeIf(String::isNotEmpty)?.let(Source::valueOf),AudioFilter.valueOf(it[3] as String),it[4] as Int,it[5] as Int)})
@@ -49,23 +53,43 @@ fun PublicDictionaryScreen(
  var detailRetry by remember(selected){mutableIntStateOf(0)}
  var shareFailed by remember(selected,shareWebOrigin){mutableStateOf(false)}
  val context=LocalContext.current
+ val historyScope = SearchHistoryScope.Dictionary
+ val historyStore = remember(context.applicationContext) { DeviceSearchHistory(context, historyScope) }
+ var history by remember(historyStore) { mutableStateOf(historyStore.read()) }
+ var historyError by remember { mutableStateOf(false) }
+ var pendingHistory by remember { mutableStateOf(false) }
+ fun persistHistory(next: RecentSearchState) {
+  try {
+   historyStore.write(next)
+   history = next
+   historyError = false
+  } catch (_: Exception) {
+   historyError = true
+  }
+ }
  val shareLink=remember(detail?.id,shareWebOrigin) {
   val word=detail
   if(word==null||shareWebOrigin==null) null
   else try { word.shareLink(shareWebOrigin) }
   catch (_:IllegalArgumentException) { null }
  }
- LaunchedEffect(client, query, requestVersion, invalidQuery, loadList) {
-  if (!loadList || invalidQuery) return@LaunchedEffect
-  val requestedVersion = requestVersion
+ val requestedVersion = requestVersion
+ val requestedQuery = query
+ LaunchedEffect(client, requestedQuery, requestedVersion, invalidQuery, loadList) {
+  if (!loadList || invalidQuery || requestedVersion != requestVersion) return@LaunchedEffect
   result = null
   state = "loading"
   try {
-   val response = client.search(query)
+   val response = client.search(requestedQuery)
    coroutineContext.ensureActive()
    if (requestedVersion == requestVersion) {
     result = response
     state = "ready"
+    val next = RecentSearchPolicy.recordCompleted(
+     history, requestedQuery.text, System.currentTimeMillis(), pendingHistory, historyScope
+    )
+    pendingHistory = false
+    if (next != history) persistHistory(next)
    }
   } catch (e: CancellationException) {
    throw e
@@ -95,7 +119,8 @@ fun PublicDictionaryScreen(
  val uriHandler=LocalUriHandler.current
  val listState=rememberLazyListState()
  val coroutine=rememberCoroutineScope()
- fun changeQuery(next: DictionaryQuery) {
+ fun changeQuery(next: DictionaryQuery, recordHistory: Boolean = false) {
+  pendingHistory = recordHistory && history.enabled
   query = next
   invalidQuery = false
   result = null
@@ -103,10 +128,11 @@ fun PublicDictionaryScreen(
   requestVersion++
   coroutine.launch { listState.scrollToItem(0) }
  }
- fun submit() {
+ fun submit(text: String = keyword) {
   try {
-   changeQuery(query.copy(text = keyword, page = 1))
+   changeQuery(query.copy(text = text, page = 1), recordHistory = true)
   } catch (_: IllegalArgumentException) {
+   pendingHistory = false
    invalidQuery = true
    result = null
    requestVersion++
@@ -121,6 +147,7 @@ fun PublicDictionaryScreen(
    loadList = true
    result = null
    state = "loading"
+   pendingHistory = false
    requestVersion++ // Recheck the public projection after reading detail; do not retain withdrawn words.
   }
  }
@@ -177,14 +204,35 @@ fun PublicDictionaryScreen(
     changeQuery(query.withFacets(audio = AudioFilter.entries[it]))
    })
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading"&&!invalidQuery);PdsButton("清除篩選",{keyword="";changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
+   Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    DictionaryRecentSearches(
+     history = history,
+     historyError = historyError,
+     onOpen = {
+      val next = RecentSearchPolicy.prune(history, System.currentTimeMillis(), historyScope)
+      if (next != history) persistHistory(next)
+     },
+     onEdit = { next ->
+      pendingHistory = false
+      persistHistory(next)
+     },
+     onSearch = { term ->
+      keyword = term
+      submit(term)
+     },
+     modifier = Modifier.weight(1f)
+    )
+    if (!invalidQuery && state == "ready") result?.let { ready ->
+     DictionaryCorpusCatalog(ready, modifier = Modifier.weight(1f)) { entry ->
+      changeQuery(query.withFacets(dialect = entry.dialect, source = entry.source))
+     }
+    }
+   }
    when {
     invalidQuery -> PdsStatus("查詢條件無效", "請調整輸入。")
     state == "loading" -> PdsSkeleton(loadingLabel="查詢已公開語料")
     state == "error" -> PdsStatus("語料服務暫時無法使用", "未取得有效公開資料。", actionLabel="重試", onAction={state = "loading"; requestVersion++})
     else->result?.let{r->
-     DictionaryCorpusCatalog(r) { entry ->
-      changeQuery(query.withFacets(dialect = entry.dialect, source = entry.source))
-     }
      if(r.items.isEmpty()){PdsStatus(if(r.total>0)"此頁無資料" else "沒有符合條件的已公開詞彙","可調整關鍵字、方言或來源。");if(r.page>1)PdsButton("返回第一頁",{changeQuery(query.copy(page=1))})}
      else{
       Text(r.total.toString()+" 筆來源記錄 · 第 "+r.page+" 頁",color=LocalPds.current.muted)

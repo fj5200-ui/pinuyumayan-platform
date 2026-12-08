@@ -9,6 +9,7 @@ import com.google.gson.stream.JsonToken
 import java.io.StringReader
 import java.text.Normalizer
 import java.util.Locale
+import tw.pinuyumayan.language.DictionaryQuery
 
 /** Only the query is saved. Public results are fetched and authorised again after restoration. */
 object SearchQueryState {
@@ -37,6 +38,11 @@ object SearchQueryState {
 data class RecentSearch(val query: String, val searchedAtMillis: Long)
 data class RecentSearchState(val enabled: Boolean = false, val entries: List<RecentSearch> = emptyList())
 
+enum class SearchHistoryScope(internal val filename: String) {
+    PublicSearch("public-search-history-v1.json"),
+    Dictionary("public-dictionary-history-v1.json")
+}
+
 /** Opt-in, device-local history: no result bodies, identity, account or session values. */
 object RecentSearchPolicy {
     const val MAX_ENTRIES = 10
@@ -48,27 +54,43 @@ object RecentSearchPolicy {
     }, Normalizer.Form.NFC)
     private fun key(query: String) = clean(query).lowercase(Locale.ROOT)
 
-    fun prune(state: RecentSearchState, now: Long): RecentSearchState {
+    private fun rememberable(query: String, scope: SearchHistoryScope): String? = when (scope) {
+        SearchHistoryScope.PublicSearch -> clean(query).takeIf { parseSearchTerms(query).isNotEmpty() }
+        SearchHistoryScope.Dictionary -> runCatching {
+            val normalized = DictionaryQuery(query).normalizedText()
+            DictionaryQuery(normalized).text.takeIf { it.isNotEmpty() }
+        }.getOrNull()
+    }
+
+    @JvmOverloads
+    fun prune(state: RecentSearchState, now: Long, scope: SearchHistoryScope = SearchHistoryScope.PublicSearch): RecentSearchState {
         if (!state.enabled) return RecentSearchState()
-        val entries = state.entries.filter {
-            it.searchedAtMillis in maxOf(0, now - RETENTION_MILLIS)..now &&
-                runCatching { parseSearchTerms(it.query).isNotEmpty() }.getOrDefault(false)
-        }.sortedByDescending { it.searchedAtMillis }.distinctBy { key(it.query) }
-            .take(MAX_ENTRIES).map { it.copy(query = clean(it.query)) }
+        val entries = state.entries
+            .filter { it.searchedAtMillis in maxOf(0, now - RETENTION_MILLIS)..now }
+            .mapNotNull { entry ->
+                runCatching { rememberable(entry.query, scope) }.getOrNull()?.let { entry.copy(query = it) }
+            }.sortedByDescending { it.searchedAtMillis }.distinctBy { key(it.query) }.take(MAX_ENTRIES)
         return RecentSearchState(true, entries)
     }
 
     // Refresh history only after explicit successful search, not restoration or paging.
-    fun recordCompleted(state: RecentSearchState, query: String, now: Long, explicitSubmission: Boolean): RecentSearchState =
-        if (explicitSubmission) record(state, query, now) else prune(state, now)
+    @JvmOverloads
+    fun recordCompleted(
+        state: RecentSearchState, query: String, now: Long, explicitSubmission: Boolean,
+        scope: SearchHistoryScope = SearchHistoryScope.PublicSearch
+    ): RecentSearchState = if (explicitSubmission) record(state, query, now, scope) else prune(state, now, scope)
 
-    fun record(state: RecentSearchState, query: String, now: Long): RecentSearchState {
-        val current = prune(state, now)
-        if (!current.enabled || parseSearchTerms(query).isEmpty()) return current
-        val entry = RecentSearch(clean(query), now)
+    @JvmOverloads
+    fun record(
+        state: RecentSearchState, query: String, now: Long, scope: SearchHistoryScope = SearchHistoryScope.PublicSearch
+    ): RecentSearchState {
+        val current = prune(state, now, scope)
+        if (!current.enabled) return current
+        val normalized = rememberable(query, scope) ?: return current
+        val entry = RecentSearch(normalized, now)
         return prune(current.copy(entries = listOf(entry) + current.entries.filter {
-            key(it.query) != key(query)
-        }), now)
+            key(it.query) != key(normalized)
+        }), now, scope)
     }
 
     fun remove(state: RecentSearchState, query: String) = state.copy(
@@ -77,8 +99,9 @@ object RecentSearchPolicy {
     fun setEnabled(state: RecentSearchState, enabled: Boolean) =
         if (enabled) state.copy(enabled = true) else RecentSearchState()
 
-    fun encode(state: RecentSearchState, now: Long): String {
-        val current = prune(state, now)
+    @JvmOverloads
+    fun encode(state: RecentSearchState, now: Long, scope: SearchHistoryScope = SearchHistoryScope.PublicSearch): String {
+        val current = prune(state, now, scope)
         return JsonObject().apply {
             addProperty("version", 1)
             addProperty("enabled", current.enabled)
@@ -91,7 +114,8 @@ object RecentSearchPolicy {
         }.toString().also { require(it.toByteArray(Charsets.UTF_8).size <= MAX_BYTES) }
     }
 
-    fun decode(raw: String, now: Long): RecentSearchState = runCatching {
+    @JvmOverloads
+    fun decode(raw: String, now: Long, scope: SearchHistoryScope = SearchHistoryScope.PublicSearch): RecentSearchState = runCatching {
         require(raw.toByteArray(Charsets.UTF_8).size <= MAX_BYTES)
         val reader = JsonReader(StringReader(raw)).apply { strictness = Strictness.STRICT }
         val root = JsonParser.parseReader(reader).asJsonObject
@@ -109,7 +133,7 @@ object RecentSearchPolicy {
             require(timestamp.isNumber && Regex("[0-9]{1,16}").matches(timestamp.asString))
             RecentSearch(item["query"].asString, timestamp.asLong)
         }
-        prune(RecentSearchState(root["enabled"].asBoolean, entries), now)
+        prune(RecentSearchState(root["enabled"].asBoolean, entries), now, scope)
     }.getOrDefault(RecentSearchState())
 }
 

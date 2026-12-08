@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R62",
+  "verifiedAt": "2026-12-09T01:26:35.944270+08:00",
+  "sourceCommit": "87e0aad45b33205e40f830212c9d7c79bae2b297",
+  "evidenceCommit": "224da9ce43b665b1d16acbd7185ebfcbba132270",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r62-device/http.log": "d5c2e1d9b017e7573be5badacc777e9d2dd13737b88756a0a13fc1bd729c8193",
+    "docs/verification/20261209-r62-device/summary.json": "d9a73eb97d9c32c886a5123ad863d14c39b0b1bc4219386c60b95088f2a793cc",
+    "docs/verification/20261209-r62-integrated/real-browser.json": "5f142ed1926c2c5becfc7cbcbe65b48e18bca8f3ec60db58f3514b81d0e3d458",
+    "docs/verification/20261209-r62-integrated/resume-browser.json": "27efac152372ac5cfc86ffd7908de94a289ca92fa256a1afb247611a0921d11b",
+    "docs/verification/20261209-r62-integrated/summary.json": "c8071017e13e5f01d24bc4d3478b63fec64eda814754e58206228fb59c72d5da"
+  },
+  "testCounts": {
+    "unitPassed": 362,
+    "unitTotal": 362,
+    "httpBoundaryPassed": 61,
+    "httpBoundaryTotal": 61,
+    "browserPassed": 21,
+    "browserTotal": 21,
+    "nativeJvmPassed": 139,
+    "nativeJvmTotal": 139
+  }
+}

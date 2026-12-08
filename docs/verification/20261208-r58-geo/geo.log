@@ -1,0 +1,13 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS tribes, layers, audit tables and public_read function present
+NOTICE:  PASS approval gate: unapproved and unpublished tribes read back as empty, stored coordinates only
+NOTICE:  PASS nearest before limit, tribe radius, missing kind and runtime publication boundary
+NOTICE:  PASS places KNN ordering, radius, limit, bbox and privacy gate
+NOTICE:  PASS layers visibility gate with GeoJSON bounds and legend source
+NOTICE:  PASS query whitelist rejects unknown kind, unapproved enumeration and malformed limits
+NOTICE:  PASS audit whitelist and immutable audit records
+NOTICE:  PASS anonymous app role reads via public_read only, direct enumeration denied
+DO
+COMMIT

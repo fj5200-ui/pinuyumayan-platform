@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-12-08T09:09:13.421535+08:00",
+  "runtime": "Python 3.12.3",
+  "probe": "Python wave",
+  "filesystem": "tmpfs",
+  "networkRequests": 0,
+  "objectStorageWrites": 0,
+  "cases": {
+    "knownW1Fixture": {
+      "bytes": 128044,
+      "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "frameCount": 64000,
+      "durationMs": 4000,
+      "completeFrames": true
+    },
+    "validOddSizedPaddedChunk": {
+      "bytes": 128056,
+      "sha256": "65cfcadde2179021d04aab1ea95358c1b99b0c62757b78afd77480f450335dc2",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "frameCount": 64000,
+      "durationMs": 4000,
+      "completeFrames": true
+    },
+    "truncatedFixture": {
+      "bytes": 128042,
+      "sha256": "2fc6a5c785c135bee2a97044203707bf071e39d5e01375a5f7497f2422d72629",
+      "sampleRateHz": 16000,
+      "channels": 1,
+      "frameCount": 64000,
+      "durationMs": 4000,
+      "completeFrames": false
+    },
+    "declaredDurationMismatch": true
+  },
+  "hostRole": "S3",
+  "storageHealthObservedAt": "2026-12-08T09:08:08+08:00",
+  "healthyStorageContainers": 4,
+  "ioPsiSomeAvg10Before": 0.11,
+  "realObjectsRead": 0,
+  "temporaryFilesRemoved": true
+}

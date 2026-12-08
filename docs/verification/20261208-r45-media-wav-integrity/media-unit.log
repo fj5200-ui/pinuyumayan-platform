@@ -1,0 +1,28 @@
+✔ S3 verified four dialects, PCM waveform and source-specific rights pending (2.436843ms)
+✔ no externally supplied URL, private storage identifier or implied publication (0.462669ms)
+✔ bounded single range, suffix and open range validation (48.477683ms)
+✔ media preview disabled unless exact generation is enabled (0.515509ms)
+✔ PCM validation walks padded chunks and measures complete frames from a bounded WAV (2.770944ms)
+✔ PCM validation rejects incomplete frames and inconsistent container or format metadata (0.393056ms)
+✔ PCM validation accepts the extensible integer subtype when its format fields agree (0.440002ms)
+✔ the validation route withholds a hash-verified clip whose decoded duration disagrees (114.633232ms)
+✔ validation catalog accepts a complete UTF-8 stream at its exact byte bound (65.578622ms)
+✔ oversize or mislabeled catalog is canceled without issuing any audio request (3.741688ms)
+✔ validation Range GET slices a locally verified whole clip and keeps 206 metadata (3.939445ms)
+✔ validation Range GET returns no audio when the clip fails verification (5.22766ms)
+✔ validation Range HEAD retains the upstream range without fetching audio (1.855313ms)
+✔ validation delivery preserves stale If-Range, ETag revalidation and unsatisfiable ranges (3.396541ms)
+✔ system actions use the requested handlers and release the owned controls (2.317177ms)
+✔ unsupported browsers and individual refused controls preserve the ordinary player (0.737416ms)
+✔ audio timeline waits for finite duration and bounds actual playback position (2.726872ms)
+✔ waveform distinguishes played, buffered and unbuffered spans with gaps (0.828985ms)
+✔ media retry can restore real elapsed time only inside the newly decoded clip (0.479327ms)
+✔ buffering is reported only for active audio after metadata without future frames (0.466415ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1656.647889

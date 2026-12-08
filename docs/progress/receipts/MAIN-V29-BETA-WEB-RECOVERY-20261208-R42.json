@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-BETA-WEB-RECOVERY-20261208-R42",
+  "verifiedAt": "2026-12-08T08:14:14+08:00",
+  "sourceCommit": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "evidenceCommit": "bc401473789d09a6ae90792b1f48d4de663093b8",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r42-beta-recovery/beta-web-recovery.json": "1fd23843633ff6b5cf61038aafe096f419e482541f29c8127bd631c315488c9a"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "invalid fractional index stays closed",
+    "status": "PASS"
+  },
+  {
+    "name": "modal focus, arrows wrap, Escape closes once and restores trigger",
+    "status": "PASS"
+  },
+  {
+    "name": "close button reopens same native dialog",
+    "status": "PASS"
+  }
+]

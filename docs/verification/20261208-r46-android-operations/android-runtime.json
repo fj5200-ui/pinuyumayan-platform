@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "baseCommit": "eec0390dc578d72fb581ff60a38eb5b363e3c6f9",
+  "languageCoreGitTree": "8cea8cb7419352ccb30a494e3935335a60fe48f8",
+  "vpsRole": "Android",
+  "androidApi": 36,
+  "systemImage": "AOSP default x86_64",
+  "viewportPixels": [
+    720,
+    1120
+  ],
+  "densityDpi": 280,
+  "network": "loopback only",
+  "internetPermission": false,
+  "job": "34uef4zle0",
+  "jobExit": 1,
+  "buildElapsedSeconds": 27,
+  "gradleCache": {
+    "executed": 37,
+    "fromCache": 40
+  },
+  "bootSeconds": 90,
+  "checksPassed": 0,
+  "verifiedAt": "2026-12-08T09:49:36+08:00",
+  "cleanupAt": "2026-12-08T09:49:36+08:00",
+  "inputAndInstalledApkSha256": "24916d181969fe1ef5df06910ea76224b9db79367705cd27bb885eca7d771568",
+  "status": "FAIL",
+  "instrumentationExit": 0,
+  "checks": [],
+  "platformAccessibilityScrolls": 0,
+  "actionsDispatched": [
+    "有來源音訊索引",
+    "最近搜尋"
+  ],
+  "activeTargetsPx": {},
+  "fixtureAndLogSha256": {
+    "NativeLiveProofRunner.kt": "f4e224b798973628d24fca6c293a641592fed55b014fa8a2ef5a611fc1a313f2",
+    "NativeLiveActivity.kt": "34389d12a134857c824b550ce6d6401dabeec074e8c9e0bf33cbd74b056ccc0f",
+    "setup-proof.py": "83dad64a80a5c74ef32ca0ade31de6aed9f9a9546313aa720cc98accb795ba20",
+    "emulator-r46-history-a11y.sh": "a13742ab5b8ab6b64e3053becbafdfcfe9790d9eaae9f6f4c7035db93f7657b2",
+    "retry-proof.py": "cfe96c9fd056f3eb1993ebd37787d36bb2fe8a83d11b962aa35dac12c8a85b45",
+    "instrumentation.log": "8107731c01aba0b763be26bddc7fee53dbf45b70abd4a66d672a194f55e5d21a"
+  },
+  "failure": "java.lang.IllegalStateException: Timeout: visible 最近辭典搜尋\n\tat tw.pinuyumayan.pdslab.v1.NativeLiveProofRunner.waitFor(NativeLiveProofRunner.kt:63)\n\tat tw.pinuyumayan.pdslab.v1.NativeLiveProofRunner.rendered(NativeLiveProofRunner.kt:66)\n\tat tw.pinuyumayan.pdslab.v1.NativeLiveProofRunner.openHistory(NativeLiveProofRunner.kt:137)\n\tat tw.pinuyumayan.pdslab.v1.NativeLiveProofRunner.onStart(NativeLiveProofRunner.kt:188)\n\tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)\n\nwindows=[0:3:false:false, 9:3:false:false, 3:1:true:true], requests=2, scrolls=0, actions=[有來源音訊索引, 最近搜尋]\n族語辭典 Rect(28, 164 - 224, 235) visible=true actions=[64, 131072, 256, 512]\n Rect(28, 249 - 692, 361) visible=true actions=[64, 1, 16, 32, 2097152, 16908372]\n中文或族語 Rect(119, 291 - 264, 333) visible=true actions=[64, 131072, 256, 512]\n沒有符合條件的已公開詞彙 Rect(56, 945 - 397, 980) visible=true actions=[64, 131072, 256, 512]\n全部 Rect(63, 396 - 113, 431) visible=true actions=[64, 131072, 256, 512]\n南王 Rect(176, 396 - 226, 431) visible=true actions=[64, 131072, 256, 512]\n知本 Rect(289, 396 - 339, 431) visible=true actions=[64, 131072, 256, 512]\n建和 Rect(402, 396 - 452, 431) visible=true actions=[64, 131072, 256, 512]\n西群 Rect(515, 396 - 565, 431) visible=true actions=[64, 131072, 256, 512]\n全部來源 Rect(63, 508 - 161, 543) visible=true actions=[64, 131072, 256, 512]\nILRDF 辭典 Rect(224, 508 - 345, 543) visible=true actions=[64, 131072, 256, 512]\n族語 E 樂園 Rect(408, 508 - 533, 543) visible=true actions=[64, 131072, 256, 512]\n不限 Rect(63, 620 - 113, 655) visible=true actions=[64, 131072, 256, 512]\n有來源音訊索引 Rect(176, 620 - 347, 655) visible=true actions=[64, 131072, 256, 512]\n無來源音訊索引 Rect(410, 620 - 581, 655) visible=true actions=[64, 131072, 256, 512]\n查詢 Rect(166, 736 - 216, 771) visible=true actions=[64, 131072, 256, 512]\n清除篩選 Rect(481, 736 - 579, 771) visible=true actions=[64, 131072, 256, 512]\n最近搜尋 Rect(142, 839 - 240, 874) visible=true actions=[64, 131072, 256, 512]\n查看公開語料來源 Rect(432, 839 - 627, 874) visible=true actions=[64, 131072, 256, 512]",
+  "firstAttemptEvidence": "android-runtime-initial.json",
+  "verifiedSetupAction": {
+    "control": "有來源音訊索引",
+    "mechanism": "Android AccessibilityNodeInfo.ACTION_CLICK",
+    "validatedQuery": {
+      "q": "",
+      "dialect": "all",
+      "source": "all",
+      "audio": "referenced",
+      "page": 1
+    }
+  },
+  "diagnosis": "The focused app window accepted the native accessibility action for 最近搜尋 but the subsequent Android accessibility tree never rendered 最近辭典搜尋. The trace does not distinguish action target selection, stale platform accessibility state or a navigation/accessibility defect. Requery, deleting one entry, clearing all entries and turning off history were not reached. The guest was cleaned.",
+  "nextDiagnostic": "Record the exact Android button ancestor and compare the Compose view plus Android accessibility tree after opening history. With a focused AOSP window, send a physical tap at the same button and compare both views before continuing through the existing request and on-device state checks."
+}

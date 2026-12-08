@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "recordedAt": "2026-12-08T09:10:23+08:00",
+  "codeCommit": "a26c73990fa4993d31f42a3ab38cc1e0930ec6b0",
+  "baseCommit": "08f3cd6bbae2e9cfc2b1813eb6e21fdb60fa419e",
+  "inputModuleSha256": "32385134574987f9adfbebd20e7506d6437ed56839d6e345bd95c6b8f2a35fb7",
+  "vpsRole": "Android",
+  "gradle": "8.13",
+  "offline": true,
+  "job": "84fs1e1a8p",
+  "elapsedSeconds": 75,
+  "gradleCache": {
+    "executed": 20,
+    "fromCache": 34
+  },
+  "results": {
+    "debug": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 50,
+      "regression": {
+        "tests": [
+          "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
+          "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
+        ],
+        "suiteSha256": "d912681535e05f4d4ba04c24170bd0b809d13c0c38be98f62326754a41394614"
+      }
+    },
+    "release": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 49,
+      "regression": {
+        "tests": [
+          "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
+          "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
+        ],
+        "suiteSha256": "0ba873a19a39ca518ad4b2ccba61330bf5f57073a2e356ed9d8bdcecff4f8ffc"
+      }
+    }
+  },
+  "scope": "Android VPS language-core JVM tests. The recent dictionary controls use a full-height Compose list within the dictionary route. Existing opt-in, local-store and public-query policy tests passed. The opt-in network test remained skipped."
+}

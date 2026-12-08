@@ -9,7 +9,7 @@ import {GEO_VERSION,parseGeoQuery,matchesGeoPublic,type GeoKind} from "../../../
 // 並對回應做契約驗證（exact-key、GENERATION 綁定、近傍排序、bbox 限制），驗證失敗即 503。
 export function registerGeoPublic(app:FastifyInstance,pool:pg.Pool){
  const handler=(kind:GeoKind)=>async(req:FastifyRequest,reply:FastifyReply)=>{
-  reply.header("cache-control","public, max-age=60, must-revalidate");
+  reply.header("cache-control","no-store");
   const raw=typeof req.query==="object"&&req.query!==null?req.query as Record<string,unknown>:{};
   const query=parseGeoQuery({...raw,kind});
   if(!query)return reply.code(400).send({code:"INVALID_QUERY",requestId:req.id});

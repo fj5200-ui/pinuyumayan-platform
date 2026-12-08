@@ -18,7 +18,7 @@ function emulate(store,q){
  if(q.kind==="tribes"){
   let rows=store.tribes.filter(t=>t.approval_state==="approved"&&t.published_at!==null);
   if(q.bbox)rows=rows.filter(t=>t.center[0]>=q.bbox[0]&&t.center[0]<=q.bbox[2]&&t.center[1]>=q.bbox[1]&&t.center[1]<=q.bbox[3]);
-  if(q.near)rows=rows.map(t=>[haversine(q.near,t.center),t]).sort((a,b)=>a[0]-b[0]).map(([,t])=>t);
+  if(q.near)rows=rows.map(t=>[haversine(q.near,t.center),t]).filter(([d])=>q.radius===undefined||d<=q.radius).sort((a,b)=>a[0]-b[0]).map(([,t])=>t);
   return page(rows).map(t=>({slug:t.slug,nameZh:t.name_zh,nameTribal:t.name_tribal,center:t.center,area:null,sourceLicense:t.source_license,sourceRef:t.source_ref}));
  }
  if(q.kind==="places"){
@@ -60,7 +60,7 @@ const layer={key:"terrain-base",label:"地形底圖",kind:"base",visible:true,bo
 const hiddenLayer={key:"hidden-overlay",label:"隱藏圖層",kind:"overlay",visible:false,bounds:null,legend_source:null};
 const baseStore={tribes:[kat,pana,pending,unpublished],places:[nearPlace,farPlace,privatePlace,outBboxPlace],layers:[layer,hiddenLayer]};
 const envelope=(kind,total,items)=>({schemaVersion:GEO_VERSION,generation:GENERATION,kind,total,items});
-const publicCache="public, max-age=60, must-revalidate";
+const publicCache="no-store";
 
 test("query guard is exact-key, lat,lng for near, bounded radius and limit, no spatial keys on layers",()=>{
  assert.deepEqual(parseGeoQuery({kind:"places",near:"22.796,121.060",radius:"5000"}),{kind:"places",near:[121.060,22.796],radiusM:5000,limit:50});
@@ -182,3 +182,5 @@ test("tampered or non-conforming database output fails closed with 503 no-store"
   assert.equal((await app.inject("/geo/places")).statusCode,503);
  });
 });
+
+test("tribe radius is enforced before limit",async()=>{ await serve(baseStore,async app=>{const r=await app.inject("/geo/tribes?near=22.796,121.060&radius=500&limit=1");assert.equal(r.statusCode,200);assert.deepEqual(r.json().items.map(t=>t.slug),["katratripulr"]);assert.equal(r.headers["cache-control"],"no-store");});});

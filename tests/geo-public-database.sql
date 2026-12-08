@@ -35,6 +35,18 @@ BEGIN
   OR (v->>'sourceLicense')<>'OGDL-1.0' OR (v->>'nameTribal')<>'Puyuma'
   OR (v->'area'->>'type')<>'Polygon' THEN RAISE EXCEPTION 'tribe projection mismatch: %',v;END IF;
  RAISE NOTICE 'PASS approval gate: unapproved and unpublished tribes read back as empty, stored coordinates only';
+ INSERT INTO platform_geo.tribes(slug,name_zh,center,source_license,source_ref,approval_state,published_at) VALUES
+ ('eng0702-nearest','驗證最近核准部落',ST_SetSRID(ST_MakePoint(121.101,22.781),4326)::geography,'OGDL-1.0','fixture://eng0702/nearest','approved',clock_timestamp());
+ items:=platform_geo.public_read('{"kind":"tribes","near":[121.101,22.781],"limit":1}'::jsonb);
+ IF items->0->>'slug' IS DISTINCT FROM 'eng0702-nearest' THEN RAISE EXCEPTION 'tribe KNN limit mismatch'; END IF;
+ items:=platform_geo.public_read('{"kind":"tribes","near":[121.101,22.781],"radius":30}'::jsonb);
+ IF jsonb_array_length(items)<>1 OR items->0->>'slug' IS DISTINCT FROM 'eng0702-nearest' THEN RAISE EXCEPTION 'tribe radius mismatch'; END IF;
+ denied:=false;
+ BEGIN PERFORM platform_geo.public_read('{}'::jsonb); EXCEPTION WHEN invalid_parameter_value THEN denied:=true; END;
+ IF NOT denied THEN RAISE EXCEPTION 'missing kind accepted'; END IF;
+ IF has_table_privilege('pinu_identity_runtime','platform_geo.tribes','UPDATE') OR has_table_privilege('pinu_identity_runtime','platform_geo.layers','UPDATE') OR has_table_privilege('pinu_identity_runtime','platform_geo.tribes','SELECT') THEN RAISE EXCEPTION 'runtime bypasses publication gate'; END IF;
+ RAISE NOTICE 'PASS nearest before limit, tribe radius, missing kind and runtime publication boundary';
+
 
  -- 點位：KNN 近傍排序、半徑過濾、私有點位不公開、bbox 過濾、limit 上限
  INSERT INTO platform_geo.places(name,kind,tribe,geom,visibility) VALUES

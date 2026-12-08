@@ -66,7 +66,7 @@ TOPICS = {
     "ANDROID-DICTIONARY-CATALOG": (29, "Android 公開語料來源", "查看公開資料來源統計並依方言與來源篩選，保留已提交的搜尋", "正式公開語料、裝置與 App 發布驗收"),
     "ANDROID-DICTIONARY-HISTORY": (29, "Android 辭典最近搜尋", "驗證裝置端預設停用、成功手動查詢留存，以及草稿與畫面重建的保存邊界", "重查與刪除的裝置操作、正式語料及 App 發布驗收"),
     "ANDROID-DICTIONARY-HISTORY-UI": (29, "Android 辭典歷史操作介面", "用裝置量測確認可捲動列表中的重查與刪除按鈕已恢復可操作範圍", "重查與刪除的實際點擊、正式 App 宿主及發布驗收"),
-    "ANDROID-HISTORY-ACTIONS": (29, "Android 辭典歷史操作驗證", "在隔離 Android 驗證辭典歷史操作及裝置端保存邊界", "正式 App 宿主、裝置及發布驗收"),
+    "ANDROID-HISTORY-ACTIONS": (29, "Android 辭典歷史操作驗證", "在隔離 Android API 36 確認音訊篩選送出正確參數，定位最近搜尋畫面尚未通過的步驟", "歷史畫面、重查、刪除、清除、停用及裝置端保存驗收"),
     "BETA-WEB-RECOVERY": (26, "Beta Web 映像復原候選", "以歷史已校驗的執行檔重封裝，隔離查驗首頁、工作區登入邊界與靜態資源", "Web 與 API 及資料接線驗證、Beta 入口恢復"),
     "BETA-STATUS-BRIDGE": (26, "新版 Web 與 API 狀態接線", "隔離驗證新版服務配對、狀態讀取及 API 暫停後的回復", "發布映像封裝、授權正式資料與 Beta 入口驗收"),
     "BETA-WEB-ROUTING-CANDIDATE": (26, "新版 Beta Web 映像與入口候選", "封裝釘定 MAIN 來源的 Web 映像，隔離驗證既有 Beta 上游名稱及移除復原", "新版 API、相容 Beta 資料及公開入口切換"),

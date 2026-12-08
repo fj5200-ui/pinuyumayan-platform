@@ -1,0 +1,24 @@
+HTTP_STAGE=/srv/pinuyumayan-validation/main-r60-integrate.YCXrtyzs/http.VSnGzJN7
+MIGRATIONS=37
+TEST r57-transaction-authorization-database.sql
+PASS
+TEST notifications-realtime-database.sql
+PASS
+TEST identity-admin-database.sql
+PASS
+TEST identity-registration-database.sql
+PASS
+TEST r53-registration-isolated.sql
+PASS
+TEST r54-recovery-isolated.sql
+PASS
+TEST geo-public-database.sql
+PASS
+TEST geo-search-jobs-database.sql
+PASS
+TEST r59-geo-place-default-database.sql
+PASS
+TEST heritage-badges-database.sql
+PASS
+TEST r60-passkey-login-runtime-database.sql
+PASS

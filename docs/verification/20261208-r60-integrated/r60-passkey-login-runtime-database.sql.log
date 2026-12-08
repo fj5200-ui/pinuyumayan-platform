@@ -1,0 +1,17 @@
+BEGIN
+SET
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 4
+INSERT 0 1
+SET
+NOTICE:  PASS runtime can issue login options and execute only atomic completion
+NOTICE:  PASS counter monotonicity and optimistic conflict preserve challenge
+NOTICE:  PASS inactive account, expired/wrong-kind challenge and cross-account credential denied
+NOTICE:  PASS session, counter and challenge success with replay rejection
+NOTICE:  PASS real session uniqueness failure rolls back challenge and counter
+NOTICE:  PASS retry after rollback succeeds once
+DO
+RESET
+ROLLBACK

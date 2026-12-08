@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-EVENT-CALENDAR-EXPORT-20261208-R41",
+  "verifiedAt": "2026-12-08T08:02:58+08:00",
+  "sourceCommit": "c504bf1888a0ff1a789c120080514ec3bf951925",
+  "evidenceCommit": "e4be4eab660663252b7ccfe58c20c2ea68b0515f",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r41-calendar-export/w1-combined.json": "787a9e64a29bd7cc6f159aa62f96357f9ccddd7336706db76069150e61eaa35a",
+    "docs/verification/20261208-r41-calendar-export/calendar-browser-results.json": "f2a270f21d1da3b489addb6e1741783e83acbe4226a0df74fbb80c1dc6d8bb3b",
+    "docs/verification/20261208-r41-beta-readiness/beta-ingress.json": "f5c93743552835aaa161769fc4ccedf292e37f570016e8aca613f45b70bbd127"
+  },
+  "testCounts": {
+    "unitPassed": 216,
+    "unitTotal": 216,
+    "browserPassed": 35,
+    "browserTotal": 35
+  }
+}

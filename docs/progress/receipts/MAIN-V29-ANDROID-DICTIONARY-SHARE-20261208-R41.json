@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-ANDROID-DICTIONARY-SHARE-20261208-R41",
+  "verifiedAt": "2026-12-08T08:04:53+08:00",
+  "sourceCommit": "2ee3b05bdf0fd87b7e40854208fa4207a18deb6d",
+  "evidenceCommit": "5dc4cf382fcd94543ef2d31e0c7c9bb0233e089f",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r41-android-word-sharing/android-jvm.json": "b046b917cffa5b0c42f9ecfe8b1f4d8ce58d6b4db92645deb2b07975afa04bc7",
+    "docs/verification/20261208-r41-android-word-sharing/android-runtime.json": "2876a17753fcae210406073b22bf37e14047b69d2ee6144968b68a6b16c8aff6"
+  },
+  "testCounts": {
+    "nativeJvmPassed": 89,
+    "nativeJvmTotal": 89
+  }
+}

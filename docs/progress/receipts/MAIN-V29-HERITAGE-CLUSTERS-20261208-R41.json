@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HERITAGE-CLUSTERS-20261208-R41",
+  "verifiedAt": "2026-12-08T07:59:25+08:00",
+  "sourceCommit": "45b2299d095b1f5e97ef7c625fcfee1b785673dc",
+  "evidenceCommit": "e4be4eab660663252b7ccfe58c20c2ea68b0515f",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r41-map-clusters/z1-postgis.json": "32297b2b9e8f20c841f2e4195efa937ba925dbaca7553fab7cf1a9757592bc1a"
+  },
+  "testCounts": {
+    "unitPassed": 12,
+    "unitTotal": 12
+  }
+}

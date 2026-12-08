@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-MEMBER-WORKSPACE-VERIFICATION-20261208-R41",
+  "verifiedAt": "2026-12-08T08:05:10+08:00",
+  "sourceCommit": "80c9a626164b823dbbf2db466781870299475081",
+  "evidenceCommit": "cc3bf44bae1b4a981fb120f5d3a5ef44604f731a",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r41-member-workspace/member-workflow-proof.json": "9d7ef613b0fae5a14921486685d7786b7a9849641ad80ff59e26f9dc0cb9a4d6"
+  },
+  "testCounts": {
+    "browserPassed": 7,
+    "browserTotal": 7
+  }
+}

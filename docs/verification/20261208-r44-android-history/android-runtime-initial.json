@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "codeCommit": "fc50b0f24535bc31e042c4771a1714bfa6a58282",
+  "job": "l1z0gd1vht",
+  "jobExit": 1,
+  "vpsRole": "Android",
+  "androidApi": 36,
+  "host": "isolated validation lab",
+  "viewportDpApproximate": 411,
+  "internetPermission": false,
+  "network": "loopback only",
+  "checksPassed": 2,
+  "observedAt": "2026-12-08T08:52:46+08:00",
+  "cleanupAt": "2026-12-08T08:52:48+08:00",
+  "inputAndInstalledApkSha256": "a4b2542e37d7ae4fe5234c714dd716b2e4b7bc653c347ab60ea01ef3f458b58b",
+  "checks": [
+    "Dictionary history starts disabled and uses a separate app-private no-backup file",
+    "A failed explicit search leaves no entry and a successful retry records the keyword"
+  ],
+  "failure": "java.lang.IllegalStateException: Timeout: available sheet accessibility action 關閉最近搜尋",
+  "logSha256": "d18994ad20e52cfde6c1fd25fd09d5db2138ff7f0eb0f9183297f4f6c121108c",
+  "scope": "Partial API36 operation result. The lab runner timed out waiting for the footer Close button in the populated Material sheet after activity recreation. A guest System UI startup ANR was also present in the system log. No production account or corpus was used."
+}

@@ -1,26 +1,30 @@
 import "server-only";
 import {createHash} from "node:crypto";
 import {corpusUrl,isMediaCatalog,mediaValidationEnabled,parseSingleRange,type MediaCatalog} from "../../../packages/platform-contract/media.ts";
+const mediaCatalogLimitBytes=32*1024;
 export const mediaEnabled=()=>mediaValidationEnabled(process.env.MEDIA_VALIDATION_GENERATION);
 export async function readMediaCatalog():Promise<MediaCatalog|null>{
  if(!mediaEnabled())return null;
+ let response:Response|undefined;
  try{
   const base=new URL(process.env.STATUS_API_ORIGIN??"");
   if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
-  const r=await fetch(new URL("/api/v1/media/validation",base),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000),headers:{accept:"application/json"}});
-  if(!r.ok||!r.headers.get("content-type")?.includes("application/json"))return null;
-  const raw=await r.text();if(raw.length>32768)return null;
+  response=await fetch(new URL("/api/v1/media/validation",base),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000),headers:{accept:"application/json"}});
+  const type=response.headers.get("content-type")?.split(";",1)[0].trim().toLowerCase();
+  if(!response.ok||type!=="application/json"||Number(response.headers.get("content-length"))>mediaCatalogLimitBytes)return null;
+  const raw=new TextDecoder("utf-8",{fatal:true}).decode(await readBoundedBytes(response,mediaCatalogLimitBytes));
   const v:unknown=JSON.parse(raw);return isMediaCatalog(v)?v:null;
  }catch{return null;}
+ finally{if(response?.body&&!response.body.locked)await response.body.cancel().catch(()=>{});}
 }
 const baseHeaders={"cache-control":"private, no-store","x-content-type-options":"nosniff"};
 const error=(status:number,extra:Record<string,string>={})=>new Response(null,{status,headers:{...baseHeaders,...extra}});
-async function readExact(response:Response,n:number):Promise<ArrayBuffer>{
+async function readBoundedBytes(response:Response,n:number){
  const reader=response.body?.getReader();if(!reader)throw Error("empty body");
  const result=new Uint8Array(n);let used=0;
  try{
   for(;;){const {done,value}=await reader.read();if(done)break;if(used+value.length>n)throw Error("length exceeds expected");result.set(value,used);used+=value.length;}
-  if(used!==n)throw Error("truncated body");return result.buffer;
+  return result.subarray(0,used);
  }finally{await reader.cancel().catch(()=>{});}
 }
 export async function deliverMedia(req:Request,id:string,head=false):Promise<Response>{
@@ -79,8 +83,8 @@ export async function deliverMedia(req:Request,id:string,head=false):Promise<Res
   };
   if (head) return new Response(null, response);
 
-  const data = Buffer.from(await readExact(upstream, item.bytes));
-  if (createHash("sha256").update(data).digest("hex") !== item.sha256) return error(503);
+  const data = await readBoundedBytes(upstream, item.bytes);
+  if (data.length !== item.bytes || createHash("sha256").update(data).digest("hex") !== item.sha256) return error(503);
   return new Response(data.subarray(range?.start ?? 0, range ? range.end + 1 : item.bytes), response);
  } catch {
   return error(503);

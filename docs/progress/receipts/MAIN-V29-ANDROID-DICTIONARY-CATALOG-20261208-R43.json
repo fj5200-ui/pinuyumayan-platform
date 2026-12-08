@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-ANDROID-DICTIONARY-CATALOG-20261208-R43",
+  "verifiedAt": "2026-12-08T08:38:26+08:00",
+  "sourceCommit": "eb36fce9b1a14266064de602b2ae01e253066e3f",
+  "evidenceCommit": "d1435c22d64ddd9f9dd1a8fe9bad454c7c639124",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r43-android-catalog/android-jvm.json": "fac94ab9b97085fa9c120ab11d44513a9321b4620e65b155a818ccf180bf2f74",
+    "docs/verification/20261208-r43-android-catalog/android-runtime.json": "9ec564757ca1ae0324c664938f6a5bf5667b017bd1426026ea8ddebe9f2982b5"
+  },
+  "testCounts": {
+    "nativeJvmPassed": 95,
+    "nativeJvmTotal": 95
+  }
+}

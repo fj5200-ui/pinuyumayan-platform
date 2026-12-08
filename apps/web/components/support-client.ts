@@ -1,8 +1,8 @@
 "use client";
 import {useCallback,useRef,useState} from "react";
 import {isSupportEnvelope,isSupportMutation,isSupportReceipt,supportQueryString,type SupportQuery,type SupportCommand} from "../../../packages/platform-contract/support.ts";
-export class SupportError extends Error{constructor(public status:number,public code:string){super(code);}}
-export function supportError(e:unknown){return e instanceof SupportError?e.status===401||e.code==="SESSION_CHANGED"?"登入狀態已變更，請重新整理。":e.status===403?"目前權限不足或操作已失效。":e.status===404?"案件目前無法取得。":e.status===409?"案件版本或操作已變更，請重新取得核對。":e.status===429?"操作過於頻繁，請稍後再試。":"無法確認伺服器結果，請保留輸入。":"無法確認伺服器結果，請保留輸入。";}
+export class SupportError extends Error{readonly status:number;readonly code:string;constructor(status:number,code:string){super(code);this.status=status;this.code=code;}}
+export function supportError(e:unknown){return e instanceof SupportError?e.status===401||e.code==="SESSION_CHANGED"?"登入狀態已變更，請重新整理。":e.status===400||e.status===413?"送出資料未通過伺服器檢查，請核對欄位後重新整理再送出。":e.status===403?"目前權限不足或操作已失效。":e.status===404?"案件目前無法取得。":e.status===409?"案件版本或操作已變更，請重新取得核對。":e.status===429?"操作過於頻繁，請稍後再試。":"無法確認伺服器結果，請保留輸入。":"無法確認伺服器結果，請保留輸入。";}
 export function useSupport(){
  const context=useRef<string|null>(null),invalid=useRef(false),[expired,setExpired]=useState(false);
  const expire=useCallback(()=>{invalid.current=true;context.current=null;setExpired(true);},[]);

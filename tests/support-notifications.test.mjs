@@ -40,6 +40,12 @@ test("versioned attention contract requires support choice and rejects legacy wr
  const current={context:"a".repeat(64),schemaVersion:ATTENTION_VERSION,generation:"rebuild-20261206-1820",scope:"self",version:0,preferences:DEFAULT_ATTENTION};
  assert.ok(isAttentionSnapshot(current));assert.equal(isAttentionSnapshot({...current,schemaVersion:"1.0.0"}),false);assert.equal(isAttentionSnapshot({...current,preferences:{...DEFAULT_ATTENTION,supportAttention:false}}),false);
 });
+test("support inbox query bounds reject unknown filters and keep cursor round trip exact",()=>{
+ for(const bad of [{filter:"cases"},{filter:["support","all"]},{limit:"51"},{limit:"0"},{cursor:"h:"+id+":4"},{cursor:at+"~h:"+id+":0"},{extra:"x"}])assert.equal(parseNotificationQuery(bad),null);
+ assert.deepEqual(parseNotificationQuery({filter:"support",limit:"30",cursor:notificationCursor(owner)}),{filter:"support",limit:30,cursor:notificationCursor(owner)});
+ assert.deepEqual(parseNotificationQuery({}),{filter:"all",limit:20,cursor:null});
+ assert.deepEqual(parseNotificationCursor(notificationCursor(staff)),{at,id:staff.id});
+});
 test("HTTP support inbox binds authenticated actor and cannot expose invalid event projection",async()=>{
  const app=Fastify({logger:false}),calls=[];let data={total:1,unread:1,latest:inbox.latest,nextCursor:null,items:[owner]};
  registerNotifications(app,{query:async(...args)=>{calls.push(args);return {rows:[{result:data}]};}},async()=>({identity:{id},sessionId:sid}),(req,reply,status,code)=>reply.code(status).send({code,requestId:req.id}));

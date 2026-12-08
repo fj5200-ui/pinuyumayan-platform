@@ -1,0 +1,53 @@
+{
+  "sourceBase": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "sourceCommit": "6aea48748cd99792c03298a4193b66c1486d1b04",
+  "verifiedAtAsiaTaipei": "2026-12-08T08:13:35+08:00",
+  "host": "Z1",
+  "jobId": "ap7ed7i15n",
+  "jobExitCode": 0,
+  "scope": "Isolated Fastify and PostgreSQL verification of current public event source labels, calendar parity and aggregate withdrawal.",
+  "sourceSha256": {
+    "apps/api/src/content-public.ts": "6807cb682e67e6e168028427d97f70b9c5d1d38a60c5fca1c15764ff0be867ba",
+    "packages/platform-contract/calendar.ts": "e32c207c4f90d2c8b49eb0c030fc1bfe4fcd79ea07e6199b5e05b002050cee0e",
+    "packages/platform-contract/content.ts": "21850a109ded7600a68be285d38b3cc575366637cbb5a1c6a8e2f043044d64e9",
+    "packages/platform-contract/content-schema.ts": "3e69f3e44459801220594b26698714502ece8c04aa6f5fff2f5ccf6856c46f5e",
+    "tests/calendar.test.mjs": "e59f54ad6a66ddbeaa923eefa989f7c3c756a586001ea42384fa6d4703764d50",
+    "tests/content-contract.test.mjs": "107adffcb3562f09966c8ca65689ebcd04ea5f859d5bf7d4a94bac9f4e6953a9",
+    "tests/content-http.test.mjs": "0b926f853c2b9ce49bbffcd2b8ad37801c31e0923150bc38646c5cd82b57eeca",
+    "tests/events-calendar-database.mjs": "38e6b37ea57563df8703750cb9859fc235f41a2973dabaf02e08de5f462eb127"
+  },
+  "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r42-event-villages.NqzLyrr0",
+  "remoteEvidenceSha256": {
+    "test.log": "0b171665631294f49e36a2483e22fabe319348b7cfa7e64a42b67e34cd89619b",
+    "migrations.log": "30aea092e6c3fee2b4eaecc0a87032551d9201ef43ce9aa3f1f5c853454e93d9",
+    "candidate.tgz": "2d2317a61c7ad956291e8f286084625adf03250352f51af4d8d00c0411fa3e88"
+  },
+  "runtime": {
+    "node": "24.23.0",
+    "nodeImageId": "sha256:fb729e79c9b80ff25c38208151b9054760141ac01b29289e1d1446b4a473950a",
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "postgresImageId": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+    "productMigrationsApplied": 24,
+    "appDbRole": "status_reader_writer",
+    "appDbRoleCanReadPrivateRevisions": false,
+    "internalNetwork": true,
+    "publishedPorts": [],
+    "retiredDatabaseContainerAndNetwork": true,
+    "removedTemporaryFixtureCredential": true
+  },
+  "checks": {
+    "nodeTestsPassed": 18,
+    "nodeTestsTotal": 18,
+    "beforeWithdrawal": [{"label":"Máta","count":3},{"label":"Máta北","count":1}],
+    "afterWithdrawal": [{"label":"Máta","count":2},{"label":"Máta北","count":1}],
+    "nfcEquivalentValuesMerged": true,
+    "prefixNeighboursRemainDistinct": true,
+    "latestPublicProjectionOnly": true,
+    "facetCountsEachMultiDayEventOnce": true,
+    "facetTotalPersistsBeyondLastPage": true,
+    "keywordCategoryAndStateApplied": true,
+    "taipeiCalendarAndAgendaStayInSync": true,
+    "futureWithdrawnRestrictedAndDateUnassignedRecordsExcludedFromDatedFacet": true,
+    "fixtureRollbackVerified": true
+  }
+}

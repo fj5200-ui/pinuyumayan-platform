@@ -16,8 +16,9 @@ test("路徑對映與工作區歸類為確定性",()=>{
 test("既有頁面偵測與規劃中視圖並存",()=>{
  const live=CMS_ROUTES.filter(r=>existsPageForRoute(r.id));
  const planned=CMS_ROUTES.filter(r=>!existsPageForRoute(r.id));
- assert.ok(live.length>=5,"至少 5 個既有 CMS 頁面應被偵測");
- assert.ok(planned.length>=0);
+ assert.deepEqual(live.map(r=>r.id).sort(),["cms-community","cms-events","cms-news","cms-support"],"既有頁面路由對映應為確定集合");
+ assert.equal(planned.length,CMS_ROUTES.length-live.length);
+ assert.ok(planned.length>=70,"V2.9 尚有大量規劃中視圖待逐頁實作");
 });
 test("外殼檔案：容器查詢、雙降級、資料驅動接線",()=>{
  const css=readFileSync(new URL("../apps/web/app/cms-shell.css",import.meta.url),"utf8");

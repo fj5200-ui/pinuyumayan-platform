@@ -16,7 +16,7 @@ export async function CmsWorkspace({space}:{space:"collaboration"|"system"}){
  return <main id="main" className="admin-frame" data-space={space}>
  <aside className="admin-sidebar"><p className="eyebrow">共用管理框架</p><h2>{TITLES[space]}</h2>
  <nav aria-label={TITLES[space]+"選單"}>
- {group&&CMS_MODULES.filter(m=>byModule.get(m)!.some(rt=>workspaceForRoute(rt)===space)).map(m=>{
+ {space==="collaboration"&&collab&&<Link href="/cms/collaboration" aria-current={space==="collaboration"?"page":undefined}>協作工作台</Link>}{space==="system"&&system&&<Link href="/cms/system" aria-current={space==="system"?"page":undefined}>營運總覽</Link>}{space==="collaboration"&&(["news","events","knowledge"] as const).map(kind=>allows(x.identity.grants,x.identity.level,"cms.collaboration.read",kind)?<Link key={"entry-"+kind} href={"/cms/"+kind}>{kind==="news"?"最新消息管理":kind==="events"?"活動消息管理":"知識內容管理"}</Link>:null)}{group&&CMS_MODULES.filter(m=>byModule.get(m)!.some(rt=>workspaceForRoute(rt)===space)).map(m=>{
   const rt=byModule.get(m)!.filter(rt=>workspaceForRoute(rt)===space);const live=rt.filter(rt2=>existsPageForRoute(rt2.id));
   if(live.length===0)return <span key={m} className="admin-group">{m} · 規劃中 {rt.length} 視圖</span>;
   return <div key={m}><p className="admin-group">{m}</p>{live.map(rt2=><Link key={rt2.id} href={pathForRoute(rt2.id)}>{rt2.title}</Link>)}</div>;})}

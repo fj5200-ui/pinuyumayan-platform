@@ -41,15 +41,13 @@ BEGIN
  BEGIN
   INSERT INTO identity.accounts(identifier,display_name,password_hash,validation_only)
    VALUES('r02-real@example.com','正式帳號','scrypt-v1$00$'||repeat('0',128),false);
-  denied:=true;
- EXCEPTION WHEN check_violation THEN denied:=false;END;
- IF NOT denied THEN RAISE EXCEPTION 'real-domain production account rejected';END IF;
- DELETE FROM identity.accounts WHERE identifier='r02-real@example.com';
- RAISE NOTICE 'PASS real-domain production account structurally allowed (cutover-ready)';
+ EXCEPTION WHEN check_violation THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'real-domain production account escaped validation-only boundary';END IF;
+ RAISE NOTICE 'PASS real-domain production account denied until authorized cutover';
  INSERT INTO identity.mail_deliveries(purpose,recipient_hash,recipient_domain,provider,status,request_id)
-  VALUES('register-otp',encode(sha256('pinu-mail-recipient-v1|r02-register@example.com'::bytea),'hex'),'example.com','log','accepted','r02-sql-test');
+  VALUES('register-otp',encode(sha256('pinu-mail-recipient-v1|r02-register@example.com'::bytea),'hex'),'example.com','log','skipped','r02-sql-test');
  IF EXISTS(SELECT 1 FROM identity.mail_deliveries WHERE recipient_hash !~ '^[a-f0-9]{64}$') THEN RAISE EXCEPTION 'raw recipient stored';END IF;
- IF (SELECT count(*) FROM identity.mail_deliveries WHERE purpose='register-otp' AND status='accepted')<>1 THEN RAISE EXCEPTION 'delivery receipt missing';END IF;
+ IF (SELECT count(*) FROM identity.mail_deliveries WHERE purpose='register-otp' AND status='skipped')<>1 THEN RAISE EXCEPTION 'delivery receipt missing';END IF;
  RAISE NOTICE 'PASS mail delivery receipt stores hash+domain only';
  denied:=false;
  BEGIN

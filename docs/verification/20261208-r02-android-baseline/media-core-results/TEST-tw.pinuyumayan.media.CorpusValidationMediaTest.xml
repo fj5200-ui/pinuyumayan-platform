@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="tw.pinuyumayan.media.CorpusValidationMediaTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T09:02:41.597Z" hostname="vps3628187" time="0.067">
+  <properties/>
+  <testcase name="fourVerifiedSamples" classname="tw.pinuyumayan.media.CorpusValidationMediaTest" time="0.056"/>
+  <testcase name="rejectsPublicApprovalAndMalformedIdentity" classname="tw.pinuyumayan.media.CorpusValidationMediaTest" time="0.007"/>
+  <testcase name="rejectsOtherGenerationOrPublicScope" classname="tw.pinuyumayan.media.CorpusValidationMediaTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="tw.pinuyumayan.language.PublicDictionaryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-08T09:02:21.767Z" hostname="vps3628187" time="0.275">
+  <properties/>
+  <testcase name="rejectsRowsFromUnreportedDialectSourcePair" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.117"/>
+  <testcase name="scopeAndPage" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.026"/>
+  <testcase name="rejectsPrivateAndPending" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.004"/>
+  <testcase name="publicCatalogCountsRemainAvailableWhenTheAppliedQueryHasNoHits" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.007"/>
+  <testcase name="publicPathAndNfc" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.03"/>
+  <testcase name="noRedirectOrPrivateFallback" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.058"/>
+  <testcase name="preservesOriginal" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.002"/>
+  <testcase name="changingOneFacetKeepsAppliedTextAndOtherFacets" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.001"/>
+  <testcase name="shareUsesOnlyValidatedWordIdAndExplicitBetaOrigin" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.004"/>
+  <testcase name="relatedWordsShareThePublicProjectionAndKeepOnlyReviewedVocabulary" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.018"/>
+  <testcase name="rejectsMissingRowsAndInconsistentCounts" classname="tw.pinuyumayan.language.PublicDictionaryTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

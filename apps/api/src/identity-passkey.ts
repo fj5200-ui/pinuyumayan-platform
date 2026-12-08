@@ -133,65 +133,39 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
  });
  app.get("/member/devices",async(q,r)=>{
   const x=await actor(q);if(!x)return fail(q,r,401,"unauthenticated");
-  const reqs=(await pool.query("SELECT id,label,status,requested_at::text,decided_at::text FROM identity.device_requests WHERE account_id=$1 ORDER BY requested_at DESC LIMIT 50",[x.identity.id])).rows;
-  const pks=(await pool.query("SELECT id,credential_id,device_label,created_at::text,last_used_at::text FROM identity.passkey_credentials WHERE account_id=$1 ORDER BY created_at DESC LIMIT 50",[x.identity.id])).rows;
-  const devices:{id:string;kind:"request"|"passkey";label:string;status:string;requestedAt:string;lastUsedAt:string|null}[]=[];
- for(const d of reqs)devices.push({id:d.id as string,kind:"request",label:d.label as string,status:d.status as string,requestedAt:d.requested_at as string,lastUsedAt:null});
-  for(const k of pks)devices.push({id:k.credential_id as string,kind:"passkey" as const,label:(k.device_label as string|null)??"passkey",status:"active",requestedAt:k.created_at as string,lastUsedAt:(k.last_used_at as string|null)??null});
-  const receipt={schemaVersion:"1.0.0",generation:GENERATION,devices};
-  if(!isDeviceListReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
+  const result=(await pool.query("SELECT identity.member_device_inventory($1,$2) AS result",[x.identity.id,x.sessionId])).rows[0]?.result;
+  if(result?.ok===false&&result.reason==="actor-denied")return fail(q,r,403,"device-actor-denied");
+  const receipt={schemaVersion:"1.0.0",generation:GENERATION,devices:result?.devices};
+  if(result?.ok!==true||!isDeviceListReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
   return r.send(receipt);
  });
  app.post("/member/devices",async(q,r)=>{
   const x=await actor(q);if(!x)return fail(q,r,401,"unauthenticated");
   if(!isDeviceLabelInput(q.body))return fail(q,r,400,"invalid-label");
-  const body=q.body as {label:string};
   const ua=String(q.headers["user-agent"]??"unknown");
   const hash=digest("device-v1|"+x.identity.id+"|"+ua);
-  const existing=(await pool.query("SELECT id FROM identity.device_requests WHERE account_id=$1 AND device_hash=$2 AND status='pending'",[x.identity.id,hash])).rows[0];
-  if(existing)return r.send({schemaVersion:"1.0.0",generation:GENERATION,deviceId:existing.id as string,status:"pending"});
-  const ins=await pool.query("INSERT INTO identity.device_requests(account_id,device_hash,label) VALUES($1,$2,$3) RETURNING id",[x.identity.id,hash,body.label]);
-  await audit(pool,"device_requested",q,x.identity.id,x.sessionId);
-  return r.send({schemaVersion:"1.0.0",generation:GENERATION,deviceId:ins.rows[0].id as string,status:"pending"});
+  const result=(await pool.query("SELECT identity.request_member_device($1,$2,$3,$4,$5) AS result",[x.identity.id,x.sessionId,hash,q.body.label,q.id])).rows[0]?.result;
+  if(result?.ok===false&&result.reason==="actor-denied")return fail(q,r,403,"device-actor-denied");
+  if(result?.ok!==true||typeof result.deviceId!=="string")return fail(q,r,500,"receipt-contract-violation");
+  return r.send({schemaVersion:"1.0.0",generation:GENERATION,deviceId:result.deviceId,status:"pending"});
  });
- app.post<{Params:{id:string}}>("/member/devices/:id/approve",async(q,r)=>{
-  const x=await actor(q);if(!x)return fail(q,r,401,"unauthenticated");
-  if(!isDeviceActionInput(q.body))return fail(q,r,400,"invalid-input");
-  const body=q.body as {stepUpToken:string};
-  const c=await pool.connect();
-  try{await c.query("BEGIN");
-   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING token_hash",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
-   if(step.rowCount!==1){await c.query("COMMIT");return fail(q,r,403,"step-up-required");}
-   const dec=await c.query("UPDATE identity.device_requests SET status='approved',decided_at=clock_timestamp(),decided_by=$3 WHERE id=$1 AND account_id=$2 AND status='pending' RETURNING id",[q.params.id,x.identity.id,x.identity.id]);
-   if(dec.rowCount!==1){await c.query("COMMIT");return fail(q,r,404,"device-not-pending");}
-   await c.query("COMMIT");
-   await audit(pool,"device_approved",q,x.identity.id,x.sessionId);
-   const receipt={schemaVersion:"1.0.0",generation:GENERATION,deviceId:dec.rows[0].id as string,status:"approved" as const};
-   if(!isDeviceDecisionReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
-   return r.send(receipt);
-  }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
- });
- app.post<{Params:{id:string}}>("/member/devices/:id/revoke",async(q,r)=>{
-  const x=await actor(q);if(!x)return fail(q,r,401,"unauthenticated");
-  if(!isDeviceActionInput(q.body))return fail(q,r,400,"invalid-input");
-  const body=q.body as {stepUpToken:string};
-  const c=await pool.connect();
-  try{await c.query("BEGIN");
-   const step=await c.query("UPDATE identity.step_ups SET consumed_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2 AND session_id=$3 AND purpose='device-approve' AND consumed_at IS NULL AND expires_at>clock_timestamp() RETURNING token_hash",[digest(body.stepUpToken),x.identity.id,x.sessionId]);
-   if(step.rowCount!==1){await c.query("COMMIT");return fail(q,r,403,"step-up-required");}
-   const dec=await c.query("UPDATE identity.device_requests SET status='revoked',decided_at=clock_timestamp(),decided_by=$3 WHERE id=$1 AND account_id=$2 AND status IN ('pending','approved') RETURNING id",[q.params.id,x.identity.id,x.identity.id]);
-   let receipt:{schemaVersion:string;generation:string;deviceId:string;status:"approved"|"denied"|"revoked"};
-   if(dec.rowCount===1){receipt={schemaVersion:"1.0.0",generation:GENERATION,deviceId:dec.rows[0].id as string,status:"revoked"};}
-   else{
-    const pk=await c.query("DELETE FROM identity.passkey_credentials WHERE credential_id=$1 AND account_id=$2 RETURNING credential_id",[q.params.id,x.identity.id]);
-    if(pk.rowCount!==1){await c.query("COMMIT");return fail(q,r,404,"device-not-found");}
-    receipt={schemaVersion:"1.0.0",generation:GENERATION,deviceId:pk.rows[0].credential_id as string,status:"revoked"};
-    await audit(pool,"passkey_removed",q,x.identity.id,x.sessionId);
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ for(const action of ["approved","revoked"] as const){
+  app.post<{Params:{id:string}}>("/member/devices/:id/"+(action==="approved"?"approve":"revoke"),async(q,r)=>{
+   const x=await actor(q);if(!x)return fail(q,r,401,"unauthenticated");
+   const id=q.params.id;
+   if(!isDeviceActionInput(q.body)||!/^[A-Za-z0-9_-]{43,256}$/.test(q.body.stepUpToken)||
+      (action==="approved"?!uuid.test(id):!/^[A-Za-z0-9_-]{32,1024}$/.test(id)))return fail(q,r,400,"invalid-input");
+   const result=(await pool.query("SELECT identity.decide_member_device($1,$2,$3,$4,$5,$6) AS result",
+    [x.identity.id,x.sessionId,id,digest(q.body.stepUpToken),action,q.id])).rows[0]?.result;
+   if(result?.ok===false){
+    if(result.reason==="step-up-required")return fail(q,r,403,"step-up-required");
+    if(result.reason==="actor-denied")return fail(q,r,403,"device-actor-denied");
+    if(result.reason==="device-not-found")return fail(q,r,404,action==="approved"?"device-not-pending":"device-not-found");
    }
-   await c.query("COMMIT");
-   await audit(pool,"device_revoked",q,x.identity.id,x.sessionId);
-   if(!isDeviceDecisionReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
+   const receipt={schemaVersion:"1.0.0",generation:GENERATION,deviceId:result?.deviceId,status:result?.status};
+   if(result?.ok!==true||result.status!==action||!isDeviceDecisionReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
    return r.send(receipt);
-  }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
- });
+  });
+ }
 }

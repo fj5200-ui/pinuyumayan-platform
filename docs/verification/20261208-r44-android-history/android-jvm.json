@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "recordedAt": "2026-12-08T08:47:46+08:00",
+  "codeCommit": "fc50b0f24535bc31e042c4771a1714bfa6a58282",
+  "baseCommit": "5159d741227ecc68a84d67b122a33c608d518542",
+  "inputModuleSha256": "a008f35fda62fb34d55b921b8ea20af575ca14b91895a0be21f85605153b6154",
+  "vpsRole": "Android",
+  "gradle": "8.13",
+  "offline": true,
+  "job": "7iorm44v59",
+  "elapsedSeconds": 79,
+  "gradleCache": {
+    "executed": 20,
+    "fromCache": 34
+  },
+  "results": {
+    "debug": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 50,
+      "regression": {
+        "tests": [
+          "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
+          "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
+        ],
+        "suiteSha256": "11042795d9194c35dc703b39b4a0c6b63b96501c385ce95cf39878ecbfdc126c"
+      }
+    },
+    "release": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 49,
+      "regression": {
+        "tests": [
+          "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
+          "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
+        ],
+        "suiteSha256": "1fa83f2d1af112ca124ae835bef9afe1a6b1d866ec65997ee0a66acbcb9eaefc"
+      }
+    }
+  },
+  "scope": "Android VPS language-core JVM. Recent dictionary search is opt-in, uses the literal public dictionary query contract, and shares the bounded local history policy with a separate store. The opt-in network test remained skipped. API36 operation and live service acceptance are separate."
+}

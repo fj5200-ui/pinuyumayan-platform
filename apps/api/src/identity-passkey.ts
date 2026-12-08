@@ -36,15 +36,6 @@ async function issueChallenge(db:DB,account:string,kind:"register"|"login",chall
  await db.query("INSERT INTO identity.passkey_challenges(challenge,account_id,kind) VALUES($1,$2,$3)",[challenge,account,kind]);
  return challenge;
 }
-async function takeChallenge(db:DB,challenge:string,account:string|null,kind:"register"|"login"):Promise<string|null>{
- const q=account===null
-  ?"DELETE FROM identity.passkey_challenges WHERE challenge=$1 AND kind=$2 AND expires_at>clock_timestamp() RETURNING account_id"
-  :"DELETE FROM identity.passkey_challenges WHERE challenge=$1 AND kind=$2 AND account_id=$3 AND expires_at>clock_timestamp() RETURNING account_id";
- const args=account===null?[challenge,kind]:[challenge,kind,account];
- const r=await db.query(q,args);
- return r.rowCount===1?(r.rows[0].account_id as string):null;
-}
-
 export type PasskeyLoginCompletion={ok:true;sessionId:string;expiresAt:string}|{ok:false;reason:"counter-not-advancing"|"challenge-missing-or-expired"|"counter-race"|"account-inactive"};
 // The caller must verify the assertion first. Database-side locking and the single statement
 // keep challenge consumption, counter and session atomic, including a failed session insert.
@@ -84,21 +75,17 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const clientData=parseClientData(c.response.clientDataJSON);
   if(!clientData)return fail(q,r,400,"invalid-client-data");
   if(typeof clientData.challenge!=="string")return fail(q,r,400,"invalid-client-data");
-  const account=await takeChallenge(pool,clientData.challenge,x.identity.id,"register");
-  if(account!==x.identity.id){await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"challenge-consumed-or-missing");}
+  // Verify first; commit credential, challenge consumption and audit atomically.
   try{
    const v=await verifyRegistrationResponse({response:c,expectedChallenge:clientData.challenge,expectedOrigin:ORIGIN,expectedRPID:RP_ID,requireUserVerification:true});
    if(!v.verified||!v.registrationInfo){await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"verification-failed");}
-   const cred=v.registrationInfo.credential;
-   const stored=await pool.query(
-    "INSERT INTO identity.passkey_credentials(account_id,credential_id,public_key,transports,sign_count,device_label,backup_eligible,backup_state) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id",
-    [x.identity.id,cred.id,b64(cred.publicKey),(cred.transports as string[]|undefined)??[],cred.counter,body.deviceLabel??null,
-     (v.registrationInfo as {credential:{id:string;publicKey:Uint8Array;counter:number;transports?:string[];backupEligible?:boolean;backupState?:boolean}}).credential.backupEligible===true,
-     (v.registrationInfo as {credential:{id:string;publicKey:Uint8Array;counter:number;transports?:string[];backupEligible?:boolean;backupState?:boolean}}).credential.backupState===true]);
-   if(stored.rowCount!==1)return fail(q,r,500,"credential-store-failed");
-   await audit(pool,"passkey_registered",q,x.identity.id,x.sessionId);
+   const info=v.registrationInfo,cred=info.credential;
    const receipt={schemaVersion:"1.0.0",generation:GENERATION,status:"registered" as const,credentialId:cred.id,deviceLabel:body.deviceLabel??null};
    if(!isPasskeyRegisteredReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
+   const stored=await pool.query("SELECT identity.complete_passkey_registration($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS ok",
+    [x.identity.id,x.sessionId,clientData.challenge,cred.id,b64(cred.publicKey),cred.transports??[],cred.counter,body.deviceLabel??null,
+     info.credentialDeviceType==="multiDevice",info.credentialBackedUp,q.id]);
+   if(stored.rows[0]?.ok!==true){await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"challenge-or-credential-unavailable");}
    return r.send(receipt);
   }catch{await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"verification-failed");}
  });

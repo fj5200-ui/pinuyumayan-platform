@@ -1,0 +1,7 @@
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/verification/20261209-r61-passkey/api-ts.log
+6ed04f593ced7c6d53367d0ad110648edb491069c94e62302731b65eb20273f2  docs/verification/20261209-r61-passkey/http.log
+231e712623fdca9bda8efc4453e6a4609f003aad63a96899e06ade0b5aa0e6ec  docs/verification/20261209-r61-passkey/node.log
+ee4b38f6c763a61fd705ea02a11d62fea28c7b532fd96ad196e20117c271d82a  docs/verification/20261209-r61-passkey/registration-sql.log
+499e930b0aec661e63540060dbf653a96b809a0a0e9231414655b18ff0239052  docs/verification/20261209-r61-passkey/http-cleanup.txt
+8aab2aebbe660f09af453ba6a5aab2d90bfc1e88cea04705e1d3542654f037ae  docs/verification/20261209-r61-passkey/scope.txt
+499e930b0aec661e63540060dbf653a96b809a0a0e9231414655b18ff0239052  docs/verification/20261209-r61-passkey/sql-cleanup.txt

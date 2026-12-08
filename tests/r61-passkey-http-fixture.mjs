@@ -1,0 +1,98 @@
+// Isolated software WebAuthn fixture: disposable DB and generated key only.
+import {readFileSync} from "node:fs";
+import {createHmac,randomBytes,createHash,generateKeyPairSync,sign} from "node:crypto";
+import {encodeCBOR} from "/work/node_modules/@levischuck/tiny-cbor/esm/index.js";
+import assert from "node:assert/strict";
+import pg from "/work/node_modules/pg/lib/index.js";
+const secret=n=>readFileSync("/run/secrets/"+n,"utf8").trim();
+const db=new pg.Pool({host:"status-db",database:"pinu_status",user:"pinu_owner",password:secret("owner"),max:1});
+const base="http://r55-api:4281/api/v1/identity";
+const bff=secret("bff");
+const password=randomBytes(24).toString("hex");
+const identifier="member-r55@validation.invalid", code="274615";
+async function req(path,method="GET",body,token,bffHeader=true){
+ const headers={...(bffHeader?{"x-pinu-bff-key":bff}:{}),...(token?{authorization:"Bearer "+token}:{}),...(body?{"content-type":"application/json"}:{})};
+ const r=await fetch(base+path,{method,headers,...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(15000)});
+ let value;try{value=await r.json()}catch{value=null;}
+ return {status:r.status,cache:r.headers.get("cache-control"),value};
+}
+let count=0;
+const check=(x,status,label)=>{if(x.status!==status)throw Error(label+" HTTP "+x.status+" expected "+status+" code "+String(x.value?.code??"none"));assert.match(x.cache??"",/no-store/);console.log("PASS "+label+" "+status);count++;return x.value;};
+try{
+ check(await req("/register","POST",{identifier,password,displayName:"R55 isolated fixture",acceptTerms:true},undefined,false),403,"BFF boundary");
+ check(await req("/register","POST",{identifier,password,displayName:"R55 isolated fixture",acceptTerms:true}),200,"register accepted without delivery claim");
+ const mail=await db.query("SELECT status,count(*)::int AS n FROM identity.mail_deliveries GROUP BY status");
+ assert.ok(mail.rows.some(x=>x.status==="skipped")&&!mail.rows.some(x=>x.status==="accepted"));console.log("PASS no-provider delivery not accepted");count++;
+ const pending=await db.query("SELECT id FROM identity.pending_registrations WHERE identifier=$1",[identifier]);assert.equal(pending.rowCount,1);
+ // Fixture-only OTP injection substitutes unavailable external mail; no production account/data.
+ const key=createHmac("sha256",Buffer.from(secret("totp"),"hex")).update("pinu-registration-otp-key-v1").digest();
+ const hash=createHmac("sha256",key).update("pinu-register-otp-v1\0").update(identifier).update("\0").update(code).digest("hex");
+ await db.query("UPDATE identity.pending_registrations SET otp_hash=$1 WHERE id=$2",[hash,pending.rows[0].id]);
+ check(await req("/register/verify","POST",{identifier,code:"999999"}),400,"wrong OTP");
+ check(await req("/register/verify","POST",{identifier,code}),200,"correct fixture OTP");
+ check(await req("/register/verify","POST",{identifier,code}),400,"OTP replay rejected");
+ const login=check(await req("/login","POST",{identifier,password}),200,"registered member password login");
+ assert.ok(typeof login.token==="string"&&login.identity.validationOnly===true);
+ const token=login.token;
+ const opt=check(await req("/register/passkey/options","POST",{},token),200,"passkey registration options");
+ const clientDataJSON=Buffer.from(JSON.stringify({type:"webauthn.create",challenge:opt.challenge,origin:"https://pinuyumayan.tw"})).toString("base64url");
+ const invalid={credential:{id:"A".repeat(43),rawId:"A".repeat(43),type:"public-key",response:{clientDataJSON,attestationObject:"AA"}}};
+ check(await req("/register/passkey","POST",invalid,token),400,"malformed attestation rejected");
+ const preserved=await db.query("SELECT count(*)::int AS n FROM identity.passkey_challenges WHERE challenge=$1",[opt.challenge]);
+ assert.equal(preserved.rows[0].n,1);console.log("PASS invalid attestation preserves challenge");count++;
+ // A disposable software WebAuthn credential. No physical authenticator or live user.
+ const {publicKey,privateKey}=generateKeyPairSync("ec",{namedCurve:"prime256v1"});
+ const jwk=publicKey.export({format:"jwk"}), credId=randomBytes(32), id=credId.toString("base64url");
+ const sha=x=>createHash("sha256").update(x).digest();
+ const cbor=x=>Buffer.from(encodeCBOR(x));
+ const header=(flags,counter)=>{const b=Buffer.alloc(37);sha("pinuyumayan.tw").copy(b);b[32]=flags;b.writeUInt32BE(counter,33);return b;};
+ const length=Buffer.alloc(2);length.writeUInt16BE(credId.length);
+ const cose=cbor(new Map([[1,2],[3,-7],[-1,1],[-2,Buffer.from(jwk.x,"base64url")],[-3,Buffer.from(jwk.y,"base64url")]]));
+ const registration=(challenge,flags=0x45)=>{
+   const data=Buffer.concat([header(flags,0),Buffer.alloc(16),length,credId,cose]);
+   const clientDataJSON=Buffer.from(JSON.stringify({type:"webauthn.create",challenge,origin:"https://pinuyumayan.tw"})).toString("base64url");
+   return {credential:{id,rawId:id,type:"public-key",response:{clientDataJSON,attestationObject:cbor(new Map([["fmt","none"],["attStmt",new Map()],["authData",data]])).toString("base64url")}},deviceLabel:"R61 software fixture"};
+ };
+ check(await req("/register/passkey","POST",registration(opt.challenge,0x41),token),400,"registration without user verification denied");
+ check(await req("/register/passkey","POST",registration(opt.challenge),token),200,"valid software WebAuthn registration");
+ check(await req("/register/passkey","POST",registration(opt.challenge),token),400,"registration challenge replay denied");
+ const stored=await db.query("SELECT count(*)::int AS n FROM identity.passkey_credentials WHERE credential_id=$1",[id]);
+ assert.equal(stored.rows[0].n,1);console.log("PASS exactly one stored credential");count++;
+ const audit=await db.query("SELECT count(*)::int AS n FROM identity.audit WHERE event='passkey_registered'");
+ assert.equal(audit.rows[0].n,1);console.log("PASS exactly one successful registration audit");count++;
+ const authOpt=check(await req("/login/passkey/options","POST",{identifier}),200,"passkey login options");
+ function assertion(challenge,counter,flags=0x05,goodSignature=true){
+  const c=Buffer.from(JSON.stringify({type:"webauthn.get",challenge,origin:"https://pinuyumayan.tw"}));
+  const a=header(flags,counter);
+  const signature=goodSignature?sign("sha256",Buffer.concat([a,sha(c)]),privateKey):randomBytes(64);
+  return {identifier,credential:{id,rawId:id,type:"public-key",response:{clientDataJSON:c.toString("base64url"),authenticatorData:a.toString("base64url"),signature:signature.toString("base64url"),userHandle:null}}};
+ }
+ check(await req("/login/passkey","POST",assertion(authOpt.challenge,1,0x05,false)),401,"invalid signature rejected");
+ check(await req("/login/passkey","POST",assertion(authOpt.challenge,1,0x01)),401,"login without user verification denied");
+ const passkeyLogin=check(await req("/login/passkey","POST",assertion(authOpt.challenge,1)),200,"valid software signed assertion");
+ const passkeyMe=check(await req("/me","GET",undefined,passkeyLogin.token),200,"passkey session accepted");
+ check(await req("/login/passkey","POST",assertion(authOpt.challenge,2)),401,"login challenge replay denied");
+ const counter=await db.query("SELECT sign_count FROM identity.passkey_credentials WHERE credential_id=$1",[id]);
+ assert.equal(Number(counter.rows[0].sign_count),1);console.log("PASS counter advanced exactly once");count++;
+ check(await req("/logout","POST",{},passkeyLogin.token),200,"passkey session logout");
+ check(await req("/me","GET",undefined,passkeyLogin.token),401,"passkey session revoked");
+
+
+ check(await req("/me","GET",undefined,token),200,"member session");
+ check(await req("/cms/system","GET",undefined,token),403,"member cannot access system CMS");
+ check(await req("/member/profile","GET",undefined,token),200,"member profile");
+ check(await req("/member/notifications","GET",undefined,token),200,"member notifications");
+ check(await req("/member/social?view=feed","GET",undefined,token),200,"member social feed");
+ check(await req("/member/support?view=mine","GET",undefined,token),200,"member support");
+ const step=check(await req("/auth/step-up","POST",{password,purpose:"recovery-view"},token),200,"recovery step-up");
+ check(await req("/account/recovery/generate","POST",{stepUpToken:step.token,unexpected:true},token),400,"extra recovery property rejected");
+ const recovery=check(await req("/account/recovery/generate","POST",{stepUpToken:step.token},token),200,"generate recovery codes");
+ assert.equal(recovery.codes.length,10);
+ check(await req("/account/recovery/generate","POST",{stepUpToken:step.token},token),403,"step-up replay rejected");
+ const state=check(await req("/account/recovery/status","GET",undefined,token),200,"recovery status");assert.equal(state.remaining,10);
+ check(await req("/login","POST",{identifier,recoveryCode:recovery.codes[0]}),200,"recovery login");
+ check(await req("/login","POST",{identifier,recoveryCode:recovery.codes[0]}),401,"recovery replay rejected");
+ check(await req("/logout","POST",{},token),200,"logout");
+ check(await req("/me","GET",undefined,token),401,"revoked session denied");
+ console.log("HTTP_GROUPS_PASSED="+count);
+}catch(e){console.log("FAIL "+String(e.message).replace(/[A-Za-z0-9_-]{43,}/g,"[redacted]"));process.exitCode=1;}finally{await db.end();}

@@ -1,17 +1,22 @@
 {
   "format": 1,
-  "recordedAt": "2026-12-08T09:10:23+08:00",
-  "codeCommit": "a26c73990fa4993d31f42a3ab38cc1e0930ec6b0",
+  "recordedAt": "2026-12-08T09:17:25+08:00",
+  "codeCommit": "d14b51785b088fe48cdb833af70fa67a3c2a2161",
   "baseCommit": "08f3cd6bbae2e9cfc2b1813eb6e21fdb60fa419e",
-  "inputModuleSha256": "32385134574987f9adfbebd20e7506d6437ed56839d6e345bd95c6b8f2a35fb7",
+  "inputModuleSha256": "94c3ef874449a185c08abc34519954874e8008e48679bf15ba3f7a4705cb36ef",
   "vpsRole": "Android",
   "gradle": "8.13",
   "offline": true,
-  "job": "84fs1e1a8p",
-  "elapsedSeconds": 75,
-  "gradleCache": {
-    "executed": 20,
-    "fromCache": 34
+  "job": "4zoplfi3bz",
+  "combinedGradleTasks": [
+    ":language-core:testDebugUnitTest",
+    ":language-core:testReleaseUnitTest",
+    ":lab:assembleDebug"
+  ],
+  "combinedElapsedSeconds": 109,
+  "combinedCache": {
+    "executed": 52,
+    "fromCache": 57
   },
   "results": {
     "debug": {
@@ -24,7 +29,7 @@
           "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
           "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
         ],
-        "suiteSha256": "d912681535e05f4d4ba04c24170bd0b809d13c0c38be98f62326754a41394614"
+        "suiteSha256": "1ae603e2f03e8e55c7a66da0ea8c6158b658a2256431fd16206e9e84cc78def1"
       }
     },
     "release": {
@@ -37,9 +42,9 @@
           "dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms",
           "dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec"
         ],
-        "suiteSha256": "0ba873a19a39ca518ad4b2ccba61330bf5f57073a2e356ed9d8bdcecff4f8ffc"
+        "suiteSha256": "08b2fee496d9a9508382eedc3e5f9e7b7ddcf89088dc495b9b1bf60466fe93e5"
       }
     }
   },
-  "scope": "Android VPS language-core JVM tests. The recent dictionary controls use a full-height Compose list within the dictionary route. Existing opt-in, local-store and public-query policy tests passed. The opt-in network test remained skipped."
+  "scope": "Final width and accessibility source revision. Debug and release language-core JVM tests and the isolated instrumentation APK build passed in one Gradle invocation. The opt-in network test remained skipped."
 }

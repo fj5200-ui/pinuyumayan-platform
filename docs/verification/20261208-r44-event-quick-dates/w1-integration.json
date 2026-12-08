@@ -1,0 +1,45 @@
+{
+  "verifiedAtTaipei": "2026-12-08T08:52:54+08:00",
+  "host": "W1",
+  "job": "exbl98fkc7",
+  "exitCode": 0,
+  "baseCommit": "5159d741227ecc68a84d67b122a33c608d518542",
+  "sourceCommit": "efa5fe99e5e8a3df22780665342dd42548a35e5f",
+  "earlierIntegration": {
+    "sourceCommit": "6c30eb20b48663cda15afe1861b94198aafa0f20",
+    "job": "v42e54v3us",
+    "nodePassed": 231,
+    "nodeTotal": 231,
+    "pythonPassed": 7,
+    "pythonTotal": 7,
+    "productionWebBuild": true,
+    "apiTypecheck": true,
+    "openApiRegenerationClean": true,
+    "browserFailure": "The fixture attempted to click an active filter before the new document finished rendering."
+  },
+  "runtime": {
+    "offline": true,
+    "node": "24.23.0",
+    "next": "16.4.6",
+    "sameLockDependencyCache": true,
+    "warmWebpackCache": true
+  },
+  "checks": {
+    "targetedNodePassed": 10,
+    "targetedNodeTotal": 10,
+    "productionWebBuild": true,
+    "browserAndHttpPassed": 51,
+    "browserAndHttpTotal": 51,
+    "fixture": "synthetic public event data in loopback only",
+    "taipeiMidnightAndDateArithmetic": true,
+    "quickRangeResetsPagination": true,
+    "replacesPreviousDateDraftRetainingOtherFilters": true,
+    "clearJustDates": true
+  },
+  "artifactSha256": {
+    "calendar-browser.log": "49ccdbf53b18bab7e113707156ef3cdc456281cfeed5322f2411294e7c838c2e",
+    "calendar-browser-results.json": "0e4941907758f28432361351957acd0bbb30dc4a5b624168e4eb21a0f4d3e3f7",
+    "calendar-node.log": "59c6dab7258df97a5c56367aa98fc11d07ebe37130ed645c86896a47f78651bf",
+    "web.log": "e2e1bd731cb60fc2415fab6ec9eda809d275bfd42ebb262de6a8e44c600a77bd"
+  }
+}

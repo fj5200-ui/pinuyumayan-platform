@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "round": "R45",
+  "moduleId": 3,
+  "baselineCommit": "08f3cd6bbae2e9cfc2b1813eb6e21fdb60fa419e",
+  "sourceCommit": "382f81f03b5a5c346edd33bedbd33097d24a2a20",
+  "verifiedAt": "2026-12-08T09:12:02.037+08:00",
+  "verification": {
+    "w1": {
+      "host": "W1",
+      "job": "5fm1p6ps1f",
+      "exitCode": 0,
+      "runtime": "Node 24.23.0",
+      "next": "16.4.6 (isolated Webpack development API route)",
+      "scope": "Actual Next HTTP route with synthetic catalog and WAV origin hooks. Known SHA with legal odd-sized padding returned 206; two content-matching SHA checks rejected duration disagreement and truncated frames with empty 503.",
+      "network": "Docker network none",
+      "dependencyCache": "Read-only prior W1 dependency tree with identical package-lock.json",
+      "httpChecksPassed": 7,
+      "httpChecksTotal": 7,
+      "nodeMediaChecksPassed": 20,
+      "nodeMediaChecksTotal": 20
+    },
+    "s3": {
+      "host": "S3",
+      "scope": "Independent Python wave reads of known, padded, and truncated deterministic synthetic fixtures in a private tmpfs directory. Confirmed all frames of valid fixtures, detected incomplete frame read and compared decoded duration with a deliberately mismatched declaration.",
+      "temporaryFixtureRemoved": true,
+      "storageHealthObservedAt": "2026-12-08T09:08:08+08:00",
+      "healthyStorageContainers": 4,
+      "realContentObjectsRead": 0,
+      "networkRequests": 0,
+      "objectStorageWrites": 0,
+      "paddedFixtureSha256": "65cfcadde2179021d04aab1ea95358c1b99b0c62757b78afd77480f450335dc2"
+    },
+    "limits": "Isolated synthetic WAV only. No live object transfer, publication, or final product acceptance."
+  },
+  "sha256": {
+    "nextHttpResults": "2c0bdb214d3396d7972ed4da0037a1af2524793e7c5adcceba1951ecccdd7e52",
+    "fixtureMock": "178ff7bd840d4278940bd670e568e0b72086eb034d8d8d8aa54e2674b74a587b",
+    "httpHarness": "22dda544c9888b8031f5e3aeca854f8f65a27e9e66923c5d0f57823fbdc8329b",
+    "mediaUnitLog": "a264c39a980396b41501f53299ca43b5e6885db3125c8696842469bd4a8f4c83",
+    "s3SyntheticWavReceipt": "d404444dabe039598729ce53d7656ab51afdf20bf2d54175c12fb2bc53fe4367",
+    "apps/web/lib/media-upstream.ts": "c12341a5ce7356d0a20a4a39a14aca0380b3638a053e9712a1a15117bc00d868",
+    "packages/platform-contract/validation-wav.ts": "7223911958a5fe1904d4991fc827b1f705695a1ef05e25f50fa9fe3b24a9b05b",
+    "tests/media-delivery.test.mjs": "b34abe051b7d6aa155c527913b7f9483ce0945c807439bb62dbec9bc66e4c909"
+  },
+  "completedWorkItems": []
+}

@@ -1,0 +1,48 @@
+{
+  "sourceBase": "1a84e175b2f1aa7f0b0bccf4f3b6857651b91111",
+  "implementationCommit": "8ab5ab8faabf431c5cfc61afe551074457266421",
+  "sourceCommit": "7c44361aa0073d8bc210281fc24893ea7da52cf2",
+  "verifiedAtAsiaTaipei": "2026-12-08T08:29:12+08:00",
+  "host": "Z1",
+  "jobId": "g7yurz6p5b",
+  "jobExitCode": 0,
+  "scope": "Isolated product Fastify and PostGIS, verifying opt-in singleton labels from the rights-filtered public viewport.",
+  "sourceSha256": {
+    "apps/api/src/heritage.ts": "194e763b522c0f29e9ffcd57cc9e8b024f80f5ae99dd4097aa060900e9802a0b",
+    "apps/api/migrations/022-heritage-viewport.sql": "7c24ff45e1549a466db39018f8b87153ec63101ea020105b15cab8dbfd81775b",
+    "packages/platform-contract/heritage.ts": "5ba5f457abd452f308a7499cc190d1fc1f55df2bf7af8b7a35522d972351ac15",
+    "tests/heritage-http.test.mjs": "aa8d9c6ddb78114092e811bae70a2e1adc4964447d3fc27e3ea893c3d7731bf2",
+    "tests/heritage-viewport-database.mjs": "d2d7e598b5744925d5d41e6fc9c4767d033e190f9bde42002d108db232d64043"
+  },
+  "remoteEvidenceDirectory": "/srv/pinuyumayan-validation/main-r43-map-marker.WRDOIqbN",
+  "remoteEvidenceSha256": {
+    "test.log": "aad45d3c355a51a774063e67c9ea693852ee75b1d1c64cc7c6e48dee7af78b2e",
+    "migrations.log": "06c722ad62d2772cead1237bf3c9df6b04cad93664d657592131565b9a780eb1",
+    "candidate.tgz": "ceb346245e1875230ab1cdd9a961fbbd2be7af3cb545c614f877e8d55f7e0875"
+  },
+  "runtime": {
+    "node": "24.23.0",
+    "nodeImageId": "sha256:fb729e79c9b80ff25c38208151b9054760141ac01b29289e1d1446b4a473950a",
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "postgis": "3.7.0",
+    "postgresImageId": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+    "appDbRole": "status_reader_writer",
+    "appDbRoleCanReadPrivatePublications": false,
+    "internalNetwork": true,
+    "publishedPorts": [],
+    "retiredDatabaseContainerAndNetwork": true,
+    "removedTemporaryFixtureCredential": true
+  },
+  "checks": {
+    "nodeTestsPassed": 13,
+    "nodeTestsTotal": 13,
+    "legacyResponseShapeUnchanged": true,
+    "singletonTitleIndigenousNameAndCategory": true,
+    "groupedMarkerValueNull": true,
+    "underlyingRightsAndSpatialApprovalRequired": true,
+    "hiddenAndApproximateRecordsHaveNoMarkers": true,
+    "cultureRevocationClearsMarkerDetails": true,
+    "preMigrationRightsViewFallback": true,
+    "fixtureRollbackVerified": true
+  }
+}

@@ -9,7 +9,7 @@ export function shiftCalendarMonth(month:string,n:number):string{
  const d=new Date(month+"-01T00:00:00Z");d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);
 }
 export function calendarQuery(raw:Record<string,unknown>,today:string):CalendarQuery|null{
- if(!boundedDay(today)||Object.keys(raw).some(k=>!["view","month","day","q","category","state"].includes(k)))return null;
+ if(!boundedDay(today)||Object.keys(raw).some(k=>!["view","month","day","q","category","state","village"].includes(k)))return null;
  const v=raw.view??"month";if(v!=="month"&&v!=="week"&&v!=="agenda")return null;
  if(raw.day!==undefined&&!boundedDay(raw.day))return null;
  if(raw.month!==undefined&&(typeof raw.month!=="string"||!boundedDay(raw.month+"-01")))return null;
@@ -19,11 +19,19 @@ export function calendarQuery(raw:Record<string,unknown>,today:string):CalendarQ
  const start=shiftCalendarDay(day,-new Date(day+"T00:00:00Z").getUTCDay());
  const week=Array.from({length:7},(_,i)=>shiftCalendarDay(start,i));
  const from=v==="month"?day:week[0],to=v==="month"?day:week[6];
- const filter=parsePublicQuery("events",{from,to,limit:"50",...(raw.q===undefined?{}:{q:raw.q}),...(raw.category===undefined?{}:{category:raw.category}),...(raw.state===undefined?{}:{state:raw.state})});
+ const {q,category,state,village}=raw;
+ const filter=parsePublicQuery("events",{from,to,limit:"50",q,category,state,village});
  return filter?{view:v,day,month,from,to,week,filter}:null;
 }
+export function calendarLinkFilters({q,category,state,village}:EventCalendarFilters){
+ return {q,category,state,...(village?{village}:{})};
+}
 export function calendarHref(q:CalendarQuery,view:CalendarView=q.view,day=q.day){
- return "/events/calendar?"+new URLSearchParams({view,month:day.slice(0,7),day,q:q.filter.q,category:q.filter.category,state:q.filter.state});
+ return "/events/calendar?"+new URLSearchParams({view,month:day.slice(0,7),day,...calendarLinkFilters(q.filter)});
+}
+export function calendarPeriodFilter(q:CalendarQuery):PublicQuery{
+ if(q.view!=="month")return q.filter;
+ return {...q.filter,from:q.month+"-01",to:shiftCalendarDay(shiftCalendarMonth(q.month,1)+"-01",-1)};
 }
 export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"?[q.month]:q.view==="week"?[...new Set(q.week.map(d=>d.slice(0,7)))]:[];}
 

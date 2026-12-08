@@ -2,3 +2,4 @@
 
 .news-subscriptions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--pds-control-gap);color:var(--muted)}.news-subscriptions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .calendar-filter-summary a{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.event-village-field{min-width:0;scroll-margin-top:6rem}.event-village-field select{max-width:100%}.event-village-field nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.event-village-field nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}.event-village-field small{color:var(--muted)}.content-row-meta{min-width:0;overflow-wrap:anywhere}

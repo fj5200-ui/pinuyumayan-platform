@@ -5,20 +5,25 @@ import {writeFile} from "node:fs/promises";
 import {blankPayload} from "../packages/platform-contract/content.ts";
 const delay=ms=>new Promise(r=>setTimeout(r,ms)),checks=[],errors=[];
 const stamp="2026-12-07T00:00:00Z",generation="rebuild-20261206-1820";
-function event(id,slug,title,category,startsAt,endsAt){
+function event(id,slug,title,category,startsAt,endsAt,villageLabel=""){
  const payload=blankPayload("events");
- return {id,kind:"events",slug,revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...payload,title,summary:"隔離工程測試",blocks:[{type:"paragraph",text:"非文化資料"}],category,publisher:"測試",sourceName:"測試",license:"工程測試限定",event:{...payload.event,dateState:"confirmed",allDay:true,startsAt,endsAt,organizer:"測試"}},featuredActive:false,announcementActive:false,eventState:"upcoming",registrationState:"unconfigured"};
+ return {id,kind:"events",slug,revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...payload,title,summary:"隔離工程測試",blocks:[{type:"paragraph",text:"非文化資料"}],category,villageLabel,publisher:"測試",sourceName:"測試",license:"工程測試限定",event:{...payload.event,dateState:"confirmed",allDay:true,startsAt,endsAt,organizer:"測試"}},featuredActive:false,announcementActive:false,eventState:"upcoming",registrationState:"unconfigured"};
 }
-const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z")];
+const items=[event("0f8065e1-8cc4-4282-b93b-54ec3fe3f46c","year-boundary","跨年測試活動","culture","2026-12-30T16:00:00Z","2027-01-01T16:00:00Z","Ma\u0301ta"),event("b84c2bc1-ff98-49e5-ac46-047cbd882218","other-event","第二項測試活動","course","2027-01-01T16:00:00Z","2027-01-02T16:00:00Z","Máta北")];
 const cancelled=event("f06eb969-8b85-41ea-bab8-92cdef1a5730","cancelled-event","合成取消活動","culture","2027-01-02T16:00:00Z","2027-01-03T16:00:00Z");
 cancelled.eventState="cancelled";cancelled.payload.event.override="cancelled";
 const batch=Array.from({length:52},(_,index)=>event("90000000-2026-4fc3-9b00-"+(index+1).toString(16).padStart(12,"0"),
  "batch-"+(index+1),"多頁測試活動 "+(index+1),"course","2027-02-28T16:00:00Z","2027-03-01T16:00:00Z"));
-const overlap=(e,from,to)=>Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00")&&Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000;
+const manyVillages=Array.from({length:22},(_,index)=>{
+ const suffix=String(index+1).padStart(2,"0");
+ return event("80000000-2026-4fc3-9b00-"+suffix.padStart(12,"0"),"village-"+suffix,"分頁部落活動 "+suffix,"culture","2027-06-01T16:00:00Z","2027-06-02T16:00:00Z","合成部落 "+suffix);
+});
+const overlap=(e,from,to)=>(!from||Date.parse(e.payload.event.endsAt)>Date.parse(from+"T00:00:00+08:00"))&&(!to||Date.parse(e.payload.event.startsAt)<Date.parse(to+"T00:00:00+08:00")+86400000);
 const matching=(e,p)=>(!p.get("q")||e.payload.title.includes(p.get("q")))
  &&((p.get("category")??"all")==="all"||e.payload.category===p.get("category"))
- &&((p.get("state")??"all")==="all"||e.eventState===p.get("state"));
-const calendarRequests=[];
+ &&((p.get("state")??"all")==="all"||e.eventState===p.get("state"))
+ &&(!p.get("village")||e.payload.villageLabel.normalize("NFC")===p.get("village"));
+const calendarRequests=[],facetRequests=[];
 const fixture=createServer((req,res)=>{
  const u=new URL(req.url,"http://127.0.0.1:19301"),p=u.searchParams;res.setHeader("content-type","application/json");res.setHeader("cache-control","no-store");
  if(u.pathname==="/api/v1/events/calendar"){
@@ -28,11 +33,23 @@ const fixture=createServer((req,res)=>{
   const n=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).getUTCDate();
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,month,timezone:"Asia/Taipei",days:Array.from({length:n},(_,i)=>{const date=month+"-"+String(i+1).padStart(2,"0");return{date,count:selected.filter(e=>overlap(e,date,date)).length};})}));
  }
+ if(u.pathname==="/api/v1/events/villages"){
+  facetRequests.push(Object.fromEntries(p));
+  if(p.get("q")==="部落選項故障"){res.statusCode=503;return res.end("{}");}
+  const page=Number(p.get("page")),limit=Number(p.get("limit")),counts=new Map();
+  for(const row of [...items,...manyVillages].filter(e=>matching(e,p)&&overlap(e,p.get("from"),p.get("to")))){
+   const label=row.payload.villageLabel.normalize("NFC");
+   counts.set(label,(counts.get(label)??0)+1);
+  }
+  const options=[...counts].sort(([left,a],[right,b])=>b-a||Buffer.compare(Buffer.from(left),Buffer.from(right))).map(([label,count])=>({label,count}));
+  return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,total:options.length,page,limit,items:options.slice((page-1)*limit,page*limit)}));
+ }
  if(u.pathname==="/api/v1/content/events"){
   if(p.get("q")==="故障測試"){res.statusCode=503;return res.end("{}");}
   const page=Number(p.get("page")),limit=Number(p.get("limit"));
   const a=p.get("q")==="分頁異動"?batch.slice(0,page===2?-1:batch.length):
-   p.get("q")==="多頁"?batch:items.filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
+   p.get("q")==="多頁"?batch:p.get("q")==="村落範圍舊結果"?[items[1]]:
+   [...items,...manyVillages].filter(e=>overlap(e,p.get("from"),p.get("to"))&&matching(e,p));
   return res.end(JSON.stringify({schemaVersion:"1.0.0",generation,kind:"events",total:a.length,page,limit,items:a.slice((page-1)*limit,page*limit)}));
  }
  if(u.pathname.startsWith("/api/v1/content/events/")){
@@ -116,6 +133,30 @@ try{
  await nav("/events/cancelled-event");
  const denied=await fetch(origin+"/events/cancelled-event/calendar.ics");
  check("canceled event remains readable but has no export action or file",await ev("document.querySelector('h1').textContent==='合成取消活動'&&!document.querySelector('nav[aria-label=\"匯出活動行事曆\"]')")&&denied.status===404);
+ await nav(path);
+ check("week visible village options include adjacent but distinct public labels",await ev("[...document.querySelector('select[name=village]').options].map(o=>o.value).join('/')==='/Máta/Máta北'"));
+ await ev("document.querySelector('select[name=village]').value='Máta';document.querySelector('form.content-filter').requestSubmit();true");
+ check("selecting a village refetches grid and agenda with exact NFC scope",await until("new URLSearchParams(location.search).get('village')==='Máta'&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('.content-list-row h2').textContent==='跨年測試活動'"));
+ check("cross-year count requests and facet date range carry the same selected period",["2026-12","2027-01"].every(month=>calendarRequests.some(p=>p.month===month&&p.village==="Máta"))&&facetRequests.some(p=>p.from==="2026-12-27"&&p.to==="2027-01-02"&&!p.village));
+ const villageIcsUrl=await ev("document.querySelector('a[href*=\"export.ics\"]').href");
+ const villageIcs=await fetch(villageIcsUrl),villageBody=await villageIcs.text();
+ check("scoped ICS exports only the exact selected village",villageIcs.status===200&&new URL(villageIcsUrl).searchParams.get("village")==="Máta"&&villageBody.includes("SUMMARY:跨年測試活動")&&!villageBody.includes("第二項測試活動"));
+ await ev("document.querySelector('form[aria-label=\"跳至指定日期\"] input[name=day]').value='2027-01-02';document.querySelector('form[aria-label=\"跳至指定日期\"]').requestSubmit();true");
+ check("date jump and switching view retain selected village",await until("new URLSearchParams(location.search).get('day')==='2027-01-02'&&new URLSearchParams(location.search).get('village')==='Máta'&&new URL(document.querySelector('.calendar-views a').href).searchParams.get('village')==='Máta'"));
+ await ev("document.querySelector('nav[aria-label=\"目前位置\"] a').click();true");
+ check("calendar links to an equally scoped activity list",await until("location.pathname==='/events'&&new URLSearchParams(location.search).get('village')==='Máta'&&document.querySelectorAll('.content-list-row').length===1&&document.querySelector('select[name=village]').value==='Máta'"));
+ check("activity list sends its selected village back to the calendar",await ev("new URL(document.querySelector('.heading>a').href).searchParams.get('village')==='Máta'"));
+ await ev("document.querySelector('nav[aria-label=\"已套用的部落篩選\"] a').click();true");
+ check("removing village restores all matching events",await until("!new URLSearchParams(location.search).has('village')&&document.querySelectorAll('.content-list-row').length>1"));
+ await nav("/events?"+new URLSearchParams({q:"分頁部落",category:"culture",from:"2027-06-01",to:"2027-06-30",village:"合成部落 22"}));
+ check("selected option survives a page where its facet is absent",await ev("document.querySelector('select[name=village]').value==='合成部落 22'&&document.querySelector('select[name=village]').options.length===22"));
+ await ev("document.querySelector('nav[aria-label=\"部落選項分頁\"] a').click();true");
+ check("later facet options are selectable and preserve the applied date range",await until("new URLSearchParams(location.search).get('villagePage')==='2'&&new URLSearchParams(location.search).get('from')==='2027-06-01'&&document.querySelector('select[name=village]').options.length===3&&document.querySelector('select[name=village]').value==='合成部落 22'"));
+ check("only the facet query receives the display page and date constraints",facetRequests.some(p=>p.page==="2"&&p.limit==="20"&&p.category==="culture"&&p.from==="2027-06-01"&&p.to==="2027-06-30"&&!p.village));
+ await nav("/events?"+new URLSearchParams({q:"部落選項故障",village:"Máta"}));
+ check("unavailable facets preserve the active selection and allow clearing it",await ev("document.querySelector('#event-village-filter [role=status]').textContent.includes('暫時無法')&&document.querySelector('select[name=village]').value==='Máta'&&!!document.querySelector('nav[aria-label=\"已套用的部落篩選\"] a')"));
+ const staleVillage=await fetch(origin+"/events/calendar/export.ics?"+new URLSearchParams({day:"2027-01-01",q:"村落範圍舊結果",village:"Máta"}));
+ check("out-of-scope upstream content cannot leak into a village export",staleVillage.status===503&&!staleVillage.headers.has("content-disposition"));
  check("no uncaught browser exceptions",errors.length===0);
 }catch(e){console.error(e);process.exitCode=1;}
 finally{ws?.close();chrome?.kill();web?.kill();fixture.close();await writeFile("/out/calendar-browser-results.json",JSON.stringify({scope:"actual candidate browser against isolated synthetic loopback fixture; not real publication",checks,errors},null,2));}

@@ -1,4 +1,4 @@
-import {calendarQuery,shiftCalendarDay,shiftCalendarMonth,type CalendarQuery} from "./calendar.ts";
+import {calendarLinkFilters,calendarPeriodFilter,calendarQuery,type CalendarQuery} from "./calendar.ts";
 import {isPublicItem,type PublicQuery} from "./content.ts";
 
 type CalendarEvent={
@@ -80,13 +80,10 @@ export function googleCalendarLink(event:CalendarEvent):string{
 export function calendarExportQuery(params:URLSearchParams,today:string):PublicQuery|null{
  if(new Set(params.keys()).size!==params.size)return null;
  const q=calendarQuery(Object.fromEntries(params),today);
- if(!q)return null;
- if(q.view!=="month")return q.filter;
- const from=q.month+"-01",to=shiftCalendarDay(shiftCalendarMonth(q.month,1)+"-01",-1);
- return {...q.filter,from,to};
+ return q?calendarPeriodFilter(q):null;
 }
 
 export function calendarExportHref(q:CalendarQuery):string{
- const params=new URLSearchParams({view:q.view,day:q.day,q:q.filter.q,category:q.filter.category,state:q.filter.state});
+ const params=new URLSearchParams({view:q.view,day:q.day,...calendarLinkFilters(q.filter)});
  return "/events/calendar/export.ics?"+params;
 }

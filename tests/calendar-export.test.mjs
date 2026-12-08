@@ -61,9 +61,10 @@ test("unconfirmed, canceled, postponed and restricted events cannot export",()=>
 });
 
 test("export dates track the selected full month or week and preserve filters",()=>{
- const requested=new URLSearchParams({view:"month",day:"2024-02-12",q:"測試",category:"culture",state:"upcoming"});
+ const requested=new URLSearchParams({view:"month",day:"2024-02-12",q:"測試",category:"culture",state:"upcoming",village:"Ma\u0301ta"});
  const month=calendarExportQuery(requested,today);
  assert.deepEqual([month.from,month.to,month.q,month.category,month.state],["2024-02-01","2024-02-29","測試","culture","upcoming"]);
+ assert.equal(month.village,"Máta");
  requested.set("view","week");requested.set("day","2027-01-01");
  const week=calendarExportQuery(requested,today);
  assert.deepEqual([week.from,week.to],["2026-12-27","2027-01-02"]);
@@ -72,7 +73,9 @@ test("export dates track the selected full month or week and preserve filters",(
  assert.equal(target.pathname,"/events/calendar/export.ics");
  assert.equal(target.searchParams.get("category"),"culture");
  assert.equal(target.searchParams.get("day"),"2027-01-01");
+ assert.equal(target.searchParams.get("village"),"Máta");
  requested.append("q","另一條件");
  assert.equal(calendarExportQuery(requested,today),null);
  assert.equal(calendarExportQuery(new URLSearchParams({page:"2"}),today),null);
+ assert.equal(calendarExportQuery(new URLSearchParams({villagePage:"2"}),today),null);
 });

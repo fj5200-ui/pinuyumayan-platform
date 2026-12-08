@@ -34,4 +34,12 @@ class PublicApiPolicyTest {
             assertThrows(IllegalArgumentException::class.java) { PublicApiRequests.dictionary(production, path) }
         }
     }
+    @Test fun dictionaryAdmitsOnlyTheReviewedLanguageRelationRoute() {
+        val id = "b".repeat(64)
+        val path = "/api/v1/search/related/language/$id"
+        assertEquals(production.resolve(path), PublicApiRequests.dictionary(production, path))
+        for (other in listOf("$path?scope=public", "$path/", "/api/v1/search/related/news/$id")) {
+            assertThrows(IllegalArgumentException::class.java) { PublicApiRequests.dictionary(production, other) }
+        }
+    }
 }

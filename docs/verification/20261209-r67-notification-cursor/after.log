@@ -1,0 +1,30 @@
+HTTP_STAGE=/srv/pinuyumayan-validation/main-r67-notifications.6geqzBDD/after/http.nlBGjL4U
+HTTP_MIGRATIONS=41
+SQL_SUITE=support-notifications-database.sql
+psql:<stdin>:86: NOTICE:  PASS creation, assignment and internal notes produce no inbox events
+psql:<stdin>:86: NOTICE:  PASS one stable owner waiting event, exact retry deduplication and minimal private projection
+psql:<stdin>:86: NOTICE:  PASS unrelated members and independent staff receive no owner event or read access
+psql:<stdin>:86: NOTICE:  PASS member supplement notifies only current assigned staff with strong session
+psql:<stdin>:86: NOTICE:  PASS reply, resolution, member/staff closure, reopening and withdrawal map to correct recipients
+psql:<stdin>:86: NOTICE:  PASS long support cursor uses consistent timestamp and C-order keyset pagination
+psql:<stdin>:86: NOTICE:  PASS support poll complete 2+2+1 pagination, invalid cursor and account isolation
+psql:<stdin>:86: NOTICE:  PASS per-member read retry, hide, restore and unread state for support source IDs
+psql:<stdin>:86: NOTICE:  PASS support watermark read-all leaves staff unread state independent
+psql:<stdin>:86: NOTICE:  PASS independent support preference, version conflict and legacy payload rejection; quiet never removes inbox events
+psql:<stdin>:86: NOTICE:  PASS support grant revocation removes private queue events and mutation access immediately
+psql:<stdin>:86: NOTICE:  PASS revoked member cannot query own support notifications
+psql:<stdin>:86: NOTICE:  PASS notification access remains authenticated procedure-only
+psql:<stdin>:89: NOTICE:  PASS all support notifications and fixture actors rolled back
+SQL_SUITE=notifications-realtime-database.sql
+psql:<stdin>:78: NOTICE:  PASS baseline account, session and three security events
+psql:<stdin>:78: NOTICE:  PASS first poll returns three ascending events with unread 3 and latest cursor
+psql:<stdin>:78: NOTICE:  PASS incremental poll returns only events after cursor
+psql:<stdin>:78: NOTICE:  PASS read mutation reflects in poll unread and flags
+psql:<stdin>:78: NOTICE:  PASS push token idempotent register, masked list, revoke and revive
+psql:<stdin>:78: NOTICE:  PASS active push tokens capped at eight
+SQL_SUITE=notifications-database.sql
+BEGIN
+SET
+SET
+psql:<stdin>:80: ERROR:  query returned no rows
+CONTEXT:  PL/pgSQL function inline_code_block line 8 at SQL statement

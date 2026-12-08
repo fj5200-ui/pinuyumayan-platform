@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-MEMBER-FOUNDATION-ACCEPTANCE-20261208-R46",
+  "verifiedAt": "2026-12-08T09:43:11.806+08:00",
+  "sourceCommit": "eec0390dc578d72fb581ff60a38eb5b363e3c6f9",
+  "evidenceCommit": "bdbd413c483e2615b7ca78c4ac32d0323d32006a",
+  "completedWorkItems": [
+    "eng-15-01"
+  ],
+  "evidenceFiles": {
+    "docs/verification/20261208-r46-member-foundation/member-workflow-proof.json": "9d9050214fd7fba7a5db41441e9465f9a12766dd5aa253e0323ce7017869ebd3",
+    "docs/verification/20261207-member-r11/database-tests.txt": "fba39cd3914bd1e5d99901439ed10e655d9de86555588bc4e6be825572e803e3",
+    "docs/verification/20261208-r41-member-workspace/member-workflow-proof.json": "9d7ef613b0fae5a14921486685d7786b7a9849641ad80ff59e26f9dc0cb9a4d6"
+  },
+  "testCounts": {
+    "browserPassed": 8,
+    "browserTotal": 8
+  }
+}

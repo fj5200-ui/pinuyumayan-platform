@@ -119,3 +119,81 @@ export function isSessionLabelInput(v:unknown):v is SessionLabelInput{
  if(!rec(v)||!exact(v,["sessionId","label"]))return false;
  return isUuid(v.sessionId)&&typeof v.label==="string"&&v.label.length>=1&&v.label.length<=40&&v.label===v.label.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v.label);
 }
+
+export type PasskeyOptionsReceipt={schemaVersion:"1.0.0";generation:string;purpose:"register"|"login";challenge:string;rpId:string;timeout:number};
+const PASSKEY_OPTIONS_KEYS=["schemaVersion","generation","purpose","challenge","rpId","timeout"];
+export function isPasskeyOptionsReceipt(v:unknown):v is PasskeyOptionsReceipt{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!PASSKEY_OPTIONS_KEYS.includes(k)))return false;
+ return x.schemaVersion==="1.0.0"&&typeof x.generation==="string"&&x.generation.length>0
+  &&(x.purpose==="register"||x.purpose==="login")&&typeof x.challenge==="string"&&x.challenge.length>=32
+  &&typeof x.rpId==="string"&&x.rpId.length>0&&typeof x.timeout==="number"&&x.timeout>=30000;
+}
+export type PasskeyRegisteredReceipt={schemaVersion:"1.0.0";generation:string;status:"registered";credentialId:string;deviceLabel:string|null};
+const PASSKEY_REGISTERED_KEYS=["schemaVersion","generation","status","credentialId","deviceLabel"];
+export function isPasskeyRegisteredReceipt(v:unknown):v is PasskeyRegisteredReceipt{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!PASSKEY_REGISTERED_KEYS.includes(k)))return false;
+ return x.schemaVersion==="1.0.0"&&typeof x.generation==="string"&&x.generation.length>0
+  &&x.status==="registered"&&typeof x.credentialId==="string"&&x.credentialId.length>=32
+  &&(x.deviceLabel===null||typeof x.deviceLabel==="string");
+}
+export type PasskeyLoginReceipt={schemaVersion:"1.0.0";generation:string;level:"passkey";token:string;expiresIn:number};
+const PASSKEY_LOGIN_KEYS=["schemaVersion","generation","level","token","expiresIn"];
+export function isPasskeyLoginReceipt(v:unknown):v is PasskeyLoginReceipt{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!PASSKEY_LOGIN_KEYS.includes(k)))return false;
+ return x.schemaVersion==="1.0.0"&&typeof x.generation==="string"&&x.generation.length>0
+  &&x.level==="passkey"&&typeof x.token==="string"&&x.token.length>=43&&x.token.length<=256
+  &&typeof x.expiresIn==="number"&&x.expiresIn>=900;
+}
+export type DeviceEntry={id:string;kind:"request"|"passkey";label:string;status:"pending"|"approved"|"denied"|"revoked"|"active";requestedAt:string;lastUsedAt:string|null};
+const DEVICE_ENTRY_KEYS=["id","kind","label","status","requestedAt","lastUsedAt"];
+export type DeviceListReceipt={schemaVersion:"1.0.0";generation:string;devices:DeviceEntry[]};
+const DEVICE_LIST_KEYS=["schemaVersion","generation","devices"];
+export function isDeviceListReceipt(v:unknown):v is DeviceListReceipt{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!DEVICE_LIST_KEYS.includes(k)))return false;
+ if(x.schemaVersion!=="1.0.0"||typeof x.generation!=="string"||x.generation.length>0===false)return false;
+ if(!Array.isArray(x.devices))return false;
+ return x.devices.every(d=>{if(typeof d!=="object"||d===null)return false;const e=d as Record<string,unknown>;
+  if(Object.keys(e).some(k=>!DEVICE_ENTRY_KEYS.includes(k)))return false;
+  return typeof e.id==="string"&&e.id.length>0&&(e.kind==="request"||e.kind==="passkey")
+   &&typeof e.label==="string"&&["pending","approved","denied","revoked","active"].includes(String(e.status))
+   &&typeof e.requestedAt==="string"&&(e.lastUsedAt===null||typeof e.lastUsedAt==="string");});
+}
+export type DeviceDecisionReceipt={schemaVersion:"1.0.0";generation:string;deviceId:string;status:"approved"|"denied"|"revoked"};
+const DEVICE_DECISION_KEYS=["schemaVersion","generation","deviceId","status"];
+export function isDeviceDecisionReceipt(v:unknown):v is DeviceDecisionReceipt{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!DEVICE_DECISION_KEYS.includes(k)))return false;
+ return x.schemaVersion==="1.0.0"&&typeof x.generation==="string"&&x.generation.length>0
+  &&typeof x.deviceId==="string"&&x.deviceId.length>0
+  &&(x.status==="approved"||x.status==="denied"||x.status==="revoked");
+}
+const DEVICE_LABEL_KEYS=["label"];
+export function isDeviceLabelInput(v:unknown):v is {label:string}{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!DEVICE_LABEL_KEYS.includes(k)))return false;
+ return typeof x.label==="string"&&x.label.length>=1&&x.label.length<=120;
+}
+const DEVICE_ACTION_KEYS=["stepUpToken"];
+export function isDeviceActionInput(v:unknown):v is {stepUpToken:string}{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!DEVICE_ACTION_KEYS.includes(k)))return false;
+ return typeof x.stepUpToken==="string"&&x.stepUpToken.length>=43&&x.stepUpToken.length<=256;
+}
+const PASSKEY_LOGIN_INPUT_KEYS=["identifier","credential"];
+const PASSKEY_CRED_KEYS=["id","rawId","type","response"];
+const PASSKEY_RESP_KEYS=["clientDataJSON","attestationObject"];
+export function isPasskeyLoginInput(v:unknown):v is {identifier:string;credential:{id:string;rawId:string;type:string;response:{clientDataJSON:string;attestationObject:string}}}{
+ if(typeof v!=="object"||v===null)return false;const x=v as Record<string,unknown>;
+ if(Object.keys(x).some(k=>!PASSKEY_LOGIN_INPUT_KEYS.includes(k)))return false;
+ if(typeof x.identifier!=="string"||x.identifier.length<3||x.identifier.length>254)return false;
+ const c=x.credential;if(typeof c!=="object"||c===null)return false;const cr=c as Record<string,unknown>;
+ if(Object.keys(cr).some(k=>!PASSKEY_CRED_KEYS.includes(k)))return false;
+ if(typeof cr.id!=="string"||cr.id.length===0||typeof cr.rawId!=="string"||cr.rawId.length===0||cr.type!=="public-key")return false;
+ const rs=cr.response;if(typeof rs!=="object"||rs===null)return false;const rp=rs as Record<string,unknown>;
+ if(Object.keys(rp).some(k=>!PASSKEY_RESP_KEYS.includes(k)))return false;
+ return typeof rp.clientDataJSON==="string"&&rp.clientDataJSON.length>0&&typeof rp.attestationObject==="string"&&rp.attestationObject.length>0;
+}

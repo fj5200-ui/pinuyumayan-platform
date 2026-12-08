@@ -1,0 +1,50 @@
+{
+  "verifiedAtTaipei": "2026-12-08T08:35:54+08:00",
+  "host": "W1",
+  "job": "2jmid9djf7",
+  "exitCode": 0,
+  "baseCommit": "1a84e175b2f1aa7f0b0bccf4f3b6857651b91111",
+  "sourceCommit": "72a783bb9eeea14689aac9f636bbb6b502d9bd3e",
+  "initialIntegration": {
+    "job": "n0p0auv3mm",
+    "sourceCommit": "2094f7b648ae9948dc3da02af7da33b2045b8cce",
+    "nodePassed": 227,
+    "nodeTotal": 227,
+    "pythonPassed": 7,
+    "pythonTotal": 7,
+    "webProductionBuild": true,
+    "apiTypecheck": true,
+    "calendarBrowserFailure": "The active selection was not stable after navigating the facet option pages."
+  },
+  "corrections": [
+    "The committed village remains selected when the option moves between pages.",
+    "The map displays approved names on touch layouts and checks singleton rights with the same notice policy as the detail."
+  ],
+  "runtime": {
+    "node": "24.23.0",
+    "next": "16.4.6",
+    "sameLockDependencyCache": true,
+    "warmIsolatedWebpackCache": true,
+    "dockerNetwork": "none"
+  },
+  "checks": {
+    "targetedNodePassed": 35,
+    "targetedNodeTotal": 35,
+    "webProductionBuild": true,
+    "apiTypecheck": true,
+    "openApiRegenerationClean": true,
+    "calendarBrowserPassed": 48,
+    "calendarBrowserTotal": 48,
+    "mapBrowserPassed": 21,
+    "mapBrowserTotal": 21,
+    "fixture": "synthetic public loopback responses"
+  },
+  "artifactSha256": {
+    "api-node.log": "00b519551a78bbbd15cb48e15ef2b61ae94e65dea819e685172d2ddb7c587ad6",
+    "calendar-browser.log": "d69733180306eba253fb273e87dd8cfd8234f85058c855d65260b0df16646296",
+    "calendar-browser-results.json": "5cb62c7ce04e0b5e7db53d81a1e99aec6e40b638cd990ab5fab51839d6b918f1",
+    "heritage-map-browser.json": "5f8b1a85d3ea2b978dd3478fa92879a54d17a493285db4fffec5cb2362e73697",
+    "map-browser.log": "d97c5e11ee4f4d98bf0ec0a9dd926a2ba40fca112072606914ba73bd37bfd060",
+    "web.log": "d00e1b455593869f65006d1fa3b39cc8708c266b00206cbe3f9721505311d527"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-BETA-EXACT-IMAGE-PAIR-20261208-R46",
+  "verifiedAt": "2026-12-08T09:44:59+08:00",
+  "sourceCommit": "eec0390dc578d72fb581ff60a38eb5b363e3c6f9",
+  "evidenceCommit": "a891c450bc1fb010cd234b7027f577d52234be14",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r46-beta-immutable-pair/beta-immutable-pair.json": "d06df5ae7cf13d1b26f23c37d2f0c6038874caafa4e69bd55e8f73a518d19c9e"
+  }
+}

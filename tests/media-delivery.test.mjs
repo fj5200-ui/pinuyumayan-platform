@@ -12,7 +12,7 @@ const serverOnlyHook = registerHooks({
     return nextResolve(specifier, context);
   },
 });
-const { deliverMedia } = await import("../apps/web/lib/media-upstream.ts").finally(() => serverOnlyHook.deregister());
+const { deliverMedia,readMediaCatalog } = await import("../apps/web/lib/media-upstream.ts").finally(() => serverOnlyHook.deregister());
 
 const wav = Uint8Array.from({ length: 96 }, (_, index) => index);
 const item = {
@@ -42,12 +42,12 @@ const originHeaders = {
 };
 const request = (headers, method = "GET") => new Request(`https://web.invalid/api/validation/media/${item.id}`, { headers, method });
 
-function mockCorpus(t, createOriginResponse) {
+function mockCorpus(t, createOriginResponse, createCatalogResponse=()=>Response.json(catalog)) {
   const env = { ...process.env, STATUS_API_ORIGIN: "https://catalog.invalid", MEDIA_VALIDATION_GENERATION: GENERATION };
   t.mock.property(process, "env", env);
   const corpusRequests = [];
   t.mock.method(globalThis, "fetch", async (url, init) => {
-    if (String(url) === "https://catalog.invalid/api/v1/media/validation") return Response.json(catalog);
+    if (String(url) === "https://catalog.invalid/api/v1/media/validation") return createCatalogResponse();
     assert.equal(String(url), corpusUrl(item));
     const originRequest = { ...init, headers: new Headers(init.headers) };
     corpusRequests.push(originRequest);
@@ -59,6 +59,43 @@ function mockCorpus(t, createOriginResponse) {
 function wholeClip(body = wav) {
   return new Response(body, { headers: { ...originHeaders, "content-length": String(item.bytes) } });
 }
+
+function catalogStream(chunks, headers={}) {
+ const tracker={received:0,canceled:false};
+ const stream=new ReadableStream({
+  pull(controller){
+   if(tracker.received===chunks.length){controller.close();return;}
+   controller.enqueue(chunks[tracker.received++]);
+  },
+  cancel(){tracker.canceled=true;},
+ },{highWaterMark:0});
+ return {response:new Response(stream,{headers:{"content-type":"application/json; charset=UTF-8",...headers}}),tracker};
+}
+
+test("validation catalog accepts a complete UTF-8 stream at its exact byte bound", async (t)=>{
+ const bytes=new TextEncoder().encode(JSON.stringify(catalog).padEnd(32*1024," "));
+ const {response,tracker}=catalogStream([bytes.subarray(0,37),bytes.subarray(37)]);
+ const targetCalls=mockCorpus(t,()=>wholeClip(),()=>response);
+ assert.deepEqual(await readMediaCatalog(),catalog);
+ assert.equal(tracker.received,2);
+ assert.equal(targetCalls.length,0);
+});
+
+test("oversize or mislabeled catalog is canceled without issuing any audio request", async (t)=>{
+ const chunk=new Uint8Array(16*1024);
+ const oversized=catalogStream([chunk,chunk,Uint8Array.of(32),chunk]);
+ const announcedOversize=catalogStream([chunk],{"content-length":"32769"});
+ const wrongType=catalogStream([chunk],{"content-type":"application/jsonp"});
+ const candidates=[oversized,announcedOversize,wrongType];
+ const targetCalls=mockCorpus(t,()=>wholeClip(),()=>candidates.shift().response);
+ for(const [entry,received] of [[oversized,3],[announcedOversize,0],[wrongType,0]]){
+  const result=await deliverMedia(request({range:"bytes=0-3"}),item.id);
+  assert.equal(result.status,503);
+  assert.equal(result.body,null);
+  assert.deepEqual(entry.tracker,{received,canceled:true});
+ }
+ assert.equal(targetCalls.length,0);
+});
 
 test("validation Range GET slices a locally verified whole clip and keeps 206 metadata", async (t) => {
   const calls = mockCorpus(t, () => wholeClip());

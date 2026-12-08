@@ -30,14 +30,14 @@ export function calendarMonths(q:CalendarQuery):string[]{return q.view==="month"
 export const isEventCalendarMonth=(value:unknown):value is string=>
  typeof value==="string"&&/^\d{4}-\d{2}$/.test(value)&&!value.startsWith("0000")&&isDay(value+"-01");
 
-export type EventCalendarFilters=Pick<PublicQuery,"q"|"category"|"state">;
+export type EventCalendarFilters=Pick<PublicQuery,"q"|"category"|"state"|"village">;
 export function parseEventCalendarQuery(raw:unknown):{month:string;filter:EventCalendarFilters}|null{
  if(typeof raw!=="object"||raw===null||Array.isArray(raw))return null;
  const {month,...filters}=raw as Record<string,unknown>;
  if(!isEventCalendarMonth(month)||Object.entries(filters).some(([key,value])=>
-  !["q","category","state"].includes(key)||typeof value!=="string"))return null;
+  !["q","category","state","village"].includes(key)||typeof value!=="string"))return null;
  const filter=parsePublicQuery("events",filters);
- return filter?{month,filter:{q:filter.q,category:filter.category,state:filter.state}}:null;
+ return filter?{month,filter:{q:filter.q,category:filter.category,state:filter.state,...(filter.village?{village:filter.village}:{})}}:null;
 }
 
 export function isCalendarDays(month:string,value:unknown):value is {date:string;count:number}[]{

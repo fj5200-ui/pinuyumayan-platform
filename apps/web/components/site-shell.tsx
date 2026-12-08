@@ -5,6 +5,9 @@ import {usePathname} from "next/navigation";
 import {ROUTES,isPreferences,type Preferences,type PublicConfig,type Theme} from "../../../packages/platform-contract/config.ts";
 import {SearchLauncher} from "./search-launcher";
 import {NotificationLauncher} from "./notifications";
+import {OfflineStatus} from "./offline-status";
+import {MediaLifecycle} from "./media-lifecycle";
+import {BackControl} from "./back-control";
 const PrefContext=createContext<{value:Preferences;update:(v:Partial<Preferences>)=>void;reset:()=>void;stored:boolean}|null>(null);
 export function usePreferences(){const c=useContext(PrefContext);if(!c)throw Error("Preference provider required");return c;}
 export function SiteShell({config,revision,source,initial,hadCookie,hasSession,children}:{config:PublicConfig;revision:number|null;source:"published"|"last-valid"|"unavailable";initial:Preferences;hadCookie:boolean;hasSession:boolean;children:ReactNode}){
@@ -49,6 +52,9 @@ export function SiteShell({config,revision,source,initial,hadCookie,hasSession,c
  <div className="menu-inner"><div className="menu-head"><h2 id="menu-title">網站導覽</h2><button className="icon-action" aria-label="關閉選單" onClick={()=>dialog.current?.close()}><img src="/pds/close.svg" alt="" width="24" height="24"/></button></div><nav aria-label="手機主要導覽">{navLinks()}<Link href="/messages">私人訊息</Link><Link href="/member">會員中心</Link><Link href="/preferences/appearance">外觀與閱讀</Link></nav></div>
  </dialog>
  {source!=="published"&&<div role="status" className="config-note">{source==="last-valid"?"配置暫時無法更新，使用最近有效版本。":"未取得已發布配置，使用安全預設介面。"}</div>}
+ <OfflineStatus/>
+ {pathname!=="/"&&<BackControl/>}
+ <MediaLifecycle/>
  {children}
  <footer><span>{config.brand.name}</span><nav aria-label="頁尾導覽">{navLinks()}<Link href="/support">服務與支援</Link></nav><small>{revision===null?"配置未確認":"配置版本 "+revision} · 測試環境</small></footer>
  </div></div></PrefContext.Provider>;

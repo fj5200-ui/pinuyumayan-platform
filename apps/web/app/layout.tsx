@@ -8,6 +8,7 @@ import {SiteShell} from "../components/site-shell";
 import "./globals.css";
 import "../../../packages/pds-foundation/tokens.css";
 import "./shell.css";
+import "./resilience.css";
 import "./identity.css";
 import "./workflow.css";
 import "./search.css";

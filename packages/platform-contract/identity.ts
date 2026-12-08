@@ -6,7 +6,7 @@ export type Level="password"|"totp"|"passkey";
 export type Grant={role:Role;scope:"self"|"home"|"news"|"events"|"knowledge"|"social"|"system"|"support"};
 export type Permission="member.read"|"cms.collaboration.read"|"cms.system.read";
 export type Identity={id:string;displayName:string;level:Level;grants:Grant[];expiresAt:string;validationOnly:true};
-export type SessionItem={id:string;current:boolean;createdAt:string;lastSeenAt:string;expiresAt:string;level:Level};
+export type SessionItem={id:string;current:boolean;createdAt:string;lastSeenAt:string;expiresAt:string;level:Level;deviceLabel:string|null};
 const rec=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,k:string[])=>Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
 export const isUuid=(s:unknown):s is string=>typeof s==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s);
@@ -24,7 +24,7 @@ export function allows(grants:Grant[],level:Level,permission:Permission,scope:st
  return false;
 }
 export function isIdentity(x:unknown):x is Identity{return rec(x)&&exact(x,["id","displayName","level","grants","expiresAt","validationOnly"])&&isUuid(x.id)&&typeof x.displayName==="string"&&x.displayName.length>0&&x.displayName.length<=80&&levels.includes(x.level as Level)&&Array.isArray(x.grants)&&x.grants.length<=16&&x.grants.every(isGrant)&&iso(x.expiresAt)&&x.validationOnly===true;}
-export function isSessionItems(x:unknown):x is SessionItem[]{return Array.isArray(x)&&x.length<=20&&x.every(v=>rec(v)&&exact(v,["id","current","createdAt","lastSeenAt","expiresAt","level"])&&isUuid(v.id)&&typeof v.current==="boolean"&&iso(v.createdAt)&&iso(v.lastSeenAt)&&iso(v.expiresAt)&&levels.includes(v.level as Level));}
+export function isSessionItems(x:unknown):x is SessionItem[]{return Array.isArray(x)&&x.length<=20&&x.every(v=>rec(v)&&exact(v,["id","current","createdAt","lastSeenAt","expiresAt","level","deviceLabel"])&&isUuid(v.id)&&typeof v.current==="boolean"&&iso(v.createdAt)&&iso(v.lastSeenAt)&&iso(v.expiresAt)&&levels.includes(v.level as Level)&&(v.deviceLabel===null||typeof v.deviceLabel==="string"&&v.deviceLabel.length>=1&&v.deviceLabel.length<=40));}
 export const RETURN_ROUTES=["/","/member","/member/devices","/member/profile","/member/profile/preview","/member/privacy","/member/collections","/notifications","/cms/collaboration","/cms/system","/cms/search","/cms/home-config","/cms/news","/cms/events","/support/status","/preferences/appearance","/preferences/notifications","/messages","/messages/requests","/community/mine","/member/blocked","/preferences/messages","/community","/cms/community","/community/reports","/cms/community/reports","/support","/support/contact","/support/cases","/cms/support","/cms/knowledge","/support/help","/support/faq"] as const;
 export function safeReturnTo(s:unknown):string{
  if(typeof s!=="string")return "/member";
@@ -43,10 +43,12 @@ export function safeReturnTo(s:unknown):string{
  const query=new URLSearchParams({...(q.filter!=="all"?{filter:q.filter}:{}),...(q.cursor?{cursor:q.cursor}:{})}).toString();
  return "/notifications"+(query?"?"+query:"");
 }
-export type LoginInput={identifier:string;password:string;otp?:string};
+export type LoginInput={identifier:string;password:string;otp?:string}|{identifier:string;recoveryCode:string};
 export function isLoginInput(v:unknown):v is LoginInput{
- if(!rec(v)||!(exact(v,["identifier","password"])||exact(v,["identifier","password","otp"])))return false;
- return typeof v.identifier==="string"&&v.identifier.length<=120&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\.[a-z]{2,}$/i.test(v.identifier)&&typeof v.password==="string"&&v.password.length>=12&&v.password.length<=128&&(v.otp===undefined||typeof v.otp==="string"&&/^\d{6}$/.test(v.otp));
+ if(!rec(v))return false;
+ if(exact(v,["identifier","recoveryCode"]))return typeof v.identifier==="string"&&v.identifier.length<=120&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\.[a-z]{2,}$/i.test(v.identifier)&&isRecoveryCodeFormat(v.recoveryCode);
+ if(exact(v,["identifier","password"])||exact(v,["identifier","password","otp"]))return typeof v.identifier==="string"&&v.identifier.length<=120&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\.[a-z]{2,}$/i.test(v.identifier)&&typeof v.password==="string"&&v.password.length>=12&&v.password.length<=128&&(v.otp===undefined||typeof v.otp==="string"&&/^\d{6}$/.test(v.otp));
+ return false;
 }
 export const isRevokeInput=(v:unknown):v is {sessionId:string}=>rec(v)&&exact(v,["sessionId"])&&isUuid(v.sessionId);
 export type CmsOverview={space:"collaboration"|"system";identity:Identity;records:{name:string;value:number}[];configurationRevision:number;homeRevision:number};
@@ -87,4 +89,33 @@ export function isRegisterStarted(v:unknown):v is RegisterStarted{
 }
 export function isRegisterVerified(v:unknown):v is RegisterVerified{
  return rec(v)&&exact(v,["schemaVersion","generation","verified"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&v.verified===true;
+}
+// 復原碼、敏感重新驗證與裝置標記契約（eng-14-03）
+export const RECOVERY_CODE_ALPHABET="23456789ABCDEFGHJKMNPQRSTUVWXYZ" as const;
+export type StepUpPurpose="device-approve"|"profile-privacy"|"passkey-manage"|"recovery-view";
+export type StepUpInput={password:string;purpose:StepUpPurpose};
+export type StepUpReceipt={schemaVersion:"1.0.0";generation:typeof GENERATION;token:string;expiresIn:number};
+export type RecoveryStatus={schemaVersion:"1.0.0";generation:typeof GENERATION;remaining:number;generatedAt:string|null};
+export type RecoveryCodesReceipt={schemaVersion:"1.0.0";generation:typeof GENERATION;codes:string[]};
+export type SessionLabelInput={sessionId:string;label:string};
+const STEP_UP_PURPOSES=["device-approve","profile-privacy","passkey-manage","recovery-view"] as const;
+export const isStepUpPurpose=(x:unknown):x is StepUpPurpose=>typeof x==="string"&&(STEP_UP_PURPOSES as readonly string[]).includes(x);
+export const normalizeRecoveryCode=(x:string)=>x.toUpperCase().replace(/[^A-Z0-9]/g,"");
+export const isRecoveryCodeFormat=(x:unknown):x is string=>typeof x==="string"&&normalizeRecoveryCode(x).length===8&&RECOVERY_CODE_ALPHABET.split("").every(c=>true)&&/^[2-9A-HJKMNP-Za-zkmnpz]{4}-?[2-9A-HJKMNP-Za-zkmnpz]{4}$/.test(x.trim());
+export function isStepUpInput(v:unknown):v is StepUpInput{
+ if(!rec(v)||!exact(v,["password","purpose"]))return false;
+ return typeof v.password==="string"&&v.password.length>=12&&v.password.length<=128&&isStepUpPurpose(v.purpose);
+}
+export function isStepUpReceipt(v:unknown):v is StepUpReceipt{
+ return rec(v)&&exact(v,["schemaVersion","generation","token","expiresIn"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&isToken(v.token)&&typeof v.expiresIn==="number"&&Number.isSafeInteger(v.expiresIn)&&v.expiresIn>=60&&v.expiresIn<=600;
+}
+export function isRecoveryStatus(v:unknown):v is RecoveryStatus{
+ return rec(v)&&exact(v,["schemaVersion","generation","remaining","generatedAt"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&typeof v.remaining==="number"&&Number.isSafeInteger(v.remaining)&&v.remaining>=0&&v.remaining<=10&&(v.generatedAt===null||(typeof v.generatedAt==="string"&&Number.isFinite(Date.parse(v.generatedAt))));
+}
+export function isRecoveryCodesReceipt(v:unknown):v is RecoveryCodesReceipt{
+ return rec(v)&&exact(v,["schemaVersion","generation","codes"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&Array.isArray(v.codes)&&v.codes.length===10&&v.codes.every(c=>typeof c==="string"&&c.length===9&&/^[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/.test(c));
+}
+export function isSessionLabelInput(v:unknown):v is SessionLabelInput{
+ if(!rec(v)||!exact(v,["sessionId","label"]))return false;
+ return isUuid(v.sessionId)&&typeof v.label==="string"&&v.label.length>=1&&v.label.length<=40&&v.label===v.label.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v.label);
 }

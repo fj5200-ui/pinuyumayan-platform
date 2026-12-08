@@ -1,0 +1,68 @@
+JUnit version 4.13.2
+......E....E.E.E..E.E
+Time: 0.065
+There were 6 failures:
+1) duplicateUpdatesDoNotSkipNewerDeletion(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at tw.pinuyumayan.sync.CommunitySyncPolicyTest.duplicateUpdatesDoNotSkipNewerDeletion(CommunitySyncPolicyTest.kt:94)
+2) sameIdOnDistinctBoardsDoesNotLoseAnEvent(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError: expected:<2> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at tw.pinuyumayan.sync.CommunitySyncPolicyTest.sameIdOnDistinctBoardsDoesNotLoseAnEvent(CommunitySyncPolicyTest.kt:128)
+3) conflictingSequenceIsRejectedBeforeAdvancingCursor(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError: Expected exception: java.lang.IllegalArgumentException
+	at org.junit.internal.runners.statements.ExpectException.evaluate(ExpectException.java:34)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:77)
+	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
+4) newestTombstoneWinsEvenWhenEventsArriveOutOfOrder(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at tw.pinuyumayan.sync.CommunitySyncPolicyTest.newestTombstoneWinsEvenWhenEventsArriveOutOfOrder(CommunitySyncPolicyTest.kt:117)
+5) batchCursorDoesNotJumpAcrossUnconsumedEvents(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError: expected:<2> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at tw.pinuyumayan.sync.CommunitySyncPolicyTest.batchCursorDoesNotJumpAcrossUnconsumedEvents(CommunitySyncPolicyTest.kt:102)
+6) higherServerSequenceWinsDespiteClockSkew(tw.pinuyumayan.sync.CommunitySyncPolicyTest)
+java.lang.AssertionError: expected:<2> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at tw.pinuyumayan.sync.CommunitySyncPolicyTest.higherServerSequenceWinsDespiteClockSkew(CommunitySyncPolicyTest.kt:110)
+
+FAILURES!!!
+Tests run: 15,  Failures: 6

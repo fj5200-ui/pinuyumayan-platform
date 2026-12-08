@@ -16,13 +16,22 @@ const ORIGIN=process.env.PASSKEY_ORIGIN??"https://pinuyumayan.tw";
 const OPTIONS_WINDOW_LIMIT=20;
 const b64=(b:Uint8Array)=>Buffer.from(b).toString("base64");
 const unb64=(s:string)=>new Uint8Array(Buffer.from(s,"base64"));
+function parseClientData(encoded:string):{challenge:string}|null{
+ if(typeof encoded!=="string"||encoded.length>32768||!/^[A-Za-z0-9_-]+$/.test(encoded))return null;
+ try{
+  const value:unknown=JSON.parse(Buffer.from(encoded,"base64url").toString("utf8"));
+  if(!value||typeof value!=="object"||!("challenge" in value)||typeof value.challenge!=="string"||!/^[A-Za-z0-9_-]{32,256}$/.test(value.challenge))return null;
+  return {challenge:value.challenge};
+ }catch{return null;}
+}
+
 
 async function optionsWindow(db:DB,account:string):Promise<boolean>{
  const r=await db.query("SELECT count(*)::int AS n FROM identity.passkey_challenges WHERE account_id=$1 AND created_at>clock_timestamp()-interval '10 minutes'",[account]);
  return r.rows[0].n<OPTIONS_WINDOW_LIMIT;
 }
-async function issueChallenge(db:DB,account:string,kind:"register"|"login"):Promise<string>{
- const challenge=newToken().slice(0,64);
+async function issueChallenge(db:DB,account:string,kind:"register"|"login",challenge:string):Promise<string>{
+ if(!/^[A-Za-z0-9_-]{32,256}$/.test(challenge))throw Error("invalid generated challenge");
  await db.query("INSERT INTO identity.passkey_challenges(challenge,account_id,kind) VALUES($1,$2,$3)",[challenge,account,kind]);
  return challenge;
 }
@@ -44,8 +53,8 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
    rpName:"pinuyumayan",rpID:RP_ID,userName:x.identity.id,userID:unb64(Buffer.from(x.identity.id).toString("base64")),
    attestationType:"none",
    excludeCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined})),
-   authenticatorSelection:{residentKey:"preferred",userVerification:"preferred"}});
-  await issueChallenge(pool,x.identity.id,"register");
+   authenticatorSelection:{residentKey:"preferred",userVerification:"required"}});
+  await issueChallenge(pool,x.identity.id,"register",options.challenge);
   const receipt={schemaVersion:"1.0.0",generation:GENERATION,purpose:"register" as const,challenge:options.challenge,rpId:RP_ID,timeout:options.timeout??60000};
   if(!isPasskeyOptionsReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
   return r.send(receipt);
@@ -56,12 +65,13 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const c=body?.credential;
   if(!c||typeof c!=="object"||typeof c.id!=="string"||!c.response||typeof c.response.clientDataJSON!=="string"||typeof c.response.attestationObject!=="string")return fail(q,r,400,"invalid-credential");
   if(body.deviceLabel!=null&&(typeof body.deviceLabel!=="string"||body.deviceLabel.length<1||body.deviceLabel.length>120))return fail(q,r,400,"invalid-device-label");
-  const clientData=JSON.parse(Buffer.from(c.response.clientDataJSON,"base64url").toString("utf8")) as {challenge?:string};
+  const clientData=parseClientData(c.response.clientDataJSON);
+  if(!clientData)return fail(q,r,400,"invalid-client-data");
   if(typeof clientData.challenge!=="string")return fail(q,r,400,"invalid-client-data");
   const account=await takeChallenge(pool,clientData.challenge,x.identity.id,"register");
   if(account!==x.identity.id){await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"challenge-consumed-or-missing");}
   try{
-   const v=await verifyRegistrationResponse({response:c,expectedChallenge:clientData.challenge,expectedOrigin:ORIGIN,expectedRPID:RP_ID,requireUserVerification:false});
+   const v=await verifyRegistrationResponse({response:c,expectedChallenge:clientData.challenge,expectedOrigin:ORIGIN,expectedRPID:RP_ID,requireUserVerification:true});
    if(!v.verified||!v.registrationInfo){await audit(pool,"passkey_login_denied",q,x.identity.id,x.sessionId);return fail(q,r,400,"verification-failed");}
    const cred=v.registrationInfo.credential;
    const stored=await pool.query(
@@ -84,9 +94,9 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   if(!(await optionsWindow(pool,acc.id)))return fail(q,r,429,"challenge-window-exceeded");
   const creds=(await pool.query("SELECT credential_id,transports FROM identity.passkey_credentials WHERE account_id=$1",[acc.id])).rows;
   if(creds.length===0)return fail(q,r,401,"passkey-login-denied");
-  const options=await generateAuthenticationOptions({rpID:RP_ID,userVerification:"preferred",timeout:60000,
+  const options=await generateAuthenticationOptions({rpID:RP_ID,userVerification:"required",timeout:60000,
    allowCredentials:creds.map(c=>({id:c.credential_id as string,transports:(c.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined}))});
-  await issueChallenge(pool,acc.id,"login");
+  await issueChallenge(pool,acc.id,"login",options.challenge);
   const receipt={schemaVersion:"1.0.0",generation:GENERATION,purpose:"login" as const,challenge:options.challenge,rpId:RP_ID,timeout:options.timeout??60000};
   if(!isPasskeyOptionsReceipt(receipt))return fail(q,r,500,"receipt-contract-violation");
   return r.send(receipt);
@@ -96,16 +106,17 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
   const body=q.body as unknown as {identifier:string;credential:AuthenticationResponseJSON};
   const acc=(await pool.query("SELECT id FROM identity.accounts WHERE identifier=$1 AND active",[body.identifier.toLowerCase()])).rows[0];
   if(!acc)return fail(q,r,401,"passkey-login-denied");
-  const clientData=JSON.parse(Buffer.from(body.credential.response.clientDataJSON,"base64url").toString("utf8")) as {challenge?:string};
+  const clientData=parseClientData(body.credential.response.clientDataJSON);
+  if(!clientData)return fail(q,r,400,"invalid-client-data");
   if(typeof clientData.challenge!=="string")return fail(q,r,400,"invalid-client-data");
   const account=await takeChallenge(pool,clientData.challenge,acc.id,"login");
   if(account!==acc.id)return fail(q,r,401,"passkey-login-denied");
-  const row=(await pool.query("SELECT id,public_key,sign_count,transports FROM identity.passkey_credentials WHERE credential_id=$1 AND account_id=$2",[body.credential.id,acc.id])).rows[0];
+  const row=(await pool.query("SELECT id,credential_id,public_key,sign_count,transports FROM identity.passkey_credentials WHERE credential_id=$1 AND account_id=$2",[body.credential.id,acc.id])).rows[0];
   if(!row)return fail(q,r,401,"passkey-login-denied");
   try{
    const v=await verifyAuthenticationResponse({response:body.credential,expectedChallenge:clientData.challenge,expectedOrigin:ORIGIN,expectedRPID:RP_ID,
     credential:{id:row.credential_id as string,publicKey:unb64(row.public_key as string),counter:Number(row.sign_count),transports:(row.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined},
-    requireUserVerification:false});
+    requireUserVerification:true});
    if(!v.verified)return fail(q,r,401,"passkey-login-denied");
    const token=newToken();
    const s=await pool.query("INSERT INTO identity.sessions(account_id,token_hash,level) VALUES($1,$2,'passkey') RETURNING id,expires_at",[acc.id,digest(token)]);

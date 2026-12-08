@@ -3,6 +3,7 @@
 import {memo,useCallback,useEffect,useRef,useState} from "react";
 import {DIALECTS,PLAYBACK_SPEEDS,type MediaCatalog,type MediaItem} from "../../../../packages/platform-contract/media.ts";
 import {readAudioTimeline,waveformBarClass,type AudioTimeline} from "../../lib/media-timeline.ts";
+import {bindAudioSession,setAudioSessionState} from "../../lib/playback-system-controls.ts";
 
 const MediaRow=memo(function MediaRow({item,loading,playing,timeline,toggle}:{
  item:MediaItem;loading:boolean;playing:boolean;timeline:AudioTimeline|null;toggle:(id:string)=>Promise<void>;
@@ -55,6 +56,7 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
     current.current="";
     a.removeAttribute("src");
     a.load();
+    setSelected("");
     setTimeline(null);
    }
    setLoading(false);setPlaying(false);
@@ -84,6 +86,21 @@ export function MediaPlayback({catalog}:{catalog:MediaCatalog}){
    if(op===operation.current){pending.current=false;setLoading(false);}
   }
  },[speed]);
+ useEffect(()=>{
+  if(!selected)return;
+  return bindAudioSession(navigator.mediaSession,{
+   play:()=>{
+    if(current.current===selected&&audio.current?.paused&&!pending.current)void toggle(selected);
+   },
+   pause:()=>{
+    const a=audio.current;
+    if(current.current===selected&&a&&(pending.current||(!a.paused&&!a.ended)))void toggle(selected);
+   },
+  });
+ },[selected,toggle]);
+ useEffect(()=>{
+  if(selected)setAudioSessionState(navigator.mediaSession,playing?"playing":"paused");
+ },[selected,playing,toggle]);
  function changeSpeed(value:number){if(!(PLAYBACK_SPEEDS as readonly number[]).includes(value))return;setSpeed(value);if(audio.current)audio.current.playbackRate=value;}
  return <section className="media-list" aria-label="真人語音驗證樣本"><div className="media-list-heading"><div><h2>四方言語音</h2><p>{catalog.items.length} 筆來源樣本 · 尚未完成文化及公開授權複核</p></div><label className="media-speed">播放速度<select aria-label="播放速度" value={speed} onChange={e=>changeSpeed(Number(e.target.value))}>{PLAYBACK_SPEEDS.map(s=><option key={s} value={s}>{s}×</option>)}</select></label></div>
  <audio ref={audio} preload="none"

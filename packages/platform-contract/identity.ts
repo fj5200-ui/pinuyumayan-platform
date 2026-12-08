@@ -1,4 +1,4 @@
-import {parseNotificationQuery} from "./notification-query.ts";
+import {parseNotificationQuery} from "./notification-query.ts";import {GENERATION} from "./status.ts";
 export const AUTH_VERSION="1.0.0";
 export const ROLES=["member","content-editor","content-reviewer","content-publisher","system-operator","support-agent"] as const;
 export type Role=typeof ROLES[number];
@@ -61,3 +61,30 @@ export function isCmsOverviewForSpace(v:unknown,space:CmsOverview["space"]):v is
  return allowed&&records.length===1&&records[0].name===expected;
 }
 export const identitySchema={type:"object",additionalProperties:false,required:["id","displayName","level","grants","expiresAt","validationOnly"],properties:{id:{type:"string",format:"uuid"},displayName:{type:"string",maxLength:80},level:{enum:levels},grants:{type:"array",maxItems:16,items:{type:"object",additionalProperties:false,required:["role","scope"],properties:{role:{enum:[...ROLES]},scope:{enum:["self","home","news","events","knowledge","social","system","support"]}}}},expiresAt:{type:"string",format:"date-time"},validationOnly:{const:true}}} as const;
+// 註冊與 Email OTP 契約（eng-14-02）
+export type RegisterInput={identifier:string;password:string;displayName:string;acceptTerms:boolean};
+export type OtpResendInput={identifier:string};
+export type OtpVerifyInput={identifier:string;code:string};
+export type RegisterStarted={schemaVersion:"1.0.0";generation:typeof GENERATION;resendAfter:number};
+export type OtpResendState=RegisterStarted;
+export type RegisterVerified={schemaVersion:"1.0.0";generation:typeof GENERATION;verified:true};
+export const isEmailIdentifier=(x:unknown):x is string=>typeof x==="string"&&x.length<=120&&/^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\.[a-z]{2,}$/i.test(x)&&x===x.toLowerCase();
+const plainName=(x:unknown):x is string=>typeof x==="string"&&x.length>=1&&x.length<=80&&x===x.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(x);
+export function isRegisterInput(v:unknown):v is RegisterInput{
+ if(!rec(v)||!exact(v,["identifier","password","displayName","acceptTerms"]))return false;
+ return isEmailIdentifier(v.identifier)&&typeof v.password==="string"&&v.password.length>=12&&v.password.length<=128&&plainName(v.displayName)&&v.acceptTerms===true;
+}
+export function isOtpResendInput(v:unknown):v is OtpResendInput{
+ if(!rec(v)||!exact(v,["identifier"]))return false;
+ return isEmailIdentifier(v.identifier);
+}
+export function isOtpVerifyInput(v:unknown):v is OtpVerifyInput{
+ if(!rec(v)||!exact(v,["identifier","code"]))return false;
+ return isEmailIdentifier(v.identifier)&&typeof v.code==="string"&&/^\d{6}$/.test(v.code);
+}
+export function isRegisterStarted(v:unknown):v is RegisterStarted{
+ return rec(v)&&exact(v,["schemaVersion","generation","resendAfter"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&typeof v.resendAfter==="number"&&Number.isSafeInteger(v.resendAfter)&&v.resendAfter>=30&&v.resendAfter<=600;
+}
+export function isRegisterVerified(v:unknown):v is RegisterVerified{
+ return rec(v)&&exact(v,["schemaVersion","generation","verified"])&&v.schemaVersion==="1.0.0"&&v.generation===GENERATION&&v.verified===true;
+}

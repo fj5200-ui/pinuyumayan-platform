@@ -16,6 +16,7 @@ import {registerSocial} from "./social.ts";
 import {registerModeration} from "./moderation.ts";
 import {registerSearchGovernance} from "./search-governance.ts";
 import {registerSupport} from "./support.ts";
+import {registerIdentityRegistration} from "./identity-register.ts";
 const readSecret=async(path:string|undefined)=>{if(!path)throw Error("secret file required");return (await readFile(path,"utf8")).trim();};
 type DB=Pick<pg.Pool,"query">;
 type Actor={identity:Identity;sessionId:string};
@@ -104,6 +105,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    if(q.body.sessionId===x.sessionId)return fail(q,r,409,"USE_LOGOUT");
    const c=await pool.connect();try{await c.query("BEGIN");const result=await c.query("UPDATE identity.sessions SET revoked_at=clock_timestamp() WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL RETURNING id",[q.body.sessionId,x.identity.id]);if(result.rowCount!==1){await c.query("ROLLBACK");return fail(q,r,404,"NOT_FOUND");}await audit(c,"session_revoked",q,x.identity.id,q.body.sessionId);await c.query("COMMIT");return {ok:true};}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
   });
+  registerIdentityRegistration(a,pool,bucket,audit);
   a.get("/cms/:space",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const {space}=q.params as {space:string};

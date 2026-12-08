@@ -1,0 +1,24 @@
+✔ S3 verified four dialects, PCM waveform and source-specific rights pending (2.476096ms)
+✔ no externally supplied URL, private storage identifier or implied publication (0.529465ms)
+✔ bounded single range, suffix and open range validation (75.011837ms)
+✔ media preview disabled unless exact generation is enabled (0.586342ms)
+✔ validation catalog accepts a complete UTF-8 stream at its exact byte bound (489.39677ms)
+✔ oversize or mislabeled catalog is canceled without issuing any audio request (5.843291ms)
+✔ validation Range GET slices a locally verified whole clip and keeps 206 metadata (10.074295ms)
+✔ validation Range GET returns no audio when the clip fails verification (7.323453ms)
+✔ validation Range HEAD retains the upstream range without fetching audio (71.127116ms)
+✔ validation delivery preserves stale If-Range, ETag revalidation and unsatisfiable ranges (4.296913ms)
+✔ system actions use the requested handlers and release the owned controls (3.417384ms)
+✔ unsupported browsers and individual refused controls preserve the ordinary player (0.994928ms)
+✔ audio timeline waits for finite duration and bounds actual playback position (3.103364ms)
+✔ waveform distinguishes played, buffered and unbuffered spans with gaps (0.816131ms)
+✔ media retry can restore real elapsed time only inside the newly decoded clip (0.381126ms)
+✔ buffering is reported only for active audio after metadata without future frames (0.374048ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6000.56343

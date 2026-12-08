@@ -11,15 +11,15 @@ class IdentityApiClientTest {
  private fun client(t: RecordingTransport) = IdentityApiClient("https://api.pinuyumayan.tw/", t, generation = "g1")
  @Test fun registerPayloadAndPath() {
   val t = RecordingTransport(); val c = client(t)
-  val r = c.register(RegisterInput("user@pinuyumayan.tw", "示範", "correct-horse-battery"))
+  val r = c.register(RegisterInput("user@pinuyumayan.tw", "示範", "correct-horse-battery", true))
   assertEquals(200, r.status); val (_, url, h) = t.calls[0]
   assertEquals("https://api.pinuyumayan.tw/register", url); assertEquals("POST", t.calls[0].first)
   assertEquals("application/json", h["content-type"]); assertEquals("g1", h["x-pinu-generation"])
-  assertTrue(t.body!!.contains("\"identifier\":\"user@pinuyumayan.tw\"")); assertTrue(t.body!!.contains("displayName"))
+  assertTrue(t.body!!.contains("\"identifier\":\"user@pinuyumayan.tw\"")); assertTrue(t.body!!.contains("displayName")); assertTrue(t.body!!.contains("\"acceptTerms\":true"))
  }
  @Test fun otpAndPasskeyEndpoints() {
   val t = RecordingTransport(); val c = client(t)
-  c.verify(OtpVerifyInput("p1", "123456")); c.passkeyLoginOptions("user@pinuyumayan.tw")
+  c.verify(OtpVerifyInput("user@pinuyumayan.tw", "123456")); assertTrue(t.body!!.contains("\"identifier\":")); assertFalse(t.body!!.contains("pendingId")); c.passkeyLoginOptions("user@pinuyumayan.tw")
   assertTrue(t.calls[0].second.endsWith("/register/verify")); assertTrue(t.calls[1].second.endsWith("/login/passkey/options"))
   assertTrue(t.calls[1].third["content-type"] != null)
  }

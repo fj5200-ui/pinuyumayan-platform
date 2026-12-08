@@ -38,7 +38,7 @@ class IdentityApiClient(
  fun passkeyLoginOptions(identifier: String) = post(IdentityContract.LOGIN_PASSKEY_OPTIONS, mapOf("identifier" to identifier))
  fun passkeyLogin(i: PasskeyLoginInput) = post(IdentityContract.LOGIN_PASSKEY, i)
  fun stepUp(token: String, i: StepUpInput) = post(IdentityContract.STEP_UP, i, token)
- fun recoveryCodes(token: String, confirm: Boolean) = post(IdentityContract.RECOVERY_CODES, mapOf("confirm" to confirm), token)
+ fun recoveryCodes(token: String, stepUpToken: String) = post(IdentityContract.RECOVERY_CODES, mapOf("stepUpToken" to stepUpToken), token)
  fun devices(token: String) = call("GET", IdentityContract.DEVICES, null, token)
  fun requestDevice(token: String, i: DeviceRequestInput) = post(IdentityContract.DEVICES, i, token)
  fun approveDevice(token: String, id: String, i: DeviceActionInput) = post(IdentityContract.deviceApprove(id), i, token)

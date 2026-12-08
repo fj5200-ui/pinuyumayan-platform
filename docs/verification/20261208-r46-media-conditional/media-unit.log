@@ -1,0 +1,31 @@
+✔ S3 verified four dialects, PCM waveform and source-specific rights pending (2.514141ms)
+✔ no externally supplied URL, private storage identifier or implied publication (0.526282ms)
+✔ bounded single range, suffix and open range validation (1.431829ms)
+✔ media preview disabled unless exact generation is enabled (0.224137ms)
+✔ PCM validation walks padded chunks and measures complete frames from a bounded WAV (3.558361ms)
+✔ PCM validation rejects incomplete frames and inconsistent container or format metadata (0.46036ms)
+✔ PCM validation accepts the extensible integer subtype when its format fields agree (0.449182ms)
+✔ the validation route withholds a hash-verified clip whose decoded duration disagrees (94.482932ms)
+✔ validation catalog accepts a complete UTF-8 stream at its exact byte bound (3.110125ms)
+✔ oversize or mislabeled catalog is canceled without issuing any audio request (3.272364ms)
+✔ validation Range GET slices a locally verified whole clip and keeps 206 metadata (3.291882ms)
+✔ validation Range GET returns no audio when the clip fails verification (4.336852ms)
+✔ validation Range HEAD retains the upstream range without fetching audio (1.528907ms)
+✔ validation delivery preserves stale If-Range, ETag revalidation and unsatisfiable ranges (3.021314ms)
+✔ matching ETag validators are evaluated before requested or unsatisfiable ranges (2.763626ms)
+✔ malformed ETag lists cannot produce a 304 or bypass ordinary range checks (0.950951ms)
+✔ a CDN 200 still requires a verified representation before validation can return 304 (3.089927ms)
+✔ system actions use the requested handlers and release the owned controls (2.584334ms)
+✔ unsupported browsers and individual refused controls preserve the ordinary player (0.657586ms)
+✔ audio timeline waits for finite duration and bounds actual playback position (2.758075ms)
+✔ waveform distinguishes played, buffered and unbuffered spans with gaps (0.749367ms)
+✔ media retry can restore real elapsed time only inside the newly decoded clip (0.391009ms)
+✔ buffering is reported only for active audio after metadata without future frames (0.389679ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1149.000207

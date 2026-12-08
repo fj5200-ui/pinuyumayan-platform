@@ -39,7 +39,12 @@ data class DictionaryWord(val id:String,val dialect:Dialect,val source:Source,va
  }
 }
 data class DictionaryCount(val dialect:Dialect,val source:Source,val count:Int)
-data class DictionaryResult(val total:Int,val page:Int,val limit:Int,val items:List<DictionaryWord>,val counts:List<DictionaryCount>)
+data class DictionaryResult(val total:Int,val page:Int,val limit:Int,val items:List<DictionaryWord>,val counts:List<DictionaryCount>) {
+ // The public API groups the entire public projection, independently of the query's hit count.
+ internal fun catalogSources(): List<DictionaryCount> = counts
+  .filter { it.count > 0 }
+  .sortedWith(compareBy({ it.dialect.ordinal }, { it.source.ordinal }))
+}
 data class LanguageHttp(val status:Int,val mime:String?,val body:String)
 class LanguageUnavailable:Exception("language unavailable")
 class WordUnavailable:Exception("word unavailable")

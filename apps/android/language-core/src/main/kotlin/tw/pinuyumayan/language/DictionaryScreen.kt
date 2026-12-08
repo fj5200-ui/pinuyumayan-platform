@@ -182,6 +182,9 @@ fun PublicDictionaryScreen(
     state == "loading" -> PdsSkeleton(loadingLabel="查詢已公開語料")
     state == "error" -> PdsStatus("語料服務暫時無法使用", "未取得有效公開資料。", actionLabel="重試", onAction={state = "loading"; requestVersion++})
     else->result?.let{r->
+     DictionaryCorpusCatalog(r) { entry ->
+      changeQuery(query.withFacets(dialect = entry.dialect, source = entry.source))
+     }
      if(r.items.isEmpty()){PdsStatus(if(r.total>0)"此頁無資料" else "沒有符合條件的已公開詞彙","可調整關鍵字、方言或來源。");if(r.page>1)PdsButton("返回第一頁",{changeQuery(query.copy(page=1))})}
      else{
       Text(r.total.toString()+" 筆來源記錄 · 第 "+r.page+" 頁",color=LocalPds.current.muted)

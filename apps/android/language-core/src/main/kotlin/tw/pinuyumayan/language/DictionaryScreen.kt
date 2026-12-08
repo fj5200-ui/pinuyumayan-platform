@@ -51,6 +51,7 @@ fun PublicDictionaryScreen(
  var detail by remember(selected){mutableStateOf<DictionaryWord?>(null)}
  var detailState by remember(selected){mutableStateOf("loading")}
  var detailRetry by remember(selected){mutableIntStateOf(0)}
+ var showHistory by rememberSaveable(initialWordId) { mutableStateOf(false) }
  var shareFailed by remember(selected,shareWebOrigin){mutableStateOf(false)}
  val context=LocalContext.current
  val historyScope = SearchHistoryScope.Dictionary
@@ -158,9 +159,26 @@ fun PublicDictionaryScreen(
   previousWords = ArrayList(if (earlier >= 0) previousWords.take(earlier) else (previousWords + from).takeLast(20))
   selected = id
  }
- BackHandler(enabled = selected != null && (previousWords.isNotEmpty() || onCloseDetail == null)) { closeDetail() }
+ BackHandler(enabled = showHistory || selected != null && (previousWords.isNotEmpty() || onCloseDetail == null)) {
+  if (showHistory) showHistory = false else closeDetail()
+ }
  Column(modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  if(selected!=null){
+  if (showHistory) {
+   DictionaryRecentSearches(
+    history = history,
+    historyError = historyError,
+    onClose = { showHistory = false },
+    onEdit = { next ->
+     pendingHistory = false
+     persistHistory(next)
+    },
+    onSearch = { term ->
+     showHistory = false
+     keyword = term
+     submit(term)
+    }
+   )
+  }else if(selected!=null){
    val backLabel = when {
     previousWords.isNotEmpty() -> "返回上一個詞彙"
     onCloseDetail != null -> "返回搜尋結果"
@@ -205,23 +223,11 @@ fun PublicDictionaryScreen(
    })
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){PdsButton("查詢",{submit()},Modifier.weight(1f),busy=state=="loading"&&!invalidQuery);PdsButton("清除篩選",{keyword="";changeQuery(DictionaryQuery())},Modifier.weight(1f),kind=PdsButtonKind.Secondary)}
    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    DictionaryRecentSearches(
-     history = history,
-     historyError = historyError,
-     onOpen = {
-      val next = RecentSearchPolicy.prune(history, System.currentTimeMillis(), historyScope)
-      if (next != history) persistHistory(next)
-     },
-     onEdit = { next ->
-      pendingHistory = false
-      persistHistory(next)
-     },
-     onSearch = { term ->
-      keyword = term
-      submit(term)
-     },
-     modifier = Modifier.weight(1f)
-    )
+    PdsButton("最近搜尋", {
+     val next = RecentSearchPolicy.prune(history, System.currentTimeMillis(), historyScope)
+     if (next != history) persistHistory(next)
+     showHistory = true
+    }, Modifier.weight(1f), kind = PdsButtonKind.Outline)
     if (!invalidQuery && state == "ready") result?.let { ready ->
      DictionaryCorpusCatalog(ready, modifier = Modifier.weight(1f)) { entry ->
       changeQuery(query.withFacets(dialect = entry.dialect, source = entry.source))

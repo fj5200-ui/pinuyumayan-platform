@@ -132,6 +132,20 @@ try{
  assert.equal((await get(cluster+"&category=village")).total,0);
  assert.equal((await get(cluster+"&q=close+neighbor")).total,1);
  await db.query("RESET ROLE");
+ for(const malformed of [{...notice,version:"2.0"},{...notice,officialUri:"https://example.com/license"}]){
+  await db.query("UPDATE platform_heritage.rights_records SET notice=$2 WHERE id=$1",[approved,malformed]);
+  await db.query("SET LOCAL ROLE status_reader_writer");
+  assert.deepEqual(await get(cluster+"&grid=16"),fine);
+  const response=await app.inject(cluster+"&grid=16&markers=1");
+  assert.equal(response.statusCode,503);
+  assert.equal(response.headers["cache-control"],"no-store");
+  assert.deepEqual(response.json(),{code:"HERITAGE_UNAVAILABLE",requestId:response.json().requestId});
+  await db.query("RESET ROLE");
+ }
+ await db.query("UPDATE platform_heritage.rights_records SET notice=$2 WHERE id=$1",[approved,notice]);
+ await db.query("SET LOCAL ROLE status_reader_writer");
+ assert.deepEqual(await get(cluster+"&grid=16&markers=1"),detailed);
+ await db.query("RESET ROLE");
  await db.query("UPDATE platform_heritage.rights_records SET culture_state='denied' WHERE id=$1",[approved]);
  await db.query("SET LOCAL ROLE status_reader_writer");
  assert.equal((await get(`${list}?bbox=${bbox}`)).total,0);
@@ -146,6 +160,7 @@ try{
   clusters:{preMigrationFallback:true,publicOnly:true,coarseCounts:coarse.clusters.map(c=>c.count),
    fineCounts:fine.clusters.map(c=>c.count),listTotalMatches:true,keywordAndCategoryFilters:true,
    markerDetailsOptIn:true,approvedNamesAndCategory:true,groupedCellHasNoMarker:true,legacyShapeUnchanged:true,
+   malformedNoticeVersionAndUriFailClosed:true,noticeRestoredSuccessfully:true,
    includesBoundaryPoint:true,cultureRevocationClearsClusters:true},
   spatialQueryPlan:{outsideRows:scale,indexNames:[...new Set(nodes.flatMap(n=>n["Index Name"]?[n["Index Name"]]:[]))],executionMs:details["Execution Time"],sharedHitBlocks:details.Plan["Shared Hit Blocks"]}}));
 }finally{

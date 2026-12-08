@@ -99,6 +99,8 @@ const cells=[
  {column:2,row:2,center:[121.12,22.86],count:2,placeId:null},
  {column:0,row:3,center:[120.8,23.1],count:1,placeId:place.id},
 ];
+const marker={title:"公開地標",indigenousTitle:"Test",category:"facility"};
+const markerPath=`${clusterUrl}?bbox=${bbox}&grid=4&category=facility`;
 
 test("cluster query uses the indexed viewport and groups all filtered rows rather than one list page",async()=>serve(
  [{total:3,clusters:cells}],
@@ -128,25 +130,40 @@ test("cluster query validates its bounded grid and treats invalid aggregates as 
 });
 
 test("marker metadata is an opt-in singleton projection with exact category and shape",async()=>{
- const marker={title:"公開地標",indigenousTitle:"Test",category:"facility"};
  const detailed=[{...cells[0],marker:null},{...cells[1],marker}];
- const path=`${clusterUrl}?bbox=${bbox}&grid=4&category=facility`;
- await serve([{total:3,clusters:detailed}],async(app,calls)=>{
-  const result=await app.inject(path+"&markers=1");
+ const internal={...marker,rights:place.rights};
+ await serve([{total:3,clusters:[detailed[0],{...cells[1],marker:internal}]}],async(app,calls)=>{
+  const result=await app.inject(markerPath+"&markers=1");
   assert.equal(result.statusCode,200);
   assert.deepEqual(result.json().clusters,detailed);
   assert.match(calls[0][0],/jsonb_build_object\('title',min\(title\)/);
-  assert.equal((await app.inject(path+"&markers=0")).statusCode,400);
-  assert.equal((await app.inject(path+"&markers=1&markers=1")).statusCode,400);
+  assert.match(calls[0][0],/min\(rights::text\)::jsonb/);
+  assert.equal((await app.inject(markerPath+"&markers=0")).statusCode,400);
+  assert.equal((await app.inject(markerPath+"&markers=1&markers=1")).statusCode,400);
   assert.equal(calls.length,1);
  });
  await serve([{total:3,clusters:cells}],async(app,calls)=>{
-  assert.equal((await app.inject(path)).statusCode,200);
+  assert.equal((await app.inject(markerPath)).statusCode,200);
   assert.doesNotMatch(calls[0][0],/jsonb_build_object\('title'/);
-  assert.equal((await app.inject(path+"&markers=1")).statusCode,503);
+  assert.doesNotMatch(calls[0][0],/\brights\b/);
+  assert.equal((await app.inject(markerPath+"&markers=1")).statusCode,503);
  });
- for(const clusters of [[{...detailed[0],marker},detailed[1]],[detailed[0],{...detailed[1],marker:{...marker,category:"historic"}}],
-  [detailed[0],{...detailed[1],marker:{...marker,privatePoint:[121,22]}}]]){
-  await serve([{total:3,clusters}],async app=>assert.equal((await app.inject(path+"&markers=1")).statusCode,503));
+ const singleton={...cells[1],marker:internal};
+ for(const clusters of [[{...detailed[0],marker},singleton],[detailed[0],{...singleton,marker:{...internal,category:"historic"}}],
+  [detailed[0],{...singleton,marker:{...internal,privatePoint:[121,22]}}]]){
+  await serve([{total:3,clusters}],async app=>assert.equal((await app.inject(markerPath+"&markers=1")).statusCode,503));
+ }
+});
+
+test("a named singleton requires the same publishable rights notice as heritage detail",async()=>{
+ for(const rights of [null,{...place.rights,version:"3.0"},{...place.rights,officialUri:"https://example.com/license"},
+  {...place.rights,rightsState:"pending"},{...place.rights,attribution:null}]){
+  const clusters=[{...cells[0],marker:null},{...cells[1],marker:{...marker,rights}}];
+  await serve([{total:3,clusters}],async app=>{
+   const response=await app.inject(markerPath+"&markers=1");
+   assert.equal(response.statusCode,503);
+   assert.equal(response.headers["cache-control"],"no-store");
+   assert.deepEqual(response.json(),{code:"HERITAGE_UNAVAILABLE",requestId:"req-1"});
+  });
  }
 });

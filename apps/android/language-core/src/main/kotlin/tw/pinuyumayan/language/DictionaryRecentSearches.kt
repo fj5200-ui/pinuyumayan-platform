@@ -10,8 +10,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import tw.pinuyumayan.pds.LocalPds
@@ -57,14 +61,26 @@ internal fun DictionaryRecentSearches(
             Text(if (history.enabled) "尚無最近搜尋" else "最近搜尋已停用")
         }
         items(history.entries, key = { "history-entry:${it.query}" }) { entry ->
+            val repeatLookup = { onSearch(entry.query) }
+            val deleteLookup = { onEdit(RecentSearchPolicy.remove(history, entry.query)) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PdsButton(entry.query, { onSearch(entry.query) },
-                    Modifier.weight(1f).semantics { contentDescription = "重查：" + entry.query },
+                // PdsButton fills its available width, so both siblings need a share of the row.
+                PdsButton(entry.query, repeatLookup,
+                    Modifier.weight(3f).historyAction("重查：" + entry.query, repeatLookup),
                     kind = PdsButtonKind.Outline)
-                PdsButton("刪除", { onEdit(RecentSearchPolicy.remove(history, entry.query)) },
-                    Modifier.semantics { contentDescription = "刪除搜尋紀錄：" + entry.query },
+                PdsButton("刪除", deleteLookup,
+                    Modifier.weight(1f).historyAction("刪除搜尋紀錄：" + entry.query, deleteLookup),
                     kind = PdsButtonKind.Outline)
             }
         }
+    }
+}
+
+private fun Modifier.historyAction(label: String, action: () -> Unit) = clearAndSetSemantics {
+    contentDescription = label
+    role = Role.Button
+    onClick {
+        action()
+        true
     }
 }

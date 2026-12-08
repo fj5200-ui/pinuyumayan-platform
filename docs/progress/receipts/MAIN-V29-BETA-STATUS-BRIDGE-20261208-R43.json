@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-BETA-STATUS-BRIDGE-20261208-R43",
+  "verifiedAt": "2026-12-08T08:30:04+08:00",
+  "sourceCommit": "1a84e175b2f1aa7f0b0bccf4f3b6857651b91111",
+  "evidenceCommit": "80f60d771bc18d1a795032cc83db70327b4c68b1",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r43-beta-status-bridge/beta-status-bridge.json": "59073ad6ffbf8035dcbd98d2efb690cc78e30f2b0966d83ba1eee8116e2303a4"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-MEDIA-BUFFERING-20261208-R43",
+  "verifiedAt": "2026-12-08T08:28:36.827+08:00",
+  "sourceCommit": "2ce96ca34ad7926e9271878b492e8db1af23ba45",
+  "evidenceCommit": "9d461bde1cd42607eab362491f7690d23ec34b62",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r43-media-buffering/browser-results.json": "aea574e408c2831795a267dfc4b6f1cd76d6e45437024844efc00d9889f0ac5d",
+    "docs/verification/20261208-r43-media-buffering/media-unit.log": "e2d3e10acaa8b6e725df937de421efcc22ba7ea2b7ddff655446dc3226f60be3",
+    "docs/verification/20261208-r43-media-buffering/provenance.json": "2711fcec5fc30bffef18988ea5efdf0bcec7ee83294c0dd7a13d0dc13f1ba72b"
+  },
+  "testCounts": {
+    "unitPassed": 14,
+    "unitTotal": 14,
+    "browserPassed": 22,
+    "browserTotal": 22
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-HERITAGE-MARKER-NAMES-20261208-R43",
+  "verifiedAt": "2026-12-08T08:35:54+08:00",
+  "sourceCommit": "72a783bb9eeea14689aac9f636bbb6b502d9bd3e",
+  "evidenceCommit": "d89ccad2f1e0c637b16b29dd269fa032e38d4161",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261208-r43-map-marker/heritage-map-browser.json": "5f8b1a85d3ea2b978dd3478fa92879a54d17a493285db4fffec5cb2362e73697",
+    "docs/verification/20261208-r43-map-marker/z1-postgis.json": "f2d83260473b8614261ade4b56e332d5335f41310e55d800e77d56a7e26e2228",
+    "docs/verification/20261208-r43-map-marker/z1-rights-notice.json": "d7500dff4418e44de789f4515bafc06d5b1d8c17d1645a06ba761845904d7cfd"
+  },
+  "testCounts": {
+    "unitPassed": 14,
+    "unitTotal": 14,
+    "browserPassed": 21,
+    "browserTotal": 21
+  }
+}

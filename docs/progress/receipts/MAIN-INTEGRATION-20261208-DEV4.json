@@ -1,0 +1,25 @@
+{
+ "receiptSchema": "pinu.receipt/1",
+ "id": "MAIN-INTEGRATION-20261208-DEV4",
+ "title": "四線 dev 分支整合至 main（eng-14-04、eng-30-04/05、eng-29-04、eng-02-04）",
+ "status": "implemented",
+ "branch": "main",
+ "commit": "ba16486",
+ "fullCommit": "ba164862d36914d272f40be5ee9fac5965c3aea9",
+ "merges": {
+  "dev/w1": "49a01a8",
+  "dev/z1": "d1c67a8",
+  "dev/s3": "a9da276",
+  "dev/android": "ec6f467"
+ },
+ "conflicts": 0,
+ "tests": {
+  "passed": 315,
+  "total": 315,
+  "typecheck": "pass"
+ },
+ "evidence": [
+  "docs/verification/20261208-integration/tests.txt",
+  "docs/verification/20261208-integration/typecheck.txt"
+ ]
+}

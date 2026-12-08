@@ -126,4 +126,41 @@ Object.assign(doc.paths,{
  "/api/v1/identity/content/knowledge/history":{get:memberGet("knowledgeHistory","KnowledgeHistory",[{in:"query",name:"id",required:true,schema:{type:"string",format:"uuid"}},{in:"query",name:"before",schema:{type:"integer",minimum:1,maximum:2147483647}},{in:"query",name:"limit",schema:{type:"integer",minimum:1,maximum:10,default:5}}])},
  "/api/v1/identity/member/knowledge-feedback":{get:memberGet("readKnowledgeFeedback","KnowledgeFeedback",[{in:"query",name:"id",required:true,schema:{type:"string",format:"uuid"}},{in:"query",name:"revision",required:true,schema:{type:"integer",minimum:1,maximum:2147483647}}]),post:memberPost("saveKnowledgeFeedback","KnowledgeFeedbackMutation","KnowledgeFeedbackReceipt")}
 });
+// Validation-only registration and recovery operations. The BFF gate applies to all;
+// authenticated mutations additionally require the live member session.
+const identityEmail={type:"string",maxLength:120,pattern:"^[a-z0-9][a-z0-9._+-]{0,63}@[a-z0-9.-]+\\.[a-z]{2,}$"};
+const identityPassword={type:"string",minLength:12,maxLength:128,writeOnly:true};
+const identityToken={type:"string",pattern:"^[A-Za-z0-9_-]{43}$"};
+const identityOtp={type:"string",pattern:"^[0-9]{6}$",writeOnly:true};
+const strictIdentityObject=(properties:Record<string,unknown>)=>({type:"object",additionalProperties:false,required:Object.keys(properties),properties});
+const identityEnvelope={schemaVersion:{const:"1.0.0"},generation:{const:GENERATION}};
+Object.assign(doc.components.schemas,{
+ RegisterInput:strictIdentityObject({identifier:identityEmail,password:identityPassword,displayName:{type:"string",minLength:1,maxLength:80},acceptTerms:{const:true}}),
+ OtpResendInput:strictIdentityObject({identifier:identityEmail}),
+ OtpVerifyInput:strictIdentityObject({identifier:identityEmail,code:identityOtp}),
+ RegisterStarted:strictIdentityObject({...identityEnvelope,resendAfter:{type:"integer",minimum:30,maximum:600}}),
+ RegisterVerified:strictIdentityObject({...identityEnvelope,verified:{const:true}}),
+ StepUpInput:strictIdentityObject({password:identityPassword,purpose:{enum:["device-approve","profile-privacy","passkey-manage","recovery-view"]}}),
+ StepUpReceipt:strictIdentityObject({...identityEnvelope,token:identityToken,expiresIn:{type:"integer",minimum:60,maximum:600}}),
+ RecoveryStatus:strictIdentityObject({...identityEnvelope,remaining:{type:"integer",minimum:0,maximum:10},generatedAt:{type:["string","null"],format:"date-time"}}),
+ RecoveryGenerateInput:strictIdentityObject({stepUpToken:identityToken}),
+ RecoveryCodesReceipt:strictIdentityObject({...identityEnvelope,codes:{type:"array",minItems:10,maxItems:10,uniqueItems:true,items:{type:"string",pattern:"^[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$"}}}),
+ SessionLabelInput:strictIdentityObject({sessionId:{type:"string",format:"uuid"},label:{type:"string",minLength:1,maxLength:40}}),
+ SessionLabelReceipt:strictIdentityObject({ok:{const:true},sessionId:{type:"string",format:"uuid"},label:{type:"string",minLength:1,maxLength:40}})
+});
+const identityOp=(operationId:string,output:string,authenticated:boolean,input?:string)=>({
+ operationId,security:authenticated?[{InternalBff:[],MemberSession:[]}]:[{InternalBff:[]}],
+ ...(input?{requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/"+input}}}}}:{}),
+ responses:{"200":{description:"Validation-only operation response; registration acceptance does not prove email delivery",headers:{"Cache-Control":{schema:{type:"string",const:"private, no-store"}}},content:{"application/json":{schema:{$ref:"#/components/schemas/"+output}}}},"400":{description:"Invalid input or verification code"},"404":{description:"Resource not found"},"409":{description:"State conflict"},...authResponses}
+});
+for(const [suffix,input,output,operationId,authenticated] of [
+ ["register","RegisterInput","RegisterStarted","startRegistration",false],
+ ["register/resend","OtpResendInput","RegisterStarted","resendRegistrationOtp",false],
+ ["register/verify","OtpVerifyInput","RegisterVerified","verifyRegistrationOtp",false],
+ ["auth/step-up","StepUpInput","StepUpReceipt","issueStepUp",true],
+ ["account/recovery/generate","RecoveryGenerateInput","RecoveryCodesReceipt","generateRecoveryCodes",true],
+ ["sessions/label","SessionLabelInput","SessionLabelReceipt","labelSession",true],
+] as const) Object.assign(doc.paths,{["/api/v1/identity/"+suffix]:{post:identityOp(operationId,output,authenticated,input)}});
+Object.assign(doc.paths,{"/api/v1/identity/account/recovery/status":{get:identityOp("getRecoveryStatus","RecoveryStatus",true)}});
+
 writeFileSync("contracts/openapi.json",JSON.stringify(doc,null,2)+"\n");

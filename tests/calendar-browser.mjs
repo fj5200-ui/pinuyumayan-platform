@@ -151,7 +151,9 @@ try{
  await nav("/events?"+new URLSearchParams({q:"分頁部落",category:"culture",from:"2027-06-01",to:"2027-06-30",village:"合成部落 22"}));
  check("selected option survives a page where its facet is absent",await ev("document.querySelector('select[name=village]').value==='合成部落 22'&&document.querySelector('select[name=village]').options.length===22"));
  await ev("document.querySelector('nav[aria-label=\"部落選項分頁\"] a').click();true");
- check("later facet options are selectable and preserve the applied date range",await until("new URLSearchParams(location.search).get('villagePage')==='2'&&new URLSearchParams(location.search).get('from')==='2027-06-01'&&document.querySelector('select[name=village]').options.length===3&&document.querySelector('select[name=village]').value==='合成部落 22'"));
+ const pagedFacets=await until("new URLSearchParams(location.search).get('villagePage')==='2'&&new URLSearchParams(location.search).get('from')==='2027-06-01'&&document.querySelector('select[name=village]').options.length===3&&document.querySelector('select[name=village]').value==='合成部落 22'");
+ if(!pagedFacets)console.error("Facet page state",await ev("({url:location.href,selection:document.querySelector('select[name=village]')?.value,options:[...document.querySelectorAll('select[name=village] option')].map(o=>o.value)})"));
+ check("later facet options are selectable and preserve the applied date range",pagedFacets);
  check("only the facet query receives the display page and date constraints",facetRequests.some(p=>p.page==="2"&&p.limit==="20"&&p.category==="culture"&&p.from==="2027-06-01"&&p.to==="2027-06-30"&&!p.village));
  await nav("/events?"+new URLSearchParams({q:"部落選項故障",village:"Máta"}));
  check("unavailable facets preserve the active selection and allow clearing it",await ev("document.querySelector('#event-village-filter [role=status]').textContent.includes('暫時無法')&&document.querySelector('select[name=village]').value==='Máta'&&!!document.querySelector('nav[aria-label=\"已套用的部落篩選\"] a')"));

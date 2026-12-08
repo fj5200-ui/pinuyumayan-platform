@@ -2,6 +2,7 @@ import type {FastifyInstance} from "fastify";
 import type pg from "pg";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
 import {isKind,isId,isHeritageItem,matchesHeritageClusters,matchesHeritageQuery,parseHeritageClusterQuery,parseHeritageQuery} from "../../../packages/platform-contract/heritage.ts";
+import {isRightsNotice,mayPublish} from "../../../packages/platform-contract/rights.ts";
 const fields='id,kind,title,"indigenousTitle",category,summary,body,tribes,area,visibility,point,rights,"publishedAt"';
 const where="kind=$1 AND ($2='' OR strpos(lower(concat_ws(' ',title,\"indigenousTitle\",summary,body::text,tribes::text,area)),lower($2))>0) AND ($3='all' OR category=$3)";
 const publicItems="platform_heritage.public_items";
@@ -24,7 +25,7 @@ const paginatedPlaces=(source:string,viewport="")=>`WITH filtered AS MATERIALIZE
 SELECT (SELECT count(*)::integer FROM filtered) AS total,
  COALESCE((SELECT jsonb_agg(to_jsonb(p) ORDER BY p."publishedAt" DESC,p.id) FROM page p),'[]'::jsonb) AS items`;
 const clusteredPlaces=(source:string,viewport="",markerDetails=false)=>`WITH coordinates AS (
- SELECT id,(point->>0)::double precision AS lng,(point->>1)::double precision AS lat${markerDetails?',title,"indigenousTitle",category':""}
+ SELECT id,(point->>0)::double precision AS lng,(point->>1)::double precision AS lat${markerDetails?',title,"indigenousTitle",category,rights':""}
  FROM ${source} WHERE ${where}${viewport}
 ), cells AS (
  SELECT *,
@@ -36,11 +37,21 @@ const clusteredPlaces=(source:string,viewport="",markerDetails=false)=>`WITH coo
   jsonb_build_array(
    GREATEST($4,LEAST($6,avg(lng))),GREATEST($5,LEAST($7,avg(lat)))
   ) AS center,CASE WHEN count(*)=1 THEN min(id) ELSE NULL END AS "placeId"${markerDetails?`,
-  CASE WHEN count(*)=1 THEN jsonb_build_object('title',min(title),'indigenousTitle',min("indigenousTitle"),'category',min(category)) ELSE NULL END AS marker`:""}
+  CASE WHEN count(*)=1 THEN jsonb_build_object('title',min(title),'indigenousTitle',min("indigenousTitle"),
+   'category',min(category),'rights',min(rights::text)::jsonb) ELSE NULL END AS marker`:""}
  FROM cells GROUP BY "row","column"
 )
 SELECT COALESCE(sum(count)::integer,0) AS total,
  COALESCE(jsonb_agg(to_jsonb(groups) ORDER BY "row","column"),'[]'::jsonb) AS clusters FROM groups`;
+function publicMarkerClusters(clusters:unknown){
+ if(!Array.isArray(clusters))throw Error("invalid public place clusters");
+ return clusters.map(cluster=>{
+  if(cluster?.count!==1)return cluster;
+  const {rights,...marker}=cluster.marker??{};
+  if(!isRightsNotice(rights)||!mayPublish(rights))throw Error("invalid public marker rights");
+  return {...cluster,marker};
+ });
+}
 export function registerHeritage(app:FastifyInstance,pool:pg.Pool){
  app.get("/api/v1/heritage/places/clusters",async(req,reply)=>{
   reply.header("cache-control","no-store");
@@ -50,7 +61,8 @@ export function registerHeritage(app:FastifyInstance,pool:pg.Pool){
   try{
    const build=(source:string,viewport?:string)=>clusteredPlaces(source,viewport,query.markerDetails);
    const {rows:[counts]}=await readViewport(pool,build,["places",q,category,...bbox,grid],4);
-   const result={schemaVersion:"1.0.0",generation:GENERATION,bbox,grid,total:counts?.total,clusters:counts?.clusters};
+   const clusters=query.markerDetails?publicMarkerClusters(counts?.clusters):counts?.clusters;
+   const result={schemaVersion:"1.0.0",generation:GENERATION,bbox,grid,total:counts?.total,clusters};
    if(!matchesHeritageClusters(result,query))throw Error("invalid public place clusters");
    return result;
   }catch{return reply.code(503).send({code:"HERITAGE_UNAVAILABLE",requestId:req.id});}

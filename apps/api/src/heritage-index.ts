@@ -26,7 +26,7 @@ function toPayload(raw:unknown):unknown{
 }
 export function registerHeritageIndex(app:FastifyInstance,pool:pg.Pool){
  app.get("/heritage/index",async(req,reply)=>{
-  reply.header("cache-control","public, max-age=60, must-revalidate");
+  reply.header("cache-control","no-store");
   const raw=typeof req.query==="object"&&req.query!==null?req.query as Record<string,unknown>:{};
   const query=parseHeritageIndexQuery({...raw,cursor:raw.cursor});
   if(!query)return fail(req,reply,400,"INVALID_QUERY");
@@ -44,13 +44,14 @@ export function registerHeritageIndex(app:FastifyInstance,pool:pg.Pool){
   }
  });
  app.get("/heritage/publications/:id/badges",async(req,reply)=>{
-  reply.header("cache-control","public, max-age=60, must-revalidate");
+  reply.header("cache-control","no-store");
   const {id}=req.params as {id:string};
   if(!isHeritageId(id))return fail(req,reply,400,"INVALID_INPUT");
   try{
    const res=await pool.query(BADGES_SQL,[id]);
    const result=toPayload(res.rows[0]?.result) as unknown;
-   const withMeta={...(typeof result==="object"&&result!==null?(result as Record<string,unknown>):{badges:[]}),schemaVersion:HERITAGE_INDEX_VERSION,generation:GENERATION,publicationId:id};
+   if(typeof result!=="object"||result===null)throw Error("invalid badges result");
+   const withMeta={...(result as Record<string,unknown>),schemaVersion:HERITAGE_INDEX_VERSION,generation:GENERATION,publicationId:id};
    if(!isHeritagePublicationBadges(withMeta))throw Error("invalid badges result");
    return withMeta;
   }catch{
@@ -69,11 +70,12 @@ function dbError(q:FastifyRequest,r:FastifyReply,e:unknown){
  throw e;
 }
 
-export function registerHeritageBadgeAdmin(app:FastifyInstance,pool:pg.Pool,actor:(req:FastifyRequest)=>Promise<Actor|null>,audit:Audit):void{
+export function registerHeritageBadgeAdmin(app:FastifyInstance,pool:pg.Pool,actor:(req:FastifyRequest)=>Promise<Actor|null>,_audit:Audit):void{
  const gate=async(q:FastifyRequest,r:FastifyReply):Promise<Actor|null>=>{
   const x=await actor(q);
-  if(!x)return fail(q,r,401,"AUTH_REQUIRED") as unknown as null;
-  if(!allows(x.identity.grants,x.identity.level,"cms.system.read","system"))return fail(q,r,403,"FORBIDDEN") as unknown as null;
+  r.header("cache-control","no-store");
+  if(!x){fail(q,r,401,"AUTH_REQUIRED");return null;}
+  if(!allows(x.identity.grants,x.identity.level,"cms.system.read","system")){fail(q,r,403,"FORBIDDEN");return null;}
   return x;
  };
  app.post("/heritage/admin/badges",async(q,r)=>{
@@ -84,7 +86,6 @@ export function registerHeritageBadgeAdmin(app:FastifyInstance,pool:pg.Pool,acto
    const res=await pool.query("SELECT platform_heritage.create_badge($1,$2,$3,$4,$5,$6) AS result",[x.identity.id,x.sessionId,b.code,b.label,b.description,q.id]);
    const created=toPayload(res.rows[0]?.result) as Record<string,unknown>;
    if(created?.ok!==true||typeof created.id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(created.id))throw Error("invalid create result");
-   await audit(pool,"badge_created",q,x.identity.id,x.sessionId);
    return created;
   }catch(e){return dbError(q,r,e);}
  });
@@ -123,7 +124,6 @@ export function registerHeritageBadgeAdmin(app:FastifyInstance,pool:pg.Pool,acto
    const res=await pool.query("SELECT platform_heritage.grant_badge($1,$2,$3::uuid,$4,$5,$6) AS result",[x.identity.id,x.sessionId,badgeId,b.publicationId,note,q.id]);
    const granted=toPayload(res.rows[0]?.result) as unknown;
    if(!isBadgeGrantResult(granted))throw Error("invalid grant result");
-   await audit(pool,"badge_granted",q,x.identity.id,x.sessionId);
    return granted;
   }catch(e){return dbError(q,r,e);}
  });
@@ -137,7 +137,6 @@ export function registerHeritageBadgeAdmin(app:FastifyInstance,pool:pg.Pool,acto
    const res=await pool.query("SELECT platform_heritage.revoke_badge($1,$2,$3::uuid,$4,$5) AS result",[x.identity.id,x.sessionId,grantId,b.reason,q.id]);
    const revoked=toPayload(res.rows[0]?.result) as Record<string,unknown>;
    if(revoked?.ok!==true)throw Error("invalid revoke result");
-   await audit(pool,"badge_revoked",q,x.identity.id,x.sessionId);
    return revoked;
   }catch(e){return dbError(q,r,e);}
  });

@@ -20,8 +20,8 @@ BEGIN
   OR to_regprocedure('platform_heritage.revoke_badge(uuid,uuid,uuid,text,text)') IS NULL
   OR to_regprocedure('platform_heritage.list_badges(uuid,uuid,boolean,integer,timestamptz,uuid,text)') IS NULL
   OR to_regclass('platform_heritage.official_badges') IS NULL OR to_regclass('platform_heritage.badge_grants') IS NULL
-  THEN RAISE EXCEPTION 'migration 034 objects missing';END IF;
- RAISE NOTICE 'PASS migration 034 objects present';
+  THEN RAISE EXCEPTION 'migration 036 objects missing';END IF;
+ RAISE NOTICE 'PASS migration 036 objects present';
 
  -- 管理者與一般成員 fixtures（沿用 identity-admin-database.sql 模式）
  INSERT INTO identity.accounts(identifier,display_name,password_hash) VALUES('eng0303-admin@example.invalid','標章管理測試','scrypt-v1$00$'||repeat('0',128)) RETURNING id INTO admin_id;
@@ -81,7 +81,7 @@ BEGIN
  BEGIN PERFORM platform_heritage.create_badge(admin_id,admin_sess,'eng0303-badge','重複','','eng0303-sql');EXCEPTION WHEN unique_violation THEN denied:=true;END;
  IF NOT denied THEN RAISE EXCEPTION 'duplicate badge code accepted';END IF;
  denied:=false;
- BEGIN PERFORM platform_heritage.create_badge(admin_id,admin_sess,'Bad Code','x','','eng0303-sql');EXCEPTION WHEN invalid_text_representation THEN denied:=true;WHEN check_violation THEN denied:=true;END;
+ BEGIN PERFORM platform_heritage.create_badge(admin_id,admin_sess,'Bad Code','x','','eng0303-sql');EXCEPTION WHEN invalid_parameter_value THEN denied:=true;WHEN check_violation THEN denied:=true;END;
  IF NOT denied THEN RAISE EXCEPTION 'invalid badge code accepted';END IF;
  RAISE NOTICE 'PASS badge registry creation and uniqueness';
 
@@ -128,7 +128,7 @@ BEGIN
  IF jsonb_array_length(items->'items')<>1 THEN RAISE EXCEPTION 'page size mismatch';END IF;
  cur:=items->>'nextCursor';
  IF cur IS NULL THEN RAISE EXCEPTION 'nextCursor missing';END IF;
- curjson:=(convert_from(decode(cur,'base64url'),'UTF8'))::jsonb;
+ curjson:=(convert_from(decode(translate(cur,'-_','+/') || repeat('=',(4-length(cur)%4)%4),'base64'),'UTF8'))::jsonb;
  IF curjson->>'id' IS NULL OR curjson->>'at' IS NULL THEN RAISE EXCEPTION 'cursor shape mismatch';END IF;
  items:=platform_heritage.public_index(jsonb_build_object('limit',1,'afterAt',curjson->>'at','afterId',curjson->>'id'));
  IF jsonb_array_length(items->'items')<>1 THEN RAISE EXCEPTION 'second page size mismatch';END IF;
@@ -143,6 +143,13 @@ BEGIN
  v:=platform_heritage.public_badges(pub1);
  IF jsonb_array_length(v->'badges')<>0 THEN RAISE EXCEPTION 'revoked badge still public';END IF;
  v:=platform_heritage.grant_badge(admin_id,admin_sess,badge,pub1,'重新核定','eng0303-sql');
+ grant_id:=(v->>'grantId')::uuid;
+ UPDATE platform_heritage.official_badges SET active=false WHERE id=badge;
+ IF jsonb_array_length(platform_heritage.public_badges(pub1)->'badges')<>0 THEN RAISE EXCEPTION 'inactive badge still public';END IF;
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(platform_heritage.public_index(jsonb_build_object('limit',10))->'items') e WHERE e->>'publicationId'=pub1 AND jsonb_array_length(e->'badges')<>0) THEN RAISE EXCEPTION 'inactive badge still indexed';END IF;
+ RAISE NOTICE 'PASS inactive badge excluded from both public endpoints';
+ UPDATE platform_heritage.official_badges SET active=true WHERE id=badge;
+ PERFORM platform_heritage.revoke_badge(admin_id,admin_sess,grant_id,'withdrawal regression','eng0303-sql');
  UPDATE platform_heritage.publication_versions SET withdrawn_at=clock_timestamp() WHERE id=pub1 AND revision=1;
  denied:=false;
  BEGIN PERFORM platform_heritage.grant_badge(admin_id,admin_sess,badge,pub1,NULL,'eng0303-sql');EXCEPTION WHEN check_violation THEN denied:=true;END;
@@ -165,12 +172,13 @@ BEGIN
  RAISE NOTICE 'PASS badge list and audit trail recorded';
 
  -- 角色邊界：兩角色皆不得直接讀寫標章資料表；應用角色僅可執行函式
- IF has_table_privilege('status_reader_writer','platform_heritage.official_badges','SELECT')
+ IF NOT has_schema_privilege('pinu_identity_runtime','platform_heritage','USAGE')
+  OR has_table_privilege('status_reader_writer','platform_heritage.official_badges','SELECT')
   OR has_table_privilege('status_reader_writer','platform_heritage.badge_grants','SELECT')
   OR has_table_privilege('pinu_identity_runtime','platform_heritage.official_badges','INSERT')
   OR has_table_privilege('pinu_identity_runtime','platform_heritage.badge_grants','UPDATE')
-  OR NOT has_table_privilege('pinu_identity_runtime','platform_heritage.create_badge(uuid,uuid,text,text,text,text)','EXECUTE')
-  OR NOT has_table_privilege('status_reader_writer','platform_heritage.public_index(jsonb)','EXECUTE')
+  OR NOT has_function_privilege('pinu_identity_runtime','platform_heritage.create_badge(uuid,uuid,text,text,text,text)','EXECUTE')
+  OR NOT has_function_privilege('status_reader_writer','platform_heritage.public_index(jsonb)','EXECUTE')
   THEN RAISE EXCEPTION 'badge role boundary mismatch';END IF;
  RAISE NOTICE 'PASS least privilege on badge tables and functions';
 END$$;

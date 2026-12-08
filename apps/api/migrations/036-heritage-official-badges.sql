@@ -42,17 +42,8 @@ BEGIN
  IF NOT (SELECT active FROM platform_heritage.official_badges WHERE id=NEW.badge_id) THEN
   RAISE EXCEPTION USING ERRCODE='23503',MESSAGE='badge inactive';
  END IF;
- SELECT p.id INTO ok
- FROM platform_heritage.publication_versions p
- JOIN platform_heritage.rights_records r ON r.id=p.rights_id
- WHERE p.id=NEW.publication_id AND p.withdrawn_at IS NULL
-   AND p.effective_at<=clock_timestamp()
-   AND p.visibility IN ('precise','approximate','content')
-   AND r.rights_state='approved' AND r.culture_state='approved' AND r.label_state='verified'
-   AND r.source_checked AND r.conditions_checked
-   AND r.rights_evidence IS NOT NULL AND length(btrim(r.rights_evidence))>0
-   AND r.culture_evidence IS NOT NULL AND length(btrim(r.culture_evidence))>0
- ORDER BY p.effective_at DESC,p.revision DESC LIMIT 1;
+ SELECT p.id INTO ok FROM platform_heritage.public_items p
+ WHERE p.id=NEW.publication_id;
  IF NOT FOUND THEN
   RAISE EXCEPTION USING ERRCODE='23514',MESSAGE='badge grant requires approved publication';
  END IF;
@@ -152,7 +143,7 @@ BEGIN
  SELECT COALESCE(jsonb_agg(jsonb_build_object('code',b.code,'label',b.label) ORDER BY g.granted_at DESC),'[]'::jsonb) INTO arr
  FROM platform_heritage.badge_grants g
  JOIN platform_heritage.official_badges b ON b.id=g.badge_id
- WHERE g.publication_id=pub AND g.revoked_at IS NULL;
+ WHERE g.publication_id=pub AND g.revoked_at IS NULL AND b.active;
  RETURN jsonb_build_object('badges',arr);
 END$$;
 
@@ -161,7 +152,7 @@ CREATE FUNCTION platform_heritage.public_index(q jsonb) RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,platform_heritage AS $$
 DECLARE
  v_category text; v_kind text; v_limit integer; v_after_at text; v_after_id text;
- arr jsonb; cnt integer; total integer; last_at text; last_id text; p record; has_more boolean;
+ arr jsonb; cnt integer; total integer; last_at text; last_id text; item_row record; has_more boolean;
 BEGIN
  IF q IS NULL OR jsonb_typeof(q)<>'object' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid query'; END IF;
  v_category:=NULLIF(btrim(COALESCE(q->>'category','')),'');
@@ -186,12 +177,12 @@ BEGIN
   WHERE (v_category IS NULL OR btrim(p.category)=v_category)
     AND (v_kind IS NULL OR p.kind=v_kind);
  arr:='[]'::jsonb; cnt:=0;
- FOR p IN
+ FOR item_row IN
   SELECT p.id,p.kind,p.category,p.title,p.tribes,p.visibility,p."publishedAt",
    (SELECT COALESCE(jsonb_agg(jsonb_build_object('code',b.code,'label',b.label) ORDER BY g.granted_at DESC),'[]'::jsonb)
     FROM platform_heritage.badge_grants g
     JOIN platform_heritage.official_badges b ON b.id=g.badge_id
-    WHERE g.publication_id=p.id AND g.revoked_at IS NULL) AS badges
+    WHERE g.publication_id=p.id AND g.revoked_at IS NULL AND b.active) AS badges
   FROM platform_heritage.public_items p
   WHERE (v_category IS NULL OR btrim(p.category)=v_category)
     AND (v_kind IS NULL OR p.kind=v_kind)
@@ -199,9 +190,9 @@ BEGIN
   ORDER BY p."publishedAt" DESC,p.id DESC LIMIT v_limit
  LOOP
   cnt:=cnt+1;
-  arr:=arr||jsonb_build_object('publicationId',p.id,'kind',p.kind,'category',p.category,'title',p.title,
-   'tribes',p.tribes,'visibility',p.visibility,'badges',p.badges,'publishedAt',p."publishedAt");
-  last_at:=p."publishedAt"; last_id:=p.id;
+  arr:=arr||jsonb_build_object('publicationId',item_row.id,'kind',item_row.kind,'category',item_row.category,'title',item_row.title,
+   'tribes',item_row.tribes,'visibility',item_row.visibility,'badges',item_row.badges,'publishedAt',item_row."publishedAt");
+  last_at:=item_row."publishedAt"; last_id:=item_row.id;
  END LOOP;
  has_more:=false;
  IF cnt=v_limit THEN
@@ -214,7 +205,7 @@ BEGIN
   ) INTO has_more;
  END IF;
  RETURN jsonb_build_object('total',total,'items',arr,
-  'nextCursor',CASE WHEN has_more THEN encode(convert_to(jsonb_build_object('at',last_at,'id',last_id)::text,'UTF8'),'base64url') END);
+  'nextCursor',CASE WHEN has_more THEN translate(encode(convert_to(jsonb_build_object('at',last_at,'id',last_id)::text,'UTF8'),'base64'), '+/' || chr(10) || '=', '-_') END);
 END$$;
 
 -- 稽核事件白名單擴充（沿用 027/028 的動態合併模式）
@@ -245,6 +236,7 @@ REVOKE ALL ON FUNCTION
  platform_heritage.public_badges(text),
  platform_heritage.public_index(jsonb)
 FROM PUBLIC,pinu_identity_runtime,status_reader_writer;
+GRANT USAGE ON SCHEMA platform_heritage TO pinu_identity_runtime;
 GRANT EXECUTE ON FUNCTION
  platform_heritage.create_badge(uuid,uuid,text,text,text,text),
  platform_heritage.list_badges(uuid,uuid,boolean,integer,timestamptz,uuid,text),

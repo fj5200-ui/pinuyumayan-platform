@@ -3,74 +3,46 @@ import assert from "node:assert/strict";
 import Fastify from "fastify";
 import {registerIdentityPasskey,completePasskeyLogin} from "../apps/api/src/identity-passkey.ts";
 
-// eng-14-03 Passkey 登入完成原子路徑契約測試（in-memory SQL adapter，非資料庫或實體驗證器測試）。
-// 覆蓋：計數器單調性、挑戰一次性消費、計數器樂觀鎖、Session 原子建立與整體回滾。
-function clientFixture(state){
- const events=[];
- const client={
-  query:async(sql,args)=>{
-   events.push(sql.trim().split(/\s+/)[0]);
-   if(sql==="BEGIN"||sql==="COMMIT"||sql==="ROLLBACK")return {rowCount:0,rows:[]};
-   if(sql.startsWith("DELETE FROM identity.passkey_challenges")){
-    if(state.challengeGone||!state.challenges.has(args[0]))return {rowCount:0,rows:[]};
-    state.challenges.delete(args[0]);
-    return {rowCount:1,rows:[{account_id:args[1]}]};
-   }
-   if(sql.startsWith("UPDATE identity.passkey_credentials")){
-    if(state.counterRace)return {rowCount:0,rows:[]};
-    return {rowCount:1,rows:[{id:args[0]}]};
-   }
-   if(sql.startsWith("INSERT INTO identity.sessions")){
-    state.sessions.push({account:args[0]});
-    return {rowCount:1,rows:[{id:"session-1",expiresAt:"2030-01-01T00:00:00+08:00"}]};
-   }
-   throw Error("unexpected tx SQL: "+sql);
-  },
-  release:()=>{state.released+=1;}
- };
- return {pool:{connect:async()=>client},events,state};
-}
+// Adapter contract tests; real SQL atomicity is independently exercised in the DB fixture.
 const base={accountId:"acct-1",credentialRowId:"cred-1",challenge:"c".repeat(43),token:"t".repeat(43)};
-
-test("passkey login completion writes counter and session atomically in one transaction",async()=>{
- const {pool,events,state}=clientFixture({challenges:new Set([base.challenge]),sessions:[],released:0});
- const done=await completePasskeyLogin(pool,{...base,prevCounter:5,newCounter:9});
- assert.equal(done.ok,true);
- assert.equal(state.sessions.length,1);
- assert.equal(state.released,1);
- assert.deepEqual(events,["BEGIN","DELETE","UPDATE","INSERT","COMMIT"]);
+function completionFixture(result){
+ const calls=[];
+ return {calls,pool:{query:async(sql,args)=>{calls.push([sql,args]);return {rows:[{result}]};}}};
+}
+test("passkey completion delegates to one locked database function and returns database expiry",async()=>{
+ const success={ok:true,sessionId:"session-1",expiresAt:"2030-01-01T00:00:00+08:00"};
+ const {pool,calls}=completionFixture(success);
+ assert.deepEqual(await completePasskeyLogin(pool,{...base,prevCounter:5,newCounter:9}),success);
+ assert.equal(calls.length,1);
+ assert.match(calls[0][0],/SELECT identity\.complete_passkey_login/);
+ assert.deepEqual(calls[0][1].slice(0,5),[base.accountId,base.credentialRowId,5,9,base.challenge]);
+ assert.match(calls[0][1][5],/^[a-f0-9]{64}$/);
+ assert.notEqual(calls[0][1][5],base.token);
 });
-test("counter not advancing is rejected before any transaction starts (clone guard)",async()=>{
- const {pool,events,state}=clientFixture({challenges:new Set([base.challenge]),sessions:[],released:0});
- const same=await completePasskeyLogin(pool,{...base,prevCounter:5,newCounter:5});
- const stale=await completePasskeyLogin(pool,{...base,prevCounter:9,newCounter:3});
- assert.equal(same.ok,false);assert.equal(same.reason,"counter-not-advancing");
- assert.equal(stale.ok,false);assert.equal(stale.reason,"counter-not-advancing");
- assert.deepEqual(events,[]);
- assert.equal(state.sessions.length,0);
+test("invalid or non-advancing counters never invoke completion",async()=>{
+ const {pool,calls}=completionFixture(undefined);
+ for(const [prevCounter,newCounter] of [[5,5],[9,3],[-1,1],[0,NaN],[0,4294967296],[0,1.1]]){
+  assert.deepEqual(await completePasskeyLogin(pool,{...base,prevCounter,newCounter}),{ok:false,reason:"counter-not-advancing"});
+ }
+ assert.equal(calls.length,0);
 });
-test("zero-counter credentials (both zero) remain allowed",async()=>{
- const {pool,events,state}=clientFixture({challenges:new Set([base.challenge]),sessions:[],released:0});
- const done=await completePasskeyLogin(pool,{...base,prevCounter:0,newCounter:0});
- assert.equal(done.ok,true);
- assert.deepEqual(events,["BEGIN","DELETE","UPDATE","INSERT","COMMIT"]);
+test("zero counters remain supported by the atomic database path",async()=>{
+ const {pool,calls}=completionFixture({ok:true,sessionId:"session-1",expiresAt:"2030-01-01T00:00:00Z"});
+ assert.equal((await completePasskeyLogin(pool,{...base,prevCounter:0,newCounter:0})).ok,true);
+ assert.equal(calls.length,1);
 });
-test("missing or expired challenge rolls back and creates no session",async()=>{
- const {pool,events,state}=clientFixture({challenges:new Set(),sessions:[],released:0});
- const done=await completePasskeyLogin(pool,{...base,prevCounter:1,newCounter:2});
- assert.equal(done.ok,false);assert.equal(done.reason,"challenge-missing-or-expired");
- assert.equal(state.sessions.length,0);
- assert.equal(state.released,1);
- assert.ok(events.includes("ROLLBACK"));
- assert.ok(!events.includes("COMMIT"));
+test("database denials propagate without constructing a successful receipt",async()=>{
+ for(const reason of ["challenge-missing-or-expired","counter-race","account-inactive"]){
+  const {pool,calls}=completionFixture({ok:false,reason});
+  assert.deepEqual(await completePasskeyLogin(pool,{...base,prevCounter:1,newCounter:2}),{ok:false,reason});
+  assert.equal(calls.length,1);
+ }
 });
-test("concurrent counter race rolls back and creates no session",async()=>{
- const {pool,events,state}=clientFixture({challenges:new Set([base.challenge]),sessions:[],released:0,counterRace:true});
- const done=await completePasskeyLogin(pool,{...base,prevCounter:1,newCounter:2});
- assert.equal(done.ok,false);assert.equal(done.reason,"counter-race");
- assert.equal(state.sessions.length,0);
- assert.ok(events.includes("ROLLBACK"));
- assert.ok(!events.includes("COMMIT"));
+test("missing or malformed database receipt is rejected",async()=>{
+ for(const result of [undefined,{ok:true,sessionId:"session-1"},{ok:true,sessionId:"session-1",expiresAt:"bad"}]){
+  const {pool}=completionFixture(result);
+  await assert.rejects(completePasskeyLogin(pool,{...base,prevCounter:1,newCounter:2}),/invalid passkey completion receipt/);
+ }
 });
 test("failed authentication verification denies login and preserves the challenge for its TTL",async()=>{
  const app=Fastify();

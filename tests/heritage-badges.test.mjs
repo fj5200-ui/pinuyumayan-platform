@@ -107,7 +107,7 @@ test("public index route forwards whitelisted query and validates contract",asyn
  const body=res.json();
  assert.equal(isHeritageIndexResult(body),true);
  assert.equal(body.total,0);assert.deepEqual(body.items,[]);
- assert.equal(res.headers["cache-control"],"public, max-age=60, must-revalidate");
+ assert.equal(res.headers["cache-control"],"no-store");
  assert.deepEqual(JSON.parse(calls[0][1][0]),{kind:"culture",category:"祭儀",limit:5});
  const res2=await app.inject({method:"GET",url:"/heritage/index?limit=51"});
  assert.equal(res2.statusCode,400);
@@ -190,7 +190,7 @@ test("badge admin create/list/grant/revoke happy path with audit",async()=>{
  const revoke=await app.inject({method:"POST",url:`/heritage/admin/badge-grants/${uuid2}/revoke`,payload:{reason:"權利條件變更"}});
  assert.equal(revoke.statusCode,200);
  assert.deepEqual(revoke.json(),{ok:true});
- assert.deepEqual(audits,["badge_created","badge_granted","badge_revoked"]);
+ assert.deepEqual(audits,[],"database owns the transactional audit; no duplicate API audit");
  assert.equal(calls[0][1][2],badge.code);
  assert.equal(calls[0][1][5],created.json().requestId??"req-1");
  await app.close();
@@ -219,4 +219,12 @@ test("badge admin input validation and SQL error mapping",async()=>{
   assert.equal(res1.statusCode,status,msg);assert.equal(res2.statusCode,status,msg);assert.equal(res3.statusCode,status,msg);
   await app2.app.close();
  }
+});
+
+test("missing badge SQL response fails closed, never fabricates an empty successful response",async()=>{
+ const app=await serve({query:async()=>({rows:[]})},registerHeritageIndex);
+ try{
+  const r=await app.inject({method:"GET",url:`/heritage/publications/${pubId}/badges`});
+  assert.equal(r.statusCode,503);assert.equal(r.headers["cache-control"],"no-store");
+ }finally{await app.close();}
 });

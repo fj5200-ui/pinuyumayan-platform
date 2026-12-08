@@ -45,23 +45,19 @@ async function takeChallenge(db:DB,challenge:string,account:string|null,kind:"re
  return r.rowCount===1?(r.rows[0].account_id as string):null;
 }
 
-export type PasskeyLoginCompletion={ok:true;sessionId:string;expiresAt:string}|{ok:false;reason:"counter-not-advancing"|"challenge-missing-or-expired"|"counter-race"};
-// 登入完成唯一原子路徑：單一交易內同時完成挑戰消費、計數器樂觀鎖更新與 Session 建立；
-// 任一步失敗即整體回滾——單一斷言至多產生一個 Session，併發重放與複製憑證皆被拒絕。
-// 計數器單調性（新值大於舊值；雙零為允許的例外）在交易前先行檢查。
+export type PasskeyLoginCompletion={ok:true;sessionId:string;expiresAt:string}|{ok:false;reason:"counter-not-advancing"|"challenge-missing-or-expired"|"counter-race"|"account-inactive"};
+// The caller must verify the assertion first. Database-side locking and the single statement
+// keep challenge consumption, counter and session atomic, including a failed session insert.
 export async function completePasskeyLogin(pool:pg.Pool,p:{accountId:string;credentialRowId:string;prevCounter:number;newCounter:number;challenge:string;token:string}):Promise<PasskeyLoginCompletion>{
- if(!(p.prevCounter===0&&p.newCounter===0)&&p.newCounter<=p.prevCounter)return {ok:false,reason:"counter-not-advancing"};
- const c=await pool.connect();
- try{
-  await c.query("BEGIN");
-  const took=await c.query("DELETE FROM identity.passkey_challenges WHERE challenge=$1 AND kind='login' AND account_id=$2 AND expires_at>clock_timestamp() RETURNING account_id",[p.challenge,p.accountId]);
-  if(took.rowCount!==1){await c.query("ROLLBACK");return {ok:false,reason:"challenge-missing-or-expired"};}
-  const upd=await c.query("UPDATE identity.passkey_credentials SET sign_count=$2,last_used_at=clock_timestamp() WHERE id=$1 AND account_id=$3 AND sign_count=$4 RETURNING id",[p.credentialRowId,p.newCounter,p.accountId,p.prevCounter]);
-  if(upd.rowCount!==1){await c.query("ROLLBACK");return {ok:false,reason:"counter-race"};}
-  const s=await c.query("INSERT INTO identity.sessions(account_id,token_hash,level) VALUES($1,$2,'passkey') RETURNING id,expires_at::text",[p.accountId,digest(p.token)]);
-  await c.query("COMMIT");
-  return {ok:true,sessionId:s.rows[0].id as string,expiresAt:s.rows[0].expiresAt as string};
- }catch(e){try{await c.query("ROLLBACK");}catch{}throw e;}finally{c.release();}
+ if(!Number.isSafeInteger(p.prevCounter)||!Number.isSafeInteger(p.newCounter)||
+    p.prevCounter<0||p.newCounter<0||p.prevCounter>4294967295||p.newCounter>4294967295||
+    (!(p.prevCounter===0&&p.newCounter===0)&&p.newCounter<=p.prevCounter))return {ok:false,reason:"counter-not-advancing"};
+ const out=await pool.query("SELECT identity.complete_passkey_login($1,$2,$3,$4,$5,$6) AS result",
+  [p.accountId,p.credentialRowId,p.prevCounter,p.newCounter,p.challenge,digest(p.token)]);
+ const result=out.rows[0]?.result as PasskeyLoginCompletion|undefined;
+ if(result?.ok===true&&typeof result.sessionId==="string"&&typeof result.expiresAt==="string"&&Number.isFinite(Date.parse(result.expiresAt)))return result;
+ if(result?.ok===false&&["counter-not-advancing","challenge-missing-or-expired","counter-race","account-inactive"].includes(result.reason))return result;
+ throw Error("invalid passkey completion receipt");
 }
 
 export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,actor:(q:FastifyRequest,touch?:boolean)=>Promise<Actor|null>,audit:Audit){
@@ -136,8 +132,9 @@ export async function registerIdentityPasskey(app:FastifyInstance,pool:pg.Pool,a
     credential:{id:row.credential_id as string,publicKey:unb64(row.public_key as string),counter:Number(row.sign_count),transports:(row.transports as unknown as AuthenticatorTransportFuture[]|null)??undefined},
     requireUserVerification:true});
    if(!v.verified)return fail(q,r,401,"passkey-login-denied");
-   const prev=Number(row.sign_count)||0;
-   const newCounter=Number(v.authenticationInfo?.newCounter)||0;
+   const prev=Number(row.sign_count);
+   const newCounter=v.authenticationInfo?.newCounter;
+   if(typeof newCounter!=="number")return fail(q,r,401,"passkey-login-denied");
    const token=newToken();
    const done=await completePasskeyLogin(pool,{accountId:acc.id as string,credentialRowId:row.id as string,prevCounter:prev,newCounter,challenge:clientData.challenge,token});
    if(!done.ok){await audit(pool,"passkey_login_denied",q,acc.id,null);return fail(q,r,401,"passkey-login-denied");}

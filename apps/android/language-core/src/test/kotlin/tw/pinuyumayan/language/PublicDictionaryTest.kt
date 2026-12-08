@@ -1,4 +1,5 @@
 package tw.pinuyumayan.language
+import java.net.URI
 import org.junit.Assert.*
 import org.junit.Test
 import kotlinx.coroutines.runBlocking
@@ -18,6 +19,14 @@ class PublicDictionaryTest{
   assertTrue(newDialect.path().endsWith("&page=1&limit=10"))
  }
  @Test fun preservesOriginal(){val r=PublicDictionaryParser.result(result(),DictionaryQuery());assertEquals(1,r.total);assertEquals("e\u0301-test",r.items.single().original);assertEquals("https://creativecommons.org/licenses/by-nc-sa/4.0/",r.items.single().licenseUrl)}
+ @Test fun shareUsesOnlyValidatedWordIdAndExplicitBetaOrigin() {
+  val word = PublicDictionaryParser.detail(w, id)
+  val origin = URI("https://beta.pinuyumayan.tw")
+  assertEquals("https://beta.pinuyumayan.tw/learn/dictionary/$id", word.shareLink(origin).toASCIIString())
+  assertThrows(IllegalArgumentException::class.java) { word.copy(id="../private").shareLink(origin) }
+  assertThrows(IllegalArgumentException::class.java) { word.shareLink(URI("https://beta.pinuyumayan.tw?token=fixture")) }
+  assertThrows(IllegalArgumentException::class.java) { word.shareLink(URI("https://pinuyumayan.tw")) }
+ }
  @Test fun rejectsPrivateAndPending(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(scope="validation"),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result().replace("\"cultureState\":\"approved\"","\"cultureState\":\"pending\""),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.detail(w.replace("\"audioReferences\":1","\"audioReferences\":1,\"privateAudio\":\"fixture\""),id)}}
  @Test fun scopeAndPage(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(),DictionaryQuery(dialect=Dialect.Nanwang))};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(),DictionaryQuery(page=2))};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result("["+w+","+w+"]",2),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(total=0),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.detail(w,"d".repeat(64))}}
  @Test fun rejectsMissingRowsAndInconsistentCounts(){assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result(items="[]"),DictionaryQuery())};assertThrows(IllegalArgumentException::class.java){PublicDictionaryParser.result(result().replace("\"count\":1","\"count\":0"),DictionaryQuery())}}

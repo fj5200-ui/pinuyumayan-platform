@@ -8,6 +8,7 @@ import java.io.StringReader
 import java.net.URI
 import java.net.URLEncoder
 import java.text.Normalizer
+import tw.pinuyumayan.navigation.verifyPublicWebOrigin
 
 private val bad=Regex("[\\u0000-\\u001f\\u007f\\u202a-\\u202e\\u2066-\\u2069]")
 private val idPattern=Regex("[a-f0-9]{64}")
@@ -29,6 +30,11 @@ data class DictionaryQuery(val text:String="",val dialect:Dialect?=null,val sour
 }
 data class DictionaryWord(val id:String,val dialect:Dialect,val source:Source,val sourceRecordId:String,val sourcePath:String,val sourceSha256:String,val sourceCommit:String,val original:String,val standard:String,val originalPhonetic:String?,val standardPhonetic:String?,val zh:List<String>,val en:List<String>,val citation:String,val audioReferences:Int){
  val licenseUrl:String get()=if(source==Source.ILRDF)"https://creativecommons.org/licenses/by-nc/4.0/" else "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+
+ internal fun shareLink(origin: URI): URI {
+  require(idPattern.matches(id))
+  return verifyPublicWebOrigin(origin).resolve("/learn/dictionary/$id")
+ }
 }
 data class DictionaryCount(val dialect:Dialect,val source:Source,val count:Int)
 data class DictionaryResult(val total:Int,val page:Int,val limit:Int,val items:List<DictionaryWord>,val counts:List<DictionaryCount>)

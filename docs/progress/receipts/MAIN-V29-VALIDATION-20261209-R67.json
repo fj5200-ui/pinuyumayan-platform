@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R67",
+  "verifiedAt": "2026-12-09T06:22:05.948870+08:00",
+  "sourceCommit": "66be91b4c3d6a31745ecddf42ff061aacfffa22c",
+  "evidenceCommit": "b074393c1661b857fb6ec553451a4a430f522e5c",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r67-notification-cursor/after.log": "bb68f5b1acdf696eb47428e8a192031a0d086c84a91eb59de21129409ea91d7f",
+    "docs/verification/20261209-r67-notification-cursor/before.log": "6a2b828a8870a360053c939c5ba78f86b6cb326f88f3cc0abdfe72f3c3dca962",
+    "docs/verification/20261209-r67-notification-cursor/final-http.log": "360e630b598581a804d8ffce496eeeba59573169fadcf07d9abd3b6838c8a519",
+    "docs/verification/20261209-r67-notification-cursor/final-sql.log": "10d62a8718abc2474773df317e562686e6b27756b4f08be3a32264e7d7357015",
+    "docs/verification/20261209-r67-notification-cursor/http.log": "ae797a49ac3e235d0ebfc1116664dbe5eec918a812a6b4b0575811501ca84c22",
+    "docs/verification/20261209-r67-notification-cursor/node.log": "570360dfbf1ac64d8bb6865ab66d8183f56a82dc3edefbeab1bffe251a03d8b8",
+    "docs/verification/20261209-r67-notification-cursor/scope.txt": "19a3414de87105df60bebf50916b4059ab607d9e065862808f642673bc3ad61f",
+    "docs/verification/20261209-r67-notification-cursor/tsc.log": "7a766cf183839db16be1397012602f45eac5c968d6e04f236a254ca9f4a590e5"
+  },
+  "testCounts": {
+    "unitPassed": 371,
+    "unitTotal": 371,
+    "httpBoundaryPassed": 74,
+    "httpBoundaryTotal": 74
+  }
+}

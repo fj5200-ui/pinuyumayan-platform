@@ -14,7 +14,7 @@ test("community topic tabs map exactly to the eight V2.9 topics",()=>{
  assert.equal(parseSocialQuery({view:"feed",topic:"world"}),null);
 });
 test("topic tab query round-trips through URL serialization",()=>{
- const q=parseSocialQuery({view:"feed",filter:"latest",topic:"language",limit:20,cursor:null});
+ const q=parseSocialQuery({view:"feed",filter:"latest",topic:"language",limit:"20",cursor:null});
  assert.ok(q);
  const back=parseSocialQuery(Object.fromEntries(new URLSearchParams(socialQueryString(q))));
  assert.deepEqual(back,q);

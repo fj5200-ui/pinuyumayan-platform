@@ -1,0 +1,4 @@
+kotlinc 2.3.0 (Kotlin/JVM) + JUnit 4.13.2 on JVM
+source: apps/android/language-core/src/main/kotlin/tw/pinuyumayan/sync/SyncCore.kt
+test: apps/android/language-core/src/test/kotlin/tw/pinuyumayan/sync/SyncCoreTest.kt
+result: OK (6 tests)

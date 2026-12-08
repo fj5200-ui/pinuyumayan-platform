@@ -1,0 +1,13 @@
+BEGIN
+SET
+SET
+NOTICE:  PASS pending registration accepts real-email identifier and scrypt password shape
+NOTICE:  PASS pending registration identifier uniqueness
+NOTICE:  PASS lowercase identifier enforcement on pending registrations
+NOTICE:  PASS completed registration account starts validation-only with member/self grant
+NOTICE:  PASS production accounts cannot use .invalid domains
+NOTICE:  PASS real-domain production account structurally allowed (cutover-ready)
+NOTICE:  PASS mail delivery receipt stores hash+domain only
+NOTICE:  PASS registration audit events accepted
+DO
+COMMIT

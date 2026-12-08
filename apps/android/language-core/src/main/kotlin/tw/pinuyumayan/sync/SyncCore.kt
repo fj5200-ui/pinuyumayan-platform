@@ -25,7 +25,8 @@ class SyncJournal(private val capacity: Int = 512) {
     }
 
     /** 重放未確認操作（重連後）：依 seq 升冪，最多 limit 筆；回傳批次與下一游標。 */
-    fun replay(limit: Int = 64): List<SyncOp> = ops.values.sortedBy { it.seq }.take(limit)
+    fun replay(limit: Int = 64, kind: String? = null): List<SyncOp> =
+        ops.values.filter { kind == null || it.kind == kind }.sortedBy { it.seq }.take(limit)
 
     fun ack(opIds: List<String>): Int {
         var n = 0

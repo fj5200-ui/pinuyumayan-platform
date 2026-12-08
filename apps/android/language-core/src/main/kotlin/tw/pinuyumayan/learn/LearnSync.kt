@@ -74,11 +74,18 @@ object LearnSync {
 
     /** 排出待上傳批次（seq 升冪，SyncJournal.replay 已保證）。 */
     fun drain(journal: SyncJournal, limit: Int = 64): List<SyncOp> =
-        journal.replay(limit).filter { it.kind == KIND }
+        journal.replay(limit, kind = KIND)
 
     /** 上傳成功後確認；accepted 與 duplicates 都從日誌清除（重放冪等，不重送）。 */
-    fun ackResult(journal: SyncJournal, result: SyncResult): Int =
-        journal.ack(result.accepted + result.duplicates)
+    fun ackResult(journal: SyncJournal, sent: List<SyncOp>, result: SyncResult): Int {
+        sent.forEach { requireOpKind(it.kind) }
+        val sentIds = sent.map { it.opId }.toSet()
+        val confirmed = result.accepted + result.duplicates
+        require(confirmed.all { it in sentIds } && confirmed.distinct().size == confirmed.size) {
+            "invalid acknowledgement outside sent learning batch"
+        }
+        return journal.ack(confirmed)
+    }
 
     /** 重試狀態（opId → 嘗試次數），達上限者丟棄（沿用 DirectMessageSyncPolicy 語意）。 */
     data class RetryState(val attempts: Map<String, Int> = emptyMap())
@@ -116,8 +123,10 @@ object LearnSync {
         if (plan.send.isEmpty()) return SyncOutcome(emptyList(), emptyList(), plan.dropped, emptyList())
         return try {
             val result = transport(plan.send)
-            ackResult(journal, result)
-            SyncOutcome(result.accepted, result.duplicates, plan.dropped, emptyList())
+            ackResult(journal, plan.send, result)
+            val confirmed = (result.accepted + result.duplicates).toSet()
+            SyncOutcome(result.accepted, result.duplicates, plan.dropped,
+                plan.send.map { it.opId }.filterNot { it in confirmed })
         } catch (e: Exception) {
             SyncOutcome(emptyList(), emptyList(), plan.dropped, plan.send.map { it.opId })
         }
@@ -133,19 +142,16 @@ object LearnSync {
         require(lastSyncedAtMs >= 0) { "lastSyncedAtMs must be non-negative" }
         val toUpload = local.filter { it.updatedAtMs > lastSyncedAtMs }.sortedBy { it.updatedAtMs }
         val byLesson = HashMap<String, LessonProgress>()
-        local.forEach { byLesson[it.lessonId] = it }
-        server.forEach { byLesson[it.lessonId] = it }
-        val policyLocal = local.map { it.asPolicyProgress() }
-        val policyServer = server.map { it.asPolicyProgress() }
-        val winners = LearningSyncPolicy.merge(policyLocal, policyServer).associateBy { it.targetId }
-        val merged = byLesson.keys.sorted().map { id ->
-            val winner = winners[id]!!
-            (byLesson[id]!!).copy(
-                positionMs = winner.positionMs,
-                completed = winner.completed,
-                updatedAtMs = winner.updatedAtMs,
-            )
+        // Preserve the entire winning record, including its sentence index.
+        // Same timestamp: completed wins; otherwise retain the server-first record.
+        (server + local).forEach { candidate ->
+            val old = byLesson[candidate.lessonId]
+            if (old == null || candidate.updatedAtMs > old.updatedAtMs ||
+                (candidate.updatedAtMs == old.updatedAtMs && candidate.completed && !old.completed)) {
+                byLesson[candidate.lessonId] = candidate
+            }
         }
+        val merged = byLesson.keys.sorted().map { byLesson.getValue(it) }
         return Reconcile(toUpload, merged)
     }
 

@@ -136,4 +136,36 @@ class LearnSyncTest {
         try { LearnSync.enqueue(j, progress(lessonId = "x".repeat(65)), 0); fail("long lessonId accepted") } catch (e: IllegalArgumentException) {}
         assertEquals(0, j.size())
     }
+
+    @Test fun mixedJournalDoesNotStarveLearning() {
+        val j = SyncJournal()
+        j.push(tw.pinuyumayan.sync.SyncOp("dm1", "dm.send", 1, 1, "{}"))
+        LearnSync.enqueue(j, progress("l1"), 2)
+        assertEquals(listOf(LearnSync.opIdOf(progress("l1"))), LearnSync.drain(j, 1).map { it.opId })
+    }
+
+    @Test fun unexpectedAckCannotRemoveUnsentOperations() {
+        val j = SyncJournal()
+        j.push(tw.pinuyumayan.sync.SyncOp("dm1", "dm.send", 2, 1, "{}"))
+        LearnSync.enqueue(j, progress("l1"), 1)
+        val result = LearnSync.syncOnce(j, { SyncResult(listOf("dm1"), emptyList(), 1) }, limit = 1)
+        assertEquals(2, j.size())
+        assertTrue(result.accepted.isEmpty())
+        assertEquals(1, result.failed.size)
+    }
+
+    @Test fun partialAckReportsUnconfirmedAndPreservesThem() {
+        val j = SyncJournal()
+        LearnSync.enqueue(j, progress("l1"), 1)
+        LearnSync.enqueue(j, progress("l2"), 2)
+        val result = LearnSync.syncOnce(j, { ops -> SyncResult(listOf(ops[0].opId), emptyList(), 1) })
+        assertEquals(listOf(LearnSync.opIdOf(progress("l2"))), result.failed)
+        assertEquals(1, j.size())
+    }
+
+    @Test fun reconcileKeepsAllFieldsFromWinningRecord() {
+        val local = progress("l1", sentenceIndex = 4, positionMs = 500, completed = true, updatedAtMs = 4000)
+        val remote = progress("l1", sentenceIndex = 1, positionMs = 100, completed = false, updatedAtMs = 3000)
+        assertEquals(local, LearnSync.reconcile(listOf(local), listOf(remote), 0).merged.single())
+    }
 }

@@ -51,3 +51,49 @@ export function notificationHref(x:NotificationItem):string{
  return x.target.kind==="devices"?"/member/devices":"/cms/"+x.target.kind+"?id="+encodeURIComponent(x.target.id);
 }
 export const EVENT_LABELS:Record<NotificationEvent,string>={login_success:"帳號登入成功",session_revoked:"其他登入工作階段已撤銷",return:"內容已退回修正",approve:"內容已核准",publish:"內容已發布",schedule:"內容已設定排程發布",withdraw:"內容已取消發布",cancelSchedule:"內容已取消排程",support_reply:"客服已回覆案件",support_waiting:"客服請您補充案件資料",support_resolved:"客服已提出案件解決結果",support_closed:"客服已結束案件",support_member_reply:"會員已補充案件資料",support_member_closed:"會員已確認案件結案",support_reopened:"會員已重新開啟案件",support_withdrawn:"會員已撤回案件"};
+// 即時事件輪詢與推播權杖契約（eng-17-01）
+export type NotificationPoll={schemaVersion:"1.1.0";generation:typeof GENERATION;scope:"self";unread:number;latest:string|null;events:NotificationItem[];nextCursor:string|null};
+export function isNotificationPoll(x:unknown):x is NotificationPoll{
+ if(!rec(x)||!exact(x,["schemaVersion","generation","scope","unread","latest","events","nextCursor"]))return false;
+ if(x.schemaVersion!=="1.1.0"||x.generation!==GENERATION||x.scope!=="self")return false;
+ if(!integer(x.unread,0))return false;
+ if(!(x.latest===null||parseNotificationCursor(x.latest)))return false;
+ if(!Array.isArray(x.events)||x.events.length>50||!x.events.every(isNotificationItem))return false;
+ const ev=x.events as NotificationItem[];
+ if(x.latest===null&&(ev.length>0||x.nextCursor!==null))return false;
+ if(ev.some((i,n)=>n>0&&notificationCursor(ev[n-1])>=notificationCursor(i)))return false;
+ if(x.latest!==null&&ev.some(i=>notificationCursor(i)>String(x.latest)))return false;
+ return ev.length===0?x.nextCursor===null:x.nextCursor===notificationCursor(ev[ev.length-1]);
+}
+export type UnreadCount={schemaVersion:"1.1.0";generation:typeof GENERATION;scope:"self";unread:number};
+export const isUnreadCount=(x:unknown):x is UnreadCount=>rec(x)&&exact(x,["schemaVersion","generation","scope","unread"])&&x.schemaVersion==="1.1.0"&&x.generation===GENERATION&&x.scope==="self"&&integer(x.unread,0);
+export const PUSH_PLATFORMS=["android","ios","web"] as const;
+export type PushPlatform=typeof PUSH_PLATFORMS[number];
+export type PushTokenInput={token:string;platform:PushPlatform;label?:string};
+export type PushRevokeInput={token:string};
+export function isPushTokenInput(v:unknown):v is PushTokenInput{
+ if(!rec(v))return false;
+ if(!exact(v,["token","platform"])&&!exact(v,["token","platform","label"]))return false;
+ if(typeof v.token!=="string"||v.token.length<100||v.token.length>4096)return false;
+ if(!(PUSH_PLATFORMS as readonly string[]).includes(v.platform as string))return false;
+ if(v.label===undefined)return true;
+ return typeof v.label==="string"&&v.label.length>=1&&v.label.length<=40&&v.label===v.label.trim()&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(v.label);
+}
+export type PushDevice={platform:PushPlatform;label:string|null;tokenHash:string;registeredAt:string;lastSeenAt:string|null};
+export type PushDeviceList={schemaVersion:"1.1.0";generation:typeof GENERATION;devices:PushDevice[]};
+export function isPushDeviceList(x:unknown):x is PushDeviceList{
+ if(!rec(x)||!exact(x,["schemaVersion","generation","devices"]))return false;
+ if(x.schemaVersion!=="1.1.0"||x.generation!==GENERATION)return false;
+ if(!Array.isArray(x.devices)||x.devices.length>8)return false;
+ return x.devices.every(d=>{
+  if(!rec(d)||!exact(d,["platform","label","tokenHash","registeredAt","lastSeenAt"]))return false;
+  return (PUSH_PLATFORMS as readonly string[]).includes(String(d.platform))
+   &&(d.label===null||(typeof d.label==="string"&&d.label.length>=1&&d.label.length<=40))
+   &&typeof d.tokenHash==="string"&&/^[a-f0-9]{16}$/.test(d.tokenHash)
+   &&iso(d.registeredAt)&&(d.lastSeenAt===null||iso(d.lastSeenAt));
+ });
+}
+export type PushReceipt={schemaVersion:"1.1.0";generation:typeof GENERATION;registered:number};
+export const isPushReceipt=(x:unknown):x is PushReceipt=>rec(x)&&exact(x,["schemaVersion","generation","registered"])&&x.schemaVersion==="1.1.0"&&x.generation===GENERATION&&integer(x.registered,0,8);
+export type PushRevokeReceipt={schemaVersion:"1.1.0";generation:typeof GENERATION;revoked:number};
+export const isPushRevokeReceipt=(x:unknown):x is PushRevokeReceipt=>rec(x)&&exact(x,["schemaVersion","generation","revoked"])&&x.schemaVersion==="1.1.0"&&x.generation===GENERATION&&integer(x.revoked,0,8);

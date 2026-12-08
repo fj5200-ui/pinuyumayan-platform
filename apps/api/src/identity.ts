@@ -10,6 +10,7 @@ import {registerHomeWorkflow} from "./home-workflow.ts";
 import {registerContentWorkflow} from "./content-workflow.ts";
 import {registerMember} from "./member.ts";
 import {registerNotifications} from "./notifications.ts";
+import {registerNotificationsRealtime} from "./notifications-realtime.ts";
 import {registerNotificationPreferences} from "./notification-preferences.ts";
 import {registerCommunication} from "./communication.ts";
 import {registerSocial} from "./social.ts";
@@ -58,6 +59,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   registerKnowledgePrivate(a,pool,actor,fail);
   registerMember(a,pool,actor,fail);
   registerNotifications(a,pool,actor,fail);
+  registerNotificationsRealtime(a,pool,actor,fail);
   registerNotificationPreferences(a,pool,actor,fail);
   registerCommunication(a,pool,actor,fail);
   registerSocial(a,pool,actor,fail);

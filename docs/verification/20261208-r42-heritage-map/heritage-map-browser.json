@@ -1,0 +1,67 @@
+{
+  "fixture": "synthetic public heritage projection only",
+  "checks": [
+    {
+      "name": "320 light fits viewport and 44px target",
+      "passed": true
+    },
+    {
+      "name": "390 dark fits viewport and 44px target",
+      "passed": true
+    },
+    {
+      "name": "1440 light fits viewport and 44px target",
+      "passed": true
+    },
+    {
+      "name": "overview pins only the two precise matches",
+      "passed": true
+    },
+    {
+      "name": "query and category are forwarded with the configured bounds",
+      "passed": true
+    },
+    {
+      "name": "cluster action loads its actual bounds and resets list pagination",
+      "passed": true
+    },
+    {
+      "name": "zoom and pager retain the same search, category, and bounds",
+      "passed": true
+    },
+    {
+      "name": "list and map read the same selected bounds",
+      "passed": true
+    },
+    {
+      "name": "form submission keeps the viewport and locates the matching public site",
+      "passed": true
+    },
+    {
+      "name": "singleton opens the actual public detail",
+      "passed": true
+    },
+    {
+      "name": "overview resets only geographic bounds",
+      "passed": true
+    },
+    {
+      "name": "故障測試 shows unavailable while the list remains usable",
+      "passed": true
+    },
+    {
+      "name": "過期範圍 shows unavailable while the list remains usable",
+      "passed": true
+    },
+    {
+      "name": "approximate location remains searchable without a point",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "requests": 22,
+  "errors": []
+}

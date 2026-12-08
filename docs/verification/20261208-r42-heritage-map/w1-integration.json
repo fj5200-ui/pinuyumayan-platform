@@ -1,0 +1,38 @@
+{
+  "verifiedAtTaipei": "2026-12-08T08:16:59+08:00",
+  "host": "W1",
+  "job": "cmw1xtyoxa",
+  "exitCode": 0,
+  "baseCommit": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "sourceCommit": "2b4a88b1a59a37bec6788ff3987ba8e3dbd1ad83",
+  "integrationCommit": "98a39a55d69a483ed09e207b28a6b15ac114cc67",
+  "runtime": {
+    "node": "24.23.0",
+    "next": "16.4.6",
+    "sameLockDependencyCache": true,
+    "dockerNetwork": "none"
+  },
+  "checks": {
+    "nodePassed": 223,
+    "nodeTotal": 223,
+    "pythonPassed": 7,
+    "pythonTotal": 7,
+    "browserPassed": 15,
+    "browserTotal": 15,
+    "apiTypecheck": true,
+    "openApiRegenerationClean": true,
+    "webProductionBuild": true,
+    "mapViewportsPx": [320, 390, 1440],
+    "mapBrowserPublicApiFixture": "synthetic",
+    "productionServiceAccessed": false,
+    "externalBasemapLoaded": false
+  },
+  "artifactSha256": {
+    "api.log": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+    "map-browser.log": "794fb64c4f42a945c4a32a43b8ce9e966cb08f742eeff2504299fd3bf0d18547",
+    "node.log": "06cfc8d73f7f67853915d530e5046592724744a0339b733f7a92cdb2039dff31",
+    "py.log": "6074ddedcf8c1fada5bfa60debb82b81603b880f733a694be4b62f3f0eba8dad",
+    "web.log": "acc2e3474b5e00fbf625638f83ed5dec3698fec476bb3510ec97622bccd647f3",
+    "heritage-map-browser.json": "40a852e63d7100d971c0bcf0e56b9032bf575fd9a37e604d41fa2fddfe40c7ce"
+  }
+}

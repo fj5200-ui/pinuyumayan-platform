@@ -1,0 +1,60 @@
+{
+  "verifiedAtTaipei": "2026-12-08T08:14:14+08:00",
+  "mainHandoffBaseline": "576624ff8c8fd13d47105c47d9016626903085e0",
+  "historicalBetaWebSource": "fc6ad0c81ef34f7dc5df72708d886ce08c8ef045",
+  "historicalBetaWebImageId": "sha256:9e454652e206754cb16bb0516bba63303e607172c20c912febb0ff8ce9eaa7f8",
+  "priorBetaApiSource": "4732ccbaae3dbfda95402191b68be7edff54420b",
+  "priorBetaApiImageId": "sha256:e4a6ceb66d519104bf22f63d32c1e399df6838c5b158744134f6f7fe18641d87",
+  "isSameImageId": false,
+  "candidateImageTag": "pinu-r42-beta-web-fc6ad0c:gwzqfylo",
+  "candidateImageId": "sha256:5d1e658f4ba73836cd7c2f2ae9b5cec6f2676f22a6dd43d46e8c6ebad213fe38",
+  "pinnedBaseImageId": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+  "verifiedInputs": {
+    "sourceArchiveSha256": "e640daa6d4bf252b3fc0a2358bb7e0c5ee1c20143a67b30f2d737ff4a11f1533",
+    "sourceManifestSha256": "fb943bc0e5a29eba1f9829ff67b01fba96a5a2622035e02fba3cd6ad3a97e61a",
+    "runtimeArtifactsManifestSha256": "577e112d556d845cea156c614910baf740c2c7d261fd01aeb0252bfa564472cc",
+    "dockerfileSha256": "3b3fa585f6e31af79f661d2bc22adcfcf065f1b158d36ef52f6ba1ec682250d4",
+    "sameSourceLockSha256": "02c62241821719a85777bc063cc6db2b56c579b65b93d6b1aa15dc641512c4ce",
+    "count": 6181,
+    "bytes": 106352758,
+    "hashSizeModeMatch": true,
+    "secretLikePaths": 0
+  },
+  "runtimeEvidence": {
+    "runtimeUser": "node",
+    "networkMode": "none",
+    "readonlyRootfs": true,
+    "hostBinds": 0,
+    "publishedPorts": 0,
+    "port": 3100,
+    "rails": "loopback-only runtime; both API origins pointed to unavailable loopback; no live data or external secrets configured",
+    "homeStatus": 200,
+    "homeContentType": "text/html; charset=utf-8",
+    "workspaceAnonymousStatus": 401,
+    "compiledAssetStatus": 200,
+    "compiledAssetBytes": 1345,
+    "networkIsolatedAndBackendUnavailable": true,
+    "positiveChecks": 3
+  },
+  "retainedBundle": {
+    "hostRole": "W1",
+    "path": "/srv/pinuyumayan-validation/main-r42-beta-web-recovery.gwZQFYLO/candidate-image.tar.gz",
+    "sha256": "660e89e9be8f8032af8435fc2a3ec2d1088af168d5ac935e8b5ab0f6bab396fe",
+    "bytes": 114676081
+  },
+  "actions": {
+    "runtimeRepackaged": true,
+    "nextRecompiled": false,
+    "publicRollout": false,
+    "liveServicesChanged": false,
+    "restoredDatabaseAttached": false,
+    "credentialRead": false,
+    "realDataWritten": false,
+    "smokeContainerRemoved": true
+  },
+  "limits": [
+    "No present beta Web/API pairing revalidation against live or staging data",
+    "Independent runtime security and approved rollout checks still apply",
+    "Does not contain new MAIN product functionality"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "scope": "Immutable same-revision Web and API artifact packaging, inventory matching and isolated paired recovery",
+  "sourceCommit": "eec0390dc578d72fb581ff60a38eb5b363e3c6f9",
+  "verifiedBuildSource": "c1e51096609b51345009e59d6048c47ed1a4821b",
+  "webBuildId": "A3aZrXSN4yu9I_GyZ8fvn",
+  "exactSourceTreeSha256": {
+    "webReleaseInputs": "dcaef67516610bbd108bf8fab9d43a5171f9161caba2f85859348b4d31184a7d",
+    "apiReleaseInputs": "521f0e43ae3da274fba81b8a1877a52adb32c7bbc53a2cc2ba1a7144ce6c0293"
+  },
+  "dependencyLockSha256": "931da2a45d520aaf0c4dfafb6726e1aeb2fd6393a77f17ee5ef6dbc9e13057ec",
+  "releaseBaseImageId": "sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448",
+  "fixturePostgisImageId": "sha256:9a7a49a83c6f54af32019874c8f7728f180c9f4f3a2d8f6ac3c64bce22d24bcf",
+  "jobs": {
+    "webPackaging": "1pprub6u5i",
+    "apiFirstPreflight": "xpdvkt8n0m",
+    "apiImageBuilt": "vrdl6r5gqi",
+    "apiInventoryAndArchive": "cr123411a6",
+    "immutablePair": "yveyk6a6v0"
+  },
+  "host": "W1",
+  "packages": {
+    "api": {
+      "archive": {
+        "bytes": 87769720,
+        "gzipVerified": true,
+        "path": "/srv/pinuyumayan-validation/main-r46-beta-package.aqWtjg1n/api/image.tar.gz",
+        "sha256": "700c1fea3eaa2781af31e2c475bc88d50be0169d8e6a785edef5ffae147bf032"
+      },
+      "artifactSha256": {
+        "deps.paths": "5697960b6130e9a0b3d7e2d6b80949857cd16e61911a463f78dd0996f6c5076a",
+        "finish-api.sh": "a4b6a759d10b14e0bc9e015f1af84fad41e64d7898e27507a8f860bf18fdb245",
+        "image-build.log": "aaa8094e5f0824e862648b5c68632eef3913b4dbe0692597fb7e2e7762bd7cba",
+        "image-id.txt": "2b65c1a680a2dd47b367889a70743a519f11011c56c75bf67df3e41774593c60",
+        "image-source.canonical.sha256": "d0921cf24ba260124a6106660937a761363c813afd8c9049529d31c730bb5881",
+        "image-tag.txt": "c0c7e4741e433dafe3cbec7cabe6abaf2ba753bb6a4ad8f34020a967868169c5",
+        "import-smoke.json": "dc2a68684408ac05b6550ed5f4048a900290140675d634c37939a3d84adae04d",
+        "package-api.sh": "33a3fef7349969e95fc576a3b0410501603e84b8cfcd2921fc444cd4205b745b",
+        "production-dependency-inventory.json": "d5af1cce0682c6c46de88f8cd1f485ccdeb38c6e63535cf3f58d3074276c7135"
+      },
+      "imageId": "sha256:0bada3459b715788a208864160e43b79904558911eda31f9c62d18e45fbcb89f",
+      "inventory": {
+        "files": 92,
+        "sha256": "d0921cf24ba260124a6106660937a761363c813afd8c9049529d31c730bb5881"
+      },
+      "packagingInputs": {
+        "lockInventorySha256": "d5af1cce0682c6c46de88f8cd1f485ccdeb38c6e63535cf3f58d3074276c7135",
+        "runtimeLockPackages": 64
+      },
+      "smoke": {
+        "dependencyImports": 3,
+        "networkMode": "none",
+        "node": "v24.23.0",
+        "uid": 1000
+      },
+      "tag": "pinu-main-beta-api:eec0390dc578-aqwtjg1n"
+    },
+    "web": {
+      "archive": {
+        "bytes": 179839462,
+        "gzipVerified": true,
+        "path": "/srv/pinuyumayan-validation/main-r46-beta-package.aqWtjg1n/web/image.tar.gz",
+        "sha256": "fa1f66515976fb0e364a9f867b99371f04e56cca1f45e7de042d8d1c409885c5"
+      },
+      "artifactSha256": {
+        "image-build.log": "6655a5e79e1366df469104f43740191be2a4a6178044212773d9443014d6af41",
+        "image-id.txt": "c2824a70615a48348930175b60b8827fd29b6858b645bc3ecc83738377021012",
+        "image-tag.txt": "47ea7faec89b1a88b7c6a8f3ceb5623a427bc782edde8b5da6164f67e08deb0a",
+        "image-web.canonical.sha256": "3c204218c0253b2dab852c7c67cb4d77abdf6680b9a025ba4fc1e0ae75ffbb9b",
+        "package-web.sh": "82ee4b111d17513253677c6bbd46ebc0f73424638f430265b311fd49abf390c5",
+        "smoke.json": "7ec609ccc862d0e7bb7baf394458379d0a60e0e8742c8be9766bd3eaf0a3114c"
+      },
+      "imageId": "sha256:b5fb70edc595d2b6bd5611cc0eb53221b78ad04b44ac344646e0cddba8b2e4db",
+      "inventory": {
+        "files": 419,
+        "sha256": "3c204218c0253b2dab852c7c67cb4d77abdf6680b9a025ba4fc1e0ae75ffbb9b"
+      },
+      "packagingInputs": {
+        "compiledFiles": 419,
+        "compiledTreeSha256": "eaa061941a0f0a229651e1d65c3a1776b21edd0086b18c8602466ec1b1ded4cf",
+        "productionLockPackagesVerified": 23
+      },
+      "smoke": {
+        "checks": {
+          "asset": 200,
+          "disconnectedStatusBff": 503,
+          "health": 200,
+          "home": 200,
+          "login": 200,
+          "privateApi": 401,
+          "privatePage": 307,
+          "statusPage": 200
+        },
+        "node": "v24.23.0",
+        "passed": true,
+        "releasePort": 3281,
+        "uid": 1000
+      },
+      "tag": "pinu-main-beta-web:eec0390dc578-aqwtjg1n"
+    }
+  },
+  "pairArtifactSha256": {
+    "out/before.json": "c61ceac2db57c155538ca792775ead0e0d377361dbbcb395ee3add9387957a62",
+    "out/cleanup.json": "c77ab52c27e2b42a1e4c3bc0a82152927b6bb2336ebf79db991499f4944dbbdd",
+    "out/migrations.log": "963883cb87b3e445a5531d068da9e1b7cd2d86bf42a2db9120ef63e3f193d470",
+    "out/outage.json": "4ea513928319129eb5371e40feebd9fbdf421423de09baaaa317ac56ce6c18f5",
+    "out/pair-runtime.json": "7d116172ce7bb740806ffb705e6e567c0005d8e388fd89f810733299ce4e7071",
+    "out/recovered.json": "03bd7997070da60d3073adf334c99bb9837568e1ebddb3111f960bcb4bc2d0f5",
+    "pair-probe.mjs": "9f4c4103b04856debb0492a55169a245f7997ef44bc3f75a9f8079699f2cb0e0",
+    "prepare.py": "fa69aaad97e4c487eeb3de1826cdad805d2e13337a64c8a88d8e67f665f80bcd",
+    "run.sh": "45515fb02b8fc1bec75ece9854df6c4e7ac4ba15dd9e8441e42c6d1f683021ed",
+    "seed.mjs": "ac0e115fed2b0d59135defa183ac83a1b553ca03b1a0d01df093ef09ddbbc1d7"
+  },
+  "pairProof": {
+    "before": {
+      "anonymousIdentity": 401,
+      "apiHealth": 200,
+      "authenticatedIdentity": 200,
+      "operational": 1,
+      "phase": "before",
+      "realBffLogin": 200,
+      "sameSyntheticIdentity": true,
+      "secureSessionCookie": true,
+      "statusBff": 200,
+      "unknown": 9,
+      "webHealth": 200
+    },
+    "cleanup": {
+      "remainingFixtureResources": 0,
+      "workflowExitCode": 0
+    },
+    "outage": {
+      "apiHealth": 503,
+      "authenticatedIdentity": 503,
+      "phase": "outage",
+      "publicFailureShape": true,
+      "statusBff": 503,
+      "webHealth": 200
+    },
+    "pair-runtime": {
+      "apiRestarts": 0,
+      "existingVolumeUsed": false,
+      "migrationsApplied": 24,
+      "networkInternal": true,
+      "originalObservationPersisted": true,
+      "publishedPorts": [],
+      "sameApiProcess": true
+    },
+    "recovered": {
+      "apiHealth": 200,
+      "authenticatedIdentity": 200,
+      "operational": 1,
+      "phase": "recovered",
+      "sameSyntheticIdentity": true,
+      "statusBff": 200,
+      "unknown": 9,
+      "webHealth": 200
+    }
+  },
+  "remotePath": "/srv/pinuyumayan-validation/main-r46-beta-package.aqWtjg1n",
+  "verifiedAtTaipei": "2026-12-08T09:44:59+08:00",
+  "corrections": {
+    "apiPreflight": "Corrected one character in the expected Git input tree hash against the exact MAIN Git tree.",
+    "packageInventory": "Normalized path ordering after different host and container locale orders. All file digests matched and the original images were retained."
+  },
+  "runtimePair": {
+    "webPort": 3100,
+    "apiPort": 4281,
+    "bothImageLabelsMatchSourceCommit": true,
+    "applicationSourceMountedIntoApiContainer": false,
+    "npmDownloadsPerformed": false,
+    "webCompilationRepeated": false,
+    "crossHostArtifactTransferUsed": false
+  },
+  "releaseBoundary": {
+    "publicIngressModified": false,
+    "realDataOrRealCredentialsUsed": false,
+    "oldApiRollbackPerformed": false,
+    "formalDeploymentConfirmed": false,
+    "requiredBeforePublicRelease": [
+      "Compatible authorized Beta data and recovery proof",
+      "Approved real-member identity route and paired live connection",
+      "Scoped public attachment and rollback verification"
+    ]
+  }
+}

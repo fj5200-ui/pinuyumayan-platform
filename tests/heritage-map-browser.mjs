@@ -95,6 +95,8 @@ try {
  const drillParams=await evaluate("Object.fromEntries(new URLSearchParams(location.search))");
  check("list and map read the same selected bounds",requests.some(r=>r.isCluster&&r.bbox.join(",")===drillParams.bbox)&&requests.some(r=>!r.isCluster&&r.bbox?.join(",")===drillParams.bbox));
  check("singleton outside the current list page retains approved accessible names and category",await evaluate(`(()=>{const marker=document.querySelector('.heritage-map-marker[href="/map/${places[1].id}"]');return !!marker&&marker.getAttribute('aria-label')==='測試位置乙，Synthetic marker B，部落'&&marker.textContent==='部落'&&!document.querySelector('.heritage-record a[href="/map/${places[1].id}"]')})()`));
+ await send("Emulation.setDeviceMetricsOverride",{width:320,height:900,deviceScaleFactor:1,mobile:false});
+ check("touch-width map shows the full approved name in a visible legend",await evaluate(`(()=>{const link=document.querySelector('.heritage-map-legend a[href="/map/${places[1].id}"]');return !!link&&link.getBoundingClientRect().height>=44&&link.textContent.includes('測試位置乙')&&link.querySelector('[lang=pyu]').textContent==='Synthetic marker B'&&document.documentElement.scrollWidth<=innerWidth+1})()`));
  await evaluate("document.querySelector('input[name=q]').value='測試位置乙';document.querySelector('form.content-filter').requestSubmit()");
  check("form submission keeps the viewport and locates the matching public site",await until(`new URLSearchParams(location.search).get('bbox')===${JSON.stringify(drillParams.bbox)}&&document.querySelectorAll('.heritage-map-marker').length===1&&document.querySelector('.heritage-map-marker').getAttribute('aria-label')==='測試位置乙，Synthetic marker B，部落'`));
  await evaluate("document.querySelector('.heritage-map-marker').click()");

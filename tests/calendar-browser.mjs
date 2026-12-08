@@ -81,7 +81,7 @@ try{
  ws=new WebSocket(targets.find(x=>x.type==="page").webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==="Runtime.exceptionThrown")errors.push(m.params.exceptionDetails.text);};
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
- const ev=async expression=>{const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+ const ev=async expression=>{const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value;};
  const until=async expr=>{for(let n=0;n<100;n++){try{if(await ev(expr))return true;}catch{}await delay(100);}return false;};
  const nav=async p=>{await send("Page.navigate",{url:"http://127.0.0.1:19302"+p});assert.ok(await until("document.readyState==='complete' && !!document.querySelector('main') && location.pathname+location.search==="+JSON.stringify(p)));await delay(350);};
  await send("Page.enable");await send("Runtime.enable");
@@ -104,7 +104,7 @@ try{
  await ev("[...document.querySelectorAll('.calendar-views a')].find(a=>a.textContent==='議程').click();true");
  check("agenda view uses week period without date grid",await until("location.search.includes('view=agenda')&&!document.querySelector('.calendar-grid')&&document.querySelectorAll('.content-list-row').length===1"));
  await ev("document.querySelector('form[aria-label=\"跳至指定日期\"] input[name=day]').value='2027-01-01';document.querySelector('form[aria-label=\"跳至指定日期\"]').requestSubmit();true");
- check("date jump keeps agenda and active filters",await until("location.search.includes('day=2027-01-01')&&location.search.includes('view=agenda')&&location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1"));
+ check("date jump keeps agenda and active filters",await until("document.readyState==='complete'&&location.search.includes('day=2027-01-01')&&location.search.includes('view=agenda')&&location.search.includes('category=culture')&&document.querySelectorAll('.content-list-row').length===1&&[...document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a')].some(a=>a.textContent.startsWith('移除搜尋'))"));
  await ev("[...document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a')].find(a=>a.textContent.startsWith('移除搜尋')).click();true");
  check("removing one filter retains remaining filters, date and view",await until("(()=>{const p=new URLSearchParams(location.search);return p.get('q')===''&&p.get('category')==='culture'&&p.get('state')==='upcoming'&&p.get('view')==='agenda'&&p.get('day')==='2027-01-01'&&document.querySelectorAll('nav[aria-label=\"已套用的行事曆篩選\"] a').length===2})()"));
  await nav("/events/calendar?view=month&day=2027-01-01&state=ended");

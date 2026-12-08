@@ -6,6 +6,7 @@ import {parsePreferenceCookie} from "../../../packages/platform-contract/config.
 import {readPublicConfig} from "../lib/config-upstream";
 import {SiteShell} from "../components/site-shell";
 import "./globals.css";
+import "./media-shared.css";
 import "../../../packages/pds-foundation/tokens.css";
 import "./shell.css";
 import "./resilience.css";

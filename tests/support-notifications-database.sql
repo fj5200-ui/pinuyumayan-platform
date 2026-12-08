@@ -47,6 +47,15 @@ BEGIN
  j2:=platform_notifications.inbox(a,sa,'support',2,split_part(j->>'nextCursor','~',1)::timestamptz,split_part(j->>'nextCursor','~',2));
  IF jsonb_array_length(j->'items')<>2 OR jsonb_array_length(j2->'items')<>2 OR EXISTS(SELECT 1 FROM jsonb_array_elements(j->'items') x JOIN jsonb_array_elements(j2->'items') y ON x->>'id'=y->>'id') THEN RAISE EXCEPTION 'support cursor overlap';END IF;
  RAISE NOTICE 'PASS long support cursor uses consistent timestamp and C-order keyset pagination';
+ j:=platform_notifications.poll(a,sa,NULL,NULL,2);
+ IF jsonb_array_length(j->'events')<>2 OR j->>'nextCursor' NOT LIKE '%~h:%' THEN RAISE EXCEPTION 'support poll first page';END IF;
+ j2:=platform_notifications.poll(a,sa,split_part(j->>'nextCursor','~',1)::timestamptz,split_part(j->>'nextCursor','~',2),2);
+ IF jsonb_array_length(j2->'events')<>2 OR EXISTS(SELECT 1 FROM jsonb_array_elements(j->'events') x JOIN jsonb_array_elements(j2->'events') y ON x->>'id'=y->>'id') THEN RAISE EXCEPTION 'support poll cursor overlap';END IF;
+ j:=platform_notifications.poll(a,sa,split_part(j2->>'nextCursor','~',1)::timestamptz,split_part(j2->>'nextCursor','~',2),2);
+ IF jsonb_array_length(j->'events')<>1 THEN RAISE EXCEPTION 'support poll missing final event';END IF;
+ denied:=false;BEGIN PERFORM platform_notifications.poll(a,sa,split_part(j->>'nextCursor','~',1)::timestamptz,'h:'||case_id::text||':2147483648',2);EXCEPTION WHEN invalid_parameter_value THEN denied:=true;END;IF NOT denied THEN RAISE EXCEPTION 'invalid support cursor allowed';END IF;
+ IF jsonb_array_length(platform_notifications.poll(b,sb,NULL,NULL,50)->'events')<>0 THEN RAISE EXCEPTION 'foreign support poll leak';END IF;
+ RAISE NOTICE 'PASS support poll complete 2+2+1 pagination, invalid cursor and account isolation';
  IF (platform_notifications.mutate(a,sa,jsonb_build_object('action','read','ids',jsonb_build_array(event_id)))->>'changed')::int<>1 OR (platform_notifications.mutate(a,sa,jsonb_build_object('action','read','ids',jsonb_build_array(event_id)))->>'changed')::int<>0 THEN RAISE EXCEPTION 'read retry';END IF;
  PERFORM platform_notifications.mutate(a,sa,jsonb_build_object('action','hide','ids',jsonb_build_array(event_id)));
  IF (platform_notifications.inbox(a,sa,'hidden',20,NULL,NULL)->>'total')::int<>1 OR (platform_notifications.inbox(a,sa,'support',20,NULL,NULL)->>'total')::int<>4 THEN RAISE EXCEPTION 'hide';END IF;

@@ -34,6 +34,23 @@ try{
  const login=check(await req("/login","POST",{identifier,password}),200,"registered member password login");
  assert.ok(typeof login.token==="string"&&login.identity.validationOnly===true);
  const token=login.token;
+ // R67: genuine authenticated HTTP polling through the normal BFF and runtime DB.
+ // Support events themselves are created and paged in support-notifications-database.sql.
+ const pollPath="/member/notifications/poll";
+ check(await req(pollPath),401,"poll requires member session");
+ check(await req(pollPath+"?limit=01","GET",undefined,token),400,"poll noncanonical limit");
+ check(await req(pollPath+"?limit=1&limit=2","GET",undefined,token),400,"poll duplicate limit");
+ check(await req(pollPath+"?unexpected=1","GET",undefined,token),400,"poll unknown query");
+ const firstPoll=check(await req(pollPath+"?limit=1","GET",undefined,token),200,"poll first authenticated event");
+ assert.equal(firstPoll.events.length,1);assert.ok(firstPoll.nextCursor);
+ // A keyset cursor need not name an extant event. Test the support ID syntax at
+ // the real SQL boundary with an earlier cursor, without fabricating a support case.
+ const supportCursor="2000-01-01T00:00:00.000Z~h:7c9e6679-7425-40de-944b-e07fc1f90ae7:4";
+ const resumedPoll=check(await req(pollPath+"?limit=1&after="+encodeURIComponent(supportCursor),"GET",undefined,token),200,"poll accepts support cursor through real runtime");
+ assert.equal(resumedPoll.events[0].id,firstPoll.events[0].id);
+ check(await req(pollPath+"?after="+encodeURIComponent(supportCursor.replace(/:4$/,":2147483648")),"GET",undefined,token),400,"poll rejects out of range support cursor");
+ const incrementalPoll=check(await req(pollPath+"?limit=1&after="+encodeURIComponent(firstPoll.nextCursor),"GET",undefined,token),200,"poll incremental after returned cursor");
+ assert.ok(incrementalPoll.events.every(i=>i.id!==firstPoll.events[0].id));
  const opt=check(await req("/register/passkey/options","POST",{},token),200,"passkey registration options");
  const clientDataJSON=Buffer.from(JSON.stringify({type:"webauthn.create",challenge:opt.challenge,origin:"https://pinuyumayan.tw"})).toString("base64url");
  const invalid={credential:{id:"A".repeat(43),rawId:"A".repeat(43),type:"public-key",response:{clientDataJSON,attestationObject:"AA"}}};
@@ -145,6 +162,7 @@ try{
  check(await req("/login","POST",{identifier,recoveryCode:recovery.codes[0]}),401,"recovery replay rejected");
  check(await req("/logout","POST",{},token),200,"logout");
  check(await req("/me","GET",undefined,token),401,"revoked session denied");
+ check(await req("/member/notifications/poll","GET",undefined,token),401,"poll rejects revoked member session");
  const afterLogout=new pg.Pool({host:"status-db",database:"pinu_status",user:"pinu_identity_runtime",password:secret("identity"),max:1});
  try{
   const denied=await afterLogout.query("SELECT identity.decide_member_device($1,$2,$3,$4,$5,$6) AS result",

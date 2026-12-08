@@ -60,7 +60,8 @@ export function isNotificationPoll(x:unknown):x is NotificationPoll{
  if(!(x.latest===null||parseNotificationCursor(x.latest)))return false;
  if(!Array.isArray(x.events)||x.events.length>50||!x.events.every(isNotificationItem))return false;
  const ev=x.events as NotificationItem[];
- if(x.latest===null&&(ev.length>0||x.nextCursor!==null))return false;
+ if(ev.some(i=>i.hidden)||new Set(ev.map(i=>i.id)).size!==ev.length)return false;
+ if(x.latest===null&&(x.unread>0||ev.length>0||x.nextCursor!==null))return false;
  if(ev.some((i,n)=>n>0&&notificationCursor(ev[n-1])>=notificationCursor(i)))return false;
  if(x.latest!==null&&ev.some(i=>notificationCursor(i)>String(x.latest)))return false;
  return ev.length===0?x.nextCursor===null:x.nextCursor===notificationCursor(ev[ev.length-1]);

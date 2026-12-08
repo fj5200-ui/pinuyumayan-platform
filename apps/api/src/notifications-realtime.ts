@@ -4,7 +4,7 @@ import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
 import type pg from "pg";
 import type {Identity} from "../../../packages/platform-contract/identity.ts";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
-import {NOTIFICATION_VERSION,parseNotificationCursor,isNotificationPoll,isUnreadCount,isPushTokenInput,isPushDeviceList,isPushReceipt,isPushRevokeReceipt,type NotificationPoll,type UnreadCount,type PushDeviceList,type PushReceipt,type PushRevokeReceipt} from "../../../packages/platform-contract/notifications.ts";
+import {NOTIFICATION_VERSION,parseNotificationCursor,notificationCursor,isNotificationPoll,isUnreadCount,isPushTokenInput,isPushDeviceList,isPushReceipt,isPushRevokeReceipt,type NotificationPoll,type UnreadCount,type PushDeviceList,type PushReceipt,type PushRevokeReceipt} from "../../../packages/platform-contract/notifications.ts";
 import {digest} from "./identity-crypto.ts";
 type Actor={identity:Identity;sessionId:string};
 type Fail=(q:FastifyRequest,r:FastifyReply,status:number,code:string)=>unknown;
@@ -23,16 +23,18 @@ export function registerNotificationsRealtime(app:FastifyInstance,pool:pg.Pool,a
  });
  app.get("/member/notifications/poll",async(q,r)=>{
   r.header("cache-control","private, no-store");
-  const f=q.query as Record<string,string|undefined>;
-  const limit=Number(f.limit??"20");
-  if(!Number.isSafeInteger(limit)||limit<1||limit>50)return fail(q,r,400,"INVALID_QUERY");
+  const f=q.query as Record<string,unknown>;
+  if(!f||typeof f!=="object"||Array.isArray(f)||Object.keys(f).some(k=>k!=="limit"&&k!=="after"))return fail(q,r,400,"INVALID_QUERY");
+  const rawLimit=f.limit??"20";
+  if(typeof rawLimit!=="string"||!/^[1-9][0-9]?$/.test(rawLimit)||Number(rawLimit)>50)return fail(q,r,400,"INVALID_QUERY");
+  const limit=Number(rawLimit);
   let cur:{at:string;id:string}|null=null;
   if(f.after!==undefined){cur=parseNotificationCursor(f.after);if(!cur)return fail(q,r,400,"INVALID_CURSOR");}
   try{
    const x=await actor(q,false);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const v=(await pool.query("SELECT platform_notifications.poll($1,$2,$3::timestamptz,$4,$5) AS result",[x.identity.id,x.sessionId,cur?.at??null,cur?.id??null,limit])).rows[0].result;
    const receipt:NotificationPoll={schemaVersion:NOTIFICATION_VERSION,generation:GENERATION,scope:"self",unread:v.unread,latest:v.latest,events:v.events,nextCursor:v.nextCursor};
-   if(!isNotificationPoll(receipt))throw Error("notification poll contract mismatch");
+   if(!isNotificationPoll(receipt)||receipt.events.length>limit||receipt.events.some(i=>cur!==null&&notificationCursor(i)<=cur.at+"~"+cur.id))throw Error("notification poll contract mismatch");
    return receipt;
   }catch(e){return error(e,q,r);}
  });

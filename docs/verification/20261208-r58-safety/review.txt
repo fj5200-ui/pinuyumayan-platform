@@ -1,0 +1,5 @@
+source=026bfe46d6d2cae40dce3c9bd24bb56199d9fa79
+node_job=uwgbz3w3ac (328/328, before SQL test-only correction)
+api_typecheck=pass
+db_http_job=7d2vshj2hc (32 migrations; 6 SQL groups; 22 HTTP checks)
+fixture_only_no_external_email

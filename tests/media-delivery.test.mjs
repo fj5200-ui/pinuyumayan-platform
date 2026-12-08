@@ -101,6 +101,18 @@ test("PCM validation rejects incomplete frames and inconsistent container or for
  assert.equal(inspectValidationWav(wrongByteRate),null);
 });
 
+test("PCM validation accepts the extensible integer subtype when its format fields agree",()=>{
+ const synthetic=pcmWav(64000);
+ const extension=Buffer.from([22,0,16,0,0,0,0,0,1,0,0,0,0,0,0x10,0,0x80,0,0,0xaa,0,0x38,0x9b,0x71]);
+ const extensible=Buffer.concat([synthetic.subarray(0,36),extension,synthetic.subarray(36)]);
+ extensible.writeUInt32LE(extensible.length-8,4);
+ extensible.writeUInt32LE(40,16);
+ extensible.writeUInt16LE(0xfffe,20);
+ assert.deepEqual(inspectValidationWav(extensible),{sampleRateHz:16000,channels:1,frameCount:64000,durationMs:4000});
+ extensible[44]=3;
+ assert.equal(inspectValidationWav(extensible),null);
+});
+
 test("the validation route withholds a hash-verified clip whose decoded duration disagrees",async(t)=>{
  const origin=mockCorpus(t,()=>wholeClip(),()=>Response.json({...catalog,items:[{...item,durationMs:item.durationMs+1}]}));
  const result=await deliverMedia(request({range:"bytes=0-3"}),item.id);

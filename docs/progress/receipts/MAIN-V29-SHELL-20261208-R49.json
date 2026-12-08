@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-SHELL-20261208-R49",
+  "verifiedAt": "2026-12-08T12:14:17.273971+08:00",
+  "sourceCommit": "30f9d4553fc17a6c6963605bc5e80d9a3465e02f",
+  "evidenceFiles": {
+    "docs/verification/20261208-r49-shell-resilience/browser-results-main.json": "d095383203567f4eb35948d3f6aac30208b18608d2dd67152f48852d0f407607",
+    "docs/verification/20261208-r49-shell-resilience/browser-results-outage.json": "f4efbe612dcd1e8fa42f6ee8f55b586f6897fb916195060bd52024cfb064d451",
+    "docs/verification/20261208-r49-shell-resilience/browser-results-recover.json": "f3fee8d80f6849a6eb9780098885b9bd417e640c6c8d3935d10d6cb5fe7baffd",
+    "docs/verification/20261208-r49-shell-resilience/unit-and-build.json": "945da6c6b34cf2d42a65c8e23f7df78ecdc14726046d21e9c3d2672af961a172"
+  },
+  "completedWorkItems": [
+    "eng-02-03"
+  ],
+  "testCounts": {
+    "unitPassed": 256,
+    "unitTotal": 256
+  },
+  "evidenceCommit": "d5e0b0c3e3c89c4640c29e362cf239227687e919"
+}

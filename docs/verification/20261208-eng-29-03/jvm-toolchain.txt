@@ -1,98 +1,46 @@
 JUnit version 4.13.2
-.E.E.E.E.E
-Time: 0.003
-There were 5 failures:
-1) initializationError(org.junit.runner.JUnitCommandLineParseResult)
-java.lang.IllegalArgumentException: Could not find class [tw.pinuyumayan.identity.IdentityContractTest]
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:100)
-	at org.junit.runner.JUnitCommandLineParseResult.parseArgs(JUnitCommandLineParseResult.java:50)
-	at org.junit.runner.JUnitCommandLineParseResult.parse(JUnitCommandLineParseResult.java:44)
-	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:72)
-	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
-Caused by: java.lang.ClassNotFoundException: tw.pinuyumayan.identity.IdentityContractTest
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:536)
-	at java.base/java.lang.Class.forName(Class.java:515)
-	at org.junit.internal.Classes.getClass(Classes.java:42)
-	at org.junit.internal.Classes.getClass(Classes.java:27)
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:98)
-	... 4 more
-2) initializationError(org.junit.runner.JUnitCommandLineParseResult)
-java.lang.IllegalArgumentException: Could not find class [tw.pinuyumayan.identity.IdentityApiClientTest]
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:100)
-	at org.junit.runner.JUnitCommandLineParseResult.parseArgs(JUnitCommandLineParseResult.java:50)
-	at org.junit.runner.JUnitCommandLineParseResult.parse(JUnitCommandLineParseResult.java:44)
-	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:72)
-	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
-Caused by: java.lang.ClassNotFoundException: tw.pinuyumayan.identity.IdentityApiClientTest
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:536)
-	at java.base/java.lang.Class.forName(Class.java:515)
-	at org.junit.internal.Classes.getClass(Classes.java:42)
-	at org.junit.internal.Classes.getClass(Classes.java:27)
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:98)
-	... 4 more
-3) initializationError(org.junit.runner.JUnitCommandLineParseResult)
-java.lang.IllegalArgumentException: Could not find class [tw.pinuyumayan.identity.SessionStoreTest]
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:100)
-	at org.junit.runner.JUnitCommandLineParseResult.parseArgs(JUnitCommandLineParseResult.java:50)
-	at org.junit.runner.JUnitCommandLineParseResult.parse(JUnitCommandLineParseResult.java:44)
-	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:72)
-	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
-Caused by: java.lang.ClassNotFoundException: tw.pinuyumayan.identity.SessionStoreTest
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:536)
-	at java.base/java.lang.Class.forName(Class.java:515)
-	at org.junit.internal.Classes.getClass(Classes.java:42)
-	at org.junit.internal.Classes.getClass(Classes.java:27)
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:98)
-	... 4 more
-4) initializationError(org.junit.runner.JUnitCommandLineParseResult)
-java.lang.IllegalArgumentException: Could not find class [tw.pinuyumayan.identity.PasskeyCoordinatorTest]
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:100)
-	at org.junit.runner.JUnitCommandLineParseResult.parseArgs(JUnitCommandLineParseResult.java:50)
-	at org.junit.runner.JUnitCommandLineParseResult.parse(JUnitCommandLineParseResult.java:44)
-	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:72)
-	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
-Caused by: java.lang.ClassNotFoundException: tw.pinuyumayan.identity.PasskeyCoordinatorTest
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:536)
-	at java.base/java.lang.Class.forName(Class.java:515)
-	at org.junit.internal.Classes.getClass(Classes.java:42)
-	at org.junit.internal.Classes.getClass(Classes.java:27)
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:98)
-	... 4 more
-5) initializationError(org.junit.runner.JUnitCommandLineParseResult)
-java.lang.IllegalArgumentException: Could not find class [tw.pinuyumayan.identity.KeystoreBoxTest]
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:100)
-	at org.junit.runner.JUnitCommandLineParseResult.parseArgs(JUnitCommandLineParseResult.java:50)
-	at org.junit.runner.JUnitCommandLineParseResult.parse(JUnitCommandLineParseResult.java:44)
-	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:72)
-	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
-Caused by: java.lang.ClassNotFoundException: tw.pinuyumayan.identity.KeystoreBoxTest
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:536)
-	at java.base/java.lang.Class.forName(Class.java:515)
-	at org.junit.internal.Classes.getClass(Classes.java:42)
-	at org.junit.internal.Classes.getClass(Classes.java:27)
-	at org.junit.runner.JUnitCommandLineParseResult.parseParameters(JUnitCommandLineParseResult.java:98)
-	... 4 more
+....E..E.E....E......E.E..
+Time: 0.547
+There were 6 failures:
+1) emailContract(tw.pinuyumayan.identity.IdentityContractTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at tw.pinuyumayan.identity.IdentityContractTest.emailContract(IdentityContractTest.kt:4)
+2) authHeaderOnMemberCalls(tw.pinuyumayan.identity.IdentityApiClientTest)
+org.junit.ComparisonFailure: expected:<[]/member/devices> but was:<[https://api.pinuyumayan.tw]/member/devices>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at tw.pinuyumayan.identity.IdentityApiClientTest.authHeaderOnMemberCalls(IdentityApiClientTest.kt:30)
+3) otpAndPasskeyEndpoints(tw.pinuyumayan.identity.IdentityApiClientTest)
+org.junit.ComparisonFailure: expected:<[]/register/verify> but was:<[https://api.pinuyumayan.tw]/register/verify>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at tw.pinuyumayan.identity.IdentityApiClientTest.otpAndPasskeyEndpoints(IdentityApiClientTest.kt:23)
+4) adoptAndValidToken(tw.pinuyumayan.identity.SessionStoreTest)
+java.lang.AssertionError: expected null, but was:<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at tw.pinuyumayan.identity.SessionStoreTest.adoptAndValidToken(SessionStoreTest.kt:9)
+5) aliasIsolationAndExistence(tw.pinuyumayan.identity.KeystoreBoxTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at tw.pinuyumayan.identity.KeystoreBoxTest.aliasIsolationAndExistence(KeystoreBoxTest.kt:17)
+6) sealOpenRoundtrip(tw.pinuyumayan.identity.KeystoreBoxTest)
+java.lang.AssertionError: expected:<36> but was:<52>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at tw.pinuyumayan.identity.KeystoreBoxTest.sealOpenRoundtrip(KeystoreBoxTest.kt:7)
 
 FAILURES!!!
-Tests run: 5,  Failures: 5
+Tests run: 20,  Failures: 6
 

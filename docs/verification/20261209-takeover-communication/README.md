@@ -50,3 +50,5 @@ bash scripts/communication-http-isolated.sh
 本證據是合成帳號與資料的隔離服務實測，不是正式資料庫遷移、正式會員、真人 Email、公開服務部署或正式產品全量驗收。原生 UI／裝置流程的結果由 Android 工作線另交，不把治具準備算成 App 完成。未變更全站權重、進度百分比、排程或正式環境。
 
 部署順序：先套用045，再部署新API。回復舊API可保留事件白名單超集合，無需刪除資料或重寫歷史遷移。私訊、群組、附件、正式即時事件與完整營運驗收仍依原工作清冊完成。
+
+原始日誌完整保留於Z1；before.log與typecheck-final.log僅清除行尾空白後納Git，雙雜湊與規則記於log-normalization.json。

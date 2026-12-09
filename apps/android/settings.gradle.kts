@@ -16,4 +16,4 @@ dependencyResolutionManagement {
  }
 }
 rootProject.name = "PinuyumayanPlatform"
-include(":app", ":language-core", ":pds-native")
+include(":app", ":language-core", ":pds-native", ":media-core")

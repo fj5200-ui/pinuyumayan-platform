@@ -33,6 +33,13 @@ object Media3EngineContract {
     fun canReportProgress(s: EngineSnapshot): Boolean =
         snapshotOk(s) && ID.matches(s.currentMediaId) && s.state == EnginePlaybackState.Ready && s.durationMs > 0 && s.playWhenReady
 
+    /** Persist only a playable, resumable sample; completed or very short positions are not resumed. */
+    fun resumableProgress(s: EngineSnapshot, nowMs: Long): PlaybackResume.Progress? {
+        if (nowMs < 0 || !canReportProgress(s)) return null
+        if (!PlaybackResume.shouldPersist(s.currentMediaId, s.positionMs, s.durationMs)) return null
+        return PlaybackResume.Progress(s.currentMediaId, s.positionMs, s.durationMs, nowMs)
+    }
+
     /** 引擎狀態轉移允許性：Media3 允許自任何狀態到 Buffering（重緩衝）；回放、跳轉與重新緩衝可能直接進入 Ready。 */
     fun transitionAllowed(from: EnginePlaybackState, to: EnginePlaybackState): Boolean = when (from) {
         EnginePlaybackState.Ended -> true

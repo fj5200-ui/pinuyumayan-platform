@@ -29,6 +29,7 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 dependencies {
  implementation(project(":pds-native"))
  implementation(project(":language-core"))
+ implementation(project(":media-core"))
  implementation("androidx.activity:activity-compose:1.12.4")
  implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")

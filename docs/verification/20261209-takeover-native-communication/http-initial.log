@@ -1,0 +1,28 @@
+HTTP_STAGE=/srv/pinuyumayan-validation/main-takeover-z1-native-20261209-evidence/http.2Ptd16oM
+HTTP_MIGRATIONS=42
+API_STATE=running API_EXIT=0
+PASS register a
+PASS verify a
+PASS login a
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: default private settings a HTTP code FORBIDDEN
+
+403 !== 200
+
+    at check (file:///work/tests/communication-http-fixture.mjs:23:39)
+    at read (file:///work/tests/communication-http-fixture.mjs:27:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async member (file:///work/tests/communication-http-fixture.mjs:50:2)
+    at async file:///work/tests/communication-http-fixture.mjs:54:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 403,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.23.0

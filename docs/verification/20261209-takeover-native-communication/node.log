@@ -1,0 +1,21 @@
+✔ communication writes are committed with an actor/session audit that excludes message content (109.038478ms)
+✔ a changed message is rolled back when its audit cannot be written (10.812872ms)
+✔ an invalid database receipt cannot be committed before contract validation (5.107804ms)
+✔ idempotent unchanged retry does not write a duplicate state-change audit (4.400776ms)
+✔ contact consent modes and exact private query, no account override (2.116807ms)
+✔ plain text bounded and client id + session context required (0.909428ms)
+✔ private thread validates identity, cursor and actual send/read status (1.590845ms)
+✔ pending, closed and request filters cannot advertise send or another thread (0.515901ms)
+✔ GET actor and no-store, no idle extension, wrong result fails closed (115.552034ms)
+✔ POST old-session context rejected before DB mutation; matching context exact idempotence receipt (17.498177ms)
+✔ inbox search is literal, bounded, optional and checked against every response item (0.741114ms)
+✔ inbox search passes only the authenticated actor and literal query to the DB (6.646001ms)
+✔ relationship command does not coerce non-string operation values (0.559439ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 488.663424

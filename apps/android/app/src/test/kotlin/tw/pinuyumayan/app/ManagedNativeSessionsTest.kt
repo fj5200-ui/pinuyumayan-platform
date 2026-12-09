@@ -17,13 +17,14 @@ class ManagedNativeSessionsTest {
         @Volatile var active:NativeSession?=null
         @Volatile var pending=emptyList<NativeSession>()
         var failWrite=false
+        var requireLogoutMarkOnWrite=false
         var failPending=false
         @Volatile var marked=false
         override fun logoutMarked()=marked
         override fun markLogout(){marked=true}
         override fun clearLogoutMark(){marked=false}
         override fun readActive()=active
-        override fun writeActive(session:NativeSession){if(failWrite)error("disk unavailable");active=session}
+        override fun writeActive(session:NativeSession){if(failWrite)error("disk unavailable");if(requireLogoutMarkOnWrite && !marked)error("intent required first");active=session}
         override fun clearActive(){active=null}
         override fun readRevocations()=pending
         override fun writeRevocations(sessions:List<NativeSession>){if(failPending)error("queue disk unavailable");pending=sessions}
@@ -100,6 +101,19 @@ class ManagedNativeSessionsTest {
         waitFor{api.loginCount.get()==1};provider.logout();api.loginGate!!.countDown()
         waitFor{api.logoutCount.get()==1}
         assertNull(provider.current.value);assertNull(vault.active)
+    }
+    @Test fun cancelledLateReceiptMarksIntentBeforeWritingRecoveryCredential() {
+        val vault=Vault();val api=Api().apply{loginGate=CountDownLatch(1)}
+        val first=provider(api,vault)
+        first.login("member@example.test","a valid test password",null)
+        waitFor{api.loginCount.get()==1};first.logout()
+        vault.failPending=true;vault.requireLogoutMarkOnWrite=true
+        api.logoutFailure=NativeAuthFailure("NETWORK_UNAVAILABLE");api.loginGate!!.countDown()
+        waitFor{first.status.value.phase==NativeAuthPhase.LogoutPending && api.logoutCount.get()==1}
+        assertTrue(vault.marked);assertNotNull(vault.active);assertNull(first.current.value)
+        val restarted=provider(Api(),vault)
+        assertNull(restarted.current.value)
+        assertEquals(NativeAuthPhase.LogoutPending,restarted.status.value.phase)
     }
     @Test fun offlineLogoutPersistsRevocationAndCannotRestoreOnRestart() {
         val vault=Vault().apply{active=session()};val api=Api();val provider=provider(api,vault)

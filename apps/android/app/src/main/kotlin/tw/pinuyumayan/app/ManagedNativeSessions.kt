@@ -150,12 +150,13 @@ class ManagedNativeSessions(
     private fun recoverIssuedLocked(session:NativeSession) {
         appendLocked(session)
         if (!persistPendingLocked()) {
-            // Retain an encrypted recovery copy if this file remains writable.
+            // Never write a cancelled session as an active recovery copy before its intent.
+            // A process death between the writes must still route restoration to logout.
+            val marked=runCatching { vault.markLogout() }.isSuccess
             if (retained==null) {
                 retained=session
-                runCatching { vault.writeActive(session) }
+                if (marked) runCatching { vault.writeActive(session) }
             }
-            runCatching { vault.markLogout() }
             logoutIncomplete=true; verifying=false; mutableCurrent.value=null
             mutableStatus.value=NativeAuthStatus(NativeAuthPhase.LogoutPending,"STORAGE_UNAVAILABLE")
         } else mutableStatus.value=mutableStatus.value.copy(pendingRevocation=pending.isNotEmpty())

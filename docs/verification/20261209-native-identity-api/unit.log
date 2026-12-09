@@ -1,0 +1,17 @@
+✔ native login and session receipts reject scope/version/credential confusion (3.649119ms)
+✔ password/TOTP native login delegates only the exact bounded credential body (104.799072ms)
+✔ browser ambient credentials and BFF secrets never reach native handlers (17.680122ms)
+✔ query credentials and incompatible generation fail before authentication (7.076603ms)
+✔ recovery/login bearer injection and oversized payloads are refused (9.960089ms)
+✔ me requires an exact opaque bearer and never returns it (7.694091ms)
+✔ unknown or revoked sessions fail closed without identity data (5.525083ms)
+✔ logout accepts only an authenticated empty object and delegates revocation (12.134046ms)
+✔ native scope cannot access Web-only registration recovery CMS or Passkey (5.488276ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.443266

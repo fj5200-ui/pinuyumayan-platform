@@ -1,0 +1,13 @@
+{
+  "initial-unit-result.json": "d409f1fa14a19776b43613d1572c59994ca7d7aa72e18799c949c902c6f21127",
+  "full-node-directory-invocation-failed.log": "d17bf940877e5ccf07a34e96c210a2c3bea2011d8746f5ba11f1d02deb530df1",
+  "README.md": "4a22e5ec1e5caf2f0ddabcb44c5a3fe752ad8a3c74e084a4f84fbc1b178ada46",
+  "typecheck.log": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0",
+  "full-node.log": "6616a0722bb45327cd7aee99c8f6233a760f41ce69d66ea42d6634e053bb797f",
+  "unit.log": "12fe2eb35d1fa44f36d872b522c6d4909b5f04b37e5e359cef40ccc5c2efb83b",
+  "loopback-correction.json": "68e054fef373f97adcd69d307c5e60e816020829b7b5fad5e16dd647967387fa",
+  "verification.json": "abe2c2b41b45fc6a182d6575c2b2e29172f7762a390120b16b25c9d4675ad77f",
+  "optin-gate.log": "1ceeccdcf41881979599ffaf334be6c430a745ce9295f066aef7bff5c45a32dd",
+  "real-http.log": "79938f1fa43a61e8e56d5ebbf5b1a1934b4a9fc7e0da6c6c81f0758cc289bf9a",
+  "full-node-result.json": "f5181ef378beda3c47c081d51b34b635ddaa210fdd5c4763e290456bdc1e45c7"
+}

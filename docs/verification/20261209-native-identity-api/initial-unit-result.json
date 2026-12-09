@@ -1,0 +1,7 @@
+{
+  "tests": 9,
+  "pass": 8,
+  "fail": 1,
+  "cause": "fixture expected Fastify INVALID_REQUEST for a null injection; handler correctly returns INVALID_INPUT; 400 status unchanged",
+  "correction": "strict expected code corrected to observed defined handler contract; no product check weakened"
+}

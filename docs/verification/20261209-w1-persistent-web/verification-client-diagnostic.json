@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-09T14:33:39.818137+08:00",
+  "originalCaddyRestored": true,
+  "results": [
+    {
+      "agent": "Python default",
+      "status": 403,
+      "server": "cloudflare",
+      "body": "error code: 1010\n",
+      "sha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c"
+    },
+    {
+      "agent": "MAIN-Integration-Verify",
+      "status": 200,
+      "server": "cloudflare",
+      "body": "{\"ready\":true,\"generation\":\"rebuild-20261206-1820\",\"service\":\"web\"}",
+      "sha256": "8d8ac6b86f5793492848eb20febe397cb7fc47f3d9f32ce4c16ac033bf99307c"
+    }
+  ],
+  "firewallChanged": false
+}

@@ -1,0 +1,12 @@
+{
+  "runtime": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/web-beta-20261209-1428",
+  "source": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "webImage": "sha256:eceb0126eaf268c9f1356f45005c7fc1e5570d03b42f65bac40002e5f0c733f9",
+  "secretTransferredPrivately": true,
+  "secretMode": "0400",
+  "caddyBeforeSha256": "fcaa95c4f480275233887f36378eb5930af112f0ec5c5553d3501f636b7be804",
+  "caddyAfterSha256": "2cd661a2550c193f02c76791ae7451488bb601d305bf3b92cf6a2f98f7ab99a1",
+  "change": "single Beta upstream web:3100 to rebuild-web-beta:3281",
+  "originalContainersRetained": true,
+  "privateApi": "http://10.77.64.12:4282"
+}

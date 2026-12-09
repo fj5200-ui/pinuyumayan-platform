@@ -1,0 +1,16 @@
+{
+  "source": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "files": [
+    {
+      "role": "api",
+      "sha256": "6d640793f30713ff0c550454ed012f8880d1ca52c0ad3dd1272f854f3e892688",
+      "bytes": 88298832
+    },
+    {
+      "role": "web",
+      "sha256": "4bbc4cb95cc06fbda97a0824a0cccec0ce9f7fcd83bf3f83c4796badcbcbb12d",
+      "bytes": 178648172
+    }
+  ],
+  "finishedAt": "2026-12-09T14:27:14.653766+08:00"
+}

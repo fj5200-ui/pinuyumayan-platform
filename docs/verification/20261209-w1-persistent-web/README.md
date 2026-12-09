@@ -1,0 +1,12 @@
+# W1 同版 Web 持久部署
+2026-12-09，Asia/Taipei。
+
+產品來源 a494cfe40d18b8e652999e2bf2973da7f42c91f5，以既有封裝器產生Web/API同源映像、runtime檔案清冊與依賴核對。Web image eceb0126eaf268c9f1356f45005c7fc1e5570d03b42f65bac40002e5f0c733f9；API image050da71a92abd7b637cba020dbaaf8100bf5b85604f72b8039e2e3a7775f1b54。封裝job11ch5d8e46 Exit0；兩archive安全傳Z1後重算SHA與bytes相符。沿用既有base不代表新漏洞掃描通過。
+
+持久Web使用非root/read-only/cap-drop/有界log、同源BFF密鑰檔0400、WG內網API10.77.64.12:4283；不掛source、不啟用validation媒體路由。新容器名pinu-rebuild-web-beta-20261209；舊R46 Beta容器保留回滾，正式Web容器ID/image/StartedAt不變。
+
+先在無公開port的獨立Caddy實跑舊→新→舊→新，後才只修改現場Beta站upstream一處web:3100→rebuild-web-beta:3281。Caddy其他JSON欄位逐項相等。第一次公開檢查遇Cloudflare對Python預設User-Agent回1010/403，腳本即時恢復原檔及live config；原站回滾後同樣403。使用既有明示MAIN-Integration-Verify監測識別回200，未變更Cloudflare/WAF/DNS/TLS。修正驗證請求識別後，14:33:43正式切換成功。
+
+private/HTTPS十二項檢查涵蓋health、首頁、登入頁、真WG狀態BFF、匿名identity/communication、validation媒體404及BFF無法登入驗證帳號。Z1另以五個原帳號的實際有效密碼逐個驗證皆401，避免W1轉送旁路。這是公開Beta持久接線與邊界驗證，不是正式會員/文化內容或全站視覺驗收。
+
+回滾：先依本輪保留的Caddyfile.before與compose/image清冊核對現場未被其他人更新；保持原檔inode寫回（單檔bind mount不可盲目rename），caddy validate/reload後確認live JSON與health。跨主機API配對可回至Z1保留的926b容器，但不要還原或覆蓋已新增的DB資料。私有credential與live config備份留在主機原runtime目錄，不提交。

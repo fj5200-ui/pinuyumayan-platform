@@ -1,0 +1,6 @@
+{
+  "observed": "Docker internal-network published port did not create host listener; Android SSH reverse reset",
+  "directContainerProbe": 401,
+  "correction": "Retain internal network; bounded loopback TCP bridge to verified container address, no secret logging, fixed timeout and owned stop file",
+  "productionSourceUnchanged": true
+}

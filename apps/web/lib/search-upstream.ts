@@ -1,11 +1,12 @@
 import "server-only";
+import {discardResponse,readBoundedJson} from "./bounded-json.ts";
 import {isSearchResultForQuery,isRelatedResult,searchQueryString,isSearchId,type SearchKind,type SearchQuery,type SearchResult,type RelatedResult} from "../../../packages/platform-contract/search.ts";
 async function read(path:string,signal?:AbortSignal){
  const base=new URL(process.env.STATUS_API_ORIGIN??"");
  if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
  const r=await fetch(new URL(path,base),{cache:"no-store",redirect:"error",signal:signal?AbortSignal.any([signal,AbortSignal.timeout(4500)]):AbortSignal.timeout(4500),headers:{accept:"application/json"}});
- if(!r.ok)return {status:r.status,data:null};const raw=await r.text();if(raw.length>300000)throw Error("oversize response");
- return {status:r.status,data:JSON.parse(raw) as unknown};
+ if(!r.ok){await discardResponse(r);return {status:r.status,data:null};}
+ return {status:r.status,data:await readBoundedJson(r,300000)};
 }
 export async function readSearch(q:SearchQuery,signal?:AbortSignal):Promise<SearchResult|null>{
  try{const r=await read("/api/v1/search/public?"+searchQueryString(q),signal);return r.status===200&&isSearchResultForQuery(r.data,q)?r.data:null;}catch{return null;}

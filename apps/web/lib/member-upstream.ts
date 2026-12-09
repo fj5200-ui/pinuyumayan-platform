@@ -1,4 +1,5 @@
 import "server-only";
+import {discardResponse,readBoundedJson} from "./bounded-json.ts";
 import {identityRequest,sessionToken} from "./identity-upstream";
 import {isOwnProfile,isVisitorPreview,isVisitorProfile,isBookmarkResult,isHandle,type BookmarkQuery} from "../../../packages/platform-contract/member.ts";
 export async function readMemberProfile(){
@@ -17,6 +18,6 @@ export async function readPublicProfile(handle:string){
  if(!isHandle(handle))return {status:404,profile:null};
  try{const base=new URL(process.env.STATUS_API_ORIGIN??"");if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error();
  const r=await fetch(new URL("/api/v1/members/public/"+encodeURIComponent(handle),base),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4500),headers:{accept:"application/json"}});
- if(!r.ok)return {status:r.status,profile:null};const raw=await r.text();if(raw.length>8192)throw Error();
- const value:unknown=JSON.parse(raw);return isVisitorProfile(value)&&value.handle===handle?{status:200,profile:value}:{status:503,profile:null};}catch{return {status:503,profile:null};}
+ if(!r.ok){await discardResponse(r);return {status:r.status,profile:null};}
+ const value=await readBoundedJson(r,8192);return isVisitorProfile(value)&&value.handle===handle?{status:200,profile:value}:{status:503,profile:null};}catch{return {status:503,profile:null};}
 }

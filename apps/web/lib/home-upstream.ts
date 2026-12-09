@@ -1,4 +1,5 @@
 import "server-only";
+import {discardResponse,readBoundedJson} from "./bounded-json.ts";
 import {isHomeSnapshot,SAFE_HOME,PREVIEW_ASSETS,canUsePrivatePreview,type HomeSnapshot,type GalleryItem} from "../../../packages/platform-contract/home.ts";
 import {readFile,stat} from "node:fs/promises";
 import {createHash} from "node:crypto";
@@ -8,9 +9,8 @@ export async function readHome():Promise<HomeSnapshot|null>{
   const base=new URL(process.env.STATUS_API_ORIGIN??"");
   if(!["http:","https:"].includes(base.protocol)||base.username||base.password||base.pathname!=="/"||base.search||base.hash)throw Error("invalid origin");
   const r=await fetch(new URL("/api/v1/home/public",base),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(3500),headers:{accept:"application/json"}});
-  if(!r.ok||!r.headers.get("content-type")?.includes("application/json"))return null;
-  const raw=await r.text();if(raw.length>32000)return null;
-  const d:unknown=JSON.parse(raw);return isHomeSnapshot(d)?d:null;
+  if(!r.ok||!r.headers.get("content-type")?.includes("application/json")){await discardResponse(r);return null;}
+  const d=await readBoundedJson(r,32000);return isHomeSnapshot(d)?d:null;
  }catch{return null;}
 }
 export function privatePreviewEnabled(){return canUsePrivatePreview(process.env.PRIVATE_HOME_PREVIEW_GENERATION,process.env.PRIVATE_HOME_ASSET_DIR);}

@@ -22,7 +22,7 @@ async function probeImage(path){
  return JSON.parse(stdout);
 }
 
-test("public object: store, generate, store thumbnail, deliver with sha and dimensions verified",()=>fixture(async root=>{
+test("public source: unpublished derivative requires authorisation; verified delivery",()=>fixture(async root=>{
  const storeRoot=join(root,"store");
  const src=join(root,"a.mp4");
  await makeVideo(src);
@@ -46,8 +46,9 @@ test("public object: store, generate, store thumbnail, deliver with sha and dime
  assert.equal(dirInfo.mode&0o777,0o700);
  const fileInfo=await lstat(join(stored.directory,THUMBNAIL_FILE));
  assert.equal(fileInfo.mode&0o777,0o600);
- // Unauthorised delivery of a public thumbnail is allowed.
- const delivered=await deliverThumbnail({storeRoot,bucket:"public",key:"clips/a.mp4",sourceSha256});
+ // A public source does not make an unpublished derivative public.
+ assert.equal((await deliverThumbnail({storeRoot,bucket:"public",key:"clips/a.mp4",sourceSha256})).status,403);
+ const delivered=await deliverThumbnail({storeRoot,bucket:"public",key:"clips/a.mp4",sourceSha256,authorized:true});
  assert.equal(delivered.allowed,true);
  assert.equal(delivered.status,200);
  assert.equal(delivered.key,"clips/a.thumb.jpg");
@@ -108,7 +109,7 @@ test("duplicate store is rejected and the first delivery stays valid",()=>fixtur
  const job={bucket:"public",key:"clips/d.mp4",visibility:"public",sourcePath:src,sourceSha256,storeRoot};
  await storeThumbnail(job);
  await assert.rejects(storeThumbnail(job),/thumbnail-output-exists/);
- const delivered=await deliverThumbnail({storeRoot,bucket:"public",key:"clips/d.mp4",sourceSha256});
+ const delivered=await deliverThumbnail({storeRoot,bucket:"public",key:"clips/d.mp4",sourceSha256,authorized:true});
  assert.equal(delivered.allowed,true);
 }));
 
@@ -119,7 +120,7 @@ test("tampered stored thumbnail fails delivery closed, never served",()=>fixture
  const sourceSha256=await sha256(src);
  const stored=await storeThumbnail({bucket:"public",key:"clips/e.mp4",visibility:"public",sourcePath:src,sourceSha256,storeRoot});
  await writeFile(join(stored.directory,THUMBNAIL_FILE),"tampered bytes, not a jpeg................");
- await assert.rejects(deliverThumbnail({storeRoot,bucket:"public",key:"clips/e.mp4",sourceSha256}),/thumbnail-delivery-integrity-failed/);
+ await assert.rejects(deliverThumbnail({storeRoot,bucket:"public",key:"clips/e.mp4",sourceSha256,authorized:true}),/thumbnail-delivery-integrity-failed/);
 }));
 
 test("invalid jobs fail with clean codes and store nothing",()=>fixture(async root=>{

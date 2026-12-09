@@ -174,7 +174,7 @@ function validReceipt(receipt,bucket,key){
  * Deliver a stored thumbnail through the authorizeRead fail-closed
  * check. Returns {allowed:false,status,reason} with no content when
  * the object is missing (404, whether or not the caller is authorised)
- * or a private thumbnail is requested without authorisation (403).
+ * or a private/unpublished thumbnail is requested without authorisation (403).
  * On success returns the verified bytes plus key, format, dimensions,
  * size and SHA-256. A stored thumbnail whose bytes no longer match
  * its receipt throws thumbnail-delivery-integrity-failed instead of
@@ -209,7 +209,7 @@ export async function deliverThumbnail(job){
  let info;
  try{info=await lstat(thumbPath);}catch{info=null;}
  const exists=info!==null&&info.isFile()&&!info.isSymbolicLink();
- const decision=authorizeRead({bucket:job.bucket,key:receipt.thumbnail.key,visibility:receipt.visibility,exists},{authorized:job.authorized===true});
+ const decision=authorizeRead({bucket:job.bucket,key:receipt.thumbnail.key,visibility:receipt.publishAllowed===true?receipt.visibility:"private",exists},{authorized:job.authorized===true});
  if(!decision.allowed)return {allowed:false,status:decision.status,reason:decision.reason};
  // Authorised: serve only bytes that still match the receipt.
  let handle;

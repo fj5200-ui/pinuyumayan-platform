@@ -245,10 +245,36 @@ class NativeAuthProofRunner:Instrumentation(){
         check(File(targetContext.noBackupFilesDir,"native-identity").listFiles()?.none{it.name.endsWith(".sealed")}==true)
         checks.add("logout completion removes both active and pending ciphertext files")
     }
+    private fun phaseInterruptedIntent(){
+        check(app.vault.readActive()==null)
+        launch();login()
+        val session=checkNotNull(app.managed.current.value)
+        cipherOnly(session)
+        val marker=android.util.AtomicFile(File(targetContext.noBackupFilesDir,"native-identity/logout.intent"))
+        val partial=marker.startWrite()
+        partial.write(byteArrayOf(1));partial.fd.sync();partial.close()
+        check(File(marker.baseFile.path+".new").exists() && !marker.baseFile.exists())
+        checks.add("actual AtomicFile startWrite leaves durable unfinished logout intent before process death")
+        File(targetContext.filesDir,"native-auth-intent-pid.txt").writeText(android.os.Process.myPid().toString())
+    }
+    private fun phaseRecoverIntent(){
+        val stored=checkNotNull(app.vault.readActive())
+        check(File(targetContext.noBackupFilesDir,"native-identity/logout.intent.new").exists())
+        check(app.vault.logoutMarked())
+        check(File(targetContext.filesDir,"native-auth-intent-pid.txt").readText().trim()!=android.os.Process.myPid().toString())
+        check(app.managed.current.value==null)
+        launch()
+        waitFor("interrupted logout recovered"){app.vault.readActive()==null && app.vault.readRevocations().isEmpty() && visible("登入卑南族文化")}
+        check(app.managed.current.value==null && app.bridge.requests.none{it["path"]=="/api/v1/native/identity/me" && it["status"]==200})
+        revoked(stored)
+        check(!app.vault.logoutMarked())
+        checks.add("fresh process treats unfinished .new as logout intent and never restores identity")
+        checks.add("recovered interrupted logout revokes real API token before removing intent")
+    }
     override fun onStart(){
         val bundle=Bundle();val evidence=linkedMapOf<String,Any>()
         try{
-            when(runPhase){"login"->phaseLogin();"restore"->phaseRestore();"revoke"->phaseRevoke();else->error("unknown phase")}
+            when(runPhase){"login"->phaseLogin();"restore"->phaseRestore();"revoke"->phaseRevoke();"intent"->phaseInterruptedIntent();"recover"->phaseRecoverIntent();else->error("unknown phase")}
             evidence["status"]="PASS";bundle.putString("status","PASS")
         }catch(e:Throwable){
             evidence["status"]="FAIL";evidence["failureClass"]=e.javaClass.simpleName

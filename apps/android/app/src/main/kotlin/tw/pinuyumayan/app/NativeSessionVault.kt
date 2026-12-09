@@ -2,6 +2,8 @@ package tw.pinuyumayan.app
 
 import android.content.Context
 import android.util.AtomicFile
+import android.system.Os
+import android.system.OsConstants
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -31,6 +33,33 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
     // No identity or token: durable intent survives a failed encrypted queue write.
     private val logoutIntent = AtomicFile(File(directory,"logout.intent"))
     private val alias = "pinu.native.identity.v1." + NativeIdentityContract.GENERATION
+
+    private fun survives(file: AtomicFile) = file.baseFile.exists() ||
+        File(file.baseFile.path + ".bak").exists() || File(file.baseFile.path + ".new").exists()
+    private fun syncDirectory() {
+        val fd=Os.open(directory.path,OsConstants.O_RDONLY or OsConstants.O_DIRECTORY,0)
+        try { Os.fsync(fd) } finally { Os.close(fd) }
+    }
+    private fun commit(file: AtomicFile, bytes: ByteArray) {
+        val output=file.startWrite()
+        try {
+            output.write(bytes)
+            // AtomicFile.finishWrite logs some sync/rename failures rather than throwing.
+            output.fd.sync()
+            file.finishWrite(output)
+            check(!File(file.baseFile.path + ".new").exists() &&
+                file.baseFile.readBytes().contentEquals(bytes)) { "identity commit verification failed" }
+            syncDirectory()
+        } catch (failure: Exception) {
+            file.failWrite(output)
+            throw failure
+        }
+    }
+    private fun deleteChecked(file: AtomicFile) {
+        file.delete()
+        check(!survives(file)) { "identity removal failed" }
+        syncDirectory()
+    }
 
     private fun encode(session: NativeSession) = JsonObject().apply {
         addProperty("issuer",session.issuer); addProperty("accountId",session.accountId)
@@ -76,38 +105,26 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
         val plain = obj.toString().toByteArray(Charsets.UTF_8)
         val cipher = try { box.seal(alias,plain) } finally { plain.fill(0) }
         require(cipher.size <= 32_768)
-        val output = file.startWrite()
-        try { output.write(cipher); file.finishWrite(output) }
-        catch (failure: Exception) { file.failWrite(output); throw failure }
+        commit(file,cipher)
     }
-    @Synchronized override fun logoutMarked() =
-        logoutIntent.baseFile.exists() || File(logoutIntent.baseFile.path + ".bak").exists()
+    // Even an unfinished .new means logout began. It cannot authenticate like a partial session.
+    @Synchronized override fun logoutMarked() = survives(logoutIntent)
     @Synchronized override fun markLogout() {
-        if (logoutMarked()) return
-        val output=logoutIntent.startWrite()
-        try { output.write(byteArrayOf(1)); logoutIntent.finishWrite(output) }
-        catch (failure: Exception) { logoutIntent.failWrite(output); throw failure }
+        if (logoutMarked()) { syncDirectory(); return }
+        commit(logoutIntent,byteArrayOf(1))
     }
-    @Synchronized override fun clearLogoutMark() {
-        logoutIntent.delete()
-        check(!logoutMarked()) { "logout intent clear failed" }
-    }
+    @Synchronized override fun clearLogoutMark() = deleteChecked(logoutIntent)
     @Synchronized override fun readActive(): NativeSession? {
         val array = read(active,"active") ?: return null
         require(array.size() == 1)
         return decode(array[0].asJsonObject)
     }
     @Synchronized override fun writeActive(session: NativeSession) = write(active,"active",listOf(session))
-    @Synchronized override fun clearActive() {
-        active.delete()
-        check(!active.baseFile.exists() && !File(active.baseFile.path + ".bak").exists()) { "identity clear failed" }
-    }
+    @Synchronized override fun clearActive() = deleteChecked(active)
     @Synchronized override fun readRevocations(): List<NativeSession> =
         read(revocations,"revocations")?.map { decode(it.asJsonObject) } ?: emptyList()
     @Synchronized override fun writeRevocations(sessions: List<NativeSession>) {
-        if (sessions.isEmpty()) {
-            revocations.delete()
-            check(!revocations.baseFile.exists() && !File(revocations.baseFile.path + ".bak").exists())
-        } else write(revocations,"revocations",sessions)
+        if (sessions.isEmpty()) deleteChecked(revocations)
+        else write(revocations,"revocations",sessions)
     }
 }

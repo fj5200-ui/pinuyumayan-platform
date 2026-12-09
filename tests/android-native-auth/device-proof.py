@@ -44,7 +44,7 @@ try:
     mappings=run(base+["reverse","--list"]).decode()
     if "tcp:28443" in mappings and "tcp:28443 tcp:28443" not in mappings:raise RuntimeError("reverse port already owned")
     run(base+["reverse","tcp:28443","tcp:28443"])
-    for phase in ["login","restore","revoke"]:
+    for phase in ["login","restore","revoke","intent","recover"]:
         run(base+["shell","am","force-stop",package])
         log=run(base+["shell","am","instrument","-w","-r","-e","phase",phase,
             package+"/tw.pinuyumayan.app.NativeAuthProofRunner"])
@@ -56,7 +56,7 @@ try:
         (stage/"provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
         if result["status"]!="PASS":raise RuntimeError("device phase "+phase+" failed at "+str(result.get("phase")))
     meta["status"]="PASS";meta["checkCount"]=sum(x["checkCount"] for x in meta["phases"])
-    if len({x["pid"] for x in meta["phases"]})!=3:raise RuntimeError("process restart was not genuine")
+    if len({x["pid"] for x in meta["phases"]})!=5:raise RuntimeError("process restart was not genuine")
     run(base+["shell","am","force-stop",package])
     run(base+["uninstall",package])
     run(base+["reverse","--remove","tcp:28443"])

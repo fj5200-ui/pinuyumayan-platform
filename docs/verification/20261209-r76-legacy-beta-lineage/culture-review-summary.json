@@ -1,0 +1,14 @@
+{
+  "records": 1115,
+  "matchedSnapshot": 1115,
+  "pending": 1115,
+  "citationUrlPresent": 571,
+  "rightsEvidenceFlag": 142,
+  "rightsPublicUrlPresent": 0,
+  "citationAndRightsEvidenceFlag": 42,
+  "approved": 0,
+  "published": 0,
+  "queueSha256": "0dd9ace82f8059e5bcc95f82d59c8a80bfb6d2fe9482892ed809989af4fc36cc",
+  "sqlSha256": "8158363e3c2c85a031fdd8b6cf45a708f91d5716e87eadac67799d1cc0c7be07",
+  "snapshotReceiptSha256": "38f43ac5b13785b00eb939fc3532daf5739181c615897983069ed6bf23b6d729"
+}

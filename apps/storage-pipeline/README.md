@@ -108,4 +108,4 @@ python3 apps/storage-pipeline/scripts/queue-full-schema-e2e.py \
   --tool-image sha256:已核對含FFmpeg的工具映像ID
 ```
 
-映像必須預先存在且為完整 SHA-256 ID，不自動拉取。工具容器使用已有 Node 執行檔、鎖定的 pg 相依套件、非 root UID、read-only 檔案系統、tmpfs 與限量 CPU／RAM，不安裝主機套件。僅使用合成音訊與測資，完整 schema 相容結果仍不等於正式資料匯入、API 部署或公開媒體發布。
+映像必須預先存在且為完整 SHA-256 ID，不自動拉取。工具容器使用已有 Node 執行檔、鎖定的 pg 相依套件、非 root UID、read-only 檔案系統、tmpfs 與限量 CPU／RAM，不安裝主機套件。工具容器的 `/tmp` 明確允許執行測試故障注入腳本；這不修改正式 worker 或來源目錄權限。僅使用合成音訊與測資，完整 schema 相容結果仍不等於正式資料匯入、API 部署或公開媒體發布。

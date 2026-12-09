@@ -113,7 +113,7 @@ try:
  link.symlink_to(deps);link_created=True
  run(["docker","run","-d","--pull=never","--name",tool,"--label","pinu.fixture="+name,"--network",network,
   "--cap-drop","ALL","--security-opt","no-new-privileges","--read-only","--user","1000:1000",
-  "--memory","768m","--cpus","1","--pids-limit","128","--tmpfs","/tmp:rw,nosuid,size=128m",
+  "--memory","768m","--cpus","1","--pids-limit","128","--tmpfs","/tmp:rw,exec,nosuid,nodev,size=128m",
   "--mount","type=bind,src="+str(repo)+",dst="+str(repo)+",readonly",
   "--mount","type=bind,src="+str(deps)+",dst="+str(deps)+",readonly",
   "--mount","type=bind,src="+str(node)+",dst=/usr/local/bin/node,readonly",

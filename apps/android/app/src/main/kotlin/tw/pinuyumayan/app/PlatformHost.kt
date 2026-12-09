@@ -117,7 +117,7 @@ private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpen
     val provided by graph.sessions.current.collectAsStateWithLifecycle()
     var now by remember(provided) { mutableLongStateOf(graph.nowEpochSec()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle, graph) {
+    DisposableEffect(lifecycle, graph, provided) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 now = graph.nowEpochSec()

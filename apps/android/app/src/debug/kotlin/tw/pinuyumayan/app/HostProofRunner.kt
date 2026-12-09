@@ -145,6 +145,11 @@ class HostProofRunner : Instrumentation() {
         val up = MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,x,y,0).apply { source=InputDevice.SOURCE_TOUCHSCREEN }
         check(uiAutomation.injectInputEvent(up,true)); up.recycle()
     }
+    private fun keyEvent(code: Int) {
+        val now=SystemClock.uptimeMillis()
+        check(uiAutomation.injectInputEvent(KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0),true))
+        check(uiAutomation.injectInputEvent(KeyEvent(now,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,code,0),true))
+    }
     private fun edit(text: String) {
         val field = nodes().first { it.isVisibleToUser && it.isEditable }
         check(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
@@ -221,7 +226,7 @@ class HostProofRunner : Instrumentation() {
             actualBackground(true)
             checks.add("route appearance and motion preference survive Activity recreation")
 
-            sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            keyEvent(KeyEvent.KEYCODE_BACK)
             waitFor("back to saved search") { visible("全站搜尋") && nodes().any { it.isEditable && it.text?.toString() == "host navigation draft" } }
             checks.add("system back restores public search state")
 
@@ -243,7 +248,7 @@ class HostProofRunner : Instrumentation() {
             }
             waitFor("existing native component") { visible("沒有對話") && app.nativeCalls.get() >= 1 }
             check(privateFlag())
-            sendKeyDownUpSync(KeyEvent.KEYCODE_HOME)
+            keyEvent(KeyEvent.KEYCODE_HOME)
             waitFor("host backgrounded") { !activity.hasWindowFocus() }
             app.clockOffsetSeconds = 600
             val resumeStart = SystemClock.uptimeMillis()
@@ -270,7 +275,7 @@ class HostProofRunner : Instrumentation() {
                 click("關閉")
             } else {
                 evidence["externalAction"] = "external browser or resolver opened"
-                sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+                keyEvent(KeyEvent.KEYCODE_BACK)
             }
             waitFor("return remains signed out") { visible("尚未登入") }
             check(app.proofSessions.current.value == null)
@@ -284,9 +289,9 @@ class HostProofRunner : Instrumentation() {
 
             openIntent("https://beta.pinuyumayan.tw/learn/dictionary/" + "b".repeat(64))
             waitFor("dictionary deep link") { visible("暫時無法取得詞彙") }
-            sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            keyEvent(KeyEvent.KEYCODE_BACK)
             waitFor("dictionary detail back") { visible("族語辭典") }
-            sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            keyEvent(KeyEvent.KEYCODE_BACK)
             waitFor("back home route") { visible("全站搜尋") }
             checks.add("allowlisted vocabulary deep link and nested back behavior work")
 

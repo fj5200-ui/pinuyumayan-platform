@@ -97,6 +97,7 @@ class HostProofApplication : PlatformApplication() {
 class HostProofRunner : Instrumentation() {
     private val evidence = linkedMapOf<String,Any>()
     private val checks = mutableListOf<String>()
+    private var phase = "launch"
     private val activity get() = checkNotNull(HostProofApplication.active)
     private val app get() = targetContext.applicationContext as HostProofApplication
 
@@ -147,8 +148,8 @@ class HostProofRunner : Instrumentation() {
     }
     private fun keyEvent(code: Int) {
         val now=SystemClock.uptimeMillis()
-        check(uiAutomation.injectInputEvent(KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0),true))
-        check(uiAutomation.injectInputEvent(KeyEvent(now,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,code,0),true))
+        check(uiAutomation.injectInputEvent(KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0),true)) { "System key DOWN rejected: $code" }
+        check(uiAutomation.injectInputEvent(KeyEvent(now,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,code,0),true)) { "System key UP rejected: $code" }
     }
     private fun edit(text: String) {
         val field = nodes().first { it.isVisibleToUser && it.isEditable }
@@ -296,27 +297,35 @@ class HostProofRunner : Instrumentation() {
                 "waitedForPeriodicTimer" to false)
             checks.add("background expiry clears provider on resume before the periodic timer")
 
+            phase = "external website click"
             click("前往網站訊息")
             waitFor("external website outcome") {
                 visible("無法開啟網站") || uiAutomation.rootInActiveWindow?.packageName?.toString() != targetContext.packageName
             }
+            evidence["externalWindowAtDecision"] = mapOf(
+                "packageName" to uiAutomation.rootInActiveWindow?.packageName?.toString().orEmpty(),
+                "hostHasFocus" to activity.hasWindowFocus())
             if (visible("無法開啟網站")) {
                 evidence["externalAction"] = "no browser; actionable error displayed"
                 click("關閉")
             } else {
                 evidence["externalAction"] = "external browser or resolver opened"
+                phase = "external return key"
                 keyEvent(KeyEvent.KEYCODE_BACK)
             }
+            phase = "external return state"
             waitFor("return remains signed out") { visible("尚未登入") }
             check(app.proofSessions.current.value == null)
             checks.add("web sign-in action never adopts browser cookies or implies native authentication")
 
+            phase = "reject hostile deep link"
             openIntent("https://evil.example/messages?token=" + "a".repeat(43),true)
             waitFor("hostile intent rejected") { visible("無法開啟此內容連結") }
             check(app.proofSessions.current.value == null)
             waitFor("public privacy restored") { !privateFlag() }
             checks.add("hostile URL and credential extras rejected without session adoption")
 
+            phase = "approved dictionary deep link"
             openIntent("https://beta.pinuyumayan.tw/learn/dictionary/" + "b".repeat(64))
             waitFor("dictionary deep link") { visible("暫時無法取得詞彙") }
             keyEvent(KeyEvent.KEYCODE_BACK)
@@ -338,6 +347,8 @@ class HostProofRunner : Instrumentation() {
         } catch (failure: Throwable) {
             evidence["status"]="FAIL";evidence["checks"]=checks
             evidence["failure"]=failure.javaClass.simpleName + ": " + failure.message
+            evidence["phase"]=phase
+            evidence["stackTrace"]=failure.stackTrace.take(12).joinToString("\n")
             if (HostProofApplication.active != null && !privateFlag())
                 uiAutomation.takeScreenshot()?.let { save("host-failure.png",it) }
             File(targetContext.filesDir,"host-runtime.json").writeText(JSONObject(evidence).toString(2))

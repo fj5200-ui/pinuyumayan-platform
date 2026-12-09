@@ -108,7 +108,7 @@ try:
  cid=run(["docker","run","-d","--name",container,"--label","pinu.fixture=service-lifecycle","--cpus","0.4","--memory","384m","--pids-limit","128","--env-file",str(envfile),"-p","127.0.0.1::5432",args.database_image]).strip()
  def ready():
   return subprocess.run(["docker","exec",cid,"sh","-c",'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U postgres -d pinu_service_fixture -Atqc "SELECT 1"'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
- wait(ready)
+ wait(ready,90)
  port=run(["docker","port",cid,"5432/tcp"]).strip().split(":")[-1]
  sql("CREATE EXTENSION IF NOT EXISTS postgis; CREATE ROLE pinu_identity_runtime NOLOGIN; CREATE SCHEMA identity; CREATE TABLE identity.accounts(id uuid PRIMARY KEY); CREATE SCHEMA platform_content; CREATE TABLE platform_content.documents(slug text);")
  record["fixtureSchema"]="minimal 030 prerequisites; real migrations 030 and 046, not full product migration validation"
@@ -130,11 +130,11 @@ try:
  lock=subprocess.run(["runuser","-u",account,"--","flock","--nonblock",str(state/"worker.lock"),"true"],capture_output=True)
  check("second-consumer-blocked",lock.returncode==1)
  first=enqueue("fixture/first.wav")
- result=wait(lambda:(v if (v:=dbstatus(first))["state"]=="done" else None))
+ result=wait(lambda:(v if (v:=dbstatus(first))["status"]=="done" else None))
  check("real-pg-ffmpeg-completes-private-delivery",result["attempts"]==1 and result["delivery"]["receipt"]["publishAllowed"] is False)
  pid=properties(unit)["MainPID"];run(["systemctl","restart",unit])
  wait(lambda:health().get("state")=="idle" and properties(unit)["MainPID"]!=pid)
- check("graceful-restart-new-process-preserves-done",dbstatus(first)["state"]=="done")
+ check("graceful-restart-new-process-preserves-done",dbstatus(first)["status"]=="done")
  # Delay only the first encoder invocation for this owned failure injection.
  marker=state/"slow-encoder-used"
  wrapper=wrappers/"ffmpeg"
@@ -145,8 +145,8 @@ try:
  oldpid=properties(unit)["MainPID"]
  run(["systemctl","kill","--signal=SIGKILL","--kill-whom=main",unit])
  wait(lambda:properties(unit).get("MainPID") not in ["0",oldpid],15)
- recovered=wait(lambda:(v if (v:=dbstatus(second))["state"]=="done" else None),55)
- check("sigkill-auto-restart-recovers-expired-lease",before["state"]=="processing" and recovered["attempts"]==2 and int(properties(unit)["NRestarts"])>=1)
+ recovered=wait(lambda:(v if (v:=dbstatus(second))["status"]=="done" else None),55)
+ check("sigkill-auto-restart-recovers-expired-lease",before["status"]=="running" and recovered["attempts"]==2 and int(properties(unit)["NRestarts"])>=1)
  # Pausing only this owned database exercises bounded real query failures.
  run(["docker","pause",cid]);paused=True
  wait(lambda:health().get("state")=="backoff" and not health().get("connected"),25)
@@ -159,7 +159,7 @@ try:
  check("producer-credential-refused-before-claim",properties(badunit)["NRestarts"]=="0")
  run(["systemctl","stop",unit])
  wait(lambda:health().get("state")=="stopped")
- check("graceful-stop-leaves-no-claimed-work",sql("SELECT count(*) FROM platform_jobs.queue WHERE state='processing';")=="0")
+ check("graceful-stop-leaves-no-claimed-work",sql("SELECT count(*) FROM platform_jobs.queue WHERE status='running';")=="0")
  logs=run(["journalctl","--no-pager","-o","cat","-u",unit,"-u",badunit])
  (stage/"service-journal.log").write_text(logs)
  check("secrets-absent-from-health-and-journal",all(value not in logs+json.dumps(health()) for value in [admin,worker,producer]))

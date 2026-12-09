@@ -1,6 +1,6 @@
 import {constants} from "node:fs";
-import {open,lstat,realpath,rename,unlink} from "node:fs/promises";
-import {resolve,isAbsolute,join,sep} from "node:path";
+import {open,lstat,realpath,rename,unlink,readFile} from "node:fs/promises";
+import {resolve,isAbsolute,join,sep,dirname} from "node:path";
 import {randomUUID} from "node:crypto";
 import {setTimeout as delay} from "node:timers/promises";
 import {runTranscodeQueueOnce,transcodeQueue} from "./transcode-queue.mjs";
@@ -28,13 +28,24 @@ export async function verifyServiceDirectories(config){
   if(!info.isDirectory()||info.isSymbolicLink()||info.uid!==process.geteuid()||(info.mode&0o077)!==0||await realpath(path)!==path)fail("private-service-directory-required");
  }
 }
+async function systemdCredentialMount(path,info){
+ const directory=dirname(path);
+ if(!/^\/run\/credentials\/[A-Za-z0-9_.@:-]+$/.test(directory)||info.uid!==0||(info.mode&0o337)!==0||info.nlink!==1||await realpath(directory)!==directory)return false;
+ const mounts=await readFile("/proc/self/mountinfo","utf8");
+ return mounts.split("\n").some(line=>{
+  const [mount,filesystem]=line.split(" - "),fields=mount.split(" ");
+  return fields[4]===directory&&fields[5]?.split(",").includes("ro")&&["tmpfs","ramfs"].includes(filesystem?.split(" ")[0]);
+ });
+}
 export async function readPrivateCredential(path){
  if(!safePath(path))fail("absolute-credential-path-required");
  const file=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW);
  try{
   const info=await file.stat();
-  // systemd LoadCredential supplies a private, read-only copy to this UID.
-  if(!info.isFile()||info.uid!==process.geteuid()||(info.mode&0o077)!==0||info.size<1||info.size>8192)fail("private-credential-file-required");
+  // systemd 255 exposes root-owned 0440 files using a per-service ACL on a
+  // read-only credential mount. Ordinary group-readable files remain rejected.
+  const privateOwned=info.uid===process.geteuid()&&(info.mode&0o077)===0;
+  if(!info.isFile()||info.size<1||info.size>8192||(!privateOwned&&!await systemdCredentialMount(path,info)))fail("private-credential-file-required");
   const bytes=Buffer.alloc(8193),read=await file.read(bytes,0,bytes.length,0);
   if(read.bytesRead!==info.size||read.bytesRead>8192)fail("credential-file-changed");
   const value=bytes.subarray(0,read.bytesRead).toString("utf8").trim();

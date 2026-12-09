@@ -20,6 +20,7 @@ test("credential file must belong to worker, stay private and never follow symli
  await writeFile(file,dsn+"\n",{mode:0o600});
  assert.equal(await readPrivateCredential(file),dsn);
  await chmod(file,0o644);await assert.rejects(readPrivateCredential(file),/private-credential-file-required/);
+ await chmod(file,0o440);await assert.rejects(readPrivateCredential(file),/private-credential-file-required/);
  await chmod(file,0o600);await symlink(file,link);await assert.rejects(readPrivateCredential(link));
  await writeFile(file,"postgresql://worker:fixture-\npassword@127.0.0.1/fixture");await assert.rejects(readPrivateCredential(file),/invalid-database-credential/);
  assert.equal(safeError(new Error(dsn)),"worker-operation-failed");

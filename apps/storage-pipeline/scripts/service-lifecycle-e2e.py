@@ -176,6 +176,8 @@ except BaseException as error:
 finally:
  if cid and paused:subprocess.run(["docker","unpause",cid],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  for name in units:
+  log=subprocess.run(["journalctl","--no-pager","-o","cat","-u",name],capture_output=True,text=True)
+  (stage/(name+".journal.log")).write_text(log.stdout)
   subprocess.run(["systemctl","stop",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   subprocess.run(["systemctl","reset-failed",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  if cid:

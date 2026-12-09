@@ -216,8 +216,17 @@ class HostProofRunner : Instrumentation() {
             click("深色"); actualBackground(true)
             checks.add("theme changes actual pixels and both system bar icon modes")
 
-            val switch = nodes().first { it.isVisibleToUser && it.className?.toString() == "android.widget.Switch" }
-            check(switch.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            // Compose exposes a semantic control; its Android class name is not a public API.
+            waitFor("labelled reduced motion control") {
+                nodes().any { it.isVisibleToUser && it.isClickable && it.isEnabled &&
+                    it.contentDescription?.toString() == "減少動態效果" }
+            }
+            val switch = nodes().first { it.isVisibleToUser && it.isClickable &&
+                it.contentDescription?.toString() == "減少動態效果" }
+            evidence["motionControl"] = mapOf("className" to switch.className.toString(),
+                "contentDescription" to switch.contentDescription.toString())
+            val switchBounds = Rect().also { switch.getBoundsInScreen(it) }
+            tap(switchBounds.exactCenterX(), switchBounds.exactCenterY())
             waitFor("reduced motion") { app.graph.preferences.current.value.reduceMotion }
             val old = activity
             runOnMainSync { old.recreate() }

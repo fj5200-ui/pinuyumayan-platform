@@ -1,0 +1,89 @@
+{
+  "baseImageId": "sha256:7a9814443d2bb20ac89d7c62f17630cd4ef219e4a5d06a61a33a8b0a6002d448",
+  "builder": {
+    "node": "v24.23.0",
+    "npm": "11.21.3"
+  },
+  "deployed": false,
+  "finishedAt": "2026-12-09T11:56:14.979656+08:00",
+  "generation": "rebuild-20261206-1820",
+  "limitations": [
+    "Web runtime smoke has no upstream and verifies anonymous/error boundaries.",
+    "API smoke imports runtime dependencies; a database-backed API run is a separate required gate.",
+    "No public routing, service deployment, database migration or credentials were changed.",
+    "Pinned base reuse is not a claim of a new vulnerability scan."
+  ],
+  "roles": {
+    "api": {
+      "archive": {
+        "bytes": 88295157,
+        "path": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api/image.tar.gz",
+        "sha256": "b92efec45a23f3eeebb492a8d275b812694d69c8c1f891d1984a8a4150951c3e"
+      },
+      "dependencyPackages": 86,
+      "imageId": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e",
+      "runtimeFiles": 120,
+      "runtimeInventorySha256": "5059f22b559d87ab4cd7c37f7e46cb0c36a9c113d92d5b009b9d69935f903981",
+      "smoke": {
+        "databaseConnected": false,
+        "dependencyImports": 4,
+        "networkMode": "none",
+        "node": "v24.23.0",
+        "passed": true,
+        "uid": 1000
+      },
+      "sourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+      "tag": "pinu-main-candidate-api:926b948d0562-d6a4896a"
+    },
+    "web": {
+      "archive": {
+        "bytes": 178655080,
+        "path": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web/image.tar.gz",
+        "sha256": "7ad27c6e8374a7788232bdf1185ee45945af112ab315d156912a9506d0cb320a"
+      },
+      "dependencyPackages": 23,
+      "imageId": "sha256:d42570836b9be145a7c835d1cf477c1603566b62713ed00f1fa59b4be06b1345",
+      "runtimeFiles": 460,
+      "runtimeInventorySha256": "71b3fe63017af8186863c260e0b1f30ab3d04f500128b8bf34aa71ca9f4c5562",
+      "smoke": {
+        "checks": {
+          "asset": 200,
+          "cmsCompiledPages": [
+            {
+              "navigation": "streamed-login-redirect",
+              "route": "/cms/collaboration",
+              "status": 200
+            },
+            {
+              "navigation": "streamed-login-redirect",
+              "route": "/cms/system",
+              "status": 200
+            }
+          ],
+          "disconnectedStatusBff": 503,
+          "health": 200,
+          "home": 200,
+          "login": 200,
+          "privateApi": 401,
+          "privatePage": {
+            "navigation": "streamed-login-redirect",
+            "status": 200
+          },
+          "statusPage": 200
+        },
+        "node": "v24.23.0",
+        "passed": true,
+        "releasePort": 3281,
+        "uid": 1000
+      },
+      "sourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+      "tag": "pinu-main-candidate-web:926b948d0562-d6a4896a"
+    }
+  },
+  "schema": 1,
+  "sourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+  "sourceInputFiles": 342,
+  "sourceInputsSha256": "7626e55c38af4a4c797d18d4173a85a53e5961b4a9d110f24b779cc76e46b911",
+  "sourceTree": "123f700807122ea234df472298134f5c1b585c45",
+  "startedAt": "2026-12-09T11:53:55.055259+08:00"
+}

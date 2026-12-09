@@ -1,0 +1,8 @@
+{
+  "databaseConnected": false,
+  "dependencyImports": 4,
+  "networkMode": "none",
+  "node": "v24.23.0",
+  "passed": true,
+  "uid": 1000
+}

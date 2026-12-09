@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R78",
+  "verifiedAt": "2026-12-09T16:28:47.053054+08:00",
+  "sourceCommit": "baf9371b98b2a057fcfc126aa5006cc3bfb558d6",
+  "evidenceCommit": "9a5813b6d98953f1877f5efc34d5641a81f59641",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-v3-four-host-r78/home-browser-results.json": "3500facd4dd372f2467764d02d0c0303e691d4b4602237031465bc533cbbb8a3",
+    "docs/verification/20261209-v3-four-host-r78/summary.json": "cb0877d887f30f41f0b08599c556aa4e8c1004f30637247168189a2a34da0c00"
+  },
+  "testCounts": {
+    "browserPassed": 10,
+    "browserTotal": 10,
+    "httpBoundaryPassed": 5,
+    "httpBoundaryTotal": 5,
+    "nativeJvmPassed": 74,
+    "nativeJvmTotal": 74
+  }
+}

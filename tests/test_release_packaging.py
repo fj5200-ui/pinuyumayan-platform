@@ -21,7 +21,7 @@ class ReleaseSourceTests(unittest.TestCase):
         for name in ("package.json", "package-lock.json", "apps/web/package.json",
                      "apps/api/package.json", "deploy/release/Dockerfile.web",
                      "deploy/release/Dockerfile.api", "deploy/release/smoke-web.mjs",
-                     "packages/platform-contract/status.ts", "packages/pds-foundation/tokens.css"):
+                     "packages/platform-contract/status.ts", "packages/pds-foundation/tokens.css", "docs/design-v29/routes.json"):
             p = self.repo / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("{}\n" if name.endswith(".json") else "fixture\n")
@@ -47,6 +47,7 @@ class ReleaseSourceTests(unittest.TestCase):
         self.assertFalse((output / "apps/web/.env.local").exists())
         self.assertEqual((output / "packages/pds-foundation/tokens.css").read_text(), "fixture\n")
         self.assertEqual((output / "apps/api/package.json").read_text(), "{}\n")
+        self.assertEqual((output / "docs/design-v29/routes.json").read_text(), "{}\n")
 
     def test_tracked_environment_file_is_rejected(self):
         (self.repo / "apps/web/.env.local").write_text("isolated fixture\n")

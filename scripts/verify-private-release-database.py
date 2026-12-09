@@ -118,13 +118,78 @@ def apply_reviewed_046(r,db,payload):
  mod.json_write(r.stage/'applied-migration-046.json',result)
  return result
 
+# Existing Beta edge uses api:4100; the current exact release exposes 4281.
+# This probe never joins the live edge network or binds a host port.
+EDGE_IMAGE='sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0'
+
+def verify_isolated_edge(r, network, api):
+ r.phase='isolated-edge-route'
+ config=r.stage/'Edge.Caddyfile'
+ config.write_text("""{
+ admin off
+ auto_https off
+ persist_config off
+}
+:8080 {
+ header X-Robots-Tag "noindex, nofollow, noarchive"
+ reverse_proxy api:4281
+}
+:8081 {
+ reverse_proxy api:4100
+}
+:8082 {
+ reverse_proxy web:3281
+}
+""")
+ config.chmod(0o444)
+ edge=r.tag+'-edge'
+ r.containers.append(edge)
+ r.run(['docker','run','-d','--pull=never','--name',edge,'--label','pinu.fixture='+r.tag,
+  '--network',network,'--network-alias','edge','--user','1000:1000','--cap-drop','ALL',
+  '--security-opt','no-new-privileges','--read-only','--memory','256m','--cpus','0.5',
+  '--pids-limit','128','--tmpfs','/config:rw,uid=1000,gid=1000,size=16m',
+  '--tmpfs','/data:rw,uid=1000,gid=1000,size=16m',
+  '--mount',f'type=bind,src={config},dst=/etc/caddy/Caddyfile,readonly',
+  '--entrypoint','caddy',EDGE_IMAGE,'run','--config','/etc/caddy/Caddyfile','--adapter','caddyfile'],log='edge-start.log')
+ probe="""const assert=(x,m)=>{if(!x)throw Error(m)};
+ const checks=[];
+ async function check(port,path,wanted,label,headers={},predicate=()=>true){
+  const response=await fetch('http://edge:'+port+path,{headers,redirect:'manual',signal:AbortSignal.timeout(12000)});
+  const text=await response.text(); let body;try{body=JSON.parse(text)}catch{}
+  assert(response.status===wanted,label+' status '+response.status);
+  assert(predicate(response,body),label+' contract');checks.push({label,status:response.status});
+ }
+ await check(8081,'/healthz',502,'legacy upstream port fails');
+ await check(8080,'/healthz',200,'correct candidate API port',{},(r,b)=>b?.ready===true&&b?.generation==='rebuild-20261206-1820'&&r.headers.get('x-robots-tag')==='noindex, nofollow, noarchive');
+ await check(8080,'/api/v1/config/public',200,'public config through edge');
+ await check(8080,'/api/v1/language/public',200,'rights-filtered public language through edge',{},(r,b)=>b?.total===0);
+ await check(8080,'/api/v1/language/validation',404,'validation route closed through edge');
+ await check(8080,'/api/v1/identity/me',403,'untrusted direct identity denied');
+ await check(8080,'/api/v1/native/member/communication?view=settings',401,'anonymous native denied',{'x-pinu-generation':'rebuild-20261206-1820'});
+ await check(8082,'/api/healthz',200,'Web health through edge');
+ await check(8082,'/api/v1/service-status',200,'Web BFF reaches candidate API',{},(r,b)=>b?.generation==='rebuild-20261206-1820');
+ await check(8082,'/api/identity/me',401,'anonymous Web identity denied');
+ console.log(JSON.stringify({passed:checks.length,total:10,checks}));"""
+ ready=False
+ for _ in range(20):
+  c=subprocess.run(['docker','exec',api,'node','--input-type=module','-e','const r=await fetch("http://edge:8080/healthz",{signal:AbortSignal.timeout(2000)});process.exit(r.status===200?0:1)'],capture_output=True)
+  if c.returncode==0:ready=True;break
+  time.sleep(1)
+ if not ready:raise mod.Failure('isolated edge readiness failed')
+ out=r.run(['docker','exec',api,'node','--input-type=module','-e',probe],log='edge-checks.log',timeout=60)
+ result=json.loads(out.decode());assert result['passed']==result['total']==10
+ mod.json_write(r.stage/'edge-verification.json',result)
+ return result
+
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--schema-verification',type=Path,required=True)
  ap.add_argument('--release-dir',type=Path,required=True)
  ap.add_argument('--output-parent',type=Path,required=True)
  ap.add_argument('--apply-046',action='store_true',help='after exact through-045 canonical comparison, apply only the fixed reviewed d4d1e9f3 migration 046 and verify data preservation')
+ ap.add_argument('--edge-only',action='store_true',help='verify isolated reverse proxy routing on the fixed through-046 pair without replaying the previous 41 HTTP operations')
  args=ap.parse_args();os.umask(0o077)
+ if args.edge_only and not args.apply_046:ap.error('--edge-only requires --apply-046')
  migration_046=read_pinned_046() if args.apply_046 else None
  verification=json.loads(args.schema_verification.read_text())
  assert verification['canonicalSchemaMatches'] and verification['targetSchemaThrough']=='045'
@@ -203,13 +268,16 @@ def main():
    if check.returncode==0:ready=True;break
    time.sleep(1)
   if not ready:raise mod.Failure('paired runtime readiness failed')
-  r.phase='packaged-http-database-probe'
-  probe=r.tag+'-probe'
-  r.containers.append(probe)
-  probe_args=['docker','run','--rm','--name',probe,*common,'--mount',f'type=bind,src={r.secrets},dst=/run/secrets,readonly','--mount',f'type=bind,src={ROOT}/tests/release-database-http.mjs,dst=/probe/probe.mjs,readonly','--entrypoint','node',release['roles']['api']['imageId'],'/probe/probe.mjs']
-  raw=r.run(probe_args,log='http-private.log',timeout=180)
-  result_line=next(x for x in raw.decode().splitlines() if x.startswith('RELEASE_DATABASE_HTTP_RESULT '));result=json.loads(result_line.split(' ',1)[1])
-  assert result['passed']==result['total'] and result['passed']>30
+  if args.edge_only:
+   result=verify_isolated_edge(r,network,api)
+  else:
+   r.phase='packaged-http-database-probe'
+   probe=r.tag+'-probe'
+   r.containers.append(probe)
+   probe_args=['docker','run','--rm','--name',probe,*common,'--mount',f'type=bind,src={r.secrets},dst=/run/secrets,readonly','--mount',f'type=bind,src={ROOT}/tests/release-database-http.mjs,dst=/probe/probe.mjs,readonly','--entrypoint','node',release['roles']['api']['imageId'],'/probe/probe.mjs']
+   raw=r.run(probe_args,log='http-private.log',timeout=180)
+   result_line=next(x for x in raw.decode().splitlines() if x.startswith('RELEASE_DATABASE_HTTP_RESULT '));result=json.loads(result_line.split(' ',1)[1])
+   assert result['passed']==result['total'] and result['passed']>30
   assert mod.digest(backup.read_bytes())==expected
   assert subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()==source
   assert not subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip()
@@ -218,7 +286,7 @@ def main():
   record={'schema':2,'generation':mod.GENERATION,'sourceCommit':source,'releaseSourceCommit':release['sourceCommit'],'schemaSourceCommit':verification['sourceCommit'],'startedAt':started,'finishedAt':mod.stamp(),
    'baseCanonicalThrough':'045','baseCanonicalSchemaSha256':catalog_hash,'baseCanonicalMatches':True,'baseRuntimeTcp':base_runtime,'applied046':applied_046,
    'pairedSchemaThrough':'046' if applied_046 else '045','pairedSchemaCatalogSha256':paired_catalog_hash,
-   'privateDumpSha256':expected,'images':{k:release['roles'][k]['imageId'] for k in ['api','web']},'runtimeTcp':runtime,'http':result,'networkInternal':True,'publishedPorts':False,'hostSourceCodeMountedIntoApplications':False,'originalInputDumpUnchanged':True,'productionDatabaseModified':False,'publicRoutingModified':False,'completedWorkItems':[]}
+   'privateDumpSha256':expected,'images':{k:release['roles'][k]['imageId'] for k in ['api','web']},'runtimeTcp':runtime,'http':result,'edgeOnly':args.edge_only,'networkInternal':True,'publishedPorts':False,'hostSourceCodeMountedIntoApplications':False,'originalInputDumpUnchanged':True,'productionDatabaseModified':False,'publicRoutingModified':False,'completedWorkItems':[]}
   mod.json_write(stage/'verification.json',record);print('RELEASE_DATABASE_PASS '+json.dumps({'checks':result['passed'],'releaseSourceCommit':release['sourceCommit'],'sourceCommit':source}),flush=True)
   return 0
  except Exception as e:

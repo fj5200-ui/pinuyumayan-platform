@@ -37,8 +37,11 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
     private fun survives(file: AtomicFile) = file.baseFile.exists() ||
         File(file.baseFile.path + ".bak").exists() || File(file.baseFile.path + ".new").exists()
     private fun syncDirectory() {
-        val fd=Os.open(directory.path,OsConstants.O_RDONLY or OsConstants.O_DIRECTORY,0)
-        try { Os.fsync(fd) } finally { Os.close(fd) }
+        val fd=Os.open(directory.path,OsConstants.O_RDONLY,0)
+        try {
+            check(OsConstants.S_ISDIR(Os.fstat(fd).st_mode)) { "identity storage is not a directory" }
+            Os.fsync(fd)
+        } finally { Os.close(fd) }
     }
     private fun commit(file: AtomicFile, bytes: ByteArray) {
         val output=file.startWrite()

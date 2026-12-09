@@ -7,7 +7,7 @@
 1. 發布已驗證的相同 Git commit 與固定 `pg` 相依套件至 `/opt/pinuyumayan/media-worker/releases/<commit>`，檢查來源與產物清冊後切 `current`。沿用已安裝的 Node 24、FFmpeg／FFprobe；不在啟動時下載套件。
 2. 使用專用系統帳號 `pinuyumayan-media`。source／output／state 三個目錄須各自獨立、0700、由服務 UID 持有，不能是符號連結。systemd 配置建立 state／derived；上游經授權後將明確檔案快照送至 incoming，服務只讀來源。
 3. 真正資料庫登入子角色只繼承 `pinu_media_worker`。啟動時確認沒有 producer／identity 成員資格、直接佇列 DML 或超級／建庫／建角色／複寫／BYPASSRLS 能力。此檢查是額外保護，046 的函式權限仍是資料邊界。
-4. 將 DSN 經既有安全機制保存至 `/opt/pinuyumayan/secrets/media-worker/database-url`，root 0600。使用既有安全內網／WireGuard 或完整驗證伺服器的 TLS，不將 PostgreSQL 暴露到公網。DSN 不放在 unit、config、命令列或日誌；systemd `LoadCredential` 在每次服務啟動時提供服務專屬的私人檔案。憑證輪替後重啟服務才會重新載入。
+4. 將 DSN 經既有安全機制保存至 `/opt/pinuyumayan/secrets/media-worker/database-url`，root 0600。使用既有安全內網／WireGuard 或完整驗證伺服器的 TLS，不將 PostgreSQL 暴露到公網。DSN 不放在 unit、config、命令列或日誌；systemd `LoadCredential` 在每次服務啟動時提供服務專屬的私人檔案。systemd255的root0440＋服務ACL只在精確的只讀credential tmpfs／ramfs中接受；普通group-readable檔案仍拒絕。憑證輪替後重啟服務才會重新載入。
 5. 依現場配置建立 `/etc/pinuyumayan/media-worker.json`，範本沒有秘密。先 `systemd-analyze verify`、驗證實際服務角色、私人來源及回滾位置，再安裝／啟動既有授權服務；不要因為放入範本就自動啟用排程或公開媒體。
 
 `pinuyumayan-media-worker.service` 使用 `flock --no-fork` 保證同一 runtime 目錄只有一個程序；systemd 的 MainPID 為 Node，可以正確傳遞 SIGTERM。CPU 35%、Nice 15、idle I/O、512 MiB、64 tasks，維持 S3 音檔驗證優先。部署後仍須依實際 PSI／I/O 調整，而不是把資源上限當效能驗收。

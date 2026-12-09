@@ -1,0 +1,12 @@
+✔ service rejects overlapping roots, unknown keys and aggressive polling (4.394366ms)
+✔ credential file must belong to worker, stay private and never follow symlinks (15.737702ms)
+✔ service refuses publicly readable and symlinked private roots (4.63316ms)
+✔ health distinguishes a recent ready process from stale, disconnected and stopped processes (182.080014ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 390.519962

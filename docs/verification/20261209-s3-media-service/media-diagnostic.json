@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-09T14:24:31.265155+08:00",
+  "caddyFileSha256": "a3f223c706e9eaee1dffa07e44cf6b4839be3a7809e9a1ffeb85106243ec4bef",
+  "mediaVhostPresent": false,
+  "configuredSites": [
+    "s3.pinuyumayan.tw",
+    "storage.pinuyumayan.tw",
+    "beta-s3.pinuyumayan.tw"
+  ],
+  "publicStatus": "525",
+  "publicCurlExit": 0,
+  "originTlsError": "TLSV1_ALERT_INTERNAL_ERROR",
+  "existingAliasCertMetadata": "notBefore=Dec  3 08:36:00 2026 GMT\nnotAfter=Dec  3 08:36:00 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:storage.pinuyumayan.tw\n",
+  "changesMade": []
+}

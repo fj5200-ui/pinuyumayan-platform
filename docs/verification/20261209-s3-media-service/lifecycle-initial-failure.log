@@ -1,0 +1,28 @@
+Started pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.
+{"event":"service-failed","error":"private-credential-file-required"}
+pinu-media-lifecycle-b7ea42603c1b.service: Main process exited, code=exited, status=1/FAILURE
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+pinu-media-lifecycle-b7ea42603c1b.service: Scheduled restart job, restart counter is at 1.
+Started pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.
+{"event":"service-failed","error":"private-credential-file-required"}
+pinu-media-lifecycle-b7ea42603c1b.service: Main process exited, code=exited, status=1/FAILURE
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+pinu-media-lifecycle-b7ea42603c1b.service: Scheduled restart job, restart counter is at 2.
+Started pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.
+{"event":"service-failed","error":"private-credential-file-required"}
+pinu-media-lifecycle-b7ea42603c1b.service: Main process exited, code=exited, status=1/FAILURE
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+pinu-media-lifecycle-b7ea42603c1b.service: Scheduled restart job, restart counter is at 3.
+Started pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.
+{"event":"service-failed","error":"private-credential-file-required"}
+pinu-media-lifecycle-b7ea42603c1b.service: Main process exited, code=exited, status=1/FAILURE
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+pinu-media-lifecycle-b7ea42603c1b.service: Scheduled restart job, restart counter is at 4.
+Started pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.
+{"event":"service-failed","error":"private-credential-file-required"}
+pinu-media-lifecycle-b7ea42603c1b.service: Main process exited, code=exited, status=1/FAILURE
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+pinu-media-lifecycle-b7ea42603c1b.service: Scheduled restart job, restart counter is at 5.
+pinu-media-lifecycle-b7ea42603c1b.service: Start request repeated too quickly.
+pinu-media-lifecycle-b7ea42603c1b.service: Failed with result 'exit-code'.
+Failed to start pinu-media-lifecycle-b7ea42603c1b.service - /usr/bin/flock --nonblock --no-fork /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/state/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /srv/pinuyumayan-validation/media-service-lifecycle-20261209-r1/config.json.

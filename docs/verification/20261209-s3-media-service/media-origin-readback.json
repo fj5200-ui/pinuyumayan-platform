@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "observedAtTaipei": "2026-12-09T14:32:43+08:00",
+  "cloudflare": {
+    "observedAt": "2026-12-09T06:31:23.924Z",
+    "queries": [
+      {
+        "kind": "media-dns",
+        "result": [
+          {
+            "id": "079b1141639095ed9d967ea24332dc77",
+            "name": "media.pinuyumayan.tw",
+            "type": "A",
+            "content": "202.6.204.191",
+            "proxiable": true,
+            "proxied": true,
+            "ttl": 1,
+            "settings": {},
+            "meta": {},
+            "comment": "Pinuyumayan private media origin",
+            "tags": [],
+            "created_on": "2026-08-26T13:17:52.767169Z",
+            "modified_on": "2026-08-26T13:17:52.767169Z",
+            "comment_modified_on": "2026-08-26T13:17:52.767169Z"
+          }
+        ],
+        "result_info": {
+          "page": 1,
+          "per_page": 100,
+          "count": 1,
+          "total_count": 1,
+          "total_pages": 1
+        }
+      },
+      {
+        "kind": "origin-rules",
+        "error": "Error: Cloudflare API error: GET /zones/a1c801509a4a76d3aeaf9e64154b8911/rulesets/phases/http_request_origin/entrypoint returned HTTP 404 (Ray ID a671f7746faefd45-NRT).\n\n{\n  \"result\": null,\n  \"success\": false,\n  \"errors\": [\n    {\n      \"code\": 10003,\n      \"message\": \"could not find entrypoint ruleset in the http_request_origin phase\"\n    }\n  ],\n  \"messages\": []\n}"
+      }
+    ],
+    "changesMade": []
+  },
+  "overrides": {
+    "observedAt": "2026-12-09T06:32:43.538Z",
+    "checks": [
+      {
+        "kind": "worker-routes",
+        "result": []
+      },
+      {
+        "kind": "page-rules",
+        "result": []
+      },
+      {
+        "kind": "load-balancers",
+        "result": [],
+        "result_info": {
+          "page": 1,
+          "per_page": 9223372036854776000,
+          "count": 0,
+          "total_count": 0,
+          "total_pages": 0
+        }
+      }
+    ],
+    "changesMade": []
+  },
+  "l1Origin": {
+    "configFiles": [
+      {
+        "path": "/opt/pinuyumayan/runtime/caddy/Caddyfile.dedicated",
+        "sha256": "5bde21dd0a14996f7320fcd2361d4bbecb9a419d6a874f9b73f09bcb1b821d73"
+      },
+      {
+        "path": "/opt/pinuyumayan/runtime/caddy/main-sites.caddy",
+        "sha256": "64ccdf7df1324f40a9d8708eb2fd04237a4f68fb80f878bee4131878c35ceeee"
+      }
+    ],
+    "adaptExit": 0,
+    "tlsAutomationSubjects": [],
+    "publicCertificateMetadata": [
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/beta.pinuyumayan.tw/beta.pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 28 06:55:48 2026 GMT\nnotAfter=Feb 26 06:55:47 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:beta.pinuyumayan.tw\n"
+      },
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/cms.pinuyumayan.tw/cms.pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 22 01:49:01 2026 GMT\nnotAfter=Feb 20 01:49:00 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:cms.pinuyumayan.tw\n"
+      },
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/www.pinuyumayan.tw/www.pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 22 01:49:01 2026 GMT\nnotAfter=Feb 20 01:49:00 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:www.pinuyumayan.tw\n"
+      },
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/api.pinuyumayan.tw/api.pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 22 01:49:00 2026 GMT\nnotAfter=Feb 20 01:48:59 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:api.pinuyumayan.tw\n"
+      },
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/pinuyumayan.tw/pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 22 01:49:01 2026 GMT\nnotAfter=Feb 20 01:49:00 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:pinuyumayan.tw\n"
+      },
+      {
+        "path": "caddy/certificates/acme-v02.api.letsencrypt.org-directory/auth.pinuyumayan.tw/auth.pinuyumayan.tw.crt",
+        "metadata": "notBefore=Nov 22 04:48:20 2026 GMT\nnotAfter=Feb 20 04:48:19 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:auth.pinuyumayan.tw\n"
+      }
+    ],
+    "changesMade": [],
+    "configuredHosts": [
+      "api.pinuyumayan.tw",
+      "beta.pinuyumayan.tw",
+      "cms.pinuyumayan.tw",
+      "pinuyumayan.tw",
+      "www.pinuyumayan.tw"
+    ],
+    "reverseProxyTargets": [
+      "127.0.0.1:13000",
+      "127.0.0.1:13001",
+      "127.0.0.1:13050",
+      "127.0.0.1:13052",
+      "127.0.0.1:13053",
+      "127.0.0.1:14000",
+      "127.0.0.1:14070"
+    ]
+  },
+  "hostAddressReadbacks": [
+    {
+      "host": "W1",
+      "addresses": [
+        {
+          "ifname": "eth0",
+          "addresses": [
+            "202.6.204.48"
+          ]
+        },
+        {
+          "ifname": "pinu0",
+          "addresses": [
+            "10.77.64.11"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "Z1",
+      "addresses": [
+        {
+          "ifname": "eth0",
+          "addresses": [
+            "202.6.204.99"
+          ]
+        },
+        {
+          "ifname": "pinu0",
+          "addresses": [
+            "10.77.64.12"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "L1",
+      "addresses": [
+        {
+          "ifname": "eth0",
+          "addresses": [
+            "202.6.204.191"
+          ]
+        }
+      ]
+    }
+  ],
+  "originDirectTlsError": "TLSV1_ALERT_INTERNAL_ERROR",
+  "originResolvedTo": "L1",
+  "s3MissingVhostDoesNotExplainCloudflareOrigin": true,
+  "newPlatformMediaGatewayConfigured": false,
+  "changesMade": []
+}

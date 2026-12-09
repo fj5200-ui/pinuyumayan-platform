@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-12-09T14:30:46.075765+08:00",
+  "pressure": {
+    "cpu": "some avg10=1.41 avg60=1.99 avg300=6.57 total=5869728661\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+    "io": "some avg10=56.27 avg60=14.06 avg300=6.65 total=2927965442\nfull avg10=54.00 avg60=13.56 avg300=6.02 total=2749221216\n",
+    "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3066490\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2872330\n"
+  },
+  "existingContainers": [
+    {
+      "name": "pinuyumayan-storage-s3-1",
+      "id": "6c69b83b5363c11a552159b03bcffe3b8aae8e7bf37de846caa0d9638b3de9e9",
+      "startedAt": "2026-12-08T10:27:22.057550317Z",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "pinuyumayan-storage-filer-1",
+      "id": "4edd411cb7b9e7e924e1d857fb690a9926befe60badd5bd82f64e766d5f077c2",
+      "startedAt": "2026-12-06T11:28:43.233892619Z",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "pinuyumayan-storage-volume-1",
+      "id": "5c51301b9f79db876072580c9613e40cba033551ed443c20d2a7f7659346ae5d",
+      "startedAt": "2026-12-06T11:28:43.255365741Z",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "pinuyumayan-storage-master-1",
+      "id": "30f2b88ddfd72565d31d855d54dd622db5d8d3f7b623b3f0bd0b786ca4fbd1b1",
+      "startedAt": "2026-12-06T11:28:43.354802415Z",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "pinuyumayan-storage-edge-caddy-1",
+      "id": "723d4d06d43695ac5c65444030371008a73fc91e78d1e315972f383cd1683fe4",
+      "startedAt": "2026-12-06T11:29:11.50167938Z",
+      "status": "running",
+      "health": null
+    }
+  ],
+  "ownedFixtureContainersRemaining": []
+}

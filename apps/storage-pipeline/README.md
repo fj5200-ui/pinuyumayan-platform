@@ -73,7 +73,7 @@ node apps/storage-pipeline/scripts/transcode-queue.mjs run-once /private/incomin
 node apps/storage-pipeline/scripts/transcode-queue.mjs status 123
 ```
 
-`run-once` 每次最多處理一筆；沒有工作回報 `idle`。來源根與輸出根須為不同且互不包含的 0700 目錄，工作來源須實際位於指定來源根內，符號連結與不安全目錄會拒絕。CLI 僅輸出識別、狀態及雜湊，不輸出來源路徑、內容或資料庫憑證。沒有在本輪自動安裝常駐服務、排程或接上正式桶事件。
+`run-once` 每次最多處理一筆；沒有工作回報 `idle`。來源根與輸出根須為不同且互不包含的 0700 目錄，工作來源須實際位於指定來源根內，符號連結與不安全目錄會拒絕。CLI 僅輸出識別、狀態及雜湊，不輸出來源路徑、內容或資料庫憑證。常駐服務由 [media-worker部署規格](../../deploy/media-worker/README.md) 管理，使用同一函式與資料庫租約；桶事件接線與公開交付仍需獨立驗證。
 
 ### 領取、重啟與完成條件
 

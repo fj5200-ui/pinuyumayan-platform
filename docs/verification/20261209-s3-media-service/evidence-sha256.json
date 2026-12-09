@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "files": {
+    "service-journal.log": "1f73c468ab57a57c65f96f3ec1affd678673af0cb21c7a18669ac290fe848db0",
+    "systemd-verify.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host-state.json": "31737f6448ae0b9828196767385cc41ffeeb7809cd83e3635dfb90543dd1bf3c",
+    "cross-host-connect-first.json": "95c16a8610f833c8b1b45e2f6228c621965c38833e0228edbd56afbe06268973",
+    "cross-host-connect.json": "5e99fa7684a163c20832b6edc4b7f8990f3616745886b71a9a6d05845720dcb1",
+    "unit.log": "6d7962bd6237bbdd32c9227c6b468321330c94e29c5faf953eb87450a68658a7",
+    "README.md": "aed7a2dd9542f7897eb3ce95b9fc89b08e66e6232f437d092c15294eeb676d96",
+    "lifecycle-verification.json": "566e87a469e12793238b16cbb12f3ec850553e007d4d3489a0a6752fdd2f01a8",
+    "live-service-journal.log": "e89000c583f31d4b35999f1ae1d509a14d340d0e2188f3601470c1bcb1cdd4b0",
+    "deployment-stage.json": "29e5c53ef3b338dad5ae1b5d8b2a5d06514a44888acc3b6b555aaf6bdcf668ef",
+    "live-service-state.json": "142d36818a0b5606dd5585c41587e09f3c0161e4f2e5dd6f3a8a68de87c88624",
+    "lifecycle-initial-failure.log": "5b47b3793e36d9752c94a48f554d451cc26305df677b9c41e03a29ef90b6b5e0",
+    "cross-host-job.json": "72c986b2bcb2585563afdc916f3a327a291bc80eb96eb9c3cafe76c40566201f",
+    "verify-cross-host.mjs": "af4a5b7e451a07330d3149be0df9ee1aebef5d07049883b7ecca5564c9588422",
+    "diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lifecycle-initial-failure.json": "c06e88d6c1f7bb269bf8679254c9f0db0b6ba851aed9bbc39513180d7f9edc57",
+    "media-diagnostic.json": "3de41640c8a9075caf2473f538958d51d2722943150cb3c3302dac0dd6e901ce",
+    "media-origin-readback.json": "f613eb914a1fa117748f5f5489e17286059d4497a5cc3f6bec8c88cf19a24357"
+  }
+}

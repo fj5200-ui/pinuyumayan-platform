@@ -65,7 +65,7 @@ async function probeVideo(path,timeoutMs){
 }
 
 async function digest(path){
- const file=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW);
+ const file=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
  try{
   const hash=createHash("sha256");
   const buffer=Buffer.alloc(65536);
@@ -85,9 +85,10 @@ export async function generateThumbnail(job){
  const plan=thumbnailPlan(job.bucket,job.key);
  if(plan.outputKey===null)fail("thumbnail-invalid-source-object");
  if(!safePath(job.sourcePath)||!safePath(job.destPath)||resolve(job.sourcePath)===resolve(job.destPath))fail("absolute-local-path-required");
+ if(job.limits!==undefined&&(!job.limits||typeof job.limits!=="object"||Array.isArray(job.limits)))fail("thumbnail-invalid-limit");
  const limits={...DEFAULT_THUMBNAIL_LIMITS,...(job.limits??{})};
  for(const [key,value]of Object.entries(limits)){
-  if(!(key in DEFAULT_THUMBNAIL_LIMITS)||!Number.isSafeInteger(value)||value<1)fail("thumbnail-invalid-limit");
+  if(!(key in DEFAULT_THUMBNAIL_LIMITS)||!Number.isSafeInteger(value)||value<1||value>DEFAULT_THUMBNAIL_LIMITS[key])fail("thumbnail-invalid-limit");
  }
  let source;
  try{source=await lstat(job.sourcePath);}catch{fail("thumbnail-input-missing");}

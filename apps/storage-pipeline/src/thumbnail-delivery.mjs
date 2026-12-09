@@ -59,7 +59,7 @@ async function snapshot(source,destination,expected,limit){
  let resolved;
  try{resolved=await realpath(source);}catch(error){if(error.code==="ENOENT")fail("thumbnail-input-missing");throw error;}
  if(resolved!==resolve(source))fail("thumbnail-symlink-source");
- const input=await open(source,constants.O_RDONLY|constants.O_NOFOLLOW);
+ const input=await open(source,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
  let output;
  try{
   const before=await input.stat();
@@ -111,7 +111,7 @@ export async function storeThumbnail(job){
  if(job.limits!==undefined&&(!job.limits||typeof job.limits!=="object"||Array.isArray(job.limits)))fail("thumbnail-invalid-limit");
  const limits={...DEFAULT_THUMBNAIL_LIMITS,...(job.limits??{})};
  for(const [key,value]of Object.entries(limits)){
-  if(!(key in DEFAULT_THUMBNAIL_LIMITS)||!Number.isSafeInteger(value)||value<1)fail("thumbnail-invalid-limit");
+  if(!(key in DEFAULT_THUMBNAIL_LIMITS)||!Number.isSafeInteger(value)||value<1||value>DEFAULT_THUMBNAIL_LIMITS[key])fail("thumbnail-invalid-limit");
  }
  const root=await privateRoot(job.storeRoot);
  const id=thumbnailStoreId(job.bucket,job.key,job.sourceSha256);
@@ -188,13 +188,23 @@ export async function deliverThumbnail(job){
  const directory=join(resolve(job.storeRoot),id);
  let receipt;
  try{
-  const handle=await open(join(directory,"receipt.json"),constants.O_RDONLY|constants.O_NOFOLLOW);
+  for(const path of [resolve(job.storeRoot),directory]){
+   const info=await lstat(path);
+   if(!info.isDirectory()||info.isSymbolicLink()||(info.mode&0o077)!==0||info.uid!==process.geteuid()||await realpath(path)!==path)return deny(404,"not-found");
+  }
+ }catch{return deny(404,"not-found");}
+ try{
+  const handle=await open(join(directory,"receipt.json"),constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
   try{
-   const text=await handle.readFile("utf8");
-   receipt=JSON.parse(text);
+   const stat=await handle.stat();
+   if(!stat.isFile()||stat.size<=0||stat.size>16384)return deny(404,"not-found");
+   const buf=Buffer.alloc(stat.size);
+   const {bytesRead}=await handle.read(buf,0,buf.length,0);
+   if(bytesRead!==stat.size)return deny(404,"not-found");
+   receipt=JSON.parse(buf.toString("utf8"));
   }finally{await handle.close();}
  }catch{return deny(404,"not-found");}
- if(!validReceipt(receipt,job.bucket,job.key))return deny(404,"not-found");
+ if(!validReceipt(receipt,job.bucket,job.key)||receipt.source.sha256!==job.sourceSha256)return deny(404,"not-found");
  const thumbPath=join(directory,THUMBNAIL_FILE);
  let info;
  try{info=await lstat(thumbPath);}catch{info=null;}
@@ -203,7 +213,7 @@ export async function deliverThumbnail(job){
  if(!decision.allowed)return {allowed:false,status:decision.status,reason:decision.reason};
  // Authorised: serve only bytes that still match the receipt.
  let handle;
- try{handle=await open(thumbPath,constants.O_RDONLY|constants.O_NOFOLLOW);}
+ try{handle=await open(thumbPath,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);}
  catch{fail("thumbnail-delivery-integrity-failed");}
  try{
   const stat=await handle.stat();

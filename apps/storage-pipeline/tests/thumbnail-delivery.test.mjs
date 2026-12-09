@@ -144,3 +144,24 @@ test("store id is stable per source and changes with the source hash",()=>{
  assert.equal(thumbnailStoreId("public","clips/a.mp4","zz"),null);
  assert.equal(thumbnailStoreId("a/b","clips/a.mp4","a".repeat(64)),null);
 });
+
+test("thumbnail limits cannot exceed the server ceiling; FIFO source fails closed", {timeout:5000},()=>fixture(async root=>{
+ const storeRoot=join(root,"store");
+ const src=join(root,"fifo.mp4");
+ await run("mkfifo",[src]);
+ const job={bucket:"private",key:"fifo.mp4",visibility:"private",sourcePath:src,sourceSha256:"a".repeat(64),storeRoot};
+ await assert.rejects(storeThumbnail({...job,limits:{timeoutMs:60001}}),/thumbnail-invalid-limit/);
+ await assert.rejects(storeThumbnail(job),/thumbnail-source-size-limit/);
+}));
+
+test("receipt for a different source hash and oversized receipt cannot be delivered",()=>fixture(async root=>{
+ const storeRoot=join(root,"store"),src=join(root,"a.mp4");
+ await makeVideo(src);
+ const sourceSha256=await sha256(src),job={bucket:"public",key:"clips/a.mp4",visibility:"public",sourcePath:src,sourceSha256,storeRoot};
+ const stored=await storeThumbnail(job),p=join(stored.directory,"receipt.json");
+ const forged=JSON.parse(await readFile(p,"utf8"));forged.source.sha256="b".repeat(64);
+ await writeFile(p,JSON.stringify(forged));
+ assert.equal((await deliverThumbnail(job)).status,404);
+ await writeFile(p,"x".repeat(16385));
+ assert.equal((await deliverThumbnail(job)).status,404);
+}));

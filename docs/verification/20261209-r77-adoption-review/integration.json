@@ -1,0 +1,23 @@
+{
+  "checkedAtTaipei": "2026-12-09T15:25:50.367263+08:00",
+  "reviewer": "MAIN root integration",
+  "sourceCommit": "e5c674d5adb0cde65c80a82e180d2055961bdbf1",
+  "adoptionHead": "79275ca6204877f078649efc4aff337e209ec205",
+  "previousIntegratedMain": "f4c3994682d5a59eccaa514b772f1c0d8050a854",
+  "sourceAndPreviousMainRetainedAsAncestors": true,
+  "newFiles": [
+    "docs/verification/20261209-legacy-non-culture-review/summary.json",
+    "docs/verification/20261209-r77-adoption-review/review.json",
+    "scripts/export-legacy-beta-non-culture-review.sql"
+  ],
+  "sourceFilesIdentical": 2,
+  "reviewChecksPassed": 16,
+  "reviewedPrivateRows": 13016,
+  "webApiInputHashesUnchanged": 345,
+  "androidInputHashesUnchanged": 131,
+  "runtimeOrDeploymentChange": false,
+  "databaseMutation": false,
+  "testSuitesReplayed": false,
+  "privateDataPublished": false,
+  "completedWorkItems": []
+}

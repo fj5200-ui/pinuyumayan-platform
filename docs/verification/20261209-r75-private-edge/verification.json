@@ -1,0 +1,96 @@
+{
+  "schema": 2,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "fa8b49c302fd9eacfbbe2123d4fce84a49ab0730",
+  "releaseSourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+  "startedAt": "2026-12-09T13:10:08.015477+08:00",
+  "finishedAt": "2026-12-09T13:10:55.116582+08:00",
+  "baseCanonicalMatches": true,
+  "baseCanonicalThrough": "045",
+  "pairedSchemaThrough": "046",
+  "pairedSchemaCatalogSha256": "b4b424e1a811f69b2969f3e2cce018aab29a7a9de30f39e8c1b4a7884b2ff937",
+  "images": {
+    "api": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e",
+    "web": "sha256:d42570836b9be145a7c835d1cf477c1603566b62713ed00f1fa59b4be06b1345"
+  },
+  "http": {
+    "passed": 10,
+    "total": 10,
+    "checks": [
+      {
+        "label": "legacy upstream port fails",
+        "status": 502
+      },
+      {
+        "label": "correct candidate API port",
+        "status": 200
+      },
+      {
+        "label": "public config through edge",
+        "status": 200
+      },
+      {
+        "label": "rights-filtered public language through edge",
+        "status": 200
+      },
+      {
+        "label": "validation route closed through edge",
+        "status": 404
+      },
+      {
+        "label": "untrusted direct identity denied",
+        "status": 403
+      },
+      {
+        "label": "anonymous native denied",
+        "status": 401
+      },
+      {
+        "label": "Web health through edge",
+        "status": 200
+      },
+      {
+        "label": "Web BFF reaches candidate API",
+        "status": 200
+      },
+      {
+        "label": "anonymous Web identity denied",
+        "status": 401
+      }
+    ]
+  },
+  "edgeOnly": true,
+  "networkInternal": true,
+  "publishedPorts": false,
+  "originalInputDumpUnchanged": true,
+  "productionDatabaseModified": false,
+  "publicRoutingModified": false,
+  "completedWorkItems": [],
+  "job": "oy19utucy5",
+  "caddyImage": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+  "dataPreservation": {
+    "originalTablesPreserved": 61,
+    "originalRowsPreserved": 31301,
+    "originalColumnValuesPreserved": true,
+    "originalSequenceValuesPreserved": 15
+  },
+  "cleanup": {
+    "at": "2026-12-09T13:10:56.409404+08:00",
+    "networkRemoved": true,
+    "containersRemoved": true,
+    "secretsRemoved": true
+  },
+  "edgeResultSha256": "b49d406e820eafdeceb44b88f3e7149e6d93b006ed98befb5642ff3cc1015c1d",
+  "liveObservation": {
+    "betaApiStatus": 502,
+    "edgeUpstream": "api:4100",
+    "dockerDnsError": "lookup api on 127.0.0.11:53: no such host",
+    "candidateApiPort": 4281,
+    "publicRouteChanged": false
+  },
+  "limits": [
+    "isolated HTTP only, no public TLS or public route switch",
+    "the original 41 authenticated operations were not replayed",
+    "zero public language entries in validation copy; not official data mapping"
+  ]
+}

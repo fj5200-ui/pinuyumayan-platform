@@ -17,11 +17,16 @@ class ManagedNativeSessionsTest {
         @Volatile var active:NativeSession?=null
         @Volatile var pending=emptyList<NativeSession>()
         var failWrite=false
+        var failPending=false
+        @Volatile var marked=false
+        override fun logoutMarked()=marked
+        override fun markLogout(){marked=true}
+        override fun clearLogoutMark(){marked=false}
         override fun readActive()=active
         override fun writeActive(session:NativeSession){if(failWrite)error("disk unavailable");active=session}
         override fun clearActive(){active=null}
         override fun readRevocations()=pending
-        override fun writeRevocations(sessions:List<NativeSession>){pending=sessions}
+        override fun writeRevocations(sessions:List<NativeSession>){if(failPending)error("queue disk unavailable");pending=sessions}
     }
     private inner class Api:NativeIdentityService{
         val loginCount=AtomicInteger();val verifyCount=AtomicInteger();val logoutCount=AtomicInteger()
@@ -70,10 +75,10 @@ class ManagedNativeSessionsTest {
     @Test fun expiredAndBackwardClockDoNotContactPrivateApi() {
         val vault=Vault().apply{active=session()};now+=1801
         val api=Api();val provider=provider(api,vault);provider.foreground()
-        assertNull(provider.current.value);assertNull(vault.active);assertEquals(0,api.verifyCount.get())
+        waitFor{vault.active==null};assertNull(provider.current.value);assertEquals(0,api.verifyCount.get())
         val later=session();now-=1
         val vault2=Vault().apply{active=later};provider(api,vault2).foreground()
-        assertNull(vault2.active);assertEquals(0,api.verifyCount.get())
+        waitFor{vault2.active==null};assertEquals(0,api.verifyCount.get())
     }
     @Test fun loginReceiptIsVerifiedAndPersistedBeforeUi() {
         val vault=Vault();val api=Api().apply{verifyGate=CountDownLatch(1)};val provider=provider(api,vault)
@@ -110,6 +115,31 @@ class ManagedNativeSessionsTest {
         val api=Api();val provider=provider(api,vault);provider.foreground()
         waitFor{api.logoutCount.get()==1}
         assertEquals(0,api.verifyCount.get());assertNull(vault.active);assertNull(provider.current.value)
+    }
+    @Test fun failedPendingWritePreservesDurableIntentAndRecoveryAcrossRestart() {
+        val old=session();val vault=Vault().apply{active=old}
+        val api=Api();val first=provider(api,vault)
+        first.foreground();waitFor{first.current.value!=null}
+        vault.failPending=true;api.logoutFailure=NativeAuthFailure("NETWORK_UNAVAILABLE")
+        first.logout();waitFor{api.logoutCount.get()==1}
+        assertNull(first.current.value);assertSame(old,vault.active);assertTrue(vault.marked)
+        assertEquals(NativeAuthPhase.LogoutPending,first.status.value.phase)
+        assertFalse(first.status.value.pendingRevocation)
+        val online=Api();val restarted=provider(online,vault)
+        assertNull(restarted.current.value);assertTrue(vault.marked)
+        vault.failPending=false
+        restarted.foreground()
+        waitFor{online.logoutCount.get()>=1 && vault.active==null && vault.pending.isEmpty() && !vault.marked}
+        assertEquals(0,online.verifyCount.get());assertNull(restarted.current.value)
+    }
+    @Test fun clockRollbackDoesNotDiscardPendingServerRevocation() {
+        val old=session();val vault=Vault().apply{pending=listOf(old)}
+        now-=3600
+        val api=Api();val restarted=provider(api,vault)
+        assertEquals(1,vault.pending.size)
+        restarted.foreground()
+        waitFor{api.logoutCount.get()==1 && vault.pending.isEmpty()}
+        assertNull(restarted.current.value);assertEquals(0,api.verifyCount.get())
     }
     @Test fun staleComponentCannotClearReplacementSession() {
         val old=session();val vault=Vault().apply{active=session("99999999-9999-4999-8999-999999999999")}

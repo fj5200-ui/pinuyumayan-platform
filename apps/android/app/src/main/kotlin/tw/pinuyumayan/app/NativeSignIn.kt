@@ -41,7 +41,10 @@ fun NativeSignIn(sessions: ManagedNativeSessions, onWebsite: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("私人訊息",style=MaterialTheme.typography.headlineMedium)
-        if (state.phase == NativeAuthPhase.Checking) {
+        if (state.phase == NativeAuthPhase.LogoutPending) {
+            PdsStatus("登出尚未完成", "無法保存登出要求。登入內容已隱藏，請重新連線並重試；完成前請保留此 App。",
+                actionLabel="重試登出",onAction={sessions.retryLogout()})
+        } else if (state.phase == NativeAuthPhase.Checking) {
             PdsSkeleton(loadingLabel="確認登入狀態")
             Text("正在確認登入狀態…",Modifier.semantics { liveRegion=LiveRegionMode.Polite })
             PdsButton("取消登入", { password=""; otp=""; sessions.logout() },kind=PdsButtonKind.Secondary)
@@ -73,7 +76,7 @@ fun NativeSignIn(sessions: ManagedNativeSessions, onWebsite: () -> Unit) {
             },enabled=NativeIdentityContract.validLogin(identifier.trim(),password,otp.takeIf { it.isNotEmpty() }))
             PdsButton("前往網站訊息",onWebsite,kind=PdsButtonKind.Secondary)
         }
-        if (state.pendingRevocation) {
+        if (state.pendingRevocation && state.phase != NativeAuthPhase.LogoutPending) {
             Text("此裝置已移除先前登入。伺服器撤銷尚未完成，重新連線或下次開啟 App 時會再嘗試。",
                 color=LocalPds.current.muted,modifier=Modifier.semantics { liveRegion=LiveRegionMode.Polite })
         }

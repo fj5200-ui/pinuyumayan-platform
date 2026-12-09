@@ -7,10 +7,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-enum class NativeAuthPhase { SignedOut, Checking, SignedIn, Offline, Failed }
+enum class NativeAuthPhase { SignedOut, Checking, SignedIn, Offline, Failed, LogoutPending }
 data class NativeAuthStatus(val phase: NativeAuthPhase, val code: String? = null, val pendingRevocation: Boolean = false)
 
-/** App-owned identity state. Disk, intents, cookies and stale async replies never authenticate by themselves. */
+/** Only a server-verified session reaches current. Logout intent is durable before credentials move. */
 class ManagedNativeSessions(
     private val api: NativeIdentityService,
     private val vault: NativeSessionVault,
@@ -26,35 +26,44 @@ class ManagedNativeSessions(
     private var pending = emptyList<NativeSession>()
     private var epoch = 0L
     private var verifying = false
+    private var loginInFlight = false
     private var flushing = false
-    private var revocationSaveFailed = false
+    private var logoutIncomplete = false
+    private var pendingPersisted = true
 
     init {
         synchronized(lock) {
             try {
-                pending = vault.readRevocations().filter { it.validAt(now()) }
-                retained = vault.readActive()?.takeIf { it.validAt(now()) && pending.none { queued -> queued.sessionKey == it.sessionKey } }
-                if (retained == null) vault.clearActive()
-                mutableStatus.value = NativeAuthStatus(
+                // A local clock rollback cannot discard a credential needed to revoke at the server.
+                pending = vault.readRevocations()
+                retained = vault.readActive()
+                if (vault.logoutMarked() || retained?.let { value ->
+                        !value.validAt(now()) || pending.any { it.sessionKey == value.sessionKey }
+                    } == true) {
+                    beginLogoutLocked()
+                } else mutableStatus.value = NativeAuthStatus(
                     if (retained == null) NativeAuthPhase.SignedOut else NativeAuthPhase.Checking,
-                    pendingRevocation = pending.isNotEmpty())
+                    pendingRevocation=pending.isNotEmpty())
             } catch (_: Exception) {
-                retained = null
-                runCatching { vault.clearActive() }
-                mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,"STORAGE_UNAVAILABLE")
+                mutableCurrent.value = null
+                logoutIncomplete = true
+                mutableStatus.value = NativeAuthStatus(NativeAuthPhase.LogoutPending,"STORAGE_UNAVAILABLE")
             }
         }
     }
 
-    /** Called before Activity resume renders private content; offline state keeps it hidden. */
+    /** Hides the previous private frame before Activity resume; disk is never an authentication proof. */
     override fun foreground() {
         val request: Pair<Long,NativeSession>? = synchronized(lock) {
+            if (logoutIncomplete) {
+                beginLogoutLocked()
+                return@synchronized null
+            }
             if (verifying) return@synchronized null
-            val candidate = retained
-            if (candidate == null) return@synchronized null
+            val candidate = retained ?: return@synchronized null
             mutableCurrent.value = null
             if (!candidate.validAt(now())) {
-                dropLocked("AUTH_REQUIRED")
+                beginLogoutLocked()
                 return@synchronized null
             }
             verifying = true
@@ -64,13 +73,17 @@ class ManagedNativeSessions(
         if (request != null) scope.launch {
             try {
                 val checked = api.verify(request.second,now())
-                synchronized(lock) {
-                    if (epoch == request.first) adoptLocked(checked)
-                }
+                synchronized(lock) { if (epoch == request.first) adoptLocked(checked) }
             } catch (failure: Exception) {
                 synchronized(lock) {
-                    if (epoch == request.first) verificationFailedLocked(failure)
+                    if (epoch == request.first) {
+                        verifying=false; mutableCurrent.value=null
+                        val code=safeCode(failure)
+                        if (code in setOf("AUTH_REQUIRED","SESSION_CHANGED","INVALID_RESPONSE")) beginLogoutLocked()
+                        else mutableStatus.value=NativeAuthStatus(NativeAuthPhase.Offline,code,pending.isNotEmpty())
+                    }
                 }
+                flushRevocations()
             }
         }
         flushRevocations()
@@ -78,104 +91,134 @@ class ManagedNativeSessions(
 
     fun login(identifier: String, password: String, otp: String?) {
         if (!NativeIdentityContract.validLogin(identifier,password,otp)) {
-            synchronized(lock) { if (!verifying) mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,"INVALID_INPUT") }
+            synchronized(lock) {
+                if (!verifying && !logoutIncomplete)
+                    mutableStatus.value=NativeAuthStatus(NativeAuthPhase.Failed,"INVALID_INPUT")
+            }
             return
         }
-        val version = synchronized(lock) {
-            if (verifying || retained != null) return
-            if (pending.size >= 8) {
-                mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,"REVOCATION_QUEUE_FULL",true)
+        val version=synchronized(lock) {
+            if (verifying || retained!=null || logoutIncomplete) return
+            if (loginInFlight || pending.size>=8) {
+                mutableStatus.value=NativeAuthStatus(NativeAuthPhase.Failed,"TRY_LATER",pendingPersisted && pending.isNotEmpty())
                 return
             }
-            verifying = true
-            mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Checking,pendingRevocation=pending.isNotEmpty())
+            loginInFlight=true; verifying=true
+            mutableStatus.value=NativeAuthStatus(NativeAuthPhase.Checking,pendingRevocation=pending.isNotEmpty())
             ++epoch
         }
         scope.launch {
-            var issued: NativeSession? = null
+            var issued:NativeSession?=null
             try {
-                issued = api.login(identifier,password,otp,now())
-                // A login receipt must belong to a presently active session before it reaches UI.
-                val checked = api.verify(issued,now())
+                issued=api.login(identifier,password,otp,now())
+                val checked=api.verify(issued,now())
                 synchronized(lock) {
-                    if (epoch == version) adoptLocked(checked)
-                    else queueLocked(checked)
+                    if (epoch==version) adoptLocked(checked)
+                    else recoverIssuedLocked(checked)
                 }
-            } catch (failure: Exception) {
+            } catch (failure:Exception) {
                 synchronized(lock) {
-                    if (issued != null) queueLocked(issued)
-                    if (epoch == version) {
-                        verifying = false
-                        mutableCurrent.value = null
-                        mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,safeCode(failure),pending.isNotEmpty())
+                    if (issued!=null) recoverIssuedLocked(issued)
+                    if (epoch==version && !logoutIncomplete) {
+                        verifying=false; mutableCurrent.value=null
+                        mutableStatus.value=NativeAuthStatus(NativeAuthPhase.Failed,safeCode(failure),
+                            pendingPersisted && pending.isNotEmpty())
                     }
                 }
+            } finally {
+                synchronized(lock) { loginInFlight=false }
+                flushRevocations()
             }
-            flushRevocations()
         }
     }
 
-    private fun adoptLocked(session: NativeSession) {
+    private fun safeCode(failure:Exception)=(failure as? NativeAuthFailure)?.code?:"STORAGE_UNAVAILABLE"
+    private fun adoptLocked(session:NativeSession) {
         check(session.validAt(now()))
-        // Persist before publishing. A failed disk write never leaves an authenticated UI.
         vault.writeActive(session)
-        retained = session
-        verifying = false
-        mutableCurrent.value = session
-        mutableStatus.value = NativeAuthStatus(NativeAuthPhase.SignedIn,pendingRevocation=pending.isNotEmpty())
+        retained=session; verifying=false; mutableCurrent.value=session
+        mutableStatus.value=NativeAuthStatus(NativeAuthPhase.SignedIn,pendingRevocation=pending.isNotEmpty())
     }
-    private fun verificationFailedLocked(failure: Exception) {
-        verifying = false; mutableCurrent.value = null
-        val code = safeCode(failure)
-        if (code in setOf("AUTH_REQUIRED","SESSION_CHANGED","INVALID_RESPONSE")) dropLocked(code)
-        else mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Offline,code,pending.isNotEmpty())
+    private fun appendLocked(session:NativeSession) {
+        if (pending.none { it.sessionKey==session.sessionKey }) pending=pending+session
     }
-    private fun safeCode(failure: Exception) = (failure as? NativeAuthFailure)?.code ?: "STORAGE_UNAVAILABLE"
-
-    private fun dropLocked(code: String? = null) {
-        ++epoch; verifying = false; mutableCurrent.value = null; retained = null
-        val cleared = runCatching { vault.clearActive() }.isSuccess
-        mutableStatus.value = NativeAuthStatus(
-            if (code == null && cleared && !revocationSaveFailed) NativeAuthPhase.SignedOut else NativeAuthPhase.Failed,
-            if (cleared && !revocationSaveFailed) code else "STORAGE_UNAVAILABLE",pending.isNotEmpty())
+    private fun persistPendingLocked():Boolean {
+        pendingPersisted=runCatching { vault.writeRevocations(pending) }.isSuccess
+        return pendingPersisted
     }
-    override fun clear(expected: NativeSession?) {
+    /** If an issued response arrives after cancellation, preserve it for server revocation. */
+    private fun recoverIssuedLocked(session:NativeSession) {
+        appendLocked(session)
+        if (!persistPendingLocked()) {
+            // Retain an encrypted recovery copy if this file remains writable.
+            if (retained==null) {
+                retained=session
+                runCatching { vault.writeActive(session) }
+            }
+            runCatching { vault.markLogout() }
+            logoutIncomplete=true; verifying=false; mutableCurrent.value=null
+            mutableStatus.value=NativeAuthStatus(NativeAuthPhase.LogoutPending,"STORAGE_UNAVAILABLE")
+        } else mutableStatus.value=mutableStatus.value.copy(pendingRevocation=pending.isNotEmpty())
+    }
+    /** Intent -> encrypted revocation -> remove active. Failure keeps the recovery credential. */
+    private fun beginLogoutLocked() {
+        ++epoch; verifying=false; mutableCurrent.value=null; logoutIncomplete=true
+        try {
+            vault.markLogout()
+            retained?.let { appendLocked(it) }
+            if (!persistPendingLocked()) throw IllegalStateException("revocation persistence")
+            vault.clearActive()
+            retained=null
+            vault.clearLogoutMark()
+            logoutIncomplete=false
+            mutableStatus.value=NativeAuthStatus(NativeAuthPhase.SignedOut,pendingRevocation=pending.isNotEmpty())
+        } catch (_:Exception) {
+            mutableStatus.value=NativeAuthStatus(NativeAuthPhase.LogoutPending,"STORAGE_UNAVAILABLE",
+                pendingPersisted && pending.isNotEmpty())
+        }
+    }
+    override fun clear(expected:NativeSession?) {
         synchronized(lock) {
-            if (expected != null && retained !== expected && mutableCurrent.value !== expected) return
-            val old = retained
-            if (old != null) queueLocked(old)
-            dropLocked()
+            if (expected!=null && retained!==expected && mutableCurrent.value!==expected) return
+            beginLogoutLocked()
         }
         flushRevocations()
     }
-    fun logout() = clear()
-
-    private fun queueLocked(session: NativeSession) {
-        pending = (pending.filter { it.validAt(now()) && it.sessionKey != session.sessionKey } + session)
-            .filter { it.validAt(now()) }
-        // The server already limits active sessions; do not silently discard a queued revocation.
-        if (pending.size > 8) {
-            mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,"REVOCATION_QUEUE_FULL",true)
+    fun logout()=clear()
+    fun retryLogout() {
+        synchronized(lock) {
+            // Recover disk state again after a transient read or persistence error.
+            runCatching { vault.readActive() }.getOrNull()?.let { if (retained==null) retained=it }
+            runCatching { vault.readRevocations() }.getOrNull()?.forEach { appendLocked(it) }
+            beginLogoutLocked()
         }
-        revocationSaveFailed = runCatching { vault.writeRevocations(pending) }.isFailure
+        flushRevocations()
     }
+
     private fun flushRevocations() {
-        val entries = synchronized(lock) {
+        val entries=synchronized(lock) {
             if (flushing || pending.isEmpty()) return
-            flushing = true
-            pending.toList()
+            flushing=true; pending.toList()
         }
         scope.launch {
             try {
                 for (session in entries) {
-                    val done = !session.validAt(now()) || runCatching { api.logout(session) }.isSuccess
-                    if (done) synchronized(lock) {
-                        pending = pending.filterNot { it.sessionKey == session.sessionKey }
-                        revocationSaveFailed = runCatching { vault.writeRevocations(pending) }.isFailure
-                        mutableStatus.value = mutableStatus.value.copy(pendingRevocation=pending.isNotEmpty())
+                    // Always ask the server, including after local expiry/clock rollback.
+                    if (runCatching { api.logout(session) }.isSuccess) synchronized(lock) {
+                        val remaining=pending.filterNot { it.sessionKey==session.sessionKey }
+                        // On write failure keep the acknowledged item; retrying logout is idempotent.
+                        if (runCatching { vault.writeRevocations(remaining) }.isSuccess) {
+                            pending=remaining; pendingPersisted=true
+                            if (logoutIncomplete && retained?.sessionKey==session.sessionKey) {
+                                if (runCatching { vault.clearActive() }.isSuccess) retained=null
+                            }
+                            if (logoutIncomplete) beginLogoutLocked()
+                            mutableStatus.value=mutableStatus.value.copy(
+                                pendingRevocation=pendingPersisted && pending.isNotEmpty())
+                        }
                     }
                 }
-            } finally { synchronized(lock) { flushing = false } }
+            } finally { synchronized(lock) { flushing=false } }
         }
     }
 }

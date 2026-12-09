@@ -85,7 +85,10 @@ class NativeIdentityHttpsTransport : HttpTransport {
     }
 }
 
-class NativeIdentityClient(private val transport: HttpTransport = NativeIdentityHttpsTransport()) : NativeIdentityService {
+class NativeIdentityClient(
+    private val transport: HttpTransport = NativeIdentityHttpsTransport(),
+    private val receiptClock: () -> Long = { System.currentTimeMillis() / 1000 },
+) : NativeIdentityService {
     private fun execute(path: String, method: String, body: JsonObject? = null, token: String? = null): TransportResponse {
         val headers = linkedMapOf("accept" to "application/json", "cache-control" to "no-store",
             "x-pinu-generation" to NativeIdentityContract.GENERATION)
@@ -156,11 +159,17 @@ class NativeIdentityClient(private val transport: HttpTransport = NativeIdentity
             addProperty("identifier",identifier); addProperty("password",password)
             if (otp != null) addProperty("otp",otp)
         }
-        return parse(successful(execute("/login","POST",body),true),now)
+        val text=successful(execute("/login","POST",body),true)
+        val receivedAt=receiptClock()
+        if (receivedAt<now) throw NativeAuthFailure("AUTH_REQUIRED",401)
+        return parse(text,receivedAt)
     }
     override fun verify(session: NativeSession, now: Long): NativeSession {
         if (!session.validAt(now)) throw NativeAuthFailure("AUTH_REQUIRED",401)
-        val checked = parse(successful(execute("/me","GET",token=session.bearer)),now,session.bearer)
+        val text=successful(execute("/me","GET",token=session.bearer))
+        val receivedAt=receiptClock()
+        if (receivedAt<now || !session.validAt(receivedAt)) throw NativeAuthFailure("AUTH_REQUIRED",401)
+        val checked=parse(text,receivedAt,session.bearer)
         if (checked.accountId != session.accountId || checked.sessionKey != session.sessionKey ||
             checked.expiresAtEpochSec != session.expiresAtEpochSec || checked.level != session.level)
             throw NativeAuthFailure("SESSION_CHANGED",401)

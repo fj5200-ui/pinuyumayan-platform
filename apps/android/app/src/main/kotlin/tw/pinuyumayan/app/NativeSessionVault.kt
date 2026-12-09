@@ -10,6 +10,9 @@ import tw.pinuyumayan.identity.KeyBox
 import java.io.File
 
 interface NativeSessionVault {
+    fun logoutMarked(): Boolean
+    fun markLogout()
+    fun clearLogoutMark()
     fun readActive(): NativeSession?
     fun writeActive(session: NativeSession)
     fun clearActive()
@@ -25,6 +28,8 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
     }
     private val active = AtomicFile(File(directory,"session.sealed"))
     private val revocations = AtomicFile(File(directory,"revocations.sealed"))
+    // No identity or token: durable intent survives a failed encrypted queue write.
+    private val logoutIntent = AtomicFile(File(directory,"logout.intent"))
     private val alias = "pinu.native.identity.v1." + NativeIdentityContract.GENERATION
 
     private fun encode(session: NativeSession) = JsonObject().apply {
@@ -74,6 +79,18 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
         val output = file.startWrite()
         try { output.write(cipher); file.finishWrite(output) }
         catch (failure: Exception) { file.failWrite(output); throw failure }
+    }
+    @Synchronized override fun logoutMarked() =
+        logoutIntent.baseFile.exists() || File(logoutIntent.baseFile.path + ".bak").exists()
+    @Synchronized override fun markLogout() {
+        if (logoutMarked()) return
+        val output=logoutIntent.startWrite()
+        try { output.write(byteArrayOf(1)); logoutIntent.finishWrite(output) }
+        catch (failure: Exception) { logoutIntent.failWrite(output); throw failure }
+    }
+    @Synchronized override fun clearLogoutMark() {
+        logoutIntent.delete()
+        check(!logoutMarked()) { "logout intent clear failed" }
     }
     @Synchronized override fun readActive(): NativeSession? {
         val array = read(active,"active") ?: return null

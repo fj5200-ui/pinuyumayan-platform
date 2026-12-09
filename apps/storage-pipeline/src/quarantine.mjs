@@ -1,9 +1,16 @@
-// 隔離政策（eng-30-04）：未通過掃描的物件移入同 bucket 的 _quarantine/<原因>/ 前綴，保留原 key 供覆核。
+// Quarantine is a plan only. Preserve object names and refuse ambiguous or nested quarantine keys.
+import {validObjectKey} from "./object-path.mjs";
 export const QUARANTINE_REASONS=["mime-mismatch","unknown-format","scan-failed","oversize"];
+export function isQuarantined(key){return typeof key==="string"&&(key==="_quarantine"||key.startsWith("_quarantine/"));}
 export function quarantinePath(key,reason){
  if(!QUARANTINE_REASONS.includes(reason))throw new Error("invalid-quarantine-reason");
- if(typeof key!=="string"||key.length===0||key.startsWith("/"))throw new Error("invalid-key");
- return "_quarantine/"+reason+"/"+key.replace(/^\/+/,"");
+ if(!validObjectKey(key)||isQuarantined(key))throw new Error("invalid-key");
+ return "_quarantine/"+reason+"/"+key;
 }
-export function isQuarantined(key){return key.startsWith("_quarantine/");}
-export function restorePath(qKey){if(!isQuarantined(qKey))return null;const parts=qKey.split("/");if(parts.length<3)return null;return parts.slice(2).join("/");}
+export function restorePath(qKey){
+ if(!validObjectKey(qKey)||!isQuarantined(qKey))return null;
+ const parts=qKey.split("/");
+ if(parts.length<3||!QUARANTINE_REASONS.includes(parts[1]))return null;
+ const key=parts.slice(2).join("/");
+ return validObjectKey(key)&&!isQuarantined(key)?key:null;
+}

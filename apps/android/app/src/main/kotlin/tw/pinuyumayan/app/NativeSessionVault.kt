@@ -48,6 +48,7 @@ class AndroidNativeSessionVault(context: Context, private val box: KeyBox = Andr
             output.fd.sync()
             file.finishWrite(output)
             check(!File(file.baseFile.path + ".new").exists() &&
+                !File(file.baseFile.path + ".bak").exists() &&
                 file.baseFile.readBytes().contentEquals(bytes)) { "identity commit verification failed" }
             syncDirectory()
         } catch (failure: Exception) {

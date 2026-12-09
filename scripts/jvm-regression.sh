@@ -10,7 +10,7 @@ COROUTINES=/var/lib/pinuyumayan-emulator/.gradle/caches/modules-2/files-2.1/org.
 GSON=/var/lib/pinuyumayan-emulator/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.11.0/527175ca6d81050b53bdd4c457a6d6e017626b0e/gson-2.11.0.jar
 CP="/opt/junit.jar:/opt/hamcrest.jar:$COROUTINES:$GSON:/opt/kotlinc/lib/kotlin-stdlib.jar"
 # 排除：Android 框架/Compose 相依（無 android.jar）與活體網路探測（隔離性）
-EXCLUDE_MAIN='AndroidKeystoreBox|AndroidSyncJournalStore|DictionaryCorpusCatalog|DictionaryRecentSearches|DictionaryRelatedWords|DictionaryScreen|LearnScreens|LearnViewModel|PublicWebNavigation|DeviceSearchHistory|PublicSearchScreen|PublicDictionary\.|KnowledgeWebNavigation|SearchState\.|SearchWebLink'
+EXCLUDE_MAIN='CommunicationScreen|AndroidCommunicationOutbox|AndroidKeystoreBox|AndroidSyncJournalStore|DictionaryCorpusCatalog|DictionaryRecentSearches|DictionaryRelatedWords|DictionaryScreen|LearnScreens|LearnViewModel|PublicWebNavigation|DeviceSearchHistory|PublicSearchScreen|PublicDictionary\.|KnowledgeWebNavigation|SearchState\.|SearchWebLink'
 EXCLUDE_TEST='PublicDictionaryTest|DictionarySearchHistoryTest|KnowledgeWebNavigationTest|SearchStateTest|SearchWebLinkTest|LivePublicApiProbeTest|PrivateValidationApiTest'
 find "$ROOT/language-core/src/main" "$ROOT/media-core/src/main" -name '*.kt' | grep -vE "$EXCLUDE_MAIN" > $WORK/sources.txt
 find "$ROOT/language-core/src/test" "$ROOT/media-core/src/test" -name '*.kt' | grep -vE "$EXCLUDE_TEST" >> $WORK/sources.txt

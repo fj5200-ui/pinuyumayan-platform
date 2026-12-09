@@ -1,3 +1,5 @@
+import {registerNativeIdentity} from "./identity-native.ts";
+import {nativeSession} from "../../../packages/platform-contract/native-identity.ts";
 import {readCmsOverview} from "./cms-overview.ts";
 import {registerKnowledgePrivate} from "./knowledge.ts";
 import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
@@ -54,24 +56,11 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   return Number(r.rows[0].count)<=limit;
  }
  let inFlight=0;
- await app.register(async a=>{
-  a.addHook("onRequest",async(q,r)=>{r.header("cache-control","private, no-store");const key=q.headers["x-pinu-bff-key"];if(typeof key!=="string"||!sameSecret(key,bffKey))return fail(q,r,403,"FORBIDDEN");});
-  registerHomeWorkflow(a,pool,actor,fail);
-  registerContentWorkflow(a,pool,actor,fail);
-  registerKnowledgePrivate(a,pool,actor,fail);
-  registerMember(a,pool,actor,fail);
-  registerNotifications(a,pool,actor,fail);
-  registerNotificationsRealtime(a,pool,actor,fail);
-  registerNotificationPreferences(a,pool,actor,fail);
-  registerCommunication(a,pool,actor,fail);
-  registerSocial(a,pool,actor,fail);
-  registerModeration(a,pool,actor,fail);
-  registerSupport(a,pool,actor,fail);
-  registerSearchGovernance(a,pool,actor,fail);
-  a.post("/login",async(q,r)=>{
+ async function login(q:FastifyRequest,r:FastifyReply,native=false){
    if(!isLoginInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const b=q.body,identifier=b.identifier.toLowerCase();
    if("recoveryCode" in b){
+    if(native)return fail(q,r,400,"INVALID_INPUT");
     if(inFlight>=3)return r.header("retry-after","10").code(429).send({code:"TRY_LATER",requestId:q.id});
     inFlight++;
     try{
@@ -91,7 +80,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
       await audit(c,"recovery_used",q,x.id,s.id);
       await c.query("COMMIT");
       const identity:Identity={id:x.id,displayName:x.display_name,level:"password",grants:g,expiresAt:s.expires_at.toISOString(),validationOnly:true};
-      return {identity,token};
+      return native?{...nativeSession(identity,s.id),token}:{identity,token};
      }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
     }finally{inFlight--;}
    }
@@ -116,20 +105,36 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
      const s=(await c.query("INSERT INTO identity.sessions(account_id,token_hash,level) VALUES($1,$2,$3) RETURNING id,expires_at",[x.id,digest(token),level])).rows[0];
      await audit(c,"login_success",q,x.id,s.id);await c.query("COMMIT");
      const identity:Identity={id:x.id,displayName:x.display_name,level,grants:g,expiresAt:s.expires_at.toISOString(),validationOnly:true};
-     return {identity,token};
+     return native?{...nativeSession(identity,s.id),token}:{identity,token};
     }catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
    }finally{inFlight--;}
-  });
+ }
+ async function logout(q:FastifyRequest,r:FastifyReply){
+   const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
+   const c=await pool.connect();try{await c.query("BEGIN");await c.query("UPDATE identity.sessions SET revoked_at=clock_timestamp() WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL",[x.sessionId,x.identity.id]);await audit(c,"logout",q,x.identity.id,x.sessionId);await c.query("COMMIT");return {ok:true};}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
+ }
+ await app.register(async a=>{
+  a.addHook("onRequest",async(q,r)=>{r.header("cache-control","private, no-store");const key=q.headers["x-pinu-bff-key"];if(typeof key!=="string"||!sameSecret(key,bffKey))return fail(q,r,403,"FORBIDDEN");});
+  registerHomeWorkflow(a,pool,actor,fail);
+  registerContentWorkflow(a,pool,actor,fail);
+  registerKnowledgePrivate(a,pool,actor,fail);
+  registerMember(a,pool,actor,fail);
+  registerNotifications(a,pool,actor,fail);
+  registerNotificationsRealtime(a,pool,actor,fail);
+  registerNotificationPreferences(a,pool,actor,fail);
+  registerCommunication(a,pool,actor,fail);
+  registerSocial(a,pool,actor,fail);
+  registerModeration(a,pool,actor,fail);
+  registerSupport(a,pool,actor,fail);
+  registerSearchGovernance(a,pool,actor,fail);
+  a.post("/login",(q,r)=>login(q,r));
   a.get("/me",async(q,r)=>{const x=await actor(q);return x?x.identity:fail(q,r,401,"AUTH_REQUIRED");});
   a.get("/sessions",async(q,r)=>{
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
    const list=await pool.query("SELECT id,created_at,last_seen_at,expires_at,level,device_label AS \"deviceLabel\" FROM identity.sessions WHERE account_id=$1 AND revoked_at IS NULL AND expires_at>clock_timestamp() AND last_seen_at>clock_timestamp()-interval '30 minutes' ORDER BY (id=$2) DESC,created_at DESC LIMIT 20",[x.identity.id,x.sessionId]);
    return list.rows.map(v=>({id:v.id,current:v.id===x.sessionId,createdAt:v.created_at.toISOString(),lastSeenAt:v.last_seen_at.toISOString(),expiresAt:v.expires_at.toISOString(),level:v.level,deviceLabel:v.deviceLabel??null}));
   });
-  a.post("/logout",async(q,r)=>{
-   const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
-   const c=await pool.connect();try{await c.query("BEGIN");await c.query("UPDATE identity.sessions SET revoked_at=clock_timestamp() WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL",[x.sessionId,x.identity.id]);await audit(c,"logout",q,x.identity.id,x.sessionId);await c.query("COMMIT");return {ok:true};}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
-  });
+  a.post("/logout",logout);
   a.post("/sessions/revoke",async(q,r)=>{
    if(!isRevokeInput(q.body))return fail(q,r,400,"INVALID_INPUT");
    const x=await actor(q);if(!x)return fail(q,r,401,"AUTH_REQUIRED");
@@ -151,4 +156,7 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
   });
  },{prefix:"/api/v1/identity"});
  await app.register(async native=>{registerNativeCommunication(native,pool,actor,fail);},{prefix:"/api/v1/native"});
+ if(process.env.IDENTITY_NATIVE_LOGIN_GENERATION===GENERATION){
+  await app.register(async native=>{registerNativeIdentity(native,{actor,login,logout,fail});},{prefix:"/api/v1/native/identity"});
+ }
 }

@@ -49,8 +49,9 @@ Communication mutations and their content-free audit entries commit together.
 ## Current boundary
 
 This change adds a native resource path for an already-issued identity session.
-It does not add a native login/token exchange, browser-cookie adoption, production
-account migration or a verified native SSO/Passkey flow. Identity runtime currently
+Native login is now provided by the separately gated sibling adapter described in
+`native-identity.md`. This resource itself still does not register login, adopt
+browser cookies, migrate production accounts or verify native SSO/Passkey. Identity runtime currently
 requires `validation_only=true`. Isolated synthetic HTTP and Android interoperability
 are engineering verification, not production identity acceptance or a release.
 

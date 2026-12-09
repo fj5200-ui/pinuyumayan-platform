@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import Fastify from 'fastify';
 import {registerContentPublic} from '../apps/api/src/content-public.ts';
-import {blankPayload,CONTENT_VILLAGE_LABEL_MAX_LENGTH,EVENT_VILLAGE_FILTER_MAX_LENGTH} from '../packages/platform-contract/content.ts';
+import {blankPayload,CONTENT_VILLAGE_LABEL_MAX_LENGTH,EVENT_VILLAGE_FILTER_MAX_LENGTH,parseNewsVillagesQuery,parseVillagesQuery} from '../packages/platform-contract/content.ts';
+import {GENERATION} from '../packages/platform-contract/status.ts';
 const stamp='2026-12-07T00:00:00.000Z';
 const item={id:'0f8065e1-8cc4-4282-b93b-54ec3fe3f46c',kind:'news',slug:'fixture',revision:1,publishedAt:stamp,updatedAt:stamp,payload:{...blankPayload('news'),title:'Fixture',summary:'Fixture',blocks:[{type:'paragraph',text:'Fixture'}],publisher:'Fixture',sourceName:'Fixture',license:'Fixture'},featuredActive:false,announcementActive:false,eventState:null,registrationState:null};
 async function serve(rows,fn){const app=Fastify({logger:false}),calls=[];registerContentPublic(app,{query:async(...a)=>{calls.push(a);return {rows,rowCount:rows.length};}});try{await app.ready();await fn(app,calls);}finally{await app.close();}}
@@ -66,6 +67,44 @@ test("event village facet validates scope, page counts and canonical unique labe
  for(const items of [[entries[0],entries[0]],[{label:"Ma\u0301ta",count:4},entries[1]],[{label:"Other",count:0},entries[1]],entries.slice().reverse()]){
   await serve([{total:2,items}],async(app)=>assert.equal((await app.inject(endpoint)).statusCode,503));
  }
+});
+
+test("news village facet mirrors events: published-news labels only, same scope rules",async()=>{
+ const endpoint="/api/v1/news/villages";
+ const entries=[{label:"Máta",count:3},{label:"Fixture",count:1}];
+ await serve([{total:2,items:entries}],async(app,calls)=>{
+  const valid=await app.inject(endpoint+"?from=2024-02-28&category=village");
+  assert.equal(valid.statusCode,200);
+  assert.equal(valid.headers["cache-control"],"no-store");
+  assert.deepEqual(valid.json().items,entries);
+  // kind='news' bound as $1: the shared facet SQL reads only
+  // platform_content.public_items (published, non-withdrawn rows), so drafts,
+  // scheduled, withdrawn and non-public items can never contribute a label.
+  assert.deepEqual(calls[0][1],["news","","village","all","2024-02-28",null,"",20,0]);
+  assert.match(calls[0][0],/FROM platform_content\.public_items/);
+  assert.match(calls[0][0],/kind=\$1/);
+  // village is not a facet-filter key; news has no event states; "course" is an
+  // events-only category (news categories: village/culture/language/ritual/public/
+  // platform); sort is not part of the facet query.
+  for(const query of ["?village=one","?limit=51","?q=a&q=b","?from=2024-02-30","?state=ended","?category=course","?sort=latest"]){
+   assert.equal((await app.inject(endpoint+query)).statusCode,400,query);
+  }
+  assert.equal(calls.length,1);
+ });
+ // Empty case: no published news with a village label is an empty list, not an error.
+ await serve([{total:0,items:[]}],async app=>{
+  const r=await app.inject(endpoint);
+  assert.equal(r.statusCode,200);
+  assert.deepEqual(r.json(),{schemaVersion:"1.0.0",generation:GENERATION,total:0,page:1,limit:20,items:[]});
+ });
+ for(const items of [[entries[0],entries[0]],[{label:"Ma\u0301ta",count:3},entries[1]],[{label:"Other",count:0},entries[1]],entries.slice().reverse()]){
+  await serve([{total:2,items}],async(app)=>assert.equal((await app.inject(endpoint)).statusCode,503));
+ }
+ // The shared facet parser is fixed-kind: only news/events, anything else rejected.
+ assert.equal(parseVillagesQuery("knowledge",{}),null);
+ assert.equal(parseVillagesQuery("bogus",{}),null);
+ assert.equal(parseVillagesQuery("news",{category:"village"})?.kind,"news");
+ assert.equal(parseNewsVillagesQuery({})?.kind,"news");
 });
 
 test("a legal saved village label can expand during NFC and still round-trip",async()=>{

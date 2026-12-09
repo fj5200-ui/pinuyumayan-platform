@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,6 +18,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.delay
@@ -68,7 +71,10 @@ fun PlatformHost(
         onPrivateCommitted(destination.route == HostRoute.Messages)
     }
     BackHandler(enabled = destination != HostDestination(HostRoute.Search)) {
-        navigate(HostDestination(HostRoute.Search))
+        // The dictionary delegates its top deep-linked detail back to its host.
+        val parent = if (destination.route == HostRoute.Dictionary && destination.wordId != null)
+            HostRoute.Dictionary else HostRoute.Search
+        navigate(HostDestination(parent))
     }
     PdsTheme(dark = dark, motionEnabled = !appearance.reduceMotion && systemMotion) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,
@@ -178,9 +184,18 @@ private fun HostSettings(graph: PlatformGraph, appearance: HostAppearance) {
         PdsTabs(HostTheme.entries.map { it.label }, appearance.theme.ordinal, {
             graph.preferences.setTheme(HostTheme.entries[it])
         })
-        PdsSettingsRow("減少動態效果", "減少畫面切換及自動捲動的動畫。") {
-            Switch(appearance.reduceMotion, { graph.preferences.setReducedMotion(it) },
-                modifier = Modifier.semantics { contentDescription = "減少動態效果" })
+        val pds = LocalPds.current
+        PdsSettingsRow("減少動態效果", "減少畫面切換及自動捲動的動畫。",
+            modifier = Modifier.toggleable(value = appearance.reduceMotion, role = Role.Switch,
+                onValueChange = { graph.preferences.setReducedMotion(it) })
+                .semantics(mergeDescendants = true) { contentDescription = "減少動態效果" }) {
+            // One labelled, checked setting row owns interaction; the visual thumb has no second focus.
+            Switch(checked = appearance.reduceMotion, onCheckedChange = null,
+                modifier = Modifier.clearAndSetSemantics {},
+                colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                    checkedTrackColor = pds.action, checkedBorderColor = pds.action,
+                    uncheckedThumbColor = pds.muted, uncheckedTrackColor = pds.secondarySurface,
+                    uncheckedBorderColor = pds.muted))
         }
         Text("設定會保留在這部裝置。", color = LocalPds.current.muted)
     }

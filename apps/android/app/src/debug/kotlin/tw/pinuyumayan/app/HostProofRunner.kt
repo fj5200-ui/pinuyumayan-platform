@@ -97,6 +97,7 @@ class HostProofApplication : PlatformApplication() {
 class HostProofRunner : Instrumentation() {
     private val evidence = linkedMapOf<String,Any>()
     private val checks = mutableListOf<String>()
+    private var phase = "launch"
     private val activity get() = checkNotNull(HostProofApplication.active)
     private val app get() = targetContext.applicationContext as HostProofApplication
 
@@ -147,8 +148,8 @@ class HostProofRunner : Instrumentation() {
     }
     private fun keyEvent(code: Int) {
         val now=SystemClock.uptimeMillis()
-        check(uiAutomation.injectInputEvent(KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0),true))
-        check(uiAutomation.injectInputEvent(KeyEvent(now,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,code,0),true))
+        check(uiAutomation.injectInputEvent(KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0),true)) { "System key DOWN rejected: $code" }
+        check(uiAutomation.injectInputEvent(KeyEvent(now,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,code,0),true)) { "System key UP rejected: $code" }
     }
     private fun edit(text: String) {
         val field = nodes().first { it.isVisibleToUser && it.isEditable }
@@ -159,13 +160,35 @@ class HostProofRunner : Instrumentation() {
     private fun save(name: String, image: Bitmap) {
         File(targetContext.filesDir,name).outputStream().use { image.compress(Bitmap.CompressFormat.PNG,100,it) }
     }
+    private fun motionControl(): AccessibilityNodeInfo? {
+        var node = nodes().firstOrNull { it.isVisibleToUser &&
+            it.contentDescription?.toString() == "減少動態效果" }
+        while (node != null && (!node.isClickable || !node.isCheckable)) node = node.parent
+        return node
+    }
+    private fun settledScreenshot(): Bitmap {
+        var previous: Bitmap? = null
+        var same = 0
+        repeat(20) {
+            val next = checkNotNull(uiAutomation.takeScreenshot())
+            same = if (previous?.sameAs(next) == true) same + 1 else 0
+            previous?.recycle()
+            if (same >= 2) return next
+            previous = next
+            Thread.sleep(200)
+        }
+        previous?.recycle()
+        error("Public screenshot did not settle")
+    }
     private fun actualBackground(dark: Boolean) {
         val expected = if (dark) 0x15151B else 0xF1F3F8
         waitFor("actual theme background") {
             uiAutomation.takeScreenshot()?.let { (it.getPixel(5,it.height/2) and 0xFFFFFF) == expected } == true
         }
-        val image = checkNotNull(uiAutomation.takeScreenshot())
-        save(if(dark) "host-dark.png" else "host-light.png",image)
+        val image = settledScreenshot()
+        val name = if (!dark) "host-light.png" else if (app.graph.preferences.current.value.reduceMotion)
+            "host-dark-recreated.png" else "host-dark.png"
+        save(name,image)
         var lightStatus = false
         var lightNavigation = false
         runOnMainSync {
@@ -175,7 +198,7 @@ class HostProofRunner : Instrumentation() {
         }
         check(lightStatus == !dark && lightNavigation == !dark)
         evidence[if(dark) "dark" else "light"] = mapOf("backgroundRgb" to expected.toString(16),
-            "lightStatusIcons" to lightStatus, "lightNavigationIcons" to lightNavigation)
+            "lightStatusIcons" to lightStatus, "lightNavigationIcons" to lightNavigation, "stableScreenshotSamples" to 3)
     }
     private fun privateFlag(): Boolean {
         var secure = false
@@ -216,9 +239,17 @@ class HostProofRunner : Instrumentation() {
             click("深色"); actualBackground(true)
             checks.add("theme changes actual pixels and both system bar icon modes")
 
-            val switch = nodes().first { it.isVisibleToUser && it.className?.toString() == "android.widget.Switch" }
-            check(switch.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            waitFor("reduced motion") { app.graph.preferences.current.value.reduceMotion }
+            // A label can belong to a semantic child; operate its checkable ancestor.
+            waitFor("labelled reduced motion control") { motionControl()?.isEnabled == true }
+            val switch = checkNotNull(motionControl())
+            check(!switch.isChecked && nodes().count { it.isVisibleToUser && it.isCheckable } == 1)
+            evidence["motionControl"] = mapOf("className" to switch.className.toString(),
+                "label" to "減少動態效果", "singleCheckableNode" to true)
+            val switchBounds = Rect().also { switch.getBoundsInScreen(it) }
+            tap(switchBounds.exactCenterX(), switchBounds.exactCenterY())
+            waitFor("reduced motion") {
+                app.graph.preferences.current.value.reduceMotion && motionControl()?.isChecked == true
+            }
             val old = activity
             runOnMainSync { old.recreate() }
             waitFor("activity recreation") { HostProofApplication.active != null && HostProofApplication.active !== old && visible("外觀設定") }
@@ -266,27 +297,42 @@ class HostProofRunner : Instrumentation() {
                 "waitedForPeriodicTimer" to false)
             checks.add("background expiry clears provider on resume before the periodic timer")
 
+            phase = "external website click"
             click("前往網站訊息")
+            var externalPackage: String? = null
             waitFor("external website outcome") {
-                visible("無法開啟網站") || uiAutomation.rootInActiveWindow?.packageName?.toString() != targetContext.packageName
+                if (visible("無法開啟網站")) true else {
+                    val owner = uiAutomation.rootInActiveWindow?.packageName?.toString()
+                    val external = !owner.isNullOrBlank() && owner != targetContext.packageName && !activity.hasWindowFocus()
+                    if (external) externalPackage = owner
+                    external
+                }
             }
+            evidence["externalWindowAtDecision"] = mapOf(
+                "packageName" to externalPackage.orEmpty(), "hostHasFocus" to activity.hasWindowFocus())
             if (visible("無法開啟網站")) {
                 evidence["externalAction"] = "no browser; actionable error displayed"
                 click("關閉")
             } else {
                 evidence["externalAction"] = "external browser or resolver opened"
+                phase = "external return key"
+                check(!externalPackage.isNullOrBlank())
+                uiAutomation.waitForIdle(250, 5_000)
                 keyEvent(KeyEvent.KEYCODE_BACK)
             }
+            phase = "external return state"
             waitFor("return remains signed out") { visible("尚未登入") }
             check(app.proofSessions.current.value == null)
             checks.add("web sign-in action never adopts browser cookies or implies native authentication")
 
+            phase = "reject hostile deep link"
             openIntent("https://evil.example/messages?token=" + "a".repeat(43),true)
             waitFor("hostile intent rejected") { visible("無法開啟此內容連結") }
             check(app.proofSessions.current.value == null)
             waitFor("public privacy restored") { !privateFlag() }
             checks.add("hostile URL and credential extras rejected without session adoption")
 
+            phase = "approved dictionary deep link"
             openIntent("https://beta.pinuyumayan.tw/learn/dictionary/" + "b".repeat(64))
             waitFor("dictionary deep link") { visible("暫時無法取得詞彙") }
             keyEvent(KeyEvent.KEYCODE_BACK)
@@ -308,6 +354,8 @@ class HostProofRunner : Instrumentation() {
         } catch (failure: Throwable) {
             evidence["status"]="FAIL";evidence["checks"]=checks
             evidence["failure"]=failure.javaClass.simpleName + ": " + failure.message
+            evidence["phase"]=phase
+            evidence["stackTrace"]=failure.stackTrace.take(12).joinToString("\n")
             if (HostProofApplication.active != null && !privateFlag())
                 uiAutomation.takeScreenshot()?.let { save("host-failure.png",it) }
             File(targetContext.filesDir,"host-runtime.json").writeText(JSONObject(evidence).toString(2))

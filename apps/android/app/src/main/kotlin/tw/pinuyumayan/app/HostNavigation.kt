@@ -91,13 +91,13 @@ class HostBackStack private constructor(private val entries: ArrayDeque<HostDest
         return true
     }
 
-    fun savedValue(): String = entries.joinToString("|") { it.savedValue() }
+    fun savedValue(): String = entries.filter { it.route != HostRoute.UnavailableLink }.joinToString("|") { it.savedValue() }
 
     companion object {
         const val MAX_ENTRIES = 32
 
         fun restore(value: String?): HostBackStack {
-            if (value.isNullOrBlank()) return HostBackStack()
+            if (value.isNullOrBlank() || value.length > MAX_ENTRIES * 201) return HostBackStack()
             val restored = value.split('|').take(MAX_ENTRIES).mapNotNull { tryRestoreStrict(it) }
                 .filter { it.route != HostRoute.UnavailableLink }
             val deduped = restored.fold(mutableListOf<HostDestination>()) { acc, dest ->

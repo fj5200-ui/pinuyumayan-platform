@@ -61,7 +61,10 @@ class MainActivity : ComponentActivity() {
 
     private fun seeded(dest: HostDestination): HostBackStack {
         if (dest == HostDestination(HostRoute.Search)) return HostBackStack(dest)
-        return HostBackStack().also { it.push(dest) }
+        return HostBackStack().also {
+            if (dest.route == HostRoute.Dictionary && dest.wordId != null) it.push(HostDestination(HostRoute.Dictionary))
+            it.push(dest)
+        }
     }
 
     private fun navigate(next: HostDestination) {
@@ -72,7 +75,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun navigateBack() {
-        if (backStack.pop()) destination.value = backStack.current
+        if (backStack.pop()) {
+            if (backStack.current.route == HostRoute.Messages) setPrivateWindow(true)
+            destination.value = backStack.current
+        }
     }
 
     private fun cancelPublicFrame() {

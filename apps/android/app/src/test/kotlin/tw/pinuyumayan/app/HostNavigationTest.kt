@@ -127,4 +127,10 @@ class HostNavigationTest {
         assertEquals(HostBackStack.MAX_ENTRIES, stack.size)
         assertEquals(HostRoute.Learn, stack.current.route)
     }
+    @Test fun transientRouteNeverSavedAndOversizedInputRejected() {
+        val stack = HostBackStack()
+        stack.push(HostDestination(HostRoute.UnavailableLink))
+        assertEquals("app-search", stack.savedValue())
+        assertEquals(HostRoute.Search, HostBackStack.restore("x".repeat(7000)).current.route)
+    }
 }

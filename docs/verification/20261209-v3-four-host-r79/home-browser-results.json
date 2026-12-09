@@ -1,0 +1,197 @@
+{
+  "passed": 8,
+  "results": [
+    {
+      "width": 1440,
+      "scheme": "light",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 1440,
+      "scheme": "dark",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 700,
+      "scheme": "light",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 700,
+      "scheme": "dark",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 390,
+      "scheme": "light",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 390,
+      "scheme": "dark",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 320,
+      "scheme": "light",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light",
+        "portal-icon-light"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    },
+    {
+      "width": 320,
+      "scheme": "dark",
+      "overflow": 0,
+      "culture": true,
+      "villages": true,
+      "categories": 13,
+      "villageMap": true,
+      "activeIcon": [
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark",
+        "portal-icon-dark"
+      ],
+      "records": 0,
+      "empty": [
+        "目前尚無已發布資料。",
+        "目前尚無已發布資料。"
+      ]
+    }
+  ]
+}

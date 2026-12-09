@@ -1,0 +1,102 @@
+{
+  "verifiedAt": "2026-12-09T17:29:57.529580+08:00",
+  "generation": "rebuild-20261206-1820",
+  "directive": "MAIN V3.0 2026-12-09",
+  "designZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "base": "e017a34aedb618133871588b8bb4ac6e7b5ba38a",
+  "sourceCandidate": "d388cae196a98586d11d02a95d77b5f4f2ae787f",
+  "sourceTreeParity": true,
+  "lanes": [
+    {
+      "host": "W1",
+      "source": "eeef25ac942b47a8110a62e5f4bfe915534ae45a",
+      "included": true,
+      "checks": {
+        "unitPassed": 8,
+        "unitTotal": 8,
+        "chromiumPassed": 8,
+        "chromiumTotal": 8,
+        "productionBuild": true,
+        "typecheck": true
+      },
+      "scope": "web-home culture and village public API sections, 13 category links, system theme icons, responsive gallery dots",
+      "limitations": "Real published API returned zero records. Nonempty published cards and full visual parity not validated."
+    },
+    {
+      "host": "Z1",
+      "upstream": "5ad45182a61fd64fd1c64a7b5286f7e33d31fb41",
+      "source": "0f9d89e392918bc401c974ab33d9d05d1fee1665",
+      "included": false,
+      "checks": {
+        "mockPoolContractPassed": 8,
+        "mockPoolContractTotal": 8,
+        "isolatedMigrationsApplied": 44,
+        "identityUsage": false,
+        "identityStatusExecute": false,
+        "publicReaderPrivateSelect": true,
+        "publicReaderPrivateUpdate": true,
+        "preservesKnowledgeValidator": false
+      },
+      "scope": "047 event registration review: lock order, grant expiration/revocation, strict review fields",
+      "blockers": [
+        "wrong DB role grants",
+        "private registration table public reader privileges",
+        "knowledge validation regression",
+        "internal event type missing from shared content contract",
+        "checked-in capacity and idempotency review outstanding"
+      ],
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r79-event-db.IBqYun",
+      "evidenceHashes": {
+        "results.log": "3780e0552b3fa0e6cfdc7a962a6e0482898f9fef50fd973e4e3b99912910158b",
+        "acl.log": "08a0c44b8514d562fd0c9e9705c27b37d27866795f233160ea66eb276294cf8c"
+      }
+    },
+    {
+      "host": "S3",
+      "source": "f5257e89c9f8a7b2d1f11e2e2b616bb60523a49f",
+      "included": true,
+      "checks": {
+        "focusedPassed": 13,
+        "focusedTotal": 13
+      },
+      "scope": "Nonblocking open of transcode input; FIFO and directory rejection without worker hang, synthetic WAV only"
+    },
+    {
+      "host": "Android",
+      "source": "bf6e7aee951863cf7cc44e5fb07f522695456fd7",
+      "included": true,
+      "checks": {
+        "jvmPassed": 75,
+        "jvmTotal": 75,
+        "gradleAppCompile": true,
+        "gradleTasksExecuted": 62
+      },
+      "scope": "Native media-core Gradle library dependency; playback resume gate",
+      "limitations": "No actual Media3 service or emulator playback, APK signing, or device acceptance",
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r79-android.7CRcUA/gradle.log",
+      "logSha256": "b876234b552aa2492c9b7fed61792b05b6a1a4befe90618793effd93bc4e0b32"
+    }
+  ],
+  "browserEvidenceHost": "W1",
+  "browserEvidenceDirectory": "/srv/pinuyumayan-validation/main-r79-home.AuZyHJ",
+  "browserScreenshots": {
+    "320-system-light.png": "470c1d0e67a27fe0b11262e95a8c54373b242f191ba2dbfdcc6da91ed7da8606",
+    "390-system-dark.png": "79b1f510a96fd0e6948ab5e873e01ea535c7d3e618742ce6aacda7e8280a5d7f",
+    "700-system-light.png": "1f7c876c1f05ef4d71e3065fdb5b0b6ee2d1f2e1c62b5b823724d5b16332dca8",
+    "320-system-dark.png": "6185b4482ec041141d7bb938c7ec379b18c0f493dd2e8cf62d1f376327d4e3dd",
+    "1440-system-light.png": "a60e36c0557c44dda7999a8166a93bcc8a430d3c87d604a9daaad744ff210d36",
+    "700-system-dark.png": "b884deea2f8d68d9bac0b2329bf2c89315ec490916d43f44367e0b1f59d82385",
+    "390-system-light.png": "e100809278a55f9647fd39daa7b9c55b44925a1f5890f782c6854a15160847da",
+    "1440-system-dark.png": "1e20f374cb96f55ad30537b851b5190817e1068f3f8c5f07b070c3bc248e8790"
+  },
+  "newFormalCompletedItems": [],
+  "independentManagerAcceptance": false,
+  "deployed": false,
+  "publicDataChanged": false,
+  "notes": [
+    "Only W1, S3, Android changed sources integrated after parity checks. Z1 deliberately excluded. Full combined deployment not tested.",
+    "Gradle/JVM rerun measures same 75 cases, not additive.",
+    "Initial Chromium path error resolved using preinstalled binary; initial isolated DB startup race resolved by waiting TCP ready; Android SSH timeout resolved by reading actual completed Gradle log.",
+    "No production access modifications, no new public media, no Z.ai live executor start."
+  ]
+}

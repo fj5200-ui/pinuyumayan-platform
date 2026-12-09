@@ -118,3 +118,18 @@ python3 apps/storage-pipeline/scripts/queue-full-schema-e2e.py \
 ```sh
 node --test apps/storage-pipeline/tests/read-access.test.mjs apps/storage-pipeline/tests/thumbnail.test.mjs
 ```
+
+## 縮圖儲存與交付（V3.2 Batch 3，S3）
+
+- `src/thumbnail-delivery.mjs`：`storeThumbnail` 將合成 fixture 物件快照（複製並驗證來源 SHA-256）後以 Batch 2 `generateThumbnail` 產生縮圖，存入本機 test store；`deliverThumbnail` 經既有 `authorizeRead` fail-closed 判定後才回傳已驗證的縮圖位元組。儲存沿用 transcode worker 的 `receipt.json` 慣例（schema 1、state `ready`、`keepOriginal: true`、`publishAllowed: false`），不另立索引 schema；收據另記 `visibility`（縮圖繼承來源物件可見性）與 `thumbnail: {key, file, contentType, width, height, bytes, sha256}`。儲存目錄為私人 0700、檔名為 `sha256(JSON([bucket, key, sourceSha256]))`，與 transcode worker 同一 id 規則；縮圖鍵為 `stem.thumb.jpg`、檔名固定 `thumbnail.jpg`（0600）。無收據的目錄視為未完成、永不交付；私人未授權為 403、不存在或收據不合規為 404（不洩漏存在性）；已存縮圖位元組與收據不符時以 `thumbnail-delivery-integrity-failed` 拒絕交付、不提供損毀內容。重複儲存回報 `thumbnail-output-exists`，保留既有交付。測試見 `tests/thumbnail-delivery.test.mjs`（公開端到端、私人拒絕、404、重複、竄改、無效工作、id 穩定性）。
+
+```sh
+node --test apps/storage-pipeline/tests/thumbnail-delivery.test.mjs apps/storage-pipeline/tests/read-access.test.mjs apps/storage-pipeline/tests/thumbnail.test.mjs
+```
+
+- 驗證樣本（與 Batch 2 樣本位元組一致）：合成 `testsrc2` 640x360 影片 → 縮圖 `clips/a.thumb.jpg`，320x180 JPEG，7,491 bytes，SHA-256 `fe26d0a42dd13d98894216ed2361f2459e1e8b3473cf4a2af848a3c7c0a0c4fb`，交付時雜湊與尺寸再次核對一致。
+
+### 正式 SeaweedFS 接線仍缺（需 MAIN 決定，本批次未動正式儲存）
+
+- S3 主機上的 SeaweedFS S3 gateway 可經 `127.0.0.1:18333` 連到（SeaweedFS 30GB 4.56），但匿名 `ListBuckets` 回 403 AccessDenied；本批次無 S3 憑證可用，gateway 設定 `autoCreateBucket=false`，且 repo 內無 SeaweedFS 客戶端程式。
+- 仍缺：(1) storage-pipeline 服務用的 SeaweedFS S3 憑證／IAM 身分（不得寫入 repo 或一般日誌）；(2) 縮圖 bucket 決策與佈建（與來源同 bucket 或專用縮圖 bucket；須由 MAIN／ops 建立）；(3) 由本機 receipt store 上傳 `.thumb.jpg` 至 SeaweedFS 的寫入路徑；(4) 公開媒體端點（`media.pinuyumayan.tw`）的縮圖交付與快取失效接線（`src/cache.mjs` 的 purge 計畫目前只涵蓋來源與 WAV 衍生檔）。在上述決定前，縮圖交付僅限本機 test store，不寫入正式物件。

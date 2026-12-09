@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-09T11:51:10.180083+08:00",
+  "sourceCommit": "644cb91ae3092e222d537b4b5371fc0283516f6f",
+  "image": "postgis-verify:local",
+  "fixtureOnly": true,
+  "migrations": [
+    {
+      "path": "apps/api/migrations/030-geo-search-jobs.sql",
+      "sha256": "0d7cc0731b6d98db31d9669ec89e2b4c3921223f68e6e645600ab787dc52a398"
+    },
+    {
+      "path": "apps/api/migrations/046-private-transcode-queue.sql",
+      "sha256": "2df23b0cf66f1ebf79906facfe2e6442c1bba5d270fdd39802b2bb9ab7f8f334"
+    }
+  ],
+  "sourceFiles": {
+    "apps/api/migrations/030-geo-search-jobs.sql": "0d7cc0731b6d98db31d9669ec89e2b4c3921223f68e6e645600ab787dc52a398",
+    "apps/api/migrations/046-private-transcode-queue.sql": "2df23b0cf66f1ebf79906facfe2e6442c1bba5d270fdd39802b2bb9ab7f8f334",
+    "apps/storage-pipeline/README.md": "7d24de8882b4b3bce4f5854aafa348157b5a0f3f5af116ab85db858c9d14248e",
+    "apps/storage-pipeline/scripts/queue-e2e.py": "7d5151a6d60a430e213fd57c3efa2e7150ce07475422c8a09aabb58c19e0f84b",
+    "apps/storage-pipeline/scripts/storage-e2e.sh": "4918f9fd49e7245531073fa1e4bd03f9f27bd3b3d2261fd040a824da72fc8a8d",
+    "apps/storage-pipeline/scripts/transcode-one.mjs": "f66dc32fbf78142920b94463c49216c8387f6cd6226ac9ed42e20e28b7a2f7d3",
+    "apps/storage-pipeline/scripts/transcode-queue.mjs": "27f491f01fd1674fae3936bf590c41c3577e2541d61deab5242c08cee65af919",
+    "apps/storage-pipeline/src/cache.mjs": "1ccff66fa7f838079fe3a5b9119aa1d6042521d660f69c19d57d683b8d60e5ae",
+    "apps/storage-pipeline/src/mime.mjs": "99be6dd895ee7a13c5a04c924dc710bc32e7b3898a578904cd37c3ecb2e25c09",
+    "apps/storage-pipeline/src/object-path.mjs": "9041c9b281060d0b7a56ffde84607c839171b12e44e5d80bf28c5675d8bbd8ca",
+    "apps/storage-pipeline/src/quarantine.mjs": "a47bc1a412693aff3f5430a03435b67edec7a5ddbb8d54368489ec1b5b99393e",
+    "apps/storage-pipeline/src/transcode-queue.mjs": "494a810c0c6ef4d2e39e97f6bd047ff643f8c55574dc7106610267bbfdd52d44",
+    "apps/storage-pipeline/src/transcode-worker.mjs": "eb9662450678f6ef861781af414aae116185b4e176b8c74019335d3b454b8ede",
+    "apps/storage-pipeline/src/transcode.mjs": "eec2828e9a6261cf836c7caf55ff280eaf92bd82271960e1146b60a9672fbd1a",
+    "apps/storage-pipeline/tests/storage-pipeline.test.mjs": "e6ab6c07c0f03c52897d10278d904646615ca5761f7a992f1402b841d8e7cc3d",
+    "apps/storage-pipeline/tests/transcode-queue-crash-child.mjs": "21130bf3c93eecad708f4e04b898abdd1f13774991144fe76b995ff070873d93",
+    "apps/storage-pipeline/tests/transcode-queue.e2e.mjs": "dc034ba009d33bbe8a473d9155251028f7dc409220ec09055babde5def3e0985",
+    "apps/storage-pipeline/tests/transcode-worker.e2e.mjs": "bf010fa2d5c5b84d83de9b8a5e264ba3b384122cfbdc1e1f805cb8e4986afb0f",
+    "tests/storage-pipeline.test.mjs": "6b0e98941c565aca700b9449ff0f044cc0bfe9a0b3ffca8106da9afa0a9d2871",
+    "tests/storage-queue.test.mjs": "cb8c09c782e403f417c5f3ae6f1a649b9b86028b185002c6618b706ed9d5a000",
+    "tests/storage-revocation-boundaries.test.mjs": "0a8a11be8bebfac688d976f96239c0a54c3a20c7487bc9b9e1c48c5e2127763d",
+    "tests/storage-transcode-boundaries.test.mjs": "8f582c439668b587a9b10e6c537d39d048e4abc8d3c7cd56007b1ee56ee3a9ee"
+  },
+  "nodeVersion": "v24.23.0",
+  "ffmpegVersion": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "pgVersion": "8.23.1",
+  "unit": {
+    "exitCode": 0,
+    "log": "/srv/pinuyumayan-validation/main-takeover-s3-queue-20261209/queue-fixture-oh9jc4cx/unit.log",
+    "sha256": "77f498ad1af68f2dcf4d2f8781213c9c0e312bf18b3b21069c699ab4d259dbb8"
+  },
+  "e2e": {
+    "exitCode": 0,
+    "log": "/srv/pinuyumayan-validation/main-takeover-s3-queue-20261209/queue-fixture-oh9jc4cx/e2e.log",
+    "sha256": "d75df113fb459e478a703a737631b33720b85d85775ebc170111d1eb24d9f0ca"
+  },
+  "sourceInputsUnchanged": true,
+  "passed": true,
+  "finishedAt": "2026-12-09T11:51:57.168172+08:00",
+  "fixtureRemoved": true,
+  "secretFilesRemoved": true
+}

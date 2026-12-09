@@ -133,3 +133,18 @@ test("untrusted job cannot raise worker ceilings or use inherited limit keys",as
  }
  await assert.rejects(executeTranscodeJob({...job("inherited-limit"),limits:{constructor:1}}),/invalid-limit/);
 });
+
+test("FIFO and directory source are rejected without waiting for a writer",async()=>{
+ const fifo=join(workspace,"input.fifo");run("mkfifo",[fifo]);
+ const dir=join(workspace,"input-directory");await mkdir(dir);
+ for(const [name,path] of [["fifo",fifo],["directory",dir]]){
+  const input={...job(name),sourcePath:path};
+  // A child timeout is deliberate: a blocked open would otherwise strand the test.
+  const descriptor=join(workspace,name+".json");await writeFile(descriptor,JSON.stringify(input),{mode:0o600});
+  const cli=resolve(new URL("../scripts/transcode-one.mjs",import.meta.url).pathname);
+  const child=spawnSync(process.execPath,[cli,descriptor],{encoding:"utf8",timeout:3000});
+  assert.equal(child.error,undefined);assert.equal(child.status,1,child.stderr);
+  assert.equal(JSON.parse(child.stderr).error,"source-size-limit");
+  assert.deepEqual(await readdir(input.outputRoot),[]);
+ }
+});

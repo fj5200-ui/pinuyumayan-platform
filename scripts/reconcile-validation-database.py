@@ -128,6 +128,7 @@ class Runner:
                   "--mount", f"type=bind,src={self.secrets},dst=/run/secrets,readonly",
                   "--mount", f"type=bind,src={self.backup},dst=/input.dump,readonly",
                   "-e", "POSTGRES_USER=pinu_owner", "-e", "POSTGRES_DB=reconcile_bootstrap",
+                  "-e", "POSTGRES_INITDB_ARGS=--auth-local=trust --auth-host=scram-sha-256",
                   "-e", "POSTGRES_PASSWORD_FILE=/run/secrets/owner", "--entrypoint", "sh",
                   IMAGE, "-ec", 'export POSTGRES_PASSWORD="$(cat "$POSTGRES_PASSWORD_FILE")"; unset POSTGRES_PASSWORD_FILE; exec docker-entrypoint.sh postgres'],
                  log=suffix + "-start.log")
@@ -173,7 +174,7 @@ class Runner:
             rows[kind] = self.json_sql(container, "SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (" + query + ") x;")
         acl_sql = f"""
 WITH objects AS (
- SELECT 'schema' kind,n.nspname name,coalesce(n.nspacl,acldefault('n',n.nspowner)) acl FROM pg_namespace n WHERE {SCHEMAS}
+ SELECT 'schema' kind,n.nspname::text name,coalesce(n.nspacl,acldefault('n',n.nspowner)) acl FROM pg_namespace n WHERE {SCHEMAS}
  UNION ALL SELECT 'relation',n.nspname||'.'||c.relname,coalesce(c.relacl,acldefault(CASE WHEN c.relkind='S' THEN 'S'::"char" ELSE 'r'::"char" END,c.relowner)) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND c.relkind IN ('r','p','v','m','S')
  UNION ALL SELECT 'function',n.nspname||'.'||p.proname||'('||pg_get_function_identity_arguments(p.oid)||')',coalesce(p.proacl,acldefault('f',p.proowner)) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE {SCHEMAS}
  UNION ALL SELECT 'column',n.nspname||'.'||c.relname||'.'||a.attname,coalesce(a.attacl,'{{}}'::aclitem[]) FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND a.attnum>0 AND NOT a.attisdropped
@@ -223,8 +224,39 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
             expected = {"currentUser": role, "database": "pinu_status", "superuser": False, "privateMessagesSelect": False, "privateMessagesInsert": False, "communicationExecute": role == "pinu_identity_runtime", "ledgerRead": False}
             if value != expected:
                 raise Failure("actual runtime TCP role boundary mismatch: " + role)
-            result.append({"role": role, "tcpAuthentication": "passed", "boundaries": value})
+            denied = subprocess.run(["docker", "exec", "-i", "--user", "root", container, "sh", "-ec",
+                                     "export PGPASSWORD=deliberately-incorrect-reconciliation-password; exec psql -X -qAt -h 127.0.0.1 -U " + role + " -d pinu_status -v ON_ERROR_STOP=1"],
+                                    input=b"SELECT current_user;", stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+            (self.stage / ("runtime-invalid-password-" + role + ".private.log")).write_bytes(denied.stdout + denied.stderr)
+            if denied.returncode == 0 or b"password authentication failed" not in denied.stderr:
+                raise Failure("runtime TCP did not enforce password authentication: " + role)
+            result.append({"role": role, "tcpAuthentication": "passed", "incorrectPasswordRejected": True, "boundaries": value})
         return result
+
+    def correct_reviewed_legacy_drift(self, container: str) -> list[dict]:
+        corrections = []
+        signature = "platform_identity_admin.revoke_role(uuid,uuid,uuid,uuid,text)"
+        body_hash = self.sql(container, "SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=to_regprocedure(" + literal(signature) + ");")
+        if body_hash:
+            if body_hash != "1d0b5a522d2b0706f6e23d700d2357e1da8ee0f4b0659b0fe700c14454383a54":
+                raise Failure("unreviewed legacy revoke_role overload")
+            # MAIN identity-admin.ts casts grantId to bigint. 032 already revoked
+            # this old UUID overload's runtime/PUBLIC grants. RESTRICT refuses
+            # removal if any catalog-tracked dependent object remains.
+            self.sql(container, "DROP FUNCTION " + signature + " RESTRICT;", "remove-reviewed-uuid-overload.log")
+            corrections.append({"object": signature, "action": "drop-restrict", "priorBodySha256": body_hash, "reason": "obsolete UUID grant signature; current API and 028/032 use bigint"})
+        original = "CHECK (((length(btrim(alias)) >= 1) AND (length(btrim(alias)) <= 160) AND (alias !~ '[[:cntrl:]]'::text)))"
+        canonical = "CHECK ((((length(btrim(alias)) >= 1) AND (length(btrim(alias)) <= 160)) AND (alias !~ '[[:cntrl:]]'::text)))"
+        actual = self.sql(container, "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid='platform_search.reviewed_aliases'::regclass AND conname='reviewed_aliases_alias_check';")
+        if actual not in (original, canonical):
+            raise Failure("unreviewed alias constraint definition")
+        if actual == original:
+            self.sql(container, """BEGIN;
+ALTER TABLE platform_search.reviewed_aliases DROP CONSTRAINT reviewed_aliases_alias_check;
+ALTER TABLE platform_search.reviewed_aliases ADD CONSTRAINT reviewed_aliases_alias_check CHECK(length(btrim(alias)) BETWEEN 1 AND 160 AND alias!~'[[:cntrl:]]');
+COMMIT;""", "restore-original-between-constraint.log")
+            corrections.append({"object": "platform_search.reviewed_aliases.reviewed_aliases_alias_check", "action": "recreate-validated-original-010-definition", "reason": "pg_dump/reparse flattens the equivalent BETWEEN-expanded AND parse tree"})
+        return corrections
 
     def sequence_values(self, container: str, names: list[dict] | None = None) -> list[dict]:
         if names is None:
@@ -337,6 +369,9 @@ def main() -> int:
         for file in files:
             if int(file.name[:3]) in RECONCILE_NUMBERS:
                 runner.migration(clone, file, "reconcile")
+        runner.phase = "reviewed-legacy-drift"
+        known_corrections = runner.correct_reviewed_legacy_drift(clone)
+        json_write(stage / "reviewed-legacy-corrections.json", known_corrections)
         runner.phase = "canonical-schema-comparison"
         canonical = runner.catalog(reference)
         actual = runner.catalog(clone)
@@ -410,6 +445,7 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
                    "originalSequenceValuesPreserved": len(sequences_before),
                    "runtimeTcpAuthenticationAndBoundaries": runtime_probes,
                    "sourceAndMigrationHashesUnchanged": True,
+                   "reviewedLegacyCorrections": known_corrections,
                    "candidatePrivateDump": {"path": str(candidate_path), "sha256": digest(candidate), "bytes": len(candidate), "containsValidationData": True, "productionDataMappingVerified": False},
                    "ledger": {"entries": len(files), "historicalApplicationClaimed": False},
                    "productionDatabaseModified": False, "publicRoutingModified": False, "completedWorkItems": []}

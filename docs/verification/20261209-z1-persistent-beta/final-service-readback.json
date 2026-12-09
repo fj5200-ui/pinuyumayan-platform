@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-09T14:46:45.465306+08:00",
+  "scope": "Final read-only service state; no repeated 46 edge or five-credential suite and no deployment",
+  "releaseSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "apiNativeFlagAbsent": true,
+  "caddyFileSha256": "ed2ab060865b9d5219704023f4a681916335cd29d9db7960dc70c47de1ef445d",
+  "caddyLiveJsonMatchesFile": true,
+  "services": [
+    {
+      "name": "pinu-rebuild-beta-a494cfe-api",
+      "containerId": "f147e917cd64392bdbb76fd7ca4340583f72328a418821354c81f60a6615da45",
+      "image": "sha256:050da71a92abd7b637cba020dbaaf8100bf5b85604f72b8039e2e3a7775f1b54",
+      "imageSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+      "containerSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-09T06:30:19.665601927Z",
+      "networks": [
+        "pinu-rebuild-beta-20261209t1414-data",
+        "pinu_next_beta_api_edge"
+      ],
+      "publishedPorts": {
+        "4281/tcp": [
+          {
+            "HostIp": "10.77.64.12",
+            "HostPort": "4283"
+          }
+        ]
+      },
+      "dataVolumes": []
+    },
+    {
+      "name": "pinu-rebuild-beta-20261209t1414-db",
+      "containerId": "ccc21cab6b7df59cb32155a3b3762f86dd165153e85bd9da3094254662002b4a",
+      "image": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+      "imageSourceCommit": null,
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-09T06:21:06.134365115Z",
+      "networks": [
+        "pinu-rebuild-beta-20261209t1414-data",
+        "pinu-rebuild-beta-20261209t1414-media"
+      ],
+      "publishedPorts": {
+        "5432/tcp": [
+          {
+            "HostIp": "10.77.64.12",
+            "HostPort": "5433"
+          }
+        ]
+      },
+      "dataVolumes": [
+        {
+          "name": "pinu-rebuild-beta-20261209t1414-pgdata",
+          "source": "/var/lib/docker/volumes/pinu-rebuild-beta-20261209t1414-pgdata/_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "pinuyumayan-next-beta-z1-caddy-1",
+      "containerId": "b80db25a306fa5c0939c28423e9686d7f800705365ed836aeff6784771ad0157",
+      "image": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "imageSourceCommit": null,
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-06T11:32:10.043613878Z",
+      "networks": [
+        "pinu_next_beta_api_edge"
+      ],
+      "publishedPorts": {
+        "2019/tcp": null,
+        "443/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "443"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "443"
+          }
+        ],
+        "443/udp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "443"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "443"
+          }
+        ],
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "80"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "80"
+          }
+        ]
+      },
+      "dataVolumes": [
+        {
+          "name": "pinuyumayan_next_beta_api_caddy_config",
+          "source": "/var/lib/docker/volumes/pinuyumayan_next_beta_api_caddy_config/_data",
+          "destination": "/config"
+        },
+        {
+          "name": "pinuyumayan_next_beta_api_caddy_data",
+          "source": "/var/lib/docker/volumes/pinuyumayan_next_beta_api_caddy_data/_data",
+          "destination": "/data"
+        }
+      ]
+    },
+    {
+      "name": "pinu-rebuild-beta-20261209t1414-api",
+      "containerId": "7f64f507536e975a56a9723f3d7c0edbd07902dfac73730f46455e97d21a524c",
+      "image": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e",
+      "imageSourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+      "containerSourceCommit": null,
+      "status": "exited",
+      "running": false,
+      "startedAt": "2026-12-09T06:21:41.458164595Z",
+      "networks": [
+        "pinu-rebuild-beta-20261209t1414-data",
+        "pinu_next_beta_api_edge"
+      ],
+      "publishedPorts": {},
+      "dataVolumes": []
+    },
+    {
+      "name": "pinuyumayan-next-production-runtime-production-api-1",
+      "containerId": "35fe45202d7197b81745de69593df93001504b2e09e74e5b6089c0e9e6551a53",
+      "image": "sha256:f6458c34434b71afaf4f9601742e30521ece7f2228baa33dae30447b3d51adaa",
+      "imageSourceCommit": "fac451c928737348269fc745a28a69275d1ef6ec",
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-06T11:32:33.431324545Z",
+      "networks": [
+        "pinu_next_beta_api_edge",
+        "pinu_next_production_data"
+      ],
+      "publishedPorts": {
+        "4100/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "4200"
+          }
+        ]
+      },
+      "dataVolumes": []
+    },
+    {
+      "name": "pinuyumayan-next-production-z1-database-1",
+      "containerId": "68c9f09bd9e0726eec11148ca576b9df3506d02a6783b7ad6bc1cb325c93cf7c",
+      "image": "sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03",
+      "imageSourceCommit": null,
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-06T11:32:10.148702167Z",
+      "networks": [
+        "pinu_next_production_data"
+      ],
+      "publishedPorts": {
+        "5432/tcp": null
+      },
+      "dataVolumes": [
+        {
+          "name": "pinuyumayan_next_production_pgdata",
+          "source": "/var/lib/docker/volumes/pinuyumayan_next_production_pgdata/_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "pinu-rebuild-status-api-r01",
+      "containerId": "a9a406b6624a6a82e3c7e3e7a19062deb2bfd0aa9df7d725dee167972a8efb7a",
+      "image": "sha256:0fb0c2670c0ff22434cddf90bac13774c9499084b9761b02c38a07fa82645267",
+      "imageSourceCommit": "fac451c928737348269fc745a28a69275d1ef6ec",
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-07T02:00:15.920354095Z",
+      "networks": [
+        "pinu-rebuild-status-r01"
+      ],
+      "publishedPorts": {
+        "4100/tcp": null,
+        "4281/tcp": [
+          {
+            "HostIp": "10.77.64.12",
+            "HostPort": "4281"
+          }
+        ]
+      },
+      "dataVolumes": []
+    },
+    {
+      "name": "pinu-rebuild-status-db-r01",
+      "containerId": "fcef59e50090c64e74e9e737efd93ee812ee49bacec1bb81ddf64858d4b6b871",
+      "image": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+      "imageSourceCommit": null,
+      "containerSourceCommit": null,
+      "status": "running",
+      "running": true,
+      "startedAt": "2026-12-07T00:31:11.138669438Z",
+      "networks": [
+        "pinu-rebuild-status-r01"
+      ],
+      "publishedPorts": {
+        "5432/tcp": null
+      },
+      "dataVolumes": [
+        {
+          "name": "pinu-rebuild-status-db-data-r01",
+          "source": "/var/lib/docker/volumes/pinu-rebuild-status-db-data-r01/_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "httpReadbacks": [
+    {
+      "url": "http://10.77.64.12:4283/healthz",
+      "method": "GET",
+      "status": 200,
+      "bodySha256": "2ae9013c68a4f711b0a00bcecbd66187437521a97ae4bbd0cb50a55ba9a5c0de",
+      "generation": "rebuild-20261206-1820",
+      "ready": true
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/healthz",
+      "method": "GET",
+      "status": 200,
+      "bodySha256": "2ae9013c68a4f711b0a00bcecbd66187437521a97ae4bbd0cb50a55ba9a5c0de",
+      "generation": "rebuild-20261206-1820",
+      "ready": true
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/native/identity/login",
+      "method": "POST",
+      "status": 404,
+      "bodySha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+    }
+  ],
+  "databaseIsolation": {
+    "apiDbHost": "status-db",
+    "candidateVolume": "pinu-rebuild-beta-20261209t1414-pgdata",
+    "formalVolume": "pinuyumayan_next_production_pgdata",
+    "originalRebuildVolume": "pinu-rebuild-status-db-data-r01",
+    "threeDistinctVolumes": true,
+    "candidateAttachedToFormalDataNetwork": false,
+    "candidateCounts": {
+      "grants": 11,
+      "rights": 3605,
+      "accounts": 5,
+      "language": 13000,
+      "publicLanguage": 0,
+      "activeValidationAccounts": 0
+    },
+    "originalRebuildCounts": {
+      "grants": 11,
+      "rights": 3605,
+      "accounts": 5,
+      "language": 13000,
+      "publicLanguage": 0,
+      "activeValidationAccounts": 5
+    }
+  },
+  "s3ManagedSyntheticJob": {
+    "id": 13,
+    "status": "done",
+    "attempts": 1,
+    "outputCount": 2,
+    "keepOriginal": true,
+    "sourceSha256": "0a8f76d89c709043814cb74f331a4578d17ff61256303bd0019a263d053f86e8",
+    "receiptSha256": "44bb55c6b813c1033f661d93589843722b05c5581873eb49ed60f9289b6d603b",
+    "publishAllowed": false,
+    "otherManagedJobs": 0
+  },
+  "mutationsPerformed": false,
+  "productionDataMappingClaimed": false
+}

@@ -71,7 +71,10 @@ fun PlatformHost(
         onPrivateCommitted(destination.route == HostRoute.Messages)
     }
     BackHandler(enabled = destination != HostDestination(HostRoute.Search)) {
-        navigate(HostDestination(HostRoute.Search))
+        // The dictionary delegates its top deep-linked detail back to its host.
+        val parent = if (destination.route == HostRoute.Dictionary && destination.wordId != null)
+            HostRoute.Dictionary else HostRoute.Search
+        navigate(HostDestination(parent))
     }
     PdsTheme(dark = dark, motionEnabled = !appearance.reduceMotion && systemMotion) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,

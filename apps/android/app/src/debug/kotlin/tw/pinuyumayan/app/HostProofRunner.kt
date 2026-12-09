@@ -299,18 +299,25 @@ class HostProofRunner : Instrumentation() {
 
             phase = "external website click"
             click("前往網站訊息")
+            var externalPackage: String? = null
             waitFor("external website outcome") {
-                visible("無法開啟網站") || uiAutomation.rootInActiveWindow?.packageName?.toString() != targetContext.packageName
+                if (visible("無法開啟網站")) true else {
+                    val owner = uiAutomation.rootInActiveWindow?.packageName?.toString()
+                    val external = !owner.isNullOrBlank() && owner != targetContext.packageName && !activity.hasWindowFocus()
+                    if (external) externalPackage = owner
+                    external
+                }
             }
             evidence["externalWindowAtDecision"] = mapOf(
-                "packageName" to uiAutomation.rootInActiveWindow?.packageName?.toString().orEmpty(),
-                "hostHasFocus" to activity.hasWindowFocus())
+                "packageName" to externalPackage.orEmpty(), "hostHasFocus" to activity.hasWindowFocus())
             if (visible("無法開啟網站")) {
                 evidence["externalAction"] = "no browser; actionable error displayed"
                 click("關閉")
             } else {
                 evidence["externalAction"] = "external browser or resolver opened"
                 phase = "external return key"
+                check(!externalPackage.isNullOrBlank())
+                uiAutomation.waitForIdle(250, 5_000)
                 keyEvent(KeyEvent.KEYCODE_BACK)
             }
             phase = "external return state"

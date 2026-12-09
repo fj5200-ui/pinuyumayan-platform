@@ -53,8 +53,8 @@ async function run(program,args,{cwd,timeoutMs}){
   child.on("close",code=>finish(failure??(code===0?null:new Error("process-failed")),Buffer.concat(out).toString("utf8")));
  });
 }
-async function probe(path,options){
- const raw=await run("ffprobe",["-v","error","-protocol_whitelist","file,pipe","-show_entries","format=format_name,duration:stream=codec_name,codec_type,sample_rate,channels","-of","json",path],options);
+async function probe(path,options,format){
+ const raw=await run("ffprobe",["-v","error","-protocol_whitelist","file,pipe",...(format?["-f",format]:[]),"-show_entries","format=format_name,duration:stream=codec_name,codec_type,sample_rate,channels","-of","json",path],options);
  let value;try{value=JSON.parse(raw);}catch{fail("invalid-probe");}
  const audio=value.streams?.filter(s=>s.codec_type==="audio");
  const duration=Number(value.format?.duration);
@@ -131,7 +131,7 @@ export async function executeTranscodeJob(job){
   const source=join(stage,"source.wav");
   const integrity=await snapshot(job.sourcePath,source,job.sourceSha256,limits.maxInputBytes);
   const options={cwd:stage,timeoutMs:limits.timeoutMs};
-  const sourceAudio=await probe(source,options);
+  const sourceAudio=await probe(source,options,"wav");
   if(sourceAudio.format!=="wav"||sourceAudio.durationSeconds>limits.maxDurationSeconds)fail("source-format-or-duration");
   const outputs=[];
   for(const output of plan.outputs){
@@ -144,7 +144,7 @@ export async function executeTranscodeJob(job){
    await chmod(path,0o600);
    const persisted=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW);
    try{await persisted.sync();}finally{await persisted.close();}
-   const info=await stat(path),audio=await probe(path,options);
+   const info=await stat(path),audio=await probe(path,options,output.codec==="aac"?"mov":"ogg");
    const expectedCodec=output.codec==="libopus"?"opus":"aac";
    const expectedFormat=output.codec==="libopus"?"ogg":"m4a";
    if(!info.isFile()||info.size<=0||info.size>limits.maxOutputBytes)fail("output-size-limit");

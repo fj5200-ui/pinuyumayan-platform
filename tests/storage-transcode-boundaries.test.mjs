@@ -15,6 +15,7 @@ test("encoder arguments fix codec, bitrate, audio-only mapping and non-overwrite
   assert.equal(args[args.indexOf("-c:a")+1],codec);
   assert.equal(args[args.indexOf("-b:a")+1],bitrate);
   assert.equal(args[args.indexOf("-map")+1],"0:a:0");
+  assert.equal(args[args.indexOf("-f")+1],"wav");
   assert.equal(args[args.indexOf("-protocol_whitelist")+1],"file,pipe");
   assert.ok(args.includes("-nostdin")&&args.includes("-n")&&!args.includes("-y"));
   assert.equal(args.filter(x=>x==="1").length,2);

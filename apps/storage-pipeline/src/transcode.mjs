@@ -17,5 +17,5 @@ export function ffmpegArgs(plan,srcPath,destPath,codec){
  const expected=transcodePlan(plan.bucket,plan.key);
  const output=expected.outputs.find(o=>o.codec===codec);
  if(!output)return null;
- return ["-nostdin","-hide_banner","-loglevel","error","-protocol_whitelist","file,pipe","-threads","1","-i",srcPath,"-map","0:a:0","-vn","-sn","-dn","-map_metadata","-1","-map_chapters","-1","-c:a",output.codec,"-b:a",output.bitrate,"-threads","1","-f",output.format,"-n",destPath];
+ return ["-nostdin","-hide_banner","-loglevel","error","-protocol_whitelist","file,pipe","-threads","1","-f","wav","-i",srcPath,"-map","0:a:0","-vn","-sn","-dn","-map_metadata","-1","-map_chapters","-1","-c:a",output.codec,"-b:a",output.bitrate,"-threads","1","-f",output.format,"-n",destPath];
 }

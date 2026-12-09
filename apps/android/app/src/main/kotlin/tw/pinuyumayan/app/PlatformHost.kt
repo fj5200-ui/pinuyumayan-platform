@@ -143,6 +143,10 @@ private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpen
     }
     val session = provided?.takeIf { it.validAt(now) }
     if (session == null) {
+        if (graph.sessions is ManagedNativeSessions) {
+            NativeSignIn(graph.sessions,onOpenWebsite)
+            return
+        }
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("私人訊息", style = MaterialTheme.typography.headlineMedium)
             PdsStatus("尚未登入", "您可以前往網站登入並使用私人訊息。返回 App 後，網站的登入狀態不會自動帶入。",
@@ -167,10 +171,25 @@ private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpen
                     actionLabel = "重試", onAction = { failed = false; revision++ })
             }
             outbox == null -> Column(Modifier.padding(16.dp)) { PdsSkeleton(loadingLabel = "開啟私人訊息") }
-            else -> MemberCommunicationHost(
-                token = session.bearer, sessionKey = session.sessionKey, client = graph.communication,
-                outbox = outbox!!, onBack = onBack,
-                onSignInRequired = { graph.sessions.clear(session); onOpenWebsite() })
+            else -> Column(Modifier.fillMaxSize()) {
+                if (graph.sessions is ManagedNativeSessions) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=8.dp),
+                        horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(session.displayName,style=MaterialTheme.typography.titleMedium)
+                            Text("驗證帳號",style=MaterialTheme.typography.labelSmall,color=LocalPds.current.muted)
+                        }
+                        PdsButton("登出",{ graph.sessions.logout() },Modifier.widthIn(min=88.dp,max=120.dp),
+                            kind=PdsButtonKind.Secondary)
+                    }
+                }
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    MemberCommunicationHost(
+                        token = session.bearer, sessionKey = session.sessionKey, client = graph.communication,
+                        outbox = outbox!!, onBack = onBack,
+                        onSignInRequired = { graph.sessions.clear(session) })
+                }
+            }
         }
     }
 }

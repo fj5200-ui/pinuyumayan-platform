@@ -1,0 +1,54 @@
+[Unit]
+Description=Pinuyumayan private media transcode queue worker
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pinuyumayan-media
+Group=pinuyumayan-media
+UMask=0077
+WorkingDirectory=/opt/pinuyumayan/media-worker/current
+LoadCredential=database-url:/opt/pinuyumayan/secrets/media-worker/database-url
+ExecStart=/usr/bin/flock --nonblock --no-fork /run/pinuyumayan-media-worker/worker.lock /usr/local/bin/node apps/storage-pipeline/scripts/transcode-service.mjs run /etc/pinuyumayan/media-worker.json
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=10
+TimeoutStopSec=30
+KillMode=mixed
+RuntimeDirectory=pinuyumayan-media-worker
+RuntimeDirectoryMode=0700
+StateDirectory=pinuyumayan-media-worker/incoming pinuyumayan-media-worker/derived
+StateDirectoryMode=0700
+ReadOnlyPaths=/var/lib/pinuyumayan-media-worker/incoming
+ReadWritePaths=/var/lib/pinuyumayan-media-worker/derived /run/pinuyumayan-media-worker
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+CPUQuota=35%
+CPUWeight=20
+Nice=15
+IOSchedulingClass=idle
+IOWeight=10
+MemoryMax=512M
+TasksMax=64
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

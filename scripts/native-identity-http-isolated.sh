@@ -12,14 +12,13 @@ umask 077
 mkdir -m700 "$stage/secrets"
 for n in owner status identity bff totp; do openssl rand -hex 32 > "$stage/secrets/$n"; done
 chown -R 1000:1000 "$stage/secrets"
-cleanup(){ rc=$?; trap - EXIT; for suffix in api db; do c="$tag-$suffix"; if [ "$(docker inspect "$c" --format '{{index .Config.Labels "pinu.fixture"}}' 2>/dev/null || true)" = "$tag" ]; then docker rm -f "$c" >/dev/null 2>&1 || true; fi; done; if [ "$(docker network inspect "$tag-net" --format '{{index .Labels "pinu.fixture"}}' 2>/dev/null || true)" = "$tag" ]; then docker network rm "$tag-net" >/dev/null 2>&1 || true; fi; rm -f "$stage/secrets/"{owner,status,identity,bff,totp}; rmdir "$stage/secrets"; rm -f "$stage/handoff/native-fixture.json"; printf 'fixture_exit=%s\n' "$rc" > "$stage/cleanup.txt"; exit "$rc"; }
+cleanup(){ rc=$?; trap - EXIT; touch "$stage/interop.complete"; if [ -n "${bridge_pid:-}" ]; then wait "$bridge_pid" || true; fi; for suffix in api db; do c="$tag-$suffix"; if [ "$(docker inspect "$c" --format '{{index .Config.Labels "pinu.fixture"}}' 2>/dev/null || true)" = "$tag" ]; then docker rm -f "$c" >/dev/null 2>&1 || true; fi; done; if [ "$(docker network inspect "$tag-net" --format '{{index .Labels "pinu.fixture"}}' 2>/dev/null || true)" = "$tag" ]; then docker network rm "$tag-net" >/dev/null 2>&1 || true; fi; rm -f "$stage/secrets/"{owner,status,identity,bff,totp}; rmdir "$stage/secrets"; rm -f "$stage/handoff/native-fixture.json"; printf 'fixture_exit=%s\n' "$rc" > "$stage/cleanup.txt"; exit "$rc"; }
 trap cleanup EXIT
 interop_args=()
-api_port_args=()
+bridge_pid=""
 if [ "${PINU_NATIVE_IDENTITY_INTEROP:-0}" = 1 ]; then
  mkdir -m700 "$stage/handoff"
  chown 1000:1000 "$stage/handoff"
- api_port_args=(-p 127.0.0.1:4285:4281)
  interop_args=(--mount "type=bind,src=$stage/handoff,dst=/handoff" -e PINU_NATIVE_IDENTITY_INTEROP=1)
 fi
 echo "HTTP_STAGE=$stage"
@@ -31,7 +30,7 @@ for i in $(seq 1 40); do docker exec "$tag-db" pg_isready -h 127.0.0.1 -U pinu_o
 docker exec "$tag-db" psql -U pinu_owner -d pinu_status -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS postgis;' > "$stage/migrations.log" 2>&1
 for file in "$root/apps/api/migrations/"*.sql; do printf 'MIGRATION %s\n' "$(basename "$file")" >> "$stage/migrations.log"; docker exec -i --user root "$tag-db" sh -c 'export PINU_STATUS_ROLE_PASSWORD="$(cat /run/secrets/status)"; export PINU_IDENTITY_DB_PASSWORD="$(cat /run/secrets/identity)"; exec psql -U pinu_owner -d pinu_status -v ON_ERROR_STOP=1' < "$file" >> "$stage/migrations.log" 2>&1; done
 echo "HTTP_MIGRATIONS=$(grep -c '^MIGRATION ' "$stage/migrations.log")"
-docker run -d --pull=never --name "$tag-api" "${api_port_args[@]}" --label pinu.fixture="$tag" --network "$tag-net" --network-alias r55-api --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=128m --memory 1g --cpus 1 --pids-limit 256 --user 1000:1000 --mount type=bind,src="$root",dst=/work,readonly --mount type=bind,src=$deps,dst=/work/node_modules,readonly --mount type=bind,src="$stage/secrets/status",dst=/run/secrets/status,readonly --mount type=bind,src="$stage/secrets/identity",dst=/run/secrets/identity,readonly --mount type=bind,src="$stage/secrets/bff",dst=/run/secrets/bff,readonly --mount type=bind,src="$stage/secrets/totp",dst=/run/secrets/totp,readonly -e WEB_READINESS_URL=http://unavailable-isolated-web:4280/api/healthz -e DB_HOST=status-db -e DB_PASSWORD_FILE=/run/secrets/status -e IDENTITY_DB_PASSWORD_FILE=/run/secrets/identity -e IDENTITY_BFF_KEY_FILE=/run/secrets/bff -e IDENTITY_TOTP_KEY_FILE=/run/secrets/totp -e IDENTITY_VALIDATION_GENERATION=rebuild-20261206-1820 -e IDENTITY_NATIVE_LOGIN_GENERATION=rebuild-20261206-1820 -e MAIL_PROVIDERS=log -w /work --entrypoint node "$img" apps/api/src/server.ts >/dev/null
+docker run -d --pull=never --name "$tag-api" --label pinu.fixture="$tag" --network "$tag-net" --network-alias r55-api --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=128m --memory 1g --cpus 1 --pids-limit 256 --user 1000:1000 --mount type=bind,src="$root",dst=/work,readonly --mount type=bind,src=$deps,dst=/work/node_modules,readonly --mount type=bind,src="$stage/secrets/status",dst=/run/secrets/status,readonly --mount type=bind,src="$stage/secrets/identity",dst=/run/secrets/identity,readonly --mount type=bind,src="$stage/secrets/bff",dst=/run/secrets/bff,readonly --mount type=bind,src="$stage/secrets/totp",dst=/run/secrets/totp,readonly -e WEB_READINESS_URL=http://unavailable-isolated-web:4280/api/healthz -e DB_HOST=status-db -e DB_PASSWORD_FILE=/run/secrets/status -e IDENTITY_DB_PASSWORD_FILE=/run/secrets/identity -e IDENTITY_BFF_KEY_FILE=/run/secrets/bff -e IDENTITY_TOTP_KEY_FILE=/run/secrets/totp -e IDENTITY_VALIDATION_GENERATION=rebuild-20261206-1820 -e IDENTITY_NATIVE_LOGIN_GENERATION=rebuild-20261206-1820 -e MAIL_PROVIDERS=log -w /work --entrypoint node "$img" apps/api/src/server.ts >/dev/null
 ready=0
 for i in $(seq 1 20); do
  if [ "$(docker inspect "$tag-api" --format '{{.State.Running}}')" != true ]; then break; fi
@@ -56,6 +55,9 @@ sha256sum "$stage/http.log"
 if [ "${PINU_NATIVE_IDENTITY_INTEROP:-0}" = 1 ]; then
  printf '%s\n' "$tag-api" > "$stage/handoff/api-container.txt"
  chmod 600 "$stage/handoff/"*
+ container_ip=$(docker inspect "$tag-api" --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+ python3 "$root/tests/native-identity-loopback.py" --target "$container_ip" --port 4285 --stop-file "$stage/interop.complete" --seconds 3600 > "$stage/loopback.log" 2>&1 &
+ bridge_pid=$!
  echo "INTEROP_READY=$stage/handoff PORT=127.0.0.1:4285"
  deadline=$((SECONDS+3600))
  while [ "$SECONDS" -lt "$deadline" ] && [ ! -e "$stage/interop.complete" ]; do sleep 5; done

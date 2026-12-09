@@ -1,0 +1,963 @@
+{
+  "schema": "pinuyumayan.merge-preservation.v1",
+  "checkedAt": "2026-12-09T12:14:15.798744+08:00",
+  "repository": "fj5200-ui/pinuyumayan-platform",
+  "host": "W1",
+  "worktree": "/srv/pinuyumayan/worktrees/main-takeover-integrated-release-20261209",
+  "baseCommit": "65f59dba12c78168985031efd3b64915c116a005",
+  "integratedCommit": "1261c9a03cb97a1b10ee5d62e065099f292039c7",
+  "scope": "Read-only source-preservation check, not a new functional or production acceptance test.",
+  "method": "Read-only Git objects; git diff --no-renames for tracked path deltas and recursive ls-tree for exact object type, mode and object ID; no checkout or tests.",
+  "decision": "adoptable",
+  "uniqueSourceChangedPathCount": 130,
+  "integratedChangedPathCount": 130,
+  "matchingPathCount": 130,
+  "overlaps": {},
+  "differences": [],
+  "integratedAdditionalPaths": [],
+  "entrySemantics": "Each source entry records Git mode, object type and object ID. integratedEntryMatches=true means the integrated commit has the exact same complete entry; deleted paths would have null source entry.",
+  "branches": {
+    "W1": {
+      "sourceCommit": "dafa2c1300c4968b5b80489978a872d15ca897f9",
+      "baseIsAncestor": true,
+      "changedPathCount": 37,
+      "matchingPathCount": 37,
+      "entries": [
+        {
+          "path": "apps/web/lib/cms-nav.ts",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "155b4b9368c14de236a531afaeb9536aa2fcfd4d",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "deploy/release/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a808866481cdb56ef5f86fcb16aa391197d3f966",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "deploy/release/smoke-web.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "5ef8734e3e56c290767ad1729202e99647b4c5a6",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "50de80f624fb7295150242db831b259e0ca08a58",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-context-files.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "410c2750eadd963f95482503dcc069ecb50ca180",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-dependencies.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "9486087fcaa0f6a77544d0bc655019f32d4d9735",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-image-build.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "4e983722f59c22fdb177b3228c495ae392ccdde3",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-image-files.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "410c2750eadd963f95482503dcc069ecb50ca180",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-runtime-dependencies.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b1b1872dab3ad7158bc82a1fc4fb0ad1c796a817",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/api-smoke.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "5408b4a5a4153f31e4846955d9a34c9bb42116fd",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/builder-dependencies.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "942e071af8d97e11717e3639251275491b3869e6",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/cms-tests.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "5425702de933ba532ae9c9036879632af23716d6",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/initial-failure.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c584ab231c3f238abdb84f9c40846b293316e2af",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/initial-web-build.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2c27aa1402ac668de529e03249434bd121df16b4",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/legacy-fixture-action.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "aeb873966748ba3301ab354d4111b37c2db18af3",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/legacy-fixture-before.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b827119ace990dafd624345d9859015b2bdf0190",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/log-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "926b04a3ea003635b319661909cb717ac1e7149f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "387e980046118e5405280c86209b9821c0139e26",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/pds-fixed-failure.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "80722274ec19df4d2cf8fca588641dd3f12486a4",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/pds-fixed-web-build.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "098c2280ccbb9abc4ad42b7e4e2cca3f54c79d9f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/public-cms-baseline.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "07c07169b59074dc575e523813223f4e2d1e60a5",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/release-guard-tests.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c64b66954ece30448c5da8fe17ee8696175c5cde",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/source-inputs.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "70741b504485e0a8b52df3cb6ecde0c8e1c44ae7",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/streaming-check-diagnostic.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b374cfb49cbdae692b1969b4a34fe882318b4029",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/streaming-check-failure.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "960166425e544cf8c5a9a41f8a2f2e4f224ad14a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/streaming-check-redirect.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "0bbc9402b300e783ed89c8f4f7054d4eab283750",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/transfer-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "51d796e0a1cbc6727493bf92e3563f7f3cce9986",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-build.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b0e9835a98097a88fc3c27fccaec5492ab6427f8",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-context-files.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e6cbc9f3b3672f46fa4f0676da6ba5fb69e1db22",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-dependencies.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "1703b0c488633fd6dda9dd93f7d2b4cf1a34fd7b",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-image-build.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "cb0eed7452b243ee5e54781def971da211ac6f3a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-image-files.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e6cbc9f3b3672f46fa4f0676da6ba5fb69e1db22",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-runtime-dependencies.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "9d0245f13e1c381b244574d4d11216a51033bcf4",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-release/web-smoke.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "9d6a09bc6393c179d9573142026bbb1d52d48d99",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "scripts/package-release.py",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "53e5578b7f9ecaa6abd01c52849d1770e10c898d",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/cms-runtime-manifest.test.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "aa3268044241a9356987a61ea4b1aa2f80ccec2e",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/test_release_packaging.py",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ebf092bbebbc256a372b89148c08289326e17fc2",
+          "integratedEntryMatches": true
+        }
+      ]
+    },
+    "Z1": {
+      "sourceCommit": "a02a307d3765a863e7759f226469a81232db9adf",
+      "baseIsAncestor": true,
+      "changedPathCount": 24,
+      "matchingPathCount": 24,
+      "entries": [
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "be990bf2246f32ad6422f754636f78b036e1f693",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/catalog-comparison.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c0262288a7a9bb3ae3100aacd6f1fd3b76a778ae",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/cleanup.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c4834c2781b1b0c67e0f9d043d826d7b5074147a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/data-preservation.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a82627c06989adddf9393b7de92e3ee137b07531",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/fk-regression-full-null.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e670a76172f5ae1afcba785a52f90ea2e879ca2d",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/fk-regression-orphans.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "d4fdcd53e40ef1876e3f875578103589a39cebee",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/fk-regression-valid.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "edcbf4cf2dae061793c55d36efecc2f54405d36e",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/log-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "99279154277cd2f881bf6ad58c366471e06f1463",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/plan.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "0626bf100b82394e229c89230cef1dacb3f5e7a1",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/reviewed-legacy-corrections.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "acd62d236e3213ce86eb30e16e654f03ba081f26",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-communication-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "9e5c6d7d6b9f5a81673c3638d5cb253c27e49c34",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-data-consistency.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "7f72621cce4c2b6870794c59c6c31aab53830abd",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-identity-device-revoke-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "4dd3549f42658db7b530721a551c001a825f2870",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-r57-transaction-authorization-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e7ebe132e8adec3115dcb3352205d1693a4bb507",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-r60-passkey-login-runtime-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "f68d2f065432aab73767c93084bee3bc9942cb32",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-r61-passkey-registration-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "d2fe9d104f5cad4c21b227c294cc2a95d82a3379",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/test-support-notifications-database.sql.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e428fb9e72522ad795dad53ef18a593ee085d5a9",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/trial-history.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "d39b0add03a90785c2844a55b80f180761bf1d68",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-z1-schema-reconciliation/verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "3b98126b58cbb9436caa45277dc42f5c5b7377c9",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "scripts/reconcile-validation-database.py",
+          "mode": "100755",
+          "type": "blob",
+          "oid": "200b582b42de22b85b6161606f3377851a9f491f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/data-consistency-fk-full-null.sql",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a6875ce9a4395d2fb394d5263656fd55ec934702",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/data-consistency-fk-orphans.sql",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "f715994ea5979cb31bf4dc31def1c64595e3094e",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/data-consistency-fk-valid.sql",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "d344addfbbdd97915e875613ed4ac7bc063e5a2f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/data-consistency.sql",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "f4eac2d3227b1dc6155f49d316f56a5dd993f823",
+          "integratedEntryMatches": true
+        }
+      ]
+    },
+    "S3": {
+      "sourceCommit": "d4d1e9f3a1763c93d05c6cfc07d96c4522fbed90",
+      "baseIsAncestor": true,
+      "changedPathCount": 29,
+      "matchingPathCount": 29,
+      "entries": [
+        {
+          "path": "apps/api/migrations/046-private-transcode-queue.sql",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "287b03b817dadf5627dfe94aa937d8b4ec7ade2e",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c864e2542364efc1cfffd720fa9581d3c86ae41f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/scripts/queue-e2e.py",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "4b0b4798eacad0a5c2f7d46dacbb7f8d84af85eb",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/scripts/queue-full-schema-e2e.py",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "df1a3044130eda41ae8e2f0e84ff3867a11bbd49",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/scripts/transcode-queue.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "873e0e17d6da51466d97a8071fb2e1db038f08eb",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/src/transcode-queue.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "644b2fdae8f7202d759bed2e49f52076e7104a55",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/src/transcode-worker.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "aea4eac7d3dcbd8d513addb941920e16c8af5cfb",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/tests/transcode-queue-crash-child.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "15ebcd099eb1d78887857971ebc2f387be8b1dde",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/storage-pipeline/tests/transcode-queue.e2e.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "6f85d65250d64d70a55baaea3c6a2288f1a2c21b",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "65937982ac08076441879795e26cd51c0e3da24f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/e2e.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "851fc932f5f2250ccbd5c4c65342d915cb98e41a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/initial-e2e.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "98afedfa6c2ccb44e7fee4b33c3cea7352ee57ee",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/initial-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "5e0d03a93e0ae2808d8ea0b64aff3b8611ba6fbb",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/log-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "78ac78b1e490d5ccb22b1b889f0c9c1afea26c2a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/migrations.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "87cfc647c597461066b8cbd06564caff0bb28abd",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "16dff0962ed68504e911bd78010d803d326be986",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/unit.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "bf22c6a0a0730b180aed6b87b1e771ea93b088af",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-full-schema-queue/verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "92417eb96a4b527c8022bed15ecd1878550a2ee1",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a99dda1868085e06acb8538520751a678842b711",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/e2e.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "92534c2247aec33e9e6b5922fea5d66d91c73fd3",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/initial-readiness-failure.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c6fcf31e6e4795d34bb276c9b5768486d51f2f9a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/initial-readiness-failure.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2082057a456f51390ccc5ce9d3c71fd05ddb4a47",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/intermediate-e2e.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "cfbeca8a0061fa0e653f75334c978a927b5bed04",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/intermediate-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "0cf3b4d9b6010d6fe08aa3973b9fbf75fa4450c0",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/log-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "503db495690f943741d69bcc2360b78de7625a4c",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "1599e7bc4f01560e1aa43c36d9d4fc446560aed2",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/unit.log",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ad9b76eddfde19dc7358312a306ce754ba1aec78",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "docs/verification/20261209-takeover-s3-queue/verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a3c8fae147714d3b22a1c5fb6e0d5b99794104a2",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/storage-queue.test.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "780c86a103a19ee0f77f537c1234fba8b236e3a2",
+          "integratedEntryMatches": true
+        }
+      ]
+    },
+    "Android": {
+      "sourceCommit": "032b744888e90c337e75bee0b0b1a3de53384447",
+      "baseIsAncestor": true,
+      "changedPathCount": 40,
+      "matchingPathCount": 40,
+      "entries": [
+        {
+          "path": "apps/android/.gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "dd350a136f3127f9eb2cae8c35f77b255f4d004a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "84c1516a1350a24bd71c2b06e0f778d63296f95c",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/build.gradle.kts",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e892b35782490fe66cae82678e16c1de3e7cfad5",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/debug/AndroidManifest.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "224eacb76bd2349c7b1c849e988dd878bde45309",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/debug/kotlin/tw/pinuyumayan/app/HostProofRunner.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "18ff11d35a256d7dd8f75cf6b5e574635f70554d",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/AndroidManifest.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "bf49acf9bc2ef36b5b854a54c30b92daf33230df",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/HostNavigation.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2668546d0972fc6bdc9c449560e774608fce9034",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/HostPreferences.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "60bd6f4c6bf410f21a9bd538978acb5aec4ee1c0",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/HostSessions.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "064f5d3d9168ad9bb8badd23c7135ffbbfa8187c",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/MainActivity.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a0855825cecf99a74dcf2825d8aae8486d4bb94d",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/PlatformApplication.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2badb66fa0d2eadb512d4c4821b2f6a7ae905ed2",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/PlatformGraph.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "57d0d620e3ce2ced97ff2df3f99cfa9129a833b7",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/PlatformHost.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "aa7b205c084b2fb21209813ea2263a1acb5d3f54",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/res/values-night/styles.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "dac4dbde2bd6b95bb02580fa69e693878efafa13",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/res/values/strings.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "9060f3c79094ab47cfbffe05755511a68e184205",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/main/res/values/styles.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "87d6e3b3ea1d8928605dc191f11270be298e57a7",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/app/src/test/kotlin/tw/pinuyumayan/app/HostPolicyTest.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "033a1597ab66f55ede6fa88a83c86a1664cba577",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/build.gradle.kts",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ad1b9b1f0ae1c25b6a837a648731a7ed42e49afc",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/gradle.properties",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "c19bb336dbe0b3be1057557f193ed19be3487ff0",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/SOURCE.json",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2c3555b9a4e618d5f903f892edfd6d0e85b8dc7a",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/build.gradle.kts",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "52e1e78fa709348d4fc135db4e33683d9de066ec",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/androidTest/kotlin/tw/pinuyumayan/pds/ComponentTest.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "708d2c04ab18140df7bcc3202090971a3c9e84ec",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/AndroidManifest.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "94cbbcfc396aca20240417158bac4d52ba4e1a14",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/Controls.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "8df279c39804f0b4ba3e1d6d82cdb10c1ca5e898",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/Gallery.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "44a2a570bfb4d65ac3a2c0a6c254544dff239187",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/Media.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "bba44a4382898b4fdea2916c7ceddcfad6856d3f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/MediaContract.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b57c0012223ba3a9e8d0a179f6ef115759668e8f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/Native.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "88d877b618d68ef90f7e01fa9ecfc267eb438a24",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/kotlin/tw/pinuyumayan/pds/Theme.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "95e8c5a17621da466fa767be9a36e4ad72bd28ba",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_avatar_dark.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "d07f0058e29cadb864f0f5ea12b06ec99733edaa",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_avatar_light.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "4431ccb39f9124007d7f3e5c3fd2345aacad48f3",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_card_corners_dark.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "5b79907fd29c84b2573ec8efa45677e117cf8d24",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_card_corners_light.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "a9d871a972923fc6f6ee1c5c6e6f25af10f4594e",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_corner_dark.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "52b5e285307361f1c89567ae4c7bb56f9c7e78c0",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/drawable-nodpi/pds_corner_light.png",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "dd44c7703d6be3e0b9c39d3e2d311c7569affdc1",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/values-zh-rTW/strings.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "b8b4a334a2f35ec691a733596bfbf38558e02b6f",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/main/res/values/strings.xml",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ba5cc24492545e7611ab10ae229b85f95575e014",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/pds-native/src/test/kotlin/tw/pinuyumayan/pds/MediaContractJvmTest.kt",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "f0c9aff9666bb69883576870b78b5e49464d6742",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "apps/android/settings.gradle.kts",
+          "mode": "100644",
+          "type": "blob",
+          "oid": "fb8e2a9aba7c9264eb285f9abc34c9f8c6aee0e5",
+          "integratedEntryMatches": true
+        },
+        {
+          "path": "tests/android-host/run-device-proof.sh",
+          "mode": "100755",
+          "type": "blob",
+          "oid": "13771092811f21395be54b7c0843bcb30fe12cb0",
+          "integratedEntryMatches": true
+        }
+      ]
+    }
+  }
+}

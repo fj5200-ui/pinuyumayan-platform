@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-09T12:20:23.175730+08:00",
+  "method": "unauthenticated HTTPS GET with default curl user-agent and certificate validation",
+  "observations": [
+    {
+      "url": "https://beta.pinuyumayan.tw/",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/",
+      "status": 502,
+      "curlExit": 0
+    }
+  ],
+  "publicRoutingModified": false
+}

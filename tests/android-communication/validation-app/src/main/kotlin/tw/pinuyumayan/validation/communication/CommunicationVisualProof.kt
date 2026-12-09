@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
+import android.view.InputDevice
 import android.view.WindowInsets
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.activity.ComponentActivity
@@ -166,18 +167,21 @@ class CommunicationVisualRunner:Instrumentation() {
             val send=bounds(control("傳送")!!)
             val x=send.exactCenterX();val y=send.exactCenterY()
             val down=SystemClock.uptimeMillis()
-            check(uiAutomation.injectInputEvent(MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x,y,0),true))
+            val press=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x,y,0).apply{source=InputDevice.SOURCE_TOUCHSCREEN}
+            check(uiAutomation.injectInputEvent(press,true));press.recycle()
             Thread.sleep(60)
-            check(uiAutomation.injectInputEvent(MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,x,y,0),true))
+            val release=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,x,y,0).apply{source=InputDevice.SOURCE_TOUCHSCREEN}
+            check(uiAutomation.injectInputEvent(release,true));release.recycle()
             waitFor("coordinate tap acknowledged"){activity.transport.sent.get()==1 && text("訊息已傳送。")}
             check(activity.hasWindowFocus())
             save("communication-visual-tap.png",uiAutomation.takeScreenshot()!!)
-            evidence["coordinateTap"]=mapOf("x" to x,"y" to y,"fixtureSendCount" to activity.transport.sent.get(),"receiptVisible" to true)
+            evidence["coordinateTap"]=mapOf("inputSource" to "touchscreen","x" to x,"y" to y,"fixtureSendCount" to activity.transport.sent.get(),"receiptVisible" to true)
             evidence["status"]="PASS";evidence["fixture"]="explicit in-memory visual fixture; no network or real API"
             File(targetContext.filesDir,"communication-visual-runtime.json").writeText(JSONObject(evidence).toString(2))
             result.putString("status","PASS");result.putString("checks","light/dark actual pixels; enabled send geometry; coordinate tap acknowledged")
             runOnMainSync{activity.finish()};finish(Activity.RESULT_OK,result)
         } catch(failure:Throwable) {
+            evidence["fixtureSendCount"]=if(::activity.isInitialized)activity.transport.sent.get() else -1
             evidence["status"]="FAIL";evidence["failure"]=failure.javaClass.simpleName+": "+failure.message
             uiAutomation.takeScreenshot()?.let{save("communication-visual-failure.png",it)}
             File(targetContext.filesDir,"communication-visual-runtime.json").writeText(JSONObject(evidence).toString(2))

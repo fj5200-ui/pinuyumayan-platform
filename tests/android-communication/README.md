@@ -37,3 +37,17 @@
 ## 私人內容與剩餘整合
 
 正式宿主須供應經驗證的 issuer/account/token/session、實際返回及重新登入動作，並套用宿主的截圖／最近使用畫面隱私政策。合成資料截圖不構成正式私人畫面防擷取驗收。尚未送出的編輯草稿只在當前 controller 記憶體保留；已按傳送的待確認訊息在既有 Android Keystore 加密日誌保全。所有 fixture、relay 與帳號均有有限期限，驗證完成會提前清理。
+
+## 獨立視覺驗證
+
+人工檢視真實 API 流程截圖後，另以 `CommunicationVisualProof.kt` 的明示記憶體 transport 驗證 Surface 與系統列避讓修正。此 transport 不連網、不使用真帳號；只能用來核對同一正式 `MemberCommunicationHost` 的呈現與點擊幾何，不計入真實 API/PG 次數。
+
+`run-visual-proof.sh` 在同一既有 emulator 安裝相同唯一驗證 package，透過獨立 `CommunicationVisualRunner`：
+
+- 輸入非空草稿，確保傳送按鈕 enabled。
+- 從真實 screenshot 像素核對明暗底色與正文前景，不以切換函式有被呼叫代替。
+- 比對按鈕 accessibility bounds、實際畫面高度與 Android system-bars bottom inset。
+- 使用按鈕實測中心座標注入實際 down/up tap，確認畫面仍有焦點、本機視覺 transport 僅收到一次 send 並顯示收據。
+- 保存獨立 communication-visual-*.png/json，不覆蓋原真 API 流程或視覺修正前圖片；完成後移除測試 package。
+
+這一輪沒有重新開啟 W1/Z1 API fixture 或任何 SSH relay。

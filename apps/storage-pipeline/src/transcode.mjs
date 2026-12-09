@@ -1,11 +1,21 @@
-// 轉檔計畫（eng-30-04）：WAV 一律轉出 AAC 256k 與 Opus 96k 兩支衍生檔，原始 WAV 保留不動。
+// A plan identifies object keys; the worker resolves only verified local snapshots.
+import {validBucket,validObjectKey} from "./object-path.mjs";
+import {isQuarantined} from "./quarantine.mjs";
 export function transcodePlan(bucket,key){
- if(typeof bucket!=="string"||bucket.length===0||typeof key!=="string"||!key.toLowerCase().endsWith(".wav"))return{bucket,key,keepOriginal:true,outputs:[]};
+ const result={bucket,key,keepOriginal:true,outputs:[]};
+ if(!validBucket(bucket)||!validObjectKey(key)||isQuarantined(key)||!key.toLowerCase().endsWith(".wav"))return result;
  const base=key.slice(0,-4);
- const out=(suffix,ext,br)=>({key:base+"."+ext,codec:suffix,args:["-i",`s3://${bucket}/${key}`,"-c:a",suffix,"-b:a",br,"-y",ext==="opus"?"out.opus":"out.m4a"]});
- return{bucket,key,keepOriginal:true,outputs:[out("aac","m4a","256k"),out("libopus","opus","96k")]};
+ result.outputs=[
+  {key:base+".m4a",codec:"aac",bitrate:"256k",contentType:"audio/mp4",format:"ipod"},
+  {key:base+".opus",codec:"libopus",bitrate:"96k",contentType:"audio/ogg",format:"opus"}
+ ];
+ return result;
 }
+const localPath=p=>typeof p==="string"&&p.length>0&&!/[\u0000-\u001f\u007f]/.test(p)&&!p.startsWith("-")&&!/^[a-z][a-z0-9+.-]*:/i.test(p);
 export function ffmpegArgs(plan,srcPath,destPath,codec){
- if(!plan||!plan.keepOriginal)return null;
- return["-i",srcPath,"-c:a",codec,"-y",destPath];
+ if(!plan||plan.keepOriginal!==true||!localPath(srcPath)||!localPath(destPath)||srcPath===destPath)return null;
+ const expected=transcodePlan(plan.bucket,plan.key);
+ const output=expected.outputs.find(o=>o.codec===codec);
+ if(!output)return null;
+ return ["-nostdin","-hide_banner","-loglevel","error","-protocol_whitelist","file,pipe","-threads","1","-i",srcPath,"-map","0:a:0","-vn","-sn","-dn","-map_metadata","-1","-map_chapters","-1","-c:a",output.codec,"-b:a",output.bitrate,"-threads","1","-f",output.format,"-n",destPath];
 }

@@ -63,7 +63,10 @@ test("transcode plan emits aac+opus for wav only",()=>{
 test("ffmpegArgs builds copy-free transcode command",()=>{
  const plan=transcodePlan("voice","r01.wav");
  const args=ffmpegArgs(plan,"/tmp/in.wav","/tmp/out.m4a","aac");
- assert.deepEqual(args,["-i","/tmp/in.wav","-c:a","aac","-y","/tmp/out.m4a"]);
+ assert.ok(args.includes("-n")&&!args.includes("-y"));
+ assert.equal(args[args.indexOf("-b:a")+1],"256k");
+ assert.equal(args[args.indexOf("-protocol_whitelist")+1],"file,pipe");
+ assert.equal(args.at(-1),"/tmp/out.m4a");
  assert.equal(ffmpegArgs(null,"a","b","aac"),null);
 });
 test("quarantine paths round-trip with reason whitelist",()=>{

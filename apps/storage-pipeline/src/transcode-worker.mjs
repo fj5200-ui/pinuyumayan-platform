@@ -84,7 +84,8 @@ async function digest(path){
 async function snapshot(source,destination,expected,limit,signal){
  if(signal?.aborted)throw new Error("job-aborted");
  if(await realpath(source)!==resolve(source))fail("symlink-source");
- const input=await open(source,constants.O_RDONLY|constants.O_NOFOLLOW);
+ // FIFO/device inputs must not block the worker before the regular-file check.
+ const input=await open(source,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
  let output;
  try{
   const before=await input.stat();

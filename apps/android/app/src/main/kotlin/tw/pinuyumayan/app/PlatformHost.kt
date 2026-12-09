@@ -121,9 +121,11 @@ fun PlatformHost(
 @Composable
 private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpenWebsite: () -> Unit) {
     val provided by graph.sessions.current.collectAsStateWithLifecycle()
-    var now by remember(provided) { mutableLongStateOf(graph.nowEpochSec()) }
+    var now by remember(graph) { mutableLongStateOf(graph.nowEpochSec()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle, graph, provided) {
+    // Register once per lifecycle. A resumed Lifecycle immediately replays ON_RESUME
+    // to a new observer; keying this effect by session would cause a /me feedback loop.
+    DisposableEffect(lifecycle, graph) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 now = graph.nowEpochSec()
@@ -135,6 +137,7 @@ private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpen
     }
     LaunchedEffect(provided) {
         val current = provided ?: return@LaunchedEffect
+        now = graph.nowEpochSec()
         while (current.validAt(now)) {
             delay(((current.expiresAtEpochSec - now).coerceIn(1, 30)) * 1000)
             now = graph.nowEpochSec()

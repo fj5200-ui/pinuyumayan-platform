@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-09T11:46:27.539062+08:00",
+  "sourceCommit": "65f59dba12c78168985031efd3b64915c116a005",
+  "image": "postgis-verify:local",
+  "fixtureOnly": true,
+  "migrations": [],
+  "finishedAt": "2026-12-09T11:46:37.882161+08:00",
+  "fixtureRemoved": true,
+  "secretFilesRemoved": true
+}

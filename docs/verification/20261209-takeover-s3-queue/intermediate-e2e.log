@@ -1,0 +1,30 @@
+✔ producer idempotency survives independent connections and rejects changed identity payload (388.076422ms)
+✔ runtime roles and legacy functions cannot take or complete protected jobs (46.897289ms)
+✔ other existing queue kinds and old transcode rows preserve their functions (30.080992ms)
+✔ two actual workers claim one job once and commit verified private dual outputs (682.870269ms)
+✔ SQL refuses incomplete or publication-enabled receipts and accepts exact acknowledgement replay (634.745651ms)
+✔ expired lease is fenced from heartbeat, failure and completion after a new worker claims (24.417897ms)
+✔ failed second encoder requeues safely and a restarted CLI worker completes the next attempt (1198.962942ms)
+✔ a process killed after writing receipt is recovered without publishing or overwriting its abandoned attempt (1390.236658ms)
+✔ lost lease aborts a live FFmpeg child and cannot mark its attempt successful (10045.306839ms)
+✔ artifact tampering is rejected by the acknowledgement verifier (719.082319ms)
+✔ attempt exhaustion stops automatic retries and abandoned exhausted jobs fail closed (35.407923ms)
+✔ source allowlist, private root permissions and symlink checks fail before acknowledgement (29.577636ms)
+✔ database enqueue rejects malformed descriptors and honours the existing bucket/key contract (15.18406ms)
+✔ one real source creates verified AAC/Opus, private receipt and unchanged original (928.323939ms)
+✔ source checksum mismatch removes incomplete delivery and preserves source (10.001524ms)
+✔ non-WAV bytes cannot masquerade as a WAV object (118.541722ms)
+✔ symlink source and permissive output root are refused (4.788209ms)
+✔ input and duration budgets stop processing before delivery (243.174625ms)
+✔ CLI handles a second-encoder failure without a partial delivery (496.889711ms)
+✔ CLI processes an explicit job and emits a verifiable receipt (743.74986ms)
+✔ concurrent jobs for the same source cannot replace each other's delivery (666.171169ms)
+✔ small derivative budget fails closed without ready receipt (431.533878ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19280.991893

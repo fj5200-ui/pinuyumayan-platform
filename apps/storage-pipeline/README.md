@@ -28,7 +28,7 @@ node apps/storage-pipeline/scripts/transcode-one.mjs /private/jobs/job.json
 
 同一子目錄需存在 `receipt.json` 才是完整交付；不得只以音檔存在判定完成。兩份衍生檔均完成 FFmpeg 編碼、FFprobe 格式／編碼／聲道／時長校驗、SHA-256 與檔案大小紀錄後，才以不可覆寫的連結建立收據。
 
-正常例外失敗會清除本次獨占建立的未完成作業目錄。程序被強制終止或主機關機時，可能留下沒有收據的私人目錄；此類目錄不能交付，也不由重試作業自動刪除。應先核對現場程序及來源，再由營運清理或改用新的私人輸出根目錄。
+直接使用 `transcode-one.mjs` 時，正常例外失敗會清除本次獨占建立的未完成作業目錄。程序被強制終止或主機關機時，可能留下沒有收據的私人目錄；此類目錄不能交付，也不由重試作業自動刪除。應先核對現場程序及來源，再由營運清理或改用新的私人輸出根目錄。
 
 收據固定包含 `keepOriginal: true`、`publishAllowed: false`。轉檔完成不表示文化、著作權或公開權利核定。後續上傳、公開或撤權仍交由既有權利與媒體交付流程；worker 不修改任何既有儲存物件、ACL 或公開索引。
 
@@ -49,4 +49,63 @@ nice -n 10 ionice -c3 node --test --test-concurrency=1 apps/storage-pipeline/tes
 
 E2E需本機FFmpeg及FFprobe，使用暫存目錄內合成WAV；不需要S3憑證，不使用真人音檔或公開文化資產。測試包含CLI實轉、完整性、私有權限、原檔保留、第二個編碼器失敗、同來源併發、輸入／輸出容量及時長限制。
 
-此交付補足單檔轉檔執行能力；`eng-30-04` 的實際上傳事件、持久工作佇列、隔離物件移動與撤權快取失效仍須由後續整合另行驗收。
+單檔 worker 與下述持久佇列同屬既有 storage-pipeline。`eng-30-04` 的實際上傳事件、授權後入桶／公開交付、隔離物件移動與撤權快取失效仍須後續整合驗收。
+
+## 持久轉檔佇列
+
+Migration `046-private-transcode-queue.sql` 擴充既有 `platform_jobs.queue`，沒有建立第二套佇列。新工作使用 `kind=transcode` 與 `media_identity`，來源桶／物件鍵／SHA-256／固定編碼版本構成冪等識別；同一識別的來源路徑或重試上限不同會拒絕，避免悄悄改寫已排程或已完成的工作。
+
+### 資料庫角色與入口
+
+- `pinu_media_producer`：只能 `enqueue_transcode` 與 `transcode_status`。
+- `pinu_media_worker`：只能領取、續租、完成及回報失敗。
+- 兩個角色均為 `NOLOGIN`，具有目前資料庫的明確 CONNECT 權限（migration 002 已撤回 PUBLIC CONNECT）；部署時由既有安全憑證機制授予實際服務帳號角色；程式不建立正式登入憑證。
+- `pinu_identity_runtime` 仍可用既有函式處理其他工作種類與既有舊版 transcode 列，但不能直接讀寫佇列表、領取或完成新 lease 工作。新的 transcode 提交必須走專用 producer。
+- SQL 值透過 `pg` 的參數綁定傳遞；`pg` 沿用平台現有 API 的固定相依版本。
+
+`PINU_MEDIA_DATABASE_URL` 由執行環境安全注入。producer 與 worker 應使用各自服務帳號，資料庫網路／TLS 設定依既有部署規範保留；不要將連線字串放入工作 JSON、CLI 參數、Git 或一般日誌。
+
+工作描述只有四個欄位：`bucket`、`key`、`sourcePath`、`sourceSha256`。來源路徑是 S3 已授權上游準備的本機快照；這個內部入口不接受前台會員任意指定主機路徑。`outputRoot` 與處理限制由 worker 配置，不隨入列 payload 傳送。
+
+```sh
+node apps/storage-pipeline/scripts/transcode-queue.mjs enqueue /private/jobs/job.json
+node apps/storage-pipeline/scripts/transcode-queue.mjs run-once /private/incoming /private/derived s3-worker-1
+node apps/storage-pipeline/scripts/transcode-queue.mjs status 123
+```
+
+`run-once` 每次最多處理一筆；沒有工作回報 `idle`。來源根與輸出根須為不同且互不包含的 0700 目錄，工作來源須實際位於指定來源根內，符號連結與不安全目錄會拒絕。CLI 僅輸出識別、狀態及雜湊，不輸出來源路徑、內容或資料庫憑證。沒有在本輪自動安裝常駐服務、排程或接上正式桶事件。
+
+### 領取、重啟與完成條件
+
+領取使用 PostgreSQL `FOR UPDATE SKIP LOCKED`，每次原子增加 attempt，產生新的 UUID token 與期限。預設 lease 120 秒，worker 每三分之一期間續租。若續租失敗或 token 被接管，worker 中止正在執行的 FFmpeg，舊 token 的完成、續租或失敗提交都無效。
+
+每次嘗試使用 `job-<id>-<token>` 私人目錄。程序被強制終止後，到期的工作可由下一個 worker 接管；舊私人目錄保留供稽核，新嘗試不覆寫它。到達重試上限則轉為 `failed`；一般錯誤依 attempt 以 30 秒倍數退避。強制終止不需先刪除舊目錄才能恢復。
+
+完成前會重新開啟收據與兩個衍生物，核對檔案權限、雜湊、大小、工作來源與編碼格式欄位。檔案與目錄項目同步到儲存裝置後，資料庫同一筆原子操作核對有效 token、期限與完整雙輸出收據，再同時記錄 delivery 與 `done`。完成回覆遺失時，CLI 回報 `completion-unconfirmed`，由 producer 查詢持久狀態；相同 token 與完全相同 delivery 的重送可冪等確認。
+
+**佇列消費端必須以資料庫 `done` 及其已提交 delivery 為準。** 單獨存在的 `receipt.json`、已到期工作或被中止的舊嘗試都不能視為佇列完成。所有收據固定 `publishAllowed:false`；done 只表示私人轉檔完成，不授予公開權利。未被採用的私人嘗試之保留期限及清理屬營運後續，不由重試程序刪除。
+
+### 佇列整合驗證
+
+```sh
+node --test tests/storage-queue.test.mjs
+python3 apps/storage-pipeline/scripts/queue-e2e.py /existing/private/validation-stage
+```
+
+整合驗證 stage 須已有與平台相同版本的 `pg` 相依套件。本機須有固定 PostgreSQL／PostGIS 映像（預設 `postgis-verify:local`，可用 `PINU_QUEUE_POSTGIS_IMAGE` 指定已存在映像）、Docker、FFmpeg／FFprobe。腳本只建立自己的限量容器、loopback port 及合成音訊，結束時刪除容器與暫時憑證。測試採用實際 migration 030 與 046，030 的非佇列前置表使用明示的最小 fixture；此結果不是全站 001–046 遷移或正式資料匯入驗收。
+
+驗證涵蓋實際兩 worker 競爭、producer 冪等與衝突、最小角色權限、舊工作種類相容、雙輸出收據限制、過期 token、編碼失敗後新程序重試、SIGKILL 後恢復、續租失敗取消 FFmpeg、產物被改寫、真實提交後模擬回覆遺失、重試耗盡與來源根限制。
+
+### 完整 schema 相容驗證
+
+`queue-full-schema-e2e.py` 另提供完整空白 schema 驗證。它以獨有 internal Docker network、無公開 port 的 PostgreSQL 與工具容器，順序執行目前完整 `001–041`、`045`、`046` 共 43 份 migration。角色／表／函式均來自正式 migration，沒有最小前置表替代。再執行原 030 的六項資料庫回歸、真實 LOGIN 服務角色的權限測試及相同 FFmpeg 佇列 E2E。
+
+```sh
+python3 apps/storage-pipeline/scripts/queue-full-schema-e2e.py \
+  --stage /private/full-schema-queue-validation \
+  --dependencies /existing/locked/node_modules \
+  --database-image sha256:已核對的PostGIS映像ID \
+  --tool-image sha256:已核對含FFmpeg的工具映像ID
+```
+
+映像必須預先存在且為完整 SHA-256 ID，不自動拉取。工具容器使用已有 Node 執行檔、鎖定的 pg 相依套件、非 root UID、read-only 檔案系統、tmpfs 與限量 CPU／RAM，不安裝主機套件。工具容器的 `/tmp` 明確允許執行測試故障注入腳本；這不修改正式 worker 或來源目錄權限。僅使用合成音訊與測資，完整 schema 相容結果仍不等於正式資料匯入、API 部署或公開媒體發布。

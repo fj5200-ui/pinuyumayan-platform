@@ -1,0 +1,13 @@
+import {readFile} from "node:fs/promises";
+import pg from "pg";
+import {transcodeQueue,transcodeAttemptRoot} from "../src/transcode-queue.mjs";
+import {executeTranscodeJob} from "../src/transcode-worker.mjs";
+const config=JSON.parse(await readFile(process.env.PINU_QUEUE_FIXTURE_CONFIG,"utf8"));
+if(config.onlyFixture!==true)throw new Error("fixture-only");
+const client=new pg.Client({connectionString:config.worker,connectionTimeoutMillis:5000});
+await client.connect();
+const queue=transcodeQueue(client);
+const claim=await queue.claim("crash-after-receipt",30);
+const result=await executeTranscodeJob({...claim.job,outputRoot:transcodeAttemptRoot(process.argv[2],claim)});
+console.log(JSON.stringify({event:"receipt-created",claim,result}));
+setInterval(()=>{},1000);

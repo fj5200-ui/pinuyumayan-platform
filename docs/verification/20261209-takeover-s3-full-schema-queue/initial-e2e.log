@@ -1,0 +1,91 @@
+✔ producer idempotency survives independent connections and rejects changed identity payload (724.017022ms)
+✔ runtime roles and legacy functions cannot take or complete protected jobs (32.893629ms)
+✔ other existing queue kinds and old transcode rows preserve their functions (9.956524ms)
+✔ two actual workers claim one job once and commit verified private dual outputs (709.237019ms)
+✔ SQL refuses incomplete or publication-enabled receipts and accepts exact acknowledgement replay (554.28224ms)
+✔ a lost completion reply remains unconfirmed while the real committed job is deduplicated (631.509152ms)
+✔ expired lease is fenced from heartbeat, failure and completion after a new worker claims (27.837915ms)
+✖ failed second encoder requeues safely and a restarted CLI worker completes the next attempt (592.99281ms)
+✔ a process killed after writing receipt is recovered without publishing or overwriting its abandoned attempt (1340.445924ms)
+✖ lost lease aborts a live FFmpeg child and cannot mark its attempt successful (542.729203ms)
+✔ artifact tampering is rejected by the acknowledgement verifier (548.031976ms)
+✔ attempt exhaustion stops automatic retries and abandoned exhausted jobs fail closed (27.169157ms)
+✔ source allowlist, private root permissions and symlink checks fail before acknowledgement (17.486698ms)
+✔ database enqueue rejects malformed descriptors and honours the existing bucket/key contract (6.676243ms)
+✔ one real source creates verified AAC/Opus, private receipt and unchanged original (962.383397ms)
+✔ source checksum mismatch removes incomplete delivery and preserves source (7.128886ms)
+✔ non-WAV bytes cannot masquerade as a WAV object (115.426187ms)
+✔ symlink source and permissive output root are refused (4.30598ms)
+✔ input and duration budgets stop processing before delivery (261.624234ms)
+✖ CLI handles a second-encoder failure without a partial delivery (260.912387ms)
+✔ CLI processes an explicit job and emits a verifiable receipt (741.408027ms)
+✔ concurrent jobs for the same source cannot replace each other's delivery (564.891905ms)
+✔ small derivative budget fails closed without ready receipt (373.649797ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 20
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9411.035825
+
+✖ failing tests:
+
+test at apps/storage-pipeline/tests/transcode-queue.e2e.mjs:150:1
+✖ failed second encoder requeues safely and a restarted CLI worker completes the next attempt (592.99281ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'done' !== 'failed'
+
+      at TestContext.<anonymous> (file:///srv/pinuyumayan/worktrees/main-takeover-full-schema-queue-20261209/apps/storage-pipeline/tests/transcode-queue.e2e.mjs:158:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'done',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/storage-pipeline/tests/transcode-queue.e2e.mjs:194:1
+✖ lost lease aborts a live FFmpeg child and cannot mark its attempt successful (542.729203ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - false
+
+      at TestContext.<anonymous> (file:///srv/pinuyumayan/worktrees/main-takeover-full-schema-queue-20261209/apps/storage-pipeline/tests/transcode-queue.e2e.mjs:207:50)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/storage-pipeline/tests/transcode-worker.e2e.mjs:85:1
+✖ CLI handles a second-encoder failure without a partial delivery (260.912387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'process-unavailable'
+  - 'process-failed'
+             ^
+
+      at TestContext.<anonymous> (file:///srv/pinuyumayan/worktrees/main-takeover-full-schema-queue-20261209/apps/storage-pipeline/tests/transcode-worker.e2e.mjs:97:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'process-unavailable',
+    expected: 'process-failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

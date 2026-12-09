@@ -32,13 +32,17 @@ async function privateRoot(root){
  if(await realpath(path)!==path)fail("symlink-output-root");
  return path;
 }
-async function run(program,args,{cwd,timeoutMs}){
+async function run(program,args,{cwd,timeoutMs,signal}){
+ if(signal?.aborted)throw new Error("job-aborted");
  return new Promise((resolveRun,reject)=>{
   const child=spawn(program,args,{cwd,shell:false,stdio:["ignore","pipe","pipe"],env:{PATH:process.env.PATH,LANG:"C",LC_ALL:"C"}});
   let size=0,out=[],done=false,failure=null;
-  const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);error?reject(error):resolveRun(result);};
+  const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",aborted);error?reject(error):resolveRun(result);};
   const stop=code=>{failure??=new Error(code);child.kill("SIGKILL");};
   const timer=setTimeout(()=>stop("process-timeout"),timeoutMs);
+  const aborted=()=>stop("job-aborted");
+  signal?.addEventListener("abort",aborted,{once:true});
+  if(signal?.aborted)aborted();
   child.on("error",()=>finish(new Error("process-unavailable")));
   child.stdout.on("data",chunk=>{
    size+=chunk.length;
@@ -76,7 +80,8 @@ async function digest(path){
   return hash.digest("hex");
  }finally{await file.close();}
 }
-async function snapshot(source,destination,expected,limit){
+async function snapshot(source,destination,expected,limit,signal){
+ if(signal?.aborted)throw new Error("job-aborted");
  if(await realpath(source)!==resolve(source))fail("symlink-source");
  const input=await open(source,constants.O_RDONLY|constants.O_NOFOLLOW);
  let output;
@@ -87,6 +92,7 @@ async function snapshot(source,destination,expected,limit){
   const hash=createHash("sha256");let bytes=0;
   const buffer=Buffer.alloc(65536);
   while(true){
+   if(signal?.aborted)throw new Error("job-aborted");
    const {bytesRead}=await input.read(buffer,0,buffer.length,bytes);
    if(!bytesRead)break;
    if(bytes+bytesRead>limit)fail("source-size-limit");
@@ -116,7 +122,8 @@ async function snapshot(source,destination,expected,limit){
  * delivery directory. No bucket listing, upload, deletion, publication or purge.
  * Consumers must require receipt.json; directories without it are incomplete.
  */
-export async function executeTranscodeJob(job){
+export async function executeTranscodeJob(job,{signal}={}){
+ if(signal?.aborted)throw new Error("job-aborted");
  const {plan,limits}=checkJob(job);
  const root=await privateRoot(job.outputRoot);
  const id=createHash("sha256").update(JSON.stringify([job.bucket,job.key,job.sourceSha256])).digest("hex");
@@ -129,8 +136,8 @@ export async function executeTranscodeJob(job){
  try{
   stage=await mkdtemp(join(directory,".staging-"));
   const source=join(stage,"source.wav");
-  const integrity=await snapshot(job.sourcePath,source,job.sourceSha256,limits.maxInputBytes);
-  const options={cwd:stage,timeoutMs:limits.timeoutMs};
+  const integrity=await snapshot(job.sourcePath,source,job.sourceSha256,limits.maxInputBytes,signal);
+  const options={cwd:stage,timeoutMs:limits.timeoutMs,signal};
   const sourceAudio=await probe(source,options,"wav");
   if(sourceAudio.format!=="wav"||sourceAudio.durationSeconds>limits.maxDurationSeconds)fail("source-format-or-duration");
   const outputs=[];
@@ -151,6 +158,7 @@ export async function executeTranscodeJob(job){
    if(audio.codec!==expectedCodec||!audio.format?.split(",").includes(expectedFormat)||audio.channels!==sourceAudio.channels||Math.abs(audio.durationSeconds-sourceAudio.durationSeconds)>0.25)fail("output-probe-mismatch");
    outputs.push({key:output.key,file:filename,contentType:output.contentType,bytes:info.size,sha256:await digest(path),...audio});
   }
+  if(signal?.aborted)throw new Error("job-aborted");
   // Link with exclusive destinations. Neither ffmpeg nor finalization overwrites.
   for(const output of outputs)await link(join(stage,output.file),join(directory,output.file));
   const receipt={

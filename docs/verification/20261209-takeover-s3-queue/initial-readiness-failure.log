@@ -1,0 +1,12 @@
+state: finished, exit code 1
+started: 2026-12-09T03:46:27Z
+command: python3 /srv/pinuyumayan/worktrees/main-takeover-20261209-s3-queue/apps/storage-pipeline/scripts/queue-e2e.py /srv/pinuyumayan-validation/main-takeover-s3-queue-20261209
+log: 871 bytes, last 90 lines:
+{"evidence": "/srv/pinuyumayan-validation/main-takeover-s3-queue-20261209/queue-fixture-scj3nr48/verification.json", "passed": false, "fixtureRemoved": true, "secretFilesRemoved": true}
+Traceback (most recent call last):
+  File "/srv/pinuyumayan/worktrees/main-takeover-20261209-s3-queue/apps/storage-pipeline/scripts/queue-e2e.py", line 34, in <module>
+    sql("""CREATE EXTENSION postgis;
+  File "/srv/pinuyumayan/worktrees/main-takeover-20261209-s3-queue/apps/storage-pipeline/scripts/queue-e2e.py", line 23, in sql
+    if result.returncode:raise RuntimeError("fixture SQL failed: "+result.stderr[-1800:])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixture SQL failed: psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "pinu_queue_e2e" does not exist

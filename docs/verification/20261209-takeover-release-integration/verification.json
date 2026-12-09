@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "1261c9a03cb97a1b10ee5d62e065099f292039c7",
+  "sourceTree": "2a9bbc55668a1f75df1b72bb4a25172724cee37d",
+  "startedAt": "2026-12-09T12:12:39.751764+08:00",
+  "steps": [
+    {
+      "name": "node-full",
+      "startedAt": "2026-12-09T12:12:39.757586+08:00",
+      "finishedAt": "2026-12-09T12:12:46.671341+08:00",
+      "exitCode": 0,
+      "logSha256": "00ac4494b6463348bec99192d9b6987311aef1c928ab58fa62effb201e0426fa"
+    },
+    {
+      "name": "api-types",
+      "startedAt": "2026-12-09T12:12:46.671699+08:00",
+      "finishedAt": "2026-12-09T12:12:54.301545+08:00",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-build",
+      "startedAt": "2026-12-09T12:12:54.301822+08:00",
+      "finishedAt": "2026-12-09T12:13:36.691940+08:00",
+      "exitCode": 0,
+      "logSha256": "34ae4e9ec9c9c508577ea72bb9da124bcf5d73e7cb78f1d44802743d58a71f27"
+    },
+    {
+      "name": "progress-receipts",
+      "startedAt": "2026-12-09T12:13:36.692238+08:00",
+      "finishedAt": "2026-12-09T12:13:41.035526+08:00",
+      "exitCode": 0,
+      "logSha256": "7394fc8864291c1e7245739d7499c60107ea20faa4efccbdd53545ce875a6995"
+    },
+    {
+      "name": "release-guards",
+      "startedAt": "2026-12-09T12:13:41.035806+08:00",
+      "finishedAt": "2026-12-09T12:13:41.445779+08:00",
+      "exitCode": 0,
+      "logSha256": "b4f29117f1d92034983115c78387afd791e268aa09a2d498182ed4b841a02c4e"
+    },
+    {
+      "name": "diff-check",
+      "startedAt": "2026-12-09T12:13:41.446052+08:00",
+      "finishedAt": "2026-12-09T12:13:41.451932+08:00",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "deploymentPerformed": false,
+  "completedWorkItems": [],
+  "sourceUnchanged": true,
+  "status": "passed",
+  "finishedAt": "2026-12-09T12:13:41.455112+08:00",
+  "postStatus": "",
+  "job": "w9q5qrqkup",
+  "jobExitCode": 0,
+  "node": {
+    "passed": 398,
+    "total": 398,
+    "failed": 0,
+    "skipped": 0
+  },
+  "progressReceiptTests": {
+    "passed": 8,
+    "total": 8
+  },
+  "releaseGuardTests": {
+    "passed": 11,
+    "total": 11
+  },
+  "runtime": {
+    "node": "v24.23.0",
+    "npm": "11.21.3"
+  },
+  "componentCommits": {
+    "w1": "dafa2c1300c4968b5b80489978a872d15ca897f9",
+    "z1": "a02a307d3765a863e7759f226469a81232db9adf",
+    "s3": "d4d1e9f3a1763c93d05c6cfc07d96c4522fbed90",
+    "android": "032b744888e90c337e75bee0b0b1a3de53384447"
+  }
+}

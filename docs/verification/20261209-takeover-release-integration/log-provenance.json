@@ -1,0 +1,51 @@
+[
+  {
+    "file": "node-full.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/node-full.log",
+    "rawSha256": "00ac4494b6463348bec99192d9b6987311aef1c928ab58fa62effb201e0426fa",
+    "committedSha256": "00ac4494b6463348bec99192d9b6987311aef1c928ab58fa62effb201e0426fa",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "api-types.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/api-types.log",
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "web-build.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/web-build.log",
+    "rawSha256": "34ae4e9ec9c9c508577ea72bb9da124bcf5d73e7cb78f1d44802743d58a71f27",
+    "committedSha256": "20a464c68bfd6aa83835af274d9b1d89c60ef5bc65ebcfec0638046bef2977da",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "progress-receipts.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/progress-receipts.log",
+    "rawSha256": "7394fc8864291c1e7245739d7499c60107ea20faa4efccbdd53545ce875a6995",
+    "committedSha256": "7394fc8864291c1e7245739d7499c60107ea20faa4efccbdd53545ce875a6995",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "release-guards.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/release-guards.log",
+    "rawSha256": "b4f29117f1d92034983115c78387afd791e268aa09a2d498182ed4b841a02c4e",
+    "committedSha256": "b4f29117f1d92034983115c78387afd791e268aa09a2d498182ed4b841a02c4e",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "diff-check.log",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/diff-check.log",
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  },
+  {
+    "file": "verify-integrated.py",
+    "rawPath": "/srv/pinuyumayan-validation/main-takeover-release-integration-20261209/verify-integrated.py",
+    "rawSha256": "57038d48f55561ace4c29c023b7eb1ef3b98934bc3dcd8141a1f2458c7afcde1",
+    "committedSha256": "57038d48f55561ace4c29c023b7eb1ef3b98934bc3dcd8141a1f2458c7afcde1",
+    "normalization": "remove trailing whitespace and trailing empty lines; preserve final newline for nonempty text"
+  }
+]

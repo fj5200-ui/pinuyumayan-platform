@@ -1,0 +1,6 @@
+NOTICE:  PASS only narrow registration function is granted
+NOTICE:  PASS revoked/foreign session and wrong-kind/foreign/expired challenge denied
+NOTICE:  PASS valid registration consumes challenge exactly once
+NOTICE:  PASS replay/duplicate rejected without losing fresh challenge
+NOTICE:  PASS valid retry after duplicate
+NOTICE:  PASS atomic audit on successful completion only

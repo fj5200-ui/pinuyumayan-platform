@@ -1,0 +1,2 @@
+ERROR:  fk orphans reconciliation_fk_orphans -> reconciliation_fk_parent : 2 rows
+CONTEXT:  PL/pgSQL function inline_code_block line 31 at RAISE

@@ -1,0 +1,14 @@
+NOTICE:  PASS creation, assignment and internal notes produce no inbox events
+NOTICE:  PASS one stable owner waiting event, exact retry deduplication and minimal private projection
+NOTICE:  PASS unrelated members and independent staff receive no owner event or read access
+NOTICE:  PASS member supplement notifies only current assigned staff with strong session
+NOTICE:  PASS reply, resolution, member/staff closure, reopening and withdrawal map to correct recipients
+NOTICE:  PASS long support cursor uses consistent timestamp and C-order keyset pagination
+NOTICE:  PASS support poll complete 2+2+1 pagination, invalid cursor and account isolation
+NOTICE:  PASS per-member read retry, hide, restore and unread state for support source IDs
+NOTICE:  PASS support watermark read-all leaves staff unread state independent
+NOTICE:  PASS independent support preference, version conflict and legacy payload rejection; quiet never removes inbox events
+NOTICE:  PASS support grant revocation removes private queue events and mutation access immediately
+NOTICE:  PASS revoked member cannot query own support notifications
+NOTICE:  PASS notification access remains authenticated procedure-only
+NOTICE:  PASS all support notifications and fixture actors rolled back

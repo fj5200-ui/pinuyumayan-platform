@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "01a906d84b525b1743ecf67571fb130b70cd381b",
+  "buildJob": "gufe0iv5hn",
+  "buildExitCode": 0,
+  "inputFiles": 123,
+  "inputFilesUnchanged": true,
+  "hostUnitTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "releaseFixtureClassesAbsent": true,
+  "debugFixtureClassesPresent": true,
+  "releaseInstrumentationAbsent": true,
+  "releaseCleartextForbidden": true,
+  "releaseBackupDisabled": true,
+  "artifacts": [
+    {
+      "variant": "debug",
+      "path": "/srv/pinuyumayan-validation/takeover-android-host-20261209/artifacts/pinuyumayan-host-01a906d-debug.apk",
+      "sha256": "9a3b93524f232e5936187e9e31a369a9a8d29ce355e307dbb8987051480233b1",
+      "bytes": 31720190
+    },
+    {
+      "variant": "release-unsigned",
+      "path": "/srv/pinuyumayan-validation/takeover-android-host-20261209/artifacts/pinuyumayan-host-01a906d-release-unsigned.apk",
+      "sha256": "f8b1699a456d331822a0b413ad4a22e42cce7aa270e1a3028602aeef4fc96810",
+      "bytes": 23592838
+    }
+  ],
+  "releaseSigned": false,
+  "deployed": false
+}

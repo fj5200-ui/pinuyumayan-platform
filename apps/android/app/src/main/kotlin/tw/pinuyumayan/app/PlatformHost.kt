@@ -38,6 +38,8 @@ fun PlatformHost(
     graph: PlatformGraph,
     destination: HostDestination,
     navigate: (HostDestination) -> Unit,
+    navigateBack: () -> Unit,
+    canGoBack: Boolean,
     openExternal: (URI) -> Boolean,
     onWindowAppearance: (Boolean) -> Unit,
     onPrivateCommitted: (Boolean) -> Unit,
@@ -70,11 +72,10 @@ fun PlatformHost(
         onWindowAppearance(dark)
         onPrivateCommitted(destination.route == HostRoute.Messages)
     }
-    BackHandler(enabled = destination != HostDestination(HostRoute.Search)) {
-        // The dictionary delegates its top deep-linked detail back to its host.
-        val parent = if (destination.route == HostRoute.Dictionary && destination.wordId != null)
-            HostRoute.Dictionary else HostRoute.Search
-        navigate(HostDestination(parent))
+    BackHandler(enabled = canGoBack) {
+        // The back stack owns the parent: a deep-linked word pops to the dictionary list,
+        // a top tab pops to the previous destination.
+        navigateBack()
     }
     PdsTheme(dark = dark, motionEnabled = !appearance.reduceMotion && systemMotion) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,
@@ -96,7 +97,7 @@ fun PlatformHost(
                             PublicDictionaryScreen(graph.dictionary, initialWordId = destination.wordId,
                                 shareWebOrigin = HostLinks.webOrigin,
                                 onCloseDetail = if (destination.wordId == null) null else ({
-                                    navigate(HostDestination(HostRoute.Dictionary))
+                                    navigateBack()
                                 }))
                         }
                         HostRoute.Messages -> NativeMemberSurface(graph,

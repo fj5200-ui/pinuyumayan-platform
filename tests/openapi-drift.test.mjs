@@ -63,6 +63,11 @@ const EXTRA = new Map([
   ["POST /api/v1/native/identity/login", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
   ["GET /api/v1/native/identity/me", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
   ["POST /api/v1/native/identity/logout", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
+  // Candidate (V3.2 Batch 3, Z1): news village facet mirroring GET /api/v1/events/villages
+  // over the same published-only public_items view. NOT in the frozen contract —
+  // flagged for MAIN contract decision: add to contracts/openapi.json (50 paths,
+  // 62 ops) via scripts/generate-openapi.ts, or remove the route.
+  ["GET /api/v1/news/villages", "Candidate news village facet (Batch 3, Z1); mirrors events/villages; NOT in frozen contract — MAIN contract decision pending."],
 ]);
 
 const normalize = (prefix, path) => {

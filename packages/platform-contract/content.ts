@@ -115,9 +115,19 @@ export function parsePublicQuery(kind:Kind,x:unknown):PublicQuery|null{
 export const queryString=(q:PublicQuery)=>new URLSearchParams({q:q.q,category:q.category,page:String(q.page),limit:String(q.limit),sort:q.sort,state:q.state,...(q.from?{from:q.from}:{}),...(q.to?{to:q.to}:{}),...(q.village?{village:q.village}:{})}).toString();
 export const matchesEventVillage=(x:PublicItem,q:PublicQuery):boolean=>
  !q.village||(x.kind==="events"&&eventVillageLabel(x.payload.villageLabel)===q.village);
-export function parseEventVillagesQuery(x:unknown):PublicQuery|null{
+// Village facet queries are fixed-kind: only "news" and "events" have a village
+// facet. Any other kind (including "knowledge" or an unknown string) is rejected
+// here and never bound to SQL.
+export function parseVillagesQuery(kind:unknown,x:unknown):PublicQuery|null{
+ if(kind!=="news"&&kind!=="events")return null;
  if(!rec(x)||Object.entries(x).some(([k,v])=>!["q","category","state","from","to","page","limit"].includes(k)||typeof v!=="string"))return null;
- return parsePublicQuery("events",x);
+ return parsePublicQuery(kind,x);
+}
+export function parseEventVillagesQuery(x:unknown):PublicQuery|null{
+ return parseVillagesQuery("events",x);
+}
+export function parseNewsVillagesQuery(x:unknown):PublicQuery|null{
+ return parseVillagesQuery("news",x);
 }
 export function matchesEventVillagesResult(x:unknown,q:PublicQuery):x is EventVillageResult{
  if(!rec(x)||!exact(x,["schemaVersion","generation","total","page","limit","items"])||
@@ -133,6 +143,9 @@ export function matchesEventVillagesResult(x:unknown,q:PublicQuery):x is EventVi
  }
  return true;
 }
+// Kind-agnostic alias: the village-facet result shape (label/count, count-desc,
+// unique NFC labels) is identical for news and events.
+export const matchesVillagesResult = matchesEventVillagesResult;
 export function parseWorkflowQuery(x:unknown):{page:number;limit:number;id:string|null}|null{
  if(!rec(x)||Object.keys(x).some(k=>!["page","limit","id"].includes(k)))return null;const p=number(x.page,1,2000),l=number(x.limit,20,50),id=x.id??null;
  return p!==null&&l!==null&&(id===null||isUuid(id))?{page:p,limit:l,id}:null;

@@ -53,7 +53,7 @@ class VisualMemoryTransport:HttpTransport {
             if(url.contains("view=inbox"))envelope("inbox",mapOf("items" to listOf(conversation),"nextCursor" to null))
             else envelope("thread",mapOf("conversation" to conversation,"items" to rows.toList(),"nextBefore" to null)))
         val request=JsonParser.parseString(body).asJsonObject
-        require(request["action"].asString=="send" && request["context"].asString==context && request["conversationId"].asString==id)
+        require(request["action"].asString=="send" && request["context"].asString==context && request["id"].asString==id)
         sent.incrementAndGet()
         rows.add(mapOf("seq" to "2","clientId" to request["clientId"].asString,"own" to true,
             "text" to request["text"].asString,"sentAt" to timestamp,"status" to "saved"))

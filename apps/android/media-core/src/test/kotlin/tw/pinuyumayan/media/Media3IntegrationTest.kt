@@ -127,4 +127,13 @@ class Media3IntegrationTest {
         assertFalse(PlaybackResume.shouldPersist(done.currentMediaId, done.positionMs, done.durationMs))
         assertNull(PlaybackResume.resumePosition(null, now))
     }
+    @Test
+    fun persistedProgressRejectsEarlyCompletedInvalidAndPausedSamples() {
+        val ready=Media3EngineContract.EngineSnapshot(Media3EngineContract.EnginePlaybackState.Ready,true,40_000,100_000,id,1f)
+        val progress=Media3EngineContract.resumableProgress(ready,1_000_000)
+        assertEquals(40_000L,PlaybackResume.resumePosition(progress,1_001_000))
+        for(bad in listOf(ready.copy(positionMs=4_999),ready.copy(positionMs=95_000),ready.copy(playWhenReady=false),ready.copy(durationMs=0),ready.copy(speed=Float.NaN)))
+            assertNull(Media3EngineContract.resumableProgress(bad,1_000_000))
+        assertNull(Media3EngineContract.resumableProgress(ready,-1))
+    }
 }

@@ -27,7 +27,7 @@ timeout 360 "$adb" -s "$serial" shell am instrument -w -r "$pkg/.CommunicationPr
 instrument_status=$?
 set -e
 "$adb" -s "$serial" exec-out run-as "$pkg" cat files/communication-runtime.json > "$stage/communication-runtime.json" || true
-for shot in communication-light.png communication-dark.png; do
+for shot in communication-light.png communication-dark.png communication-pending.png communication-failure.png; do
   "$adb" -s "$serial" exec-out run-as "$pkg" cat "files/$shot" > "$stage/$shot" || true
 done
 pid=$("$adb" -s "$serial" shell pidof "$pkg" | tr -d '\r' || true)

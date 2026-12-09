@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validation-only loopback adapter; no bearer or BFF secret leaves the Z1 relay."""
 import json, socket, threading, time, urllib.request
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(503,{"code":"VALIDATION_RELAY_UNAVAILABLE"})
 server=ThreadingHTTPServer(("127.0.0.1",19717),Handler)
 def cleanup_watch():
-    end=time.time()+1800
+    end=datetime(2026,12,9,2,15,tzinfo=timezone.utc).timestamp()
     while time.time()<end and not (stage/"proxy.complete").exists():time.sleep(1)
     server.shutdown()
 threading.Thread(target=cleanup_watch,daemon=True).start()

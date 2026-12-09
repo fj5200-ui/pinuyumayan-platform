@@ -15,7 +15,9 @@ import tw.pinuyumayan.communication.CommunicationContract
 class CommunicationProofRunner:Instrumentation() {
     private val passed=mutableListOf<String>()
     private lateinit var activity:CommunicationProofActivity
+    private val probeText="原生跨機合成訊息 "+UUID.randomUUID().toString().take(8)
     private fun nodes():List<AccessibilityNodeInfo>{
+        if(android.os.Build.VERSION.SDK_INT>=33) uiAutomation.clearCache()
         val root=uiAutomation.rootInActiveWindow ?: return emptyList()
         val queue=java.util.ArrayDeque<AccessibilityNodeInfo>();val out=mutableListOf<AccessibilityNodeInfo>();queue.add(root)
         while(queue.isNotEmpty()){val node=queue.removeFirst();out.add(node);for(i in 0 until node.childCount)node.getChild(i)?.let{queue.add(it)}}
@@ -34,6 +36,20 @@ class CommunicationProofRunner:Instrumentation() {
         while(node!=null && !node.isClickable)node=node.parent
         check(node!=null && node.isEnabled && node.performAction(AccessibilityNodeInfo.ACTION_CLICK)){"Click failed: "+label}
         waitForIdleSync()
+    }
+    private fun enabled(label:String):Boolean {
+        var node=nodes().firstOrNull{it.isVisibleToUser && it.text?.toString()==label}
+        while(node!=null && !node.isClickable)node=node.parent
+        return node?.isEnabled==true
+    }
+    private fun scrollTo(label:String,direction:Int):Boolean {
+        repeat(40) {
+            if(text(label)) return true
+            val scroller=nodes().firstOrNull{it.isVisibleToUser && it.isScrollable} ?: return false
+            if(!scroller.performAction(direction)) return text(label)
+            Thread.sleep(200)
+        }
+        return text(label)
     }
     private fun edit(label:String,value:String){
         waitFor("editable "+label){nodes().any{it.isVisibleToUser && it.isEditable && ((it.text?.toString()?.contains(label)==true)||desc(it,label))}}
@@ -72,11 +88,12 @@ class CommunicationProofRunner:Instrumentation() {
             click("返回");click("開啟 @"+peer.getString("handle"))
             waitFor("draft retained"){nodes().any{it.text?.toString()?.contains("保留導覽草稿")==true}}
             passed.add("conversation draft survives back navigation")
-            edit("訊息","原生跨機合成訊息")
+            edit("訊息",probeText)
             control("drop-next-send")
             click("傳送");waitFor("ambiguous send retry"){text("重試傳送")}
+            shot("communication-pending.png")
             val journals=activity.noBackupFilesDir.listFiles()!!.filter{it.name.startsWith("sync-journal-v1-") && !it.name.endsWith(".lock")}
-            check(journals.isNotEmpty() && journals.all{!it.readBytes().toString(Charsets.UTF_8).contains("原生跨機合成訊息")})
+            check(journals.isNotEmpty() && journals.all{!it.readBytes().toString(Charsets.UTF_8).contains(probeText)})
             passed.add("Android Keystore journal stores pending message without plaintext")
             val previous=activity
             runOnMainSync{previous.recreate()}
@@ -86,22 +103,24 @@ class CommunicationProofRunner:Instrumentation() {
             click("開啟 @"+peer.getString("handle"))
             waitFor("restored encrypted pending"){text("重試傳送")}
             passed.add("encrypted pending message survives activity and controller recreation")
-            click("重試傳送");waitFor("delivered retry"){text("傳送") && text("原生跨機合成訊息")}
+            click("重試傳送");waitFor("delivered retry"){text("傳送") && text(probeText)}
             val peerView=activity.client.thread(peerToken,id)
-            check(peerView.items.count{it.text=="原生跨機合成訊息"}==1)
+            check(peerView.items.count{it.text==probeText}==1)
             passed.add("actual server commit plus connection loss retries same clientId without duplicate")
             val peerContext=peerView.context
-            for(i in 1..22) activity.client.send(peerToken,peerContext,id,UUID.randomUUID().toString(),"分頁合成訊息 "+i)
+            val historyPrefix=probeText+" 分頁 "
+            for(i in 1..22) activity.client.send(peerToken,peerContext,id,UUID.randomUUID().toString(),historyPrefix+i)
             click("重新整理")
-            waitFor("older-page control"){
-                if(text("較早訊息")) true else {
-                    nodes().firstOrNull{it.isVisibleToUser && it.isScrollable}?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
-                    false
-                }
+            waitFor("refreshed history"){enabled("重新整理")}
+            var foundFirst=false
+            for(page in 1..8) {
+                check(scrollTo("較早訊息",AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)){"Missing history cursor"}
+                click("較早訊息")
+                waitFor("loaded earlier history"){enabled("重新整理")}
+                if(scrollTo(historyPrefix+"1",AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) { foundFirst=true;break }
             }
-            click("較早訊息")
-            waitFor("history page loaded"){!text("較早訊息")}
-            passed.add("native earlier-page control loads actual server message history")
+            check(foundFirst){"Current run's first historical message was not rendered"}
+            passed.add("native earlier-page control renders this run's first of 22 actual server messages")
             // Explicit viewport read action is bound to a currently rendered message sequence.
             waitFor("read visible"){text("標記畫面內訊息已讀")}
             click("標記畫面內訊息已讀");waitFor("read receipt"){text("已更新閱讀位置。")}
@@ -121,6 +140,7 @@ class CommunicationProofRunner:Instrumentation() {
             runOnMainSync{activity.finish()}
             finish(Activity.RESULT_OK,result)
         }catch(error:Throwable){
+            shot("communication-failure.png")
             result.putString("status","FAIL");result.putString("failure",error.javaClass.simpleName+": "+error.message)
             result.putString("passed",passed.joinToString("\n"))
             File(targetContext.filesDir,"communication-runtime.json").writeText(JSONObject(mapOf("status" to "FAIL","checks" to passed,"failure" to (error.javaClass.simpleName+": "+error.message),"visible" to nodes().filter{it.isVisibleToUser}.mapNotNull{it.text?.toString()}.take(35))).toString(2))

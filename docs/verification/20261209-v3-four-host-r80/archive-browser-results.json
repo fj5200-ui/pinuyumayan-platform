@@ -1,0 +1,197 @@
+{
+  "passed": 6,
+  "results": [
+    {
+      "width": 1440,
+      "scheme": "light",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    },
+    {
+      "width": 1440,
+      "scheme": "dark",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    },
+    {
+      "width": 390,
+      "scheme": "light",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    },
+    {
+      "width": 390,
+      "scheme": "dark",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    },
+    {
+      "width": 320,
+      "scheme": "light",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    },
+    {
+      "width": 320,
+      "scheme": "dark",
+      "overflow": 0,
+      "heading": "歷史活動紀錄",
+      "form": "/events/archive",
+      "state": "ended",
+      "disabled": true,
+      "years": [
+        {
+          "text": "2026 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2026-01-01&to=2026-12-31"
+        },
+        {
+          "text": "2025 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2025-01-01&to=2025-12-31"
+        },
+        {
+          "text": "2024 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2024-01-01&to=2024-12-31"
+        },
+        {
+          "text": "2023 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2023-01-01&to=2023-12-31"
+        },
+        {
+          "text": "2022 年",
+          "href": "/events/archive?q=&category=all&page=1&limit=20&sort=upcoming&state=ended&from=2022-01-01&to=2022-12-31"
+        }
+      ],
+      "result": "0 筆符合條件的已發布內容"
+    }
+  ]
+}

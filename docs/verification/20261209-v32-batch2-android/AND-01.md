@@ -63,3 +63,7 @@ Added, routeId = V2.9 design id (`docs/design-v29/routes.json`):
    app-lesson／app-practice／app-review 無法呈現真實課程內容。
 2. 課程類 deep-link web URL path 確認後，方可新增 `HostLinks.incoming` 對應。
 3. 本 slice 不宣稱正式完成；MANAGER／MAIN 驗收另行決定。
+
+## MAIN R80 review disposition
+
+Original Z.ai source evidence above is retained as history, not candidate acceptance. R80 includes only the verified native navigation back-stack and privacy fixes; the six unconnected LearnPendingScreen routes and tab were excluded. Final candidate passed 36/36 JVM tests; see [R80 evidence](../20261209-v3-four-host-r80/summary.json).

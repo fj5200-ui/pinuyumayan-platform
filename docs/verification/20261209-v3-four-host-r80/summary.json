@@ -1,0 +1,151 @@
+{
+  "generation": "rebuild-20261206-1820",
+  "directive": "MAIN V3.0 2026-12-09",
+  "designZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "base": "1664c643dfbf320623987f030f66046ae41eda11",
+  "sourceCandidate": "7696a65b12b5dd745fe16c94aa2ef4092ed48878",
+  "sourceTreeParity": true,
+  "lanes": [
+    {
+      "host": "W1",
+      "upstream": "80d3390",
+      "source": "3f6ce4b0ffe6694ecb60e8a9005a08b9e40df6b0",
+      "included": true,
+      "scope": "web-event-archive /events/archive; ended-state enforced on server-side query; year shortcuts with existing arbitrary date range; real published events API",
+      "checks": {
+        "unitPassed": 11,
+        "unitTotal": 11,
+        "browserPassed": 6,
+        "browserTotal": 6,
+        "productionBuild": true,
+        "mappedWeb": 51,
+        "webDesignViews": 129,
+        "mappedCms": 6,
+        "cmsDesignViews": 83
+      },
+      "limitations": "Beta published ended-events list was empty; nonempty published cards, full design parity and complete CMS not accepted. Z.ai later cultural category/topics commit 9b6840a reviewed but not adopted wholesale: category is not editorial curation; adjacent articles need cross-page order.",
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r80-w1",
+      "evidenceHashes": {
+        "tests.log": "3445ef40ef4ae3109e99d64d42bba4475e5f274535695b438b1815f6e7a49ab1",
+        "build.log": "676df62dc244e9ca31016caf308c2996a7a88cd18163c1a559275d86ec37e473",
+        "browser.json": "048f83d171fc258de987b0fbfe4450ae7a1dac0ad64f8282ac44063e8fa8fde8"
+      }
+    },
+    {
+      "host": "Z1",
+      "upstream": "4a3c3bce1b1938b74e4c8962794a0c79b608a7de",
+      "source": "52f47b93a951d84fd586acbd8151832ace482b9b",
+      "included": true,
+      "scope": "News published village facet; real generated OpenAPI and registry/drift check; Unicode NFC normalization, scoped pagination, published-only SQL",
+      "checks": {
+        "unitPassed": 18,
+        "unitTotal": 18,
+        "typecheck": true,
+        "openapiPaths": 50,
+        "openapiOperations": 62,
+        "registeredOperations": 95,
+        "explicitLegacyAllowlist": 33,
+        "isolatedMigrationsApplied": 43,
+        "actualPostgreSQL": true,
+        "role": "status_reader_writer",
+        "liveCount": 3,
+        "facetCount": 2,
+        "normalized": true,
+        "draftFutureWithdrawnExcluded": true,
+        "invalidStateRejected": true,
+        "pagination": true,
+        "acl": {
+          "private_read": false,
+          "public_read": true
+        }
+      },
+      "limitations": "Six isolated synthetic news records only. News filter UI/list contract not yet connected. Migration 047 remains excluded; Z.ai acknowledged repairs in Issue #12.",
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r80-z1",
+      "evidenceHashes": {
+        "migrations-final.log": "c41b66811c5562406a6aa238ee406c77bb9f043510689c2756cd35d167b1636d",
+        "db-test.log": "f6b7af9573510974dc6b8e2403204c534fdea04acefc341352657f0b693cae88",
+        "news-db.mjs": "562ae70fd8abbcb64ee6465be5e14db22d9a9ce67fdc36294a314cba47114d44",
+        "tests.log": "a03a88d8f1cda05cd34bc3a22ce4b01868cfa58816a26c1325fad20802ee02d7",
+        "typecheck.log": "262d43a14a22da10fefcb6360e06db27a4cf937aebfc9d5865ac521706a990e0"
+      }
+    },
+    {
+      "host": "S3",
+      "upstream": "67361cb0f9bf844bd184c6a9221e59a0b23f6559",
+      "source": "6b83d73b90303bb7e7259d274205b37a20f0d314",
+      "included": true,
+      "scope": "Real FFmpeg thumbnail generation and private local receipt store; bounded reads, source hash binding, nonblocking FIFO, no anonymous access to unpublished derivatives; read-only audit of existing corpus",
+      "checks": {
+        "focusedPassed": 22,
+        "focusedTotal": 22,
+        "rightsRerunPassed": 9,
+        "rightsRerunTotal": 9,
+        "corpusIndexRows": 49535,
+        "distinctAssetKeys": 49535,
+        "invalidSize": 0,
+        "invalidSHA256": 0,
+        "missingVersion": 0,
+        "sqliteQuickCheck": "ok",
+        "sampleEligibleRows": 49528,
+        "actualAudioSamplePassed": 8,
+        "actualAudioSampleTotal": 8,
+        "allAudioBytesRehashed": false
+      },
+      "limitations": "Thumbnail test store only, no SeaweedFS write, no public derivative publication. Existing audio sample verified against version-pinned published service; not the full corpus.",
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r80-s3",
+      "evidenceHashes": {
+        "tests.log": "3fba0e1922084a7089249ddc07f80086d262474eb7211f3796dad99bb34d370e",
+        "rights-tests.log": "d76602657c7fd2f9aec9e889e470c0190a4e6a26bbfe1437d5d623498788cf0d",
+        "corpus-index-check.json": "0cfa83e50eef83f14f4a36f220c66274205cf952bd118c7baf63a2be46f107d0",
+        "audio-samples.json": "580b521792ac2f3743f38f92cdf9e1e643192f04b89aa9172765afafcae764a9"
+      }
+    },
+    {
+      "host": "Android",
+      "upstream": "0de8ff78be00412558ec7c78df364e04e6e4a71e",
+      "source": "d1ef3aa14fbabd74e75ad9dfa53514c736b7f1a8",
+      "included": true,
+      "scope": "Native bounded back stack, dictionary parent navigation and restored state, protect private messages before rendering",
+      "checks": {
+        "nativeJvmPassed": 36,
+        "nativeJvmTotal": 36,
+        "gradleTasksExecuted": 69,
+        "gradleAppCompile": true
+      },
+      "limitations": "Unfinished six LearnPendingScreen destinations excluded from candidate; kept in upstream branch. No device acceptance, course catalog API, Media3 playback or signing. Original 45-case interim run not added to final 36.",
+      "evidenceHostPath": "/srv/pinuyumayan-validation/main-r80-android-nav",
+      "evidenceHashes": {
+        "gradle.log": "486dc02852709e6d34e70343065f92f14ee19a368f0ad01c8a37943a4803fa0f"
+      }
+    }
+  ],
+  "browserScreenshots": {
+    "1440-dark.png": "801c54ada155a83e5077dfcae79ce97d0f07be20935b46d7fddda33145eb8fe4",
+    "1440-light.png": "8fe495a637ed10b5aadd30799e1e213df2df9cac343736ce3cb3f3a84e437b41",
+    "320-dark.png": "a6b0c4cd73743d457e754f3818e4131a1c504cb8486c500e50475de027ba765e",
+    "320-light.png": "35425818e8b65f5514f89eed36b2a37315c28fdf4ec437cec67aa437878eedd7",
+    "390-dark.png": "b684edc79be9644b12a280a8e3bbbbc7eff2943232ec1274c0188892626c83e5",
+    "390-light.png": "6cf7ae7d2b3ff647fb4a4c55cfb3b3424d23ad1a47bf5940d3cfe9f639d7bd40"
+  },
+  "newFormalCompletedItems": [],
+  "independentManagerAcceptance": false,
+  "deployed": false,
+  "publicDataChanged": false,
+  "notes": [
+    "First parallel job shells failed under sh; corrected bash wrapper. Z1 temporary DB first lacked PostGIS extension; next readiness check accepted bootstrap socket too early; final actual TCP readiness and extension initialization succeeded. Temporary DB removed.",
+    "No formal deployment or production schema/data changes; no new Z.ai runner started by MAIN. Four host jobs overlapped; not proof of multiple agents per host.",
+    "Z.ai accepted R79 event signup defects and is responsible for revisions; current 047 remains excluded. https://github.com/fj5200-ui/pinuyumayan-platform/issues/12#issuecomment-7546934598",
+    "Prior upstream Android AND-01 report records the original branch, not final MAIN acceptance."
+  ],
+  "verifiedAt": "2026-12-09T18:26:54.822566+08:00",
+  "integrationChecks": {
+    "unitPassed": 22,
+    "unitTotal": 22,
+    "productionBuild": true,
+    "evidenceHostPath": "/srv/pinuyumayan-validation/main-r80-integration",
+    "evidenceHashes": {
+      "integration-tests.log": "5e024b37017582a8a2f5879a3e664e43fac9b35be61f258f435d5d3295f3c20f",
+      "build.log": "8cd07b3c5ba87d1c1bdd0c97bcd3797718a229e600c2c88744048a5f6b9e19bd"
+    }
+  }
+}

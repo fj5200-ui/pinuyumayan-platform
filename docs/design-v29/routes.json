@@ -2045,13 +2045,20 @@
       "ui:tabs-scroll"
     ],
     "cmsDesignFieldPositions": [],
-    "apiOperation": null,
-    "contractVersion": null,
-    "fieldMapping": null,
-    "permissionAndPublication": null,
-    "operationAndErrorEvidence": null,
+    "apiOperation": "listPublishedContent",
+    "contractVersion": "1.0.0",
+    "fieldMapping": {
+      "content": "published event list; state=ended enforced by archive server query",
+      "date": "Taiwan year shortcuts and arbitrary from/to date range",
+      "filters": "existing village, category, search, pagination"
+    },
+    "permissionAndPublication": "Published-only existing upstream API; no new grants or records. Nonempty production result not verified.",
+    "operationAndErrorEvidence": "R80 6/6 browser checks across 3 widths and 2 themes; empty real published result; build PASS; no full pixel or MANAGER acceptance",
     "productStatus": "NOT VERIFIED",
-    "evidence": []
+    "evidence": [
+      "MAIN-V29-VALIDATION-20261209-R80",
+      "docs/verification/20261209-v3-four-host-r80/summary.json"
+    ]
   },
   {
     "id": "web-news",

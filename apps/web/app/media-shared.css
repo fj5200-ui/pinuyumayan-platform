@@ -20,3 +20,14 @@
 .media-video-speed select{font:inherit;padding:.25rem .4rem;border-radius:.4rem}
 .media-video-status{min-height:1.3em;margin:0;font-size:.9rem;color:var(--status-tone,#5a6272)}
 @media (prefers-reduced-motion:reduce){.media-lightbox,.media-lightbox *{transition:none!important;animation:none!important}}
+
+/* Hide controls during playback; reveal on hover, touch or keyboard focus. */
+@media (hover:hover) and (pointer:fine){
+ .media-video[data-playing="true"]:not(:hover):not(:focus-within) .media-video-bar{opacity:0;pointer-events:none}
+}
+.media-video-bar{transition:opacity 160ms ease}
+@media (prefers-reduced-motion:reduce){.media-video-bar{transition:none}}
+
+@media (hover:none), (pointer:coarse){
+ .media-video[data-playing="true"][data-touch-controls="false"]:not(:has(:focus-visible)) .media-video-bar{opacity:0;pointer-events:none}
+}

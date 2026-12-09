@@ -14,6 +14,7 @@ class PlatformGraph(
     val nowEpochSec: () -> Long = { System.currentTimeMillis() / 1000 },
 ) {
     fun revalidateSession(): NativeSession? {
+        sessions.foreground()
         val observed = sessions.current.value ?: return null
         if (!observed.validAt(nowEpochSec())) {
             sessions.clear(observed)
@@ -26,7 +27,7 @@ class PlatformGraph(
             PublicDictionaryClient(HttpsDictionaryTransport(HostLinks.apiOrigin)),
             PublicSearchClient(HttpsSearchTransport(HostLinks.apiOrigin)),
             CommunicationApiClient(HostLinks.apiOrigin.toString()),
-            SignedOutNativeSessions(),
+            ManagedNativeSessions(NativeIdentityClient(), AndroidNativeSessionVault(context.applicationContext)),
             HostPreferences(context.applicationContext),
         )
     }

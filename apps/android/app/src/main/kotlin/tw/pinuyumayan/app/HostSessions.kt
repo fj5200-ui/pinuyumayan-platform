@@ -8,7 +8,7 @@ import tw.pinuyumayan.communication.CommunicationContract
 /**
  * Only a trusted in-process identity provider may supply this value after server verification.
  * No Intent, deep-link, Cookie string or saved-state adoption is provided by the host.
- * The release graph stays signed out until native identity issuance is connected.
+ * Release sessions are adopted only by ManagedNativeSessions after server revalidation.
  */
 class NativeSession internal constructor(
     val accountId: String,
@@ -17,9 +17,13 @@ class NativeSession internal constructor(
     val expiresAtEpochSec: Long,
     val verifiedAtEpochSec: Long,
     val issuer: String = HostLinks.apiOrigin.toString(),
+    val displayName: String = "會員",
+    val level: String = "password",
+    val validationOnly: Boolean = true,
 ) {
     init {
         require(issuer == HostLinks.apiOrigin.toString())
+        require(displayName.length in 1..80 && level in setOf("password", "totp", "passkey") && validationOnly)
         require(CommunicationContract.isUuid(accountId) && CommunicationContract.isUuid(sessionKey))
         require(IdentityContract.isToken(bearer))
         require(verifiedAtEpochSec >= 0 && expiresAtEpochSec > verifiedAtEpochSec &&
@@ -31,8 +35,9 @@ class NativeSession internal constructor(
 
 interface NativeSessionProvider {
     val current: StateFlow<NativeSession?>
+    fun foreground() = Unit
     /** Compare-and-clear when expected is supplied; never invalidate a newly replaced account/session.
-     * Local invalidation only; a future issuer must separately revoke its server-side session. */
+     * ManagedNativeSessions also persists and completes the corresponding server revocation. */
     fun clear(expected: NativeSession? = null)
 }
 

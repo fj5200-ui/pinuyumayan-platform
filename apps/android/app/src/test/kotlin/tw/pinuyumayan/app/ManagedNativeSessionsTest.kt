@@ -19,6 +19,7 @@ class ManagedNativeSessionsTest {
         var failWrite=false
         var requireLogoutMarkOnWrite=false
         var failPending=false
+        var failPendingRead=false
         @Volatile var marked=false
         override fun logoutMarked()=marked
         override fun markLogout(){marked=true}
@@ -26,7 +27,7 @@ class ManagedNativeSessionsTest {
         override fun readActive()=active
         override fun writeActive(session:NativeSession){if(failWrite)error("disk unavailable");if(requireLogoutMarkOnWrite && !marked)error("intent required first");active=session}
         override fun clearActive(){active=null}
-        override fun readRevocations()=pending
+        override fun readRevocations():List<NativeSession>{if(failPendingRead)error("temporary read failure");return pending}
         override fun writeRevocations(sessions:List<NativeSession>){if(failPending)error("queue disk unavailable");pending=sessions}
     }
     private inner class Api:NativeIdentityService{
@@ -155,6 +156,18 @@ class ManagedNativeSessionsTest {
         restarted.foreground()
         waitFor{api.logoutCount.get()==1 && vault.pending.isEmpty()}
         assertNull(restarted.current.value);assertEquals(0,api.verifyCount.get())
+    }
+    @Test fun failedInitialReadCannotOverwriteUnobservedRecoveryCredentials() {
+        val saved=session();val queued=session("99999999-9999-4999-8999-999999999999")
+        val vault=Vault().apply{active=saved;pending=listOf(queued);failPendingRead=true}
+        val api=Api();val restarted=provider(api,vault)
+        restarted.foreground()
+        assertSame(saved,vault.active);assertEquals(listOf(queued),vault.pending)
+        assertTrue(vault.marked);assertNull(restarted.current.value)
+        assertEquals(0,api.verifyCount.get());assertEquals(0,api.logoutCount.get())
+        vault.failPendingRead=false;restarted.retryLogout()
+        waitFor{api.logoutCount.get()==2 && vault.pending.isEmpty()}
+        assertNull(vault.active);assertFalse(vault.marked);assertNull(restarted.current.value)
     }
     @Test fun staleComponentCannotClearReplacementSession() {
         val old=session();val vault=Vault().apply{active=session("99999999-9999-4999-8999-999999999999")}

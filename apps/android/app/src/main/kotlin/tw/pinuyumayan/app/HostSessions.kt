@@ -37,7 +37,7 @@ interface NativeSessionProvider {
     val current: StateFlow<NativeSession?>
     fun foreground() = Unit
     /** Compare-and-clear when expected is supplied; never invalidate a newly replaced account/session.
-     * Local invalidation only; a future issuer must separately revoke its server-side session. */
+     * ManagedNativeSessions also persists and completes the corresponding server revocation. */
     fun clear(expected: NativeSession? = null)
 }
 

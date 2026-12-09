@@ -30,6 +30,7 @@ class ManagedNativeSessions(
     private var flushing = false
     private var logoutIncomplete = false
     private var pendingPersisted = true
+    private var storageReadBlocked = false
 
     init {
         synchronized(lock) {
@@ -46,6 +47,7 @@ class ManagedNativeSessions(
                     pendingRevocation=pending.isNotEmpty())
             } catch (_: Exception) {
                 mutableCurrent.value = null
+                storageReadBlocked = true
                 logoutIncomplete = true
                 mutableStatus.value = NativeAuthStatus(NativeAuthPhase.LogoutPending,"STORAGE_UNAVAILABLE")
             }
@@ -166,6 +168,14 @@ class ManagedNativeSessions(
         ++epoch; verifying=false; mutableCurrent.value=null; logoutIncomplete=true
         try {
             vault.markLogout()
+            if (storageReadBlocked) {
+                // Neither file may be overwritten until both surviving credential sets are read.
+                val savedActive=vault.readActive()
+                val savedPending=vault.readRevocations()
+                if (retained==null) retained=savedActive
+                savedPending.forEach { appendLocked(it) }
+                storageReadBlocked=false
+            }
             retained?.let { appendLocked(it) }
             if (!persistPendingLocked()) throw IllegalStateException("revocation persistence")
             vault.clearActive()
@@ -188,9 +198,8 @@ class ManagedNativeSessions(
     fun logout()=clear()
     fun retryLogout() {
         synchronized(lock) {
-            // Recover disk state again after a transient read or persistence error.
-            runCatching { vault.readActive() }.getOrNull()?.let { if (retained==null) retained=it }
-            runCatching { vault.readRevocations() }.getOrNull()?.forEach { appendLocked(it) }
+            // A failed read must not turn into an empty write and destroy recovery credentials.
+            storageReadBlocked=true
             beginLogoutLocked()
         }
         flushRevocations()

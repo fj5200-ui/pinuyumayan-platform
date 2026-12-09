@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R71A",
+  "verifiedAt": "2026-12-09T10:47:17.557251+08:00",
+  "sourceCommit": "4ed616dba796f66bf819a5ef6abe728434d07d64",
+  "evidenceCommit": "9c04fa1d05ac60c8e936de73d7ad1dea9856c1cf",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-takeover-r72-integration/README.md": "df11a1d6f89f222d2b75b519675ad1efd7ecc1944874b42fceaa422d5e598ace",
+    "docs/verification/20261209-takeover-r72-integration/api-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/verification/20261209-takeover-r72-integration/diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/verification/20261209-takeover-r72-integration/finished-at.txt": "86dbb4dd54aa69d90d491e6f85373997718203fe3be7379737762c93412445a1",
+    "docs/verification/20261209-takeover-r72-integration/log-provenance.json": "405a37afc7ce893cc28fe68b0f77ed56ee570634cc6634725bb2b8672d679b59",
+    "docs/verification/20261209-takeover-r72-integration/node-full.log": "220ee609285c7e70fb203d8ee5d08d1af581cf1b924432facd26db55e30cea3b",
+    "docs/verification/20261209-takeover-r72-integration/progress-receipts.log": "8c3e2a41141da3aa6c56a8ada0badae0ded35a55466fd12c3514dc6c32a62caa",
+    "docs/verification/20261209-takeover-r72-integration/runtime.txt": "1127fc3312aec94e49a029dbec5eaba559a82dcc89d22c52ecc108585ac9ee76",
+    "docs/verification/20261209-takeover-r72-integration/source-commit.txt": "0a6c625ee894962da866e31568a48ae3672da0ab3fd4f824b69981b1d38bf1d2",
+    "docs/verification/20261209-takeover-r72-integration/source-parity.json": "b91cc03b2f27fce11a98499ba913d838af4bb2992cd114e31d539c305e0f1997",
+    "docs/verification/20261209-takeover-r72-integration/started-at.txt": "c5b5400928c2a62295c858128cf64a08b8894c1117317212e4284a7f29263333",
+    "docs/verification/20261209-takeover-r72-integration/verification.json": "a5091ce40e1962a7cc33f8d453cd3a65eb13bf571c4b95c61adf16da93fcb5d3",
+    "docs/verification/20261209-takeover-r72-integration/verify-after-r72.sh": "22fe444a1d70d395db4815fbd78c8f427c80157817cb04bbe74ca31b3f993dc9",
+    "docs/verification/20261209-takeover-r72-integration/web-build.log": "d3666305e0232dcc190f54c5bd77639a28c3aad9655d531656050efeaac4c12a"
+  },
+  "testCounts": {
+    "unitPassed": 390,
+    "unitTotal": 390
+  }
+}

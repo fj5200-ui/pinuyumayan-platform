@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "87d672f084d80d0dad900057f6a885fe12d067cc",
+  "host": "Z1",
+  "verifiedAt": "2026-12-09T11:14:38+08:00",
+  "sourceDatabase": "current validation/status DB (not formal production)",
+  "dumpBytes": 1805089,
+  "dumpSha256": "1f0f3fef1776fcc5340c947ec309ab64753c01956666f3e440acd8b7792d4980",
+  "sourceReadOnly": true,
+  "restore": {
+    "ownerPreserved": true,
+    "aclPreserved": true,
+    "tocAclEntries": 135,
+    "tableCountsMatched": 48,
+    "sourceBeforeAfterCountsMatched": true,
+    "catalogRows": 525,
+    "rawCatalogDifferences": {
+      "ownerDefaultAclSerialization": 47,
+      "equivalentCheckParenthesization": 1
+    },
+    "effectiveTableAndFunctionPrivilegeComparisons": 1857,
+    "effectivePrivilegeSha256": "0680c136c1290fedbecd9d453eb9a137701d117b4cc24dd70acb4408e8651529",
+    "countsSha256": "c13f9b75207ba860fc132dc4acb66b1d5646c70648615ad82b7a7aa064f74630"
+  },
+  "migrations": [
+    {
+      "file": "019-support-notifications.sql",
+      "status": "pass",
+      "logSha256": "36a6dead751b43472da7f3f68172af178da9877394448f196d0c5b4fd93e639d"
+    },
+    {
+      "file": "041-notification-support-cursor.sql",
+      "status": "pass",
+      "logSha256": "b4fdc2df47bf965b2c92d1b06a014015edd30704448f67701cb58931c7b9f525"
+    },
+    {
+      "file": "045-communication-audit.sql",
+      "status": "pass",
+      "logSha256": "decc8335d90db271fc487d1597becbf719e968add184759bda0e0a9a1bde37b1"
+    }
+  ],
+  "postMigrationChecks": [
+    "48 table counts unchanged",
+    "valid and invalid support cursor",
+    "notification poll runtime execute preserved, status role denied",
+    "communication audit event constraint",
+    "runtime direct access to private communication tables denied"
+  ],
+  "jobs": [
+    {
+      "id": "lhdjd9n388",
+      "exit": 2,
+      "reason": "default sh did not support pipefail; no database operation"
+    },
+    {
+      "id": "24sdxax1ps",
+      "exit": 1,
+      "reason": "temporary initialization server restarted during restore"
+    },
+    {
+      "id": "1f8ox422ik",
+      "exit": 0,
+      "reason": "fixed final TCP readiness; owner/ACL restore"
+    },
+    {
+      "id": "8bzpml3qod",
+      "exit": 0,
+      "reason": "fixed-dump effective ACL and partial migration rehearsal"
+    }
+  ],
+  "privateEvidencePath": "/srv/pinuyumayan-validation/main-r73-acl.9o6wlwuq",
+  "sourceDatabaseModified": false,
+  "productionDeployed": false,
+  "completedWorkItems": [],
+  "limitations": [
+    "Source counts before and after dump matched, but not a shared exported snapshot or row-by-row content comparison.",
+    "Effective ACL comparisons cover three roles on selected non-system relations and product functions; not all role globals, column grants, grant options or topology.",
+    "Only 019/041/045 were applied on offline disposable clone; other prerequisite migrations, full real data mapping, production release and independent acceptance remain open.",
+    "No actual private backup bytes, credentials or member rows in Git."
+  ]
+}

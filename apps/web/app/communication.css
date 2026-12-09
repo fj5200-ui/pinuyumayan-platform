@@ -2,3 +2,5 @@
 .message-global-feedback{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
 
 .message-inbox-search{display:grid;gap:6px;min-width:0}.message-inbox-search label{font-weight:600}.message-inbox-search-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.message-inbox-search-controls input{flex:1 1 120px;min-width:0;width:100%;min-height:44px;box-sizing:border-box;padding:8px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.message-inbox-search-controls button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px}.message-search-icon{width:18px;height:18px;background:currentColor;mask:url("/pds/search.svg") center/contain no-repeat}.message-inbox-search small{color:var(--muted);overflow-wrap:anywhere}.message-inbox-search p{margin:0;overflow-wrap:anywhere}
+
+.conversation-draft{grid-column:1;font-size:.8rem;font-weight:600;color:var(--link)}.message-draft-notice{margin:0;color:var(--muted);font-size:.8rem;line-height:1.5}.message-history{overflow-anchor:none}

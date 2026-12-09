@@ -1,0 +1,25 @@
+{
+  "transitions": [
+    {
+      "transition": "prior",
+      "expected": 502,
+      "actual": 502
+    },
+    {
+      "transition": "candidate",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "transition": "rollback",
+      "expected": 502,
+      "actual": 502
+    },
+    {
+      "transition": "candidate-again",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "publicPorts": false
+}

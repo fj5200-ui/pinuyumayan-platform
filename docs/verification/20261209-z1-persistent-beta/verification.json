@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "implementationCodeCommits": [
+    "a66a5ccaa5469ef41a0a55a303cdf05fe59eb656",
+    "55d30f15706c27257bd485519cbb90592b16874a",
+    "00bdc44",
+    "c8523ce0a95c17fbd29e20ded0996941103cbf24"
+  ],
+  "releaseSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "apiImage": "sha256:050da71a92abd7b637cba020dbaaf8100bf5b85604f72b8039e2e3a7775f1b54",
+  "jobs": {
+    "freshReconciliation": "vz2sqt7t2j",
+    "persistentStage": "3axyvsf53n",
+    "firstPublicCutover": "jdfx0u0bui",
+    "loadPairedImage": "d2bx0vgj80"
+  },
+  "jobExitCodes": {
+    "vz2sqt7t2j": 0,
+    "3axyvsf53n": 0,
+    "jdfx0u0bui": 0,
+    "d2bx0vgj80": 0
+  },
+  "validation": {
+    "finalImageEdgeHttp": 46,
+    "originalValidationAccountsRejectedUsingMatchingPasswordsAndValidBffKey": 5,
+    "finalExternalHttpsMonitorReadbacks": 9,
+    "actualPrivateCaddyReloadTransitions": 4,
+    "countsAreSeparateAndRepeatedChecksNotSummed": true,
+    "webBrowserOrNativeDeviceTestsClaimed": false
+  },
+  "data": {
+    "freshSourceTables": 48,
+    "freshSourceRows": 31665,
+    "baseMigrationsCanonical": 42,
+    "missingMigrationsApplied": 24,
+    "through046PreservedTables": 61,
+    "through046PreservedSequences": 15,
+    "validationAccountsDeactivatedOnCopyOnly": 5,
+    "languageRecords": 13000,
+    "rightsRecords": 3605,
+    "publicLanguageRecords": 0,
+    "formalIdentityMappingVerified": false,
+    "sourceDatabaseWritten": false,
+    "sourcePreservationScope": "fresh dump content unchanged and all original restored columns verified before deliberate account quarantine; running source continues legitimate observations"
+  },
+  "publicBoundary": {
+    "origin": "https://beta-api.pinuyumayan.tw",
+    "before": 502,
+    "after": 200,
+    "identity": 404,
+    "native": 404,
+    "validation": 404,
+    "onlyReviewedPublicReadRoutesEnabled": true,
+    "privateApiOrigin": "http://10.77.64.12:4283",
+    "nativeLoginFlagAbsent": true
+  },
+  "media": {
+    "databaseAddress": "10.77.64.12:5433",
+    "permittedExistingWireGuardPeer": "10.77.64.13",
+    "managedSyntheticJob": 13,
+    "preexistingQueueRows": 0,
+    "priorSequencePosition": 12,
+    "status": "done",
+    "attempts": 1,
+    "publishAllowed": false,
+    "approvedCulturalAssetDeliveryClaimed": false
+  },
+  "notes": [
+    "No new fee, public identity activation, source database writes, schedules, or formal API container replacement.",
+    "Initial Python default user-agent was refused by the existing Cloudflare policy. Final nine probes use the existing truthful MAIN-Integration-Verify identifier; no Cloudflare policy changed.",
+    "A tentative assumption of twelve prior queue rows was corrected by readonly SQL: the queue was empty and its sequence was twelve.",
+    "The blue/green staging helper was codified from the successful observed command after execution; its AST and inputs are checked, not counted as another runtime test."
+  ],
+  "completedWorkItems": []
+}

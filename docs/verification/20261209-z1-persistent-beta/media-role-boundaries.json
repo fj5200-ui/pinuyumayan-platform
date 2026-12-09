@@ -1,0 +1,22 @@
+[
+  {
+    "connect": true,
+    "rolname": "pinu_media_producer_beta",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolbypassrls": false,
+    "identity_read": false,
+    "rolcreaterole": false,
+    "direct_queue_read": false
+  },
+  {
+    "connect": true,
+    "rolname": "pinu_media_worker_beta",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolbypassrls": false,
+    "identity_read": false,
+    "rolcreaterole": false,
+    "direct_queue_read": false
+  }
+]

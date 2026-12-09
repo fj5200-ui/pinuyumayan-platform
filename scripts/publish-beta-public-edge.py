@@ -18,7 +18,7 @@ def reload(container,data):return run(["docker","exec","-i",container,"caddy","r
 def proof_status():
  return int(run(["docker","exec",API,"node","--input-type=module","-e","const r=await fetch('http://beta-proof-edge:8080/healthz',{signal:AbortSignal.timeout(4000)});console.log(r.status)"]).decode())
 def public(url,method="GET"):
- req=urllib.request.Request(url,method=method,headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+ req=urllib.request.Request(url,method=method,headers={"User-Agent":"MAIN-Integration-Verify","Accept":"application/json"})
  try:
   with urllib.request.urlopen(req,timeout=15) as r:return {"url":url,"method":method,"status":r.status,"body":r.read(65536).decode(),"headers":{k.lower():v for k,v in r.headers.items()}}
  except urllib.error.HTTPError as e:return {"url":url,"method":method,"status":e.code,"body":e.read(65536).decode(),"headers":{k.lower():v for k,v in e.headers.items()}}

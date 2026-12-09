@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "image": "sha256:050da71a92abd7b637cba020dbaaf8100bf5b85604f72b8039e2e3a7775f1b54",
+  "container": "pinu-rebuild-beta-a494cfe-api",
+  "alias": "pinu-beta-read-api-a494cfe",
+  "privateApiOrigin": "http://10.77.64.12:4283",
+  "sameDatabase": "pinu-rebuild-beta-20261209t1414-data",
+  "oldContainerPreserved": "/pinu-rebuild-beta-20261209t1414-api",
+  "nativeFlagAbsent": true,
+  "nativeLoginStatus": 404,
+  "healthz": 200
+}

@@ -1,0 +1,167 @@
+{
+  "files": [
+    {
+      "file": "source-backup.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/source-backup.json",
+      "sha256": "34823b7c273fab35330911f68ed60dfd574208f7dfb553429a6eebd8ea5f86df",
+      "bytes": 629
+    },
+    {
+      "file": "fresh-reconciliation.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/reconcile.nu8_cn45/verification.json",
+      "sha256": "7fca5d223b31344f8fdb9477d3ef29c1cfbdf88bbc982c8b5d3d57d205b800bd",
+      "bytes": 5367
+    },
+    {
+      "file": "persistent-stage.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/persistent-stage.json",
+      "sha256": "68e453ba046676e5705ded45cef61730ba953636a6ae6a6b01ebffc1356c4e3a",
+      "bytes": 7425
+    },
+    {
+      "file": "migration-046.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/applied-migration-046.json",
+      "sha256": "e37cf480e17d73aadb157b463d4a9de3aa53d775c8899000fc3d3ae015685957",
+      "bytes": 3870
+    },
+    {
+      "file": "migration-046-data-before.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/migration-046-data-before.json",
+      "sha256": "87441efe369dcd4a241722be7205e525a00855483d242c95c6fb1a65a8c06f9b",
+      "bytes": 9097
+    },
+    {
+      "file": "migration-046-data-after.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/migration-046-data-after.json",
+      "sha256": "87441efe369dcd4a241722be7205e525a00855483d242c95c6fb1a65a8c06f9b",
+      "bytes": 9097
+    },
+    {
+      "file": "migration-046-sequences-before.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/migration-046-sequences-before.json",
+      "sha256": "529fc352ead67fabca447da5fc574e5ecd3dcb5fe57aa8087a7a813d9e53c5f4",
+      "bytes": 1733
+    },
+    {
+      "file": "migration-046-sequences-after.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/migration-046-sequences-after.json",
+      "sha256": "529fc352ead67fabca447da5fc574e5ecd3dcb5fe57aa8087a7a813d9e53c5f4",
+      "bytes": 1733
+    },
+    {
+      "file": "persistence-before.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/persistence-before.json",
+      "sha256": "118df7bd73de2ce680f338e3d78ef8aa8182d485cb364065a7e2398d49a933fa",
+      "bytes": 11654
+    },
+    {
+      "file": "persistence-after.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/persistence-after.json",
+      "sha256": "118df7bd73de2ce680f338e3d78ef8aa8182d485cb364065a7e2398d49a933fa",
+      "bytes": 11654
+    },
+    {
+      "file": "validation-account-quarantine.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/validation-account-quarantine.json",
+      "sha256": "5c72dadea2b0adb8a7aea5b023ec3bd54dfcfb5675d8dc0de66bacc0c47e9eb0",
+      "bytes": 458
+    },
+    {
+      "file": "quarantine-unchanged-columns-before.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/quarantine-unchanged-columns-before.json",
+      "sha256": "ba57e60f484f58079ff3a5442918a0f59ff7b81d4852cdfc3f23cc0514612eb9",
+      "bytes": 9097
+    },
+    {
+      "file": "quarantine-unchanged-columns-after.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/quarantine-unchanged-columns-after.json",
+      "sha256": "ba57e60f484f58079ff3a5442918a0f59ff7b81d4852cdfc3f23cc0514612eb9",
+      "bytes": 9097
+    },
+    {
+      "file": "media-wireguard.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/media-wireguard.json",
+      "sha256": "f9a9071d71fb01d2b07275310265ed14e10d72430e184162dd32a004d04e800a",
+      "bytes": 730
+    },
+    {
+      "file": "media-role-boundaries.json",
+      "sourcePath": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/media-role-boundaries.json",
+      "sha256": "10ebd003b41e6c9d383ca72a7c89e10dda7ed4c982e5d3cba4c21255ac5dd3fa",
+      "bytes": 473
+    },
+    {
+      "file": "edge-boundary-final.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/edge-proof-a494cfe.json",
+      "sha256": "a8992a6ecacb2557dd8dbc81f3d243e53186ed784f7f8a1f04291341930a672f",
+      "bytes": 9455
+    },
+    {
+      "file": "identity-quarantine-http.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/inactive-identity-a494cfe.json",
+      "sha256": "be7e202017da8cb601d4242bd57ca52081eba8905b8620a64d58e9bc47c205a2",
+      "bytes": 970
+    },
+    {
+      "file": "edge-rollback-proof.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/edge-rollback-proof.json",
+      "sha256": "22493269428e32cf544f7ddefee4817fd79b557bdc2331086832f1305c12403b",
+      "bytes": 407
+    },
+    {
+      "file": "initial-edge-publication.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/edge-publication.json",
+      "sha256": "3b25035fda78927cfe06db3aab5725ee393f4f341a0b39fe30484144bda190a9",
+      "bytes": 2052
+    },
+    {
+      "file": "same-source-publication.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/same-source-publication.json",
+      "sha256": "cd9397d9bc9ef393a1f0dfb198e29178c5a4b21cd841a90d2e4f99e796545147",
+      "bytes": 1357
+    },
+    {
+      "file": "public-final-monitor-readback.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/public-final-monitor-readback.json",
+      "sha256": "3a9e63b0864cff5420a734d932104bd719c0e5ca2656458edc5070e0de39e049",
+      "bytes": 2294
+    },
+    {
+      "file": "s3-cross-host-queue-readback.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/s3-cross-host-queue-readback.json",
+      "sha256": "9788e73e591ba4f06a350b7de68f8dda63cfc0238740de25ce3ba8204b631e16",
+      "bytes": 2109
+    },
+    {
+      "file": "runtime-cleanup-and-preservation.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/runtime-cleanup-and-preservation.json",
+      "sha256": "0b709df673a108ceeeefbea69f48e55a2f58c79d07aec8e68fb418f427cd326d",
+      "bytes": 2038
+    },
+    {
+      "file": "received-artifact-checksums.json",
+      "sourcePath": "/srv/pinuyumayan-validation/native-auth-release-import-a494cfe/z1-received-checksums.json",
+      "sha256": "b06d2834dcd860ce972159926b66046d557a71aad0ec8e71221bb7e407b22d49",
+      "bytes": 339
+    },
+    {
+      "file": "original-database-final-counts.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/pinu-rebuild-status-db-r01-final-counts.json",
+      "sha256": "11ea2d5a2f7de4a0e89b0e6cea48aefe905fbe361325a8520017d690e3de5836",
+      "bytes": 131
+    },
+    {
+      "file": "candidate-database-final-counts.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/pinu-rebuild-beta-20261209t1414-db-final-counts.json",
+      "sha256": "ed4499f9e70cd2c7e07c6f70be98375ef8675e3efa484c83994a7805f0db0134",
+      "bytes": 131
+    },
+    {
+      "file": "same-source-api-canary.json",
+      "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/same-source-api-canary.json",
+      "sha256": "42279a4c0de1c3b178e4443c4e991f2e6ceca6e63483b27bb7f6faa30aa70c0a",
+      "bytes": 488
+    }
+  ],
+  "count": 27
+}

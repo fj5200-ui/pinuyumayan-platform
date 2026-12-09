@@ -218,7 +218,7 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
         result = []
         # Resolve catalog OIDs as owner: denied schema USAGE must not turn an
         # ACL inspection into name-resolution failure under the runtime role.
-        objects = self.json_sql(container, "SELECT jsonb_build_object('messages','platform_communication.messages'::regclass::oid,'read','platform_communication.read(uuid,uuid,jsonb)'::regprocedure::oid,'ledger','platform_migrations.verified_history'::regclass::oid);")
+        objects = self.json_sql(container, "SELECT jsonb_build_object('messages','platform_communication.messages'::regclass::oid::bigint,'read','platform_communication.read(uuid,uuid,jsonb)'::regprocedure::oid::bigint,'ledger','platform_migrations.verified_history'::regclass::oid::bigint);")
         if not all(type(v) is int and v > 0 for v in objects.values()):
             raise Failure("runtime probe object lookup failed")
         for role, secret in [("status_reader_writer", "status"), ("pinu_identity_runtime", "identity")]:
@@ -463,7 +463,7 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
         print("RECONCILIATION_PASS " + json.dumps({"sourceCommit": source, "referenceMigrations": len(files), "reconciliationMigrations": len(RECONCILE_NUMBERS), "originalTablesPreserved": len(before), "functionalSqlFiles": len(test_results)}, ensure_ascii=False), flush=True)
         return 0
     except (Failure, subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
-        json_write(stage / "failure.json", {"at": stamp(), "phase": runner.phase, "type": type(exc).__name__, "sourceDatabaseConnected": False})
+        json_write(stage / "failure.json", {"at": stamp(), "phase": runner.phase, "type": type(exc).__name__, "reason": str(exc) if isinstance(exc, Failure) else "command failed or timed out; inspect private stage", "sourceDatabaseConnected": False})
         print("RECONCILIATION_FAILED phase=" + runner.phase + "; inspect private stage logs", file=sys.stderr)
         return 1
     finally:

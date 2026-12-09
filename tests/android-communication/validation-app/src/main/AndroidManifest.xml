@@ -1,9 +1,0 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<uses-permission android:name="android.permission.INTERNET"/>
-<application android:label="Pinuyumayan Native Communication Validation" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:networkSecurityConfig="@xml/validation_network">
-<activity android:name=".CommunicationProofActivity" android:exported="false"/>
-<activity android:name=".CommunicationVisualActivity" android:exported="false"/>
-</application>
-<instrumentation android:name=".CommunicationProofRunner" android:targetPackage="tw.pinuyumayan.validation.communication" android:functionalTest="true"/>
-<instrumentation android:name=".CommunicationVisualRunner" android:targetPackage="tw.pinuyumayan.validation.communication" android:functionalTest="true"/>
-</manifest>

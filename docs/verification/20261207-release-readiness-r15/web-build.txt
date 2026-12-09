@@ -1,108 +1,0 @@
-#0 building with "default" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 643B done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/pinu-main-zlib-web:20261207-r01
-#2 DONE 0.0s
-
-#3 [internal] load .dockerignore
-#3 transferring context: 2B done
-#3 DONE 0.0s
-
-#4 [1/2] FROM docker.io/library/pinu-main-zlib-web:20261207-r01@sha256:d99ad03511473116f42647becd3bac640b59c189acff2ce8f0fcb484f79afe7b
-#4 resolve docker.io/library/pinu-main-zlib-web:20261207-r01@sha256:d99ad03511473116f42647becd3bac640b59c189acff2ce8f0fcb484f79afe7b 0.0s done
-#4 DONE 0.1s
-
-#5 [2/2] RUN apt-get update && apt-cache policy libpam0g libpam-modules libpam-modules-bin libpam-runtime && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade libpam0g libpam-modules libpam-modules-bin libpam-runtime && for p in libpam0g libpam-modules libpam-modules-bin libpam-runtime; do dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$p")" ge 1.5.2-6+deb12u3 || exit 1; done && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge 1:1.2.13.dfsg-1+deb12u1 && rm -rf /var/lib/apt/lists/*
-#5 0.216 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-#5 0.230 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-#5 0.230 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
-#5 0.336 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-#5 0.426 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-#5 0.507 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
-#5 2.048 Fetched 9427 kB in 2s (5132 kB/s)
-#5 2.048 Reading package lists...
-#5 3.920 libpam0g:
-#5 3.920   Installed: 1.5.2-6+deb12u2
-#5 3.920   Candidate: 1.5.2-6+deb12u3
-#5 3.920   Version table:
-#5 3.920      1.5.2-6+deb12u3 500
-#5 3.920         500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
-#5 3.920  *** 1.5.2-6+deb12u2 500
-#5 3.921         500 http://deb.debian.org/debian bookworm/main amd64 Packages
-#5 3.921         100 /var/lib/dpkg/status
-#5 3.921 libpam-modules:
-#5 3.921   Installed: 1.5.2-6+deb12u2
-#5 3.921   Candidate: 1.5.2-6+deb12u3
-#5 3.921   Version table:
-#5 3.921      1.5.2-6+deb12u3 500
-#5 3.921         500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
-#5 3.921  *** 1.5.2-6+deb12u2 500
-#5 3.921         500 http://deb.debian.org/debian bookworm/main amd64 Packages
-#5 3.921         100 /var/lib/dpkg/status
-#5 3.921 libpam-modules-bin:
-#5 3.921   Installed: 1.5.2-6+deb12u2
-#5 3.921   Candidate: 1.5.2-6+deb12u3
-#5 3.921   Version table:
-#5 3.921      1.5.2-6+deb12u3 500
-#5 3.921         500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
-#5 3.921  *** 1.5.2-6+deb12u2 500
-#5 3.921         500 http://deb.debian.org/debian bookworm/main amd64 Packages
-#5 3.921         100 /var/lib/dpkg/status
-#5 3.921 libpam-runtime:
-#5 3.921   Installed: 1.5.2-6+deb12u2
-#5 3.921   Candidate: 1.5.2-6+deb12u3
-#5 3.921   Version table:
-#5 3.921      1.5.2-6+deb12u3 500
-#5 3.921         500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
-#5 3.921  *** 1.5.2-6+deb12u2 500
-#5 3.924         500 http://deb.debian.org/debian bookworm/main amd64 Packages
-#5 3.924         100 /var/lib/dpkg/status
-#5 3.936 Reading package lists...
-#5 4.778 Building dependency tree...
-#5 4.990 Reading state information...
-#5 5.266 Suggested packages:
-#5 5.266   libpam-doc
-#5 5.303 The following packages will be upgraded:
-#5 5.303   libpam-modules libpam-modules-bin libpam-runtime libpam0g
-#5 5.332 4 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
-#5 5.332 Need to get 623 kB of archives.
-#5 5.332 After this operation, 5120 B of additional disk space will be used.
-#5 5.332 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
-#5 5.334 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
-#5 5.336 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
-#5 5.338 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
-#5 5.521 debconf: delaying package configuration, since apt-utils is not installed
-#5 5.570 Fetched 623 kB in 0s (23.2 MB/s)
-#5 5.598 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-#5 5.605 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
-#5 5.619 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
-#5 5.721 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
-#5 5.866 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-#5 5.874 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
-#5 5.878 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
-#5 5.983 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
-#5 6.022 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-#5 6.029 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
-#5 6.157 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
-#5 6.353 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
-#5 6.376 Installing new version of config file /etc/security/namespace.init ...
-#5 6.415 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-#5 6.425 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
-#5 6.435 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
-#5 6.542 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
-#5 6.834 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-#5 DONE 6.9s
-
-#6 exporting to image
-#6 exporting layers
-#6 exporting layers 0.2s done
-#6 exporting manifest sha256:d8d8c135fa2c975b454ca1c0cfd3e40e0ab30acbf321939226868b60810c0077 done
-#6 exporting config sha256:73ec50f9bd7f1f89777bb269617bcd870d51a7441877ffc7a59a6f32fbc14b57 0.0s done
-#6 exporting attestation manifest sha256:68fec2097b22afc14ec6d8684605be3967e36cef07f1b47811560ae4028658f1 0.0s done
-#6 exporting manifest list sha256:06d2226cbc5ccea9234c6239e20bdebbcfff08fb465a9f7b4883e358e7384555 0.0s done
-#6 naming to docker.io/library/pinu-main-pam-web:20261207-r15 done
-#6 unpacking to docker.io/library/pinu-main-pam-web:20261207-r15 0.1s done
-#6 DONE 0.4s

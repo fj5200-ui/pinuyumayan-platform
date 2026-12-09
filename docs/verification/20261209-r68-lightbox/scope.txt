@@ -1,7 +1,0 @@
-R68 component browser validation (not a product media route or rights/publication acceptance).
-Base: 567e30878e94407bcd0ca3a205cdeb2ad813395b
-Z.ai dev/w1: 72c51101a22cd911954f7eda64278d2cef2a2a5b
-Retains R67 main. Selectively adopts integral index guard, stable dialog and captured event targets from earlier R54 changes, plus explicit restoration of the opener and no focus stealing during navigation.
-Actual React production runtime, Chromium in network-none Playwright image, read-only source/dependency mounts. Synthetic SVG images for this component test only; no actual cultural image or route claimed.
-Original 1/3, corrected 3/3; media Node 23/23, Web TS noEmit exit 0; receipt unit tests 8/8. No full browser route, VideoPlayer, actual culture asset, full production deployment or completed work item.
-Reproduce: run tests/r68-lightbox-browser.cjs in existing local Playwright image (mcr.microsoft.com/playwright:v1.65.1-noble), mount exact repository at /review read-only and known compatible Playwright+React+TypeScript deps at /deps read-only, NODE_PATH=/deps, --network none.

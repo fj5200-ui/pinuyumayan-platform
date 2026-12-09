@@ -1,9 +1,0 @@
-BEGIN
-SET
-DO
-psql:<stdin>:34: NOTICE:  PASS fk orphan scan clean across 66 constraints
-psql:<stdin>:58: NOTICE:  PASS live sessions belong to active validation accounts
-psql:<stdin>:58: NOTICE:  PASS every member account carries base member/self grant
-DO
-psql:<stdin>:58: NOTICE:  PASS audit integrity with event whitelist present
-COMMIT

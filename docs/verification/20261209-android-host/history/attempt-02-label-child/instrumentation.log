@@ -1,3 +1,0 @@
-INSTRUMENTATION_RESULT: failure=IllegalStateException: Timeout: labelled reduced motion control
-INSTRUMENTATION_RESULT: status=FAIL
-INSTRUMENTATION_CODE: 0

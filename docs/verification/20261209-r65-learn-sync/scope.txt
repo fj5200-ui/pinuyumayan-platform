@@ -1,4 +1,0 @@
-Android isolated worktree: /srv/pinuyumayan-validation/main-r65-learn.Tv65ifeP/review
-Base: 5376875f0f1b74e281db12cc90a8e02ed328f819
-Exact transferred patch SHA256: a758014297cce459fd8337fba4e851316ca4202c82c92a09b6ad7bfa9ff8d72c
-Test runner: scripts/jvm-regression.sh; job qx6126kuxx exit 0; 160 tests, 0 failures; JVM only, not live Android API/APK.

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="tw.pinuyumayan.network.LivePublicApiProbeTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-08T09:02:22.046Z" hostname="vps3628187" time="0.008">
-  <properties/>
-  <testcase name="observeConfiguredRealEndpoints" classname="tw.pinuyumayan.network.LivePublicApiProbeTest" time="0.008">
-    <skipped/>
-  </testcase>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

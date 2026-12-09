@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "tests": 3,
-  "failures": 0,
-  "sourceCommit": "92ad45b7aa6367dde61a2ee98250dacd8931df07",
-  "nativeR5Commit": "3a52cb4084fe99762e143a50e8ae8c69eae403cd",
-  "scope": "Android library local JVM contract tests, not emulator playback",
-  "sourceArchiveSha256": "3164714edbbbc09c81ce3ff87476bb0789f80e08d905b64af6a17c0c18fca4ca"
-}

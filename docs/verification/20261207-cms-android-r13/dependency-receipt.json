@@ -1,8 +1,0 @@
-{
-  "coordinate": "com.google.errorprone:error_prone_annotations:2.27.0",
-  "source": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar",
-  "publisherSha1": "91b2c29d8a6148b5e2e4930f070d4840e2e48e34",
-  "sha256": "24c923372c58e35d0b9f16a028929bb9aedc77521867c274f2bd0735df5ba1f5",
-  "bytes": 19370,
-  "scope": "isolated Maven cache repair only"
-}

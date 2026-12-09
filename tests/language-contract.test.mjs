@@ -1,6 +1,0 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import {parseLanguageQuery,queryString,languageValidationEnabled,licenseUrl,isLanguageEntry,isLanguageResult} from "../packages/platform-contract/language.ts";
-test("language query has strict bounded pagination and exact dialect/source filters",()=>{assert.deepEqual(parseLanguageQuery({q:"  一  ",dialect:"Nanwang",page:"2"}),{q:"一",dialect:"Nanwang",source:"all",audio:"all",page:2,limit:20});for(const x of [{page:"0"},{limit:"51"},{dialect:"unknown"},{q:["x","y"]},{extra:"1"},{page:"1000000"}])assert.equal(parseLanguageQuery(x),null);assert.ok(queryString(parseLanguageQuery({q:"a&b"})).includes("q=a%26b"));});
-test("search normalizes query but never rewrites stored source spelling",()=>{assert.equal(parseLanguageQuery({q:"e\u0301"}).q,"é");assert.equal(languageValidationEnabled("old"),false);assert.equal(languageValidationEnabled("rebuild-20261206-1820"),true);});
-test("empty public response is valid, source approval is not implied by declared license",()=>{const v={schemaVersion:"1.0.0",generation:"rebuild-20261206-1820",scope:"public",total:0,page:1,limit:20,items:[],counts:[]};assert.ok(isLanguageResult(v));assert.equal(isLanguageEntry({declaredLicense:"CC BY-NC 4.0"}),false);assert.equal(licenseUrl("CC BY-NC-SA 4.0"),"https://creativecommons.org/licenses/by-nc-sa/4.0/");});

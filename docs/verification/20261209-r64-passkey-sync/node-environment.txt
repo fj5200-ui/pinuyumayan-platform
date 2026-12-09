@@ -1,2 +1,0 @@
-Z1 full Node initial load: 354 passed, 1 test file failed (react absent in API-only deps); W1 same package-lock and full dependencies: 369/369, 0 skipped.
-W1 missing R63 worktree dependency path corrected to R62 lock-identical deps; no package install.

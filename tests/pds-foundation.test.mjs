@@ -1,8 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {foreground,contrast,layoutSpacing,navigationColors,motion,mix} from '../packages/pds-foundation/navigation.mjs';
-test('V2.9 700px container boundary',()=>{assert.deepEqual(layoutSpacing(700),{section:30,card:16,control:8});assert.deepEqual(layoutSpacing(701),{section:36,card:20,control:10});assert.throws(()=>layoutSpacing(-1));});
-test('V2.9 timing',()=>{assert.equal(motion.hero,920);assert.equal(motion.page,420);assert.equal(motion.drawer,440);});
-test('contrast sampled across RGB cube and all neutral tones',()=>{const colors=[];for(let r=0;r<=255;r+=17)for(let g=0;g<=255;g+=17)for(let b=0;b<=255;b+=17)colors.push([r,g,b]);for(let i=0;i<=255;i++)colors.push([i,i,i]);for(const c of colors)assert.ok(contrast(c,foreground(c))>=4.5,c.join(','));});
-test('nav ends on actual theme backgrounds and stays legible',()=>{for(const pageBackground of [[241,243,248],[21,21,27]]){for(let p=-1;p<4;p+=.125){const base={palettes:[[255,20,10],[2,6,120],[10,220,90],[240,230,130]],position:p,extent:600,barHeight:64,pageBackground};const start=navigationColors({...base,offset:0}),end=navigationColors({...base,offset:600});assert.equal(start.blend,0);assert.equal(end.blend,1);assert.deepEqual(end.background,pageBackground);for(let o=0;o<=600;o+=20)assert.ok(navigationColors({...base,offset:o}).contrast>=4.5);}}});
-test('palette interpolation and input guards',()=>{assert.deepEqual(mix([0,0,0],[100,200,50],.5),[50,100,25]);assert.throws(()=>navigationColors({palettes:[]}));assert.throws(()=>mix([0,0,0],[256,0,0],.5));});

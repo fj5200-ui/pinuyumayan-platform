@@ -1,4 +1,0 @@
-kotlinc 2.3.0 (Kotlin/JVM) + JUnit 4.13.2 on JVM
-source: apps/android/media-core/src/main/kotlin/tw/pinuyumayan/media/{PlaybackQueue,PlaybackResume,RangeRequest,BackgroundPlaybackPolicy,OfflinePlaybackPermission}.kt
-test: apps/android/media-core/src/test/kotlin/tw/pinuyumayan/media/PlaybackEngineTest.kt
-result: OK (13 tests)

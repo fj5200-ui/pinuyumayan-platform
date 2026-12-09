@@ -1,8 +1,0 @@
-{
-  "status": "BLOCKED",
-  "scope": "Android VPS host direct HTTPS request to existing S3 version-pinned audio endpoint",
-  "observedHttpStatus": 403,
-  "source": "MAIN executed host urllib HEAD verification; first sample rejected; no retries or protection changes",
-  "nativePlayback": "NOT VERIFIED",
-  "next": "Inspect WAF/access logs and approved delivery policy without bypass; verify real Android Media3 client and emulator."
-}

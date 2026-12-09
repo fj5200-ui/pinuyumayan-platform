@@ -1,5 +1,0 @@
-INSTRUMENTATION_RESULT: failure=IllegalStateException: Timeout: ambiguous send retry
-INSTRUMENTATION_RESULT: passed=native inbox opens existing authorized communication thread
-conversation draft survives back navigation
-INSTRUMENTATION_RESULT: status=FAIL
-INSTRUMENTATION_CODE: 0

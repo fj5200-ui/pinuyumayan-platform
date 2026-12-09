@@ -1,8 +1,0 @@
-FAIL URL normalization escape Expected values to be strictly equal: + actual - expected  + { +   action: 'update', +   bucket: 'public', +   edgeUrls: [ +     'https://media.pinuyumayan.tw/public/../private/x.wav', +     'https://media.pinuyumayan.tw/public/../private/x
-FAIL reserved URL chars Expected values to be strictly equal: + actual - expected  + 'https://media.pinuyumayan.tw/public/a?#聲.wav' - 'https://media.pinuyumayan.tw/public/a%3F%23%E8%81%B2.wav' 
-FAIL revoke all derivatives Expected values to be strictly equal:  1 !== 3 
-FAIL invalid quarantine key Missing expected exception.
-FAIL invalid restore reason Expected values to be strictly equal:  'x' !== null 
-FAIL nested quarantine Missing expected exception.
-FAIL invalid event action Expected values to be strictly equal: + actual - expected  + { +   action: 'unexpected', +   bucket: 'public', +   edgeUrls: [ +     'https://media.pinuyumayan.tw/public/a.wav', +     'https://media.pinuyumayan.tw/public/a.m4a', +     'http
-TOTAL 7 FAIL 7

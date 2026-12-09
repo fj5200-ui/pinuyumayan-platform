@@ -1,4 +1,0 @@
-INSERT 0 1
-INSERT 0 1
-NOTICE:  PASS existing preference version and prior settings retained; support attention defaults true
-DO

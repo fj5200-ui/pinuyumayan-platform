@@ -1,1 +1,0 @@
-import {ContentDetail} from "../../../components/content-pages";import "../../editorial.css";export const dynamic="force-dynamic";export default async function Page({params}:{params:Promise<{slug:string}>}){return <ContentDetail kind="news" slug={(await params).slug}/>;}

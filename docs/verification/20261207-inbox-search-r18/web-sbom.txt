@@ -1,9 +1,0 @@
-2026-12-07T16:49:35+08:00	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
-2026-12-07T16:49:35+08:00	INFO	Detected OS	family="debian" version="12.15"
-2026-12-07T16:49:35+08:00	INFO	Number of language-specific files	num=1
-
-📣 [34mNotices:[0m
-  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
-
-To suppress version checks, run Trivy scans with the --skip-version-check flag
-

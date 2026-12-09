@@ -1,1 +1,0 @@
-import {HeritageList} from "../../components/heritage-pages";import "../editorial.css";import "../heritage.css";export const dynamic="force-dynamic";export const metadata={title:"文化探索"};export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){return <HeritageList kind="culture" params={await searchParams}/>;}

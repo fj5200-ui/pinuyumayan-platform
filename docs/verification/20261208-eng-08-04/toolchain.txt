@@ -1,3 +1,0 @@
-toolchain: kotlinc 2.3.0 (Kotlin/JVM) + JUnit 4.13.2; gradle 8.13 AGP 8.13.2 Compose (PDS_RD_MAVEN=/tmp/pds-rd-maven fallback google()/mavenCentral)
-gradle: :language-core:compileReleaseKotlin + :language-core:testReleaseUnitTest BUILD SUCCESSFUL (39s)
-scope: pure-JVM engines (Course/Practice/Review/Sync) kotlinc-verified; Compose screens gradle-verified

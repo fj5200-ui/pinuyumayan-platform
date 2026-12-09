@@ -1,7 +1,0 @@
-PASS API and BFF have identical current totals and facets
-PASS browser renders the same count as live API
-PASS revocation removes five entries across source types
-PASS withdrawn related target absent from global endpoint
-PASS browser retains only still published knowledge
-PASS withdrawn related target absent from knowledge endpoint
-PASS withdrawn source endpoint returns 404

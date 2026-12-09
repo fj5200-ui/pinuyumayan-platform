@@ -1,1 +1,0 @@
-Android SDK API 36 compile exit 0; AndroidKeystoreBox class present. No device execution asserted.

@@ -1,8 +1,0 @@
-{
-  "README.md": "3f626a4780cafa6cb1174c511e39650196807fc4501e85b4992438772545fabc",
-  "backup-inventory.json": "af9df966e913ebd86676320702dc9ac8ddb7d0f045d7f0ec80ca298b443c15e6",
-  "inventory.sql": "0054a5f761b0ef7f665b84aee13d70f5dca136f751309a6a58361f3190b4fede",
-  "legacy-restore.json": "f010591a3d5302544fc39f8db7728df1b6c679592aba0480431e25fd82ecf634",
-  "migration-markers.json": "1f0bce61f131405a71dd063f238b7b646650a786c8f8120ba147580cafcec6b0",
-  "rebuild-validation.json": "353b4c8d827dc3689888ac803f40c7eaac85055ea8802e756709ec9fb1aff515"
-}

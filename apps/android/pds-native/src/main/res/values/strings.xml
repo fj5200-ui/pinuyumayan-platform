@@ -1,3 +1,0 @@
-<resources>
-<string name="pds_play">Play</string><string name="pds_pause">Pause</string><string name="pds_no_source">No audio source</string><string name="pds_buffering">Buffering</string><string name="pds_error">Playback unavailable</string><string name="pds_no_waveform">Waveform unavailable</string><string name="pds_playing">Playing</string><string name="pds_ready">Ready</string><string name="pds_loading">Loading</string><string name="pds_show_controls">Show video controls</string>
-</resources>

@@ -1,5 +1,0 @@
-99b83be3451be467a685fa3ef02a8613e4eb0dc48aa828fafe61c3379ea5bc09  apps/api/migrations/023-search-knowledge-relationships.sql
-f9c8d141ec68e93fc886b4c15ba747a99907bad67f3ea38d0078a7966a8a30a8  apps/api/src/knowledge.ts
-acd0cbd1c8e2a2403f3eb2552b9b1bc11dc6967ff8365091983468ceb31652bf  tests/r37-search-browser.mjs
-d684a342d0823f2bb9ee3742d1c3626785706c2ecd3e618b95585ae33ecfd146  tests/r37-search-http-seed.sql
-a339b3d9e87158084de80c9c076fa532587c4f3354ba9ba08552201862ac731d  tests/r37-search-lifecycle.sql

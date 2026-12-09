@@ -1,4 +1,0 @@
-NOTICE:  PASS fk orphan scan clean across 83 constraints
-NOTICE:  PASS live sessions belong to active validation accounts
-NOTICE:  PASS every member account carries base member/self grant
-NOTICE:  PASS audit integrity with event whitelist present

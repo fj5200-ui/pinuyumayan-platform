@@ -1,1 +1,0 @@
-Kotlin source compile against Android API 36 android.jar: exit 0; no emulator or hardware Keystore execution; JVM suite 22/22, AndroidKeystoreBox excluded from JVM execution.

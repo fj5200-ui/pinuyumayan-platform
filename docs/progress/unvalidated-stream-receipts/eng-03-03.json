@@ -1,1 +1,0 @@
-{"receiptSchema":"pinu.receipt/1","id":"eng-03-03","status":"implemented","branch":"dev/w1","commit":"d66cc98","fullCommit":"d66cc98c35e207b53576a59f3add65eec194d013","tests":{"passed":282,"total":282},"evidence":["apps/web/lib/playback-queue.ts","tests/playback-queue.test.mjs"],"generatedAt":"2026-12-08T10:01:06Z","generator":"w1-stream"}

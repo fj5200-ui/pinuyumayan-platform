@@ -1,6 +1,0 @@
-{"level":"info","ts":1796797914.9640403,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
-{"level":"info","ts":1796797914.965611,"msg":"adapted config to JSON","adapter":"caddyfile"}
-{"level":"info","ts":1796797915.2727258,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
-{"level":"info","ts":1796797915.276987,"msg":"adapted config to JSON","adapter":"caddyfile"}
-{"level":"info","ts":1796798022.7441201,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
-{"level":"info","ts":1796798022.7457922,"msg":"adapted config to JSON","adapter":"caddyfile"}

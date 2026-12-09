@@ -1,1 +1,0 @@
-ba29a717b3871a732037aa07e4a31deeafc11082988b4b0c7fdf963c749f583c  apps/api/migrations/024-search-governance.sql

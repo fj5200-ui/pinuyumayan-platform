@@ -1,7 +1,0 @@
-{
-  "status": "BLOCKED",
-  "executed": false,
-  "reason": "Tool safety check rejected authenticated browser regression command. No authenticated workflow publication, restoration or browser acceptance claimed.",
-  "activeHomeRevision": 1,
-  "publicApprovedImages": 0
-}

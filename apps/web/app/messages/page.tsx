@@ -1,3 +1,0 @@
-import {redirect} from "next/navigation";import {sessionToken} from "../../lib/identity-upstream";import {MessagesWorkspace} from "../../components/messages-workspace";import {isUuid} from "../../../../packages/platform-contract/identity.ts";
-export const dynamic="force-dynamic";export const metadata={title:"私人訊息",robots:{index:false,follow:false}};
-export default async function Page({searchParams}:{searchParams:Promise<{id?:string}>}){if(!await sessionToken())redirect("/login?next=/messages");const p=await searchParams;return <main id="main" className="content communication-page"><h1>私人訊息</h1><MessagesWorkspace initialId={isUuid(p.id)?p.id:null}/></main>;}

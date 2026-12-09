@@ -1,5 +1,0 @@
-Web/API test source: 072a14ffc16d090b9b65a5a2f959c67c8eeed91b
-Android test source: 1ec8978de9280a9384116103b16438c5dacd7f6d
-Integrated source: 1d02f1ebdb5ecfb2a512274d6514a4b47d7dd58f
-Verified API/Web/tests/packages tree unchanged after native merge; Android tree identical to reviewed native candidate.
-No real provider delivery, device interaction, browser E2E or production deployment implied.

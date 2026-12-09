@@ -1,3 +1,0 @@
-INSTRUMENTATION_RESULT: failure=NoSuchElementException: Collection contains no element matching the predicate.
-INSTRUMENTATION_RESULT: status=FAIL
-INSTRUMENTATION_CODE: 0

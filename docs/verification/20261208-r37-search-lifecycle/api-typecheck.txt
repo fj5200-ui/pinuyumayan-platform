@@ -1,1 +1,0 @@
-TypeScript noEmit, incremental=false: exit 0

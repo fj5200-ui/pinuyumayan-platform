@@ -1,1 +1,0 @@
-PASS isolated fixture containers, data volume, network and temporary test secrets removed

@@ -1,4 +1,0 @@
-{
-  "originalSha256": "72eea69876d63c984dfe2b3c806fbc700b2c38a6f89285ddf06e28853f044215",
-  "normalization": "Trailing terminal carriage returns/whitespace and EOF blank lines removed; raw log retained in W1 isolated stage."
-}

@@ -1,9 +1,0 @@
-{
-  "sourceCommit": "98b5db36093421f6a95f2094e92daa9449c7942e",
-  "releaseDirectory": "/opt/pinuyumayan/media-worker/releases/98b5db36093421f6a95f2094e92daa9449c7942e",
-  "fileCount": 159,
-  "manifestSha256": "70aec95a11ce25628bd65608ebf161898009e8c7b916ca915173fae49f36bfe9",
-  "unitSha256": "ab3e4fe37280e06289c291329b78a58ca475cb46764df5e0e3c21d471b4bb954",
-  "configSha256": "2a15ff01971c2dec4b20c765685f415879624c5d37f004f8aaeaf5e76a799c23",
-  "installedNotStarted": true
-}

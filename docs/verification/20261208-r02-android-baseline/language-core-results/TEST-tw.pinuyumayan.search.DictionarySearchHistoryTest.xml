@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="tw.pinuyumayan.search.DictionarySearchHistoryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T09:02:22.073Z" hostname="vps3628187" time="0.01">
-  <properties/>
-  <testcase name="dictionaryRecordsOnlyCompletedExplicitTermsAndRejectsInvalidPersistedTerms" classname="tw.pinuyumayan.search.DictionarySearchHistoryTest" time="0.004"/>
-  <testcase name="dictionaryLiteralsRoundTripThroughTheScopedHistoryCodec" classname="tw.pinuyumayan.search.DictionarySearchHistoryTest" time="0.006"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

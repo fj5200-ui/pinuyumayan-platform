@@ -1,1 +1,0 @@
-import {HeritageList} from "../../components/heritage-pages";import "../editorial.css";import "../heritage.css";export const dynamic="force-dynamic";export const metadata={title:"部落與地點"};export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){return <HeritageList kind="places" params={await searchParams}/>;}

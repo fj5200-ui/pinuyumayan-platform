@@ -1,9 +1,0 @@
-MAIN R66: eng-29-05 partial implementation and verification, no completion claim.
-Base: 8b408a8ef7cac777e10e5d108d47cc84851373a6
-Source: 2003bc20f36cba006e27c7104eb2b0a18875cef8
-Android isolated worktree: /srv/pinuyumayan-validation/main-r66-journal.gmi0aB9b/review
-Job 0621x00c7t exit 0: 168/168 JVM; 8 new tests, real encrypted file roundtrip, ACK and high-water persistence, failed writes, stale writer, account and key isolation, tampered bytes, restored capacity and invalid snapshots. API36 adapter compile succeeded. JVM disk fixture is not Android AtomicFile or hardware Keystore execution.
-Tree matched on Android and W1: 8ae5831c79aa911afbb82fdc0cfa5b8af8d00f00
-Patch SHA256: 968ae77a55d8d1bec9d3179cec2f0889dfde464c2b55eabb633959ecab0735d4
-Android adapter not yet called by native lifecycle/UI or real API. No APK/device/runtime validation; no deployed schema or service changes. No completed work items.
-Media TLS read-only verification: proxied media DNS A resolves to the existing L1 origin, not S3. L1 direct TLS using media SNI fails, whereas apex SNI verifies. L1 certificate inventory does not list media. No DNS, TLS or proxy changes; coordinate with MANAGER on existing issue and check actual approved media route.

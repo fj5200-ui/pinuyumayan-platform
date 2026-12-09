@@ -1,0 +1,23 @@
+{
+  "syntheticVideoBytes": 5094,
+  "results": [
+    {
+      "name": "retry reloads actual failed source",
+      "status": "FAIL",
+      "message": "page.waitForFunction: Timeout 5000ms exceeded.",
+      "errors": []
+    },
+    {
+      "name": "changing source clears failed status",
+      "status": "FAIL",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '無法載入影片來源，請點擊重試。'\n- ''\n",
+      "errors": []
+    },
+    {
+      "name": "real playback end clears resume and playing flag",
+      "status": "FAIL",
+      "message": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: '播放', exact: true })\n",
+      "errors": []
+    }
+  ]
+}

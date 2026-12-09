@@ -1,0 +1,29 @@
+{
+  "syntheticVideoBytes": 5437,
+  "results": [
+    {
+      "name": "retry reloads actual failed source",
+      "status": "FAIL",
+      "message": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#switch') to be visible\n",
+      "errors": [
+        "Unexpected module ./status.ts"
+      ]
+    },
+    {
+      "name": "changing source clears failed status",
+      "status": "FAIL",
+      "message": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#switch') to be visible\n",
+      "errors": [
+        "Unexpected module ./status.ts"
+      ]
+    },
+    {
+      "name": "real playback end clears resume and playing flag",
+      "status": "FAIL",
+      "message": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#switch') to be visible\n",
+      "errors": [
+        "Unexpected module ./status.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "syntheticVideoBytes": 5238,
+  "results": [
+    {
+      "name": "retry reloads actual failed source",
+      "status": "PASS"
+    },
+    {
+      "name": "changing source clears failed status",
+      "status": "PASS"
+    },
+    {
+      "name": "real playback end clears resume and playing flag",
+      "status": "PASS"
+    },
+    {
+      "name": "touch playback hides controls and touching video reveals them",
+      "status": "PASS"
+    }
+  ]
+}

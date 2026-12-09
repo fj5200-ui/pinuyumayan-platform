@@ -49,6 +49,25 @@ def main():
   canonical=json.loads((args.schema_verification.parent/'canonical-catalog.json').read_text())
   assert mod.digest(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())==verification['canonicalSchemaSha256']
   differences={k:{'canonical':canonical[k],'actual':catalog[k]} for k in canonical if canonical[k]!=catalog[k]}
+  mod.json_write(stage/'catalog-before-restore-acl-fix.json',differences)
+  corrections=[]
+  if differences:
+   # A restored identity sequence can retain an explicit owner USAGE ACL while
+   # losing owner SELECT/UPDATE. Correct only this observed, exact ACL delta.
+   name='platform_geo.audit_id_seq'
+   expected_acl=[{'kind':'relation','name':name,'grantee':'pinu_owner','grantor':'pinu_owner','grantable':False,'privilege':p} for p in ['SELECT','UPDATE','USAGE']]
+   actual_acl=[x for x in catalog['acl'] if x['name']==name and x['kind']=='relation']
+   canonical_acl=[x for x in canonical['acl'] if x['name']==name and x['kind']=='relation']
+   absent=[x for x in canonical['acl'] if x not in catalog['acl']]
+   extra=[x for x in catalog['acl'] if x not in canonical['acl']]
+   sequence=[x for x in catalog['relations'] if x['schema']=='platform_geo' and x['name']=='audit_id_seq']
+   if set(differences)=={'acl'} and canonical_acl==expected_acl and actual_acl==expected_acl[2:] and absent==expected_acl[:2] and not extra and len(sequence)==1 and sequence[0]['owner']=='pinu_owner' and sequence[0]['kind']=='S':
+    r.sql(db,'GRANT SELECT,UPDATE ON SEQUENCE platform_geo.audit_id_seq TO pinu_owner;','restore-sequence-owner-acl.log')
+    corrections.append({'object':name,'action':'restore-owner-select-update','before':actual_acl,'after':expected_acl})
+    catalog=r.catalog(db);catalog_hash=mod.digest(json.dumps(catalog,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
+    mod.json_write(stage/'restored-catalog.json',catalog)
+    differences={k:{'canonical':canonical[k],'actual':catalog[k]} for k in canonical if canonical[k]!=catalog[k]}
+  mod.json_write(stage/'reviewed-restore-corrections.json',corrections)
   mod.json_write(stage/'catalog-differences.json',differences)
   if catalog_hash!=verification['canonicalSchemaSha256']:
    raise mod.Failure('restored catalog mismatch in '+','.join(differences))

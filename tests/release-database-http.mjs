@@ -63,8 +63,16 @@ try{
  status(await request(web,'/api/identity/me'),401,'Web anonymous identity rejected');
  status(await request(web,'/api/communication?view=settings'),401,'Web anonymous private communication rejected');
  for(const path of ['/messages','/cms/collaboration','/cms/system']){
-  const r=await request(web,path);const location=r.headers.get('location')??'';
-  assert.ok(((r.status===307||r.status===303)&&location.startsWith('/login'))||(r.status===200&&/http-equiv="refresh"[^>]*\/login/i.test(r.text)),'actual login navigation '+path);
+  const r=await request(web,path);let location=r.headers.get('location');
+  if(r.status===200){
+   const refresh=r.text.match(/<meta id="__next-page-redirect" http-equiv="refresh" content="[0-9]+;url=([^"]+)"\/?>/);
+   assert.ok(refresh,'Next streaming redirect metadata '+path);location=refresh[1];
+   assert.ok(r.text.includes('NEXT_REDIRECT;replace;'+location+';307;'));
+  }else assert.ok([302,303,307,308].includes(r.status));
+  assert.ok(location);const target=new URL(location,web);
+  assert.equal(target.origin,web);assert.equal(target.pathname,'/login');assert.equal(target.searchParams.get('next'),path);
+  assert.match(r.headers.get('cache-control'),/no-store/);
+  assert.equal(r.text.includes('class="content communication-page"'),false);assert.equal(r.text.includes('class="admin-frame"'),false);
   pass('anonymous page navigates to login '+path,r.status);
  }
  status(await request(web,'/api/identity/login',{body:{identifier:'invalid@validation.invalid',password:'invalid-password-123'},headers:{origin:'https://untrusted.invalid'}}),403,'Web rejects cross-origin login');

@@ -109,3 +109,12 @@ python3 apps/storage-pipeline/scripts/queue-full-schema-e2e.py \
 ```
 
 映像必須預先存在且為完整 SHA-256 ID，不自動拉取。工具容器使用已有 Node 執行檔、鎖定的 pg 相依套件、非 root UID、read-only 檔案系統、tmpfs 與限量 CPU／RAM，不安裝主機套件。工具容器的 `/tmp` 明確允許執行測試故障注入腳本；這不修改正式 worker 或來源目錄權限。僅使用合成音訊與測資，完整 schema 相容結果仍不等於正式資料匯入、API 部署或公開媒體發布。
+
+## 讀取權限邊界與縮圖（V3.2 Batch 2，S3）
+
+- `src/read-access.mjs`：公開／私人讀取的 fail-closed 判定（純函式，不讀儲存、不回傳內容）。私人未授權為 403；不存在物件不論是否授權皆為 404，不洩漏存在性；未知可見性一律拒絕。測試見 `tests/read-access.test.mjs`。
+- `src/thumbnail.mjs`：以 FFmpeg 6.1.1 從已驗證的本機快照產生 320x320 bounding box JPEG 縮圖（維持長寬比、不覆寫、不帶中繼資料），輸出經 FFprobe 驗證（mjpeg、尺寸、SHA-256）。僅接受影片（mp4/webm）與圖片（jpg/png/webp/gif）；音訊、文字、損毀或缺失來源皆以乾淨錯誤碼失敗且不產生假輸出。測試使用合成 fixture（lavfi testsrc2／color），見 `tests/thumbnail.test.mjs`。
+
+```sh
+node --test apps/storage-pipeline/tests/read-access.test.mjs apps/storage-pipeline/tests/thumbnail.test.mjs
+```

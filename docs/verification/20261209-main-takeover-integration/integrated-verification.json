@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "cec1a7663e0beb3d425caefc16771c2dd13048d9",
+  "job": "346ss3iws8",
+  "jobExit": 0,
+  "startedAt": "2026-12-09T09:55:45+08:00",
+  "finishedAt": "2026-12-09T09:56:20+08:00",
+  "runtime": [
+    "v24.23.0",
+    "11.21.3"
+  ],
+  "node": {
+    "passed": 383,
+    "total": 383,
+    "failed": 0,
+    "skipped": 0
+  },
+  "apiTypecheckExit": 0,
+  "webProductionBuildExit": 0,
+  "progressReceiptTests": {
+    "passed": 8,
+    "total": 8
+  },
+  "diffCheckExit": 0
+}

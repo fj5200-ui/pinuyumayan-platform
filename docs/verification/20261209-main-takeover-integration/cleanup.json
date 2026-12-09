@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Temporary cross-machine communication fixture used for engineering validation",
+  "observations": [
+    {
+      "hostRole": "W1",
+      "observedAt": "2026-12-09T10:21:10.202638+08:00",
+      "relayPortClosed": true,
+      "relayJob": "2x2dgg5sju",
+      "relayJobExit": 0
+    },
+    {
+      "hostRole": "Z1",
+      "observedAt": "2026-12-09T10:21:13.277695+08:00",
+      "fixtureContainersRemoved": true,
+      "fixtureNetworkRemoved": true,
+      "nativeFixtureRemoved": true,
+      "secretDirectoryRemoved": true,
+      "cleanupReceipt": "fixture_exit=0",
+      "keeperJobsExit": {
+        "8vd6cnp0of": 0,
+        "u6u77zaz35": 0
+      }
+    },
+    {
+      "hostRole": "Android",
+      "observedAt": "2026-12-09T10:21:08.049390+08:00",
+      "crossMachinePortsClosed": {
+        "18792": true,
+        "19717": true
+      },
+      "scope": "Live API bridge only; later standalone visual fixture is recorded separately."
+    }
+  ],
+  "productionDeployment": false,
+  "existingEmulatorPreserved": true,
+  "androidAfterVisual": {
+    "observedAt": "2026-12-09T10:34:45.120900+08:00",
+    "validationPackageRemoved": true,
+    "ownAdbReverseRemoved": true,
+    "existingEmulatorPreserved": true
+  }
+}

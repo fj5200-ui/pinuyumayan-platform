@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-09T09:52:49.975244+08:00",
+  "method": "unauthenticated HTTPS GET with normal certificate validation",
+  "observations": {
+    "betaWeb": {
+      "url": "https://beta.pinuyumayan.tw/",
+      "status": 403
+    },
+    "betaApi": {
+      "url": "https://beta-api.pinuyumayan.tw/",
+      "status": 403
+    }
+  },
+  "deploymentPerformed": false
+}

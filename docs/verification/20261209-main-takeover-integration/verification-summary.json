@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "verifiedAt": "2026-12-09T10:37:43.923518+08:00",
+  "sourceCommit": "3d11130fa2fbb6ad84b95ffce9cf6f0f049cffa8",
+  "baseCommit": "8104438a77ea4ddf10acdbb4c509c0bbd1b53d94",
+  "completedWorkItems": [],
+  "verifiedSourceGroups": 5,
+  "verifiedEvidenceAndSourceHashes": 40,
+  "checks": {
+    "integratedNode": [
+      383,
+      383
+    ],
+    "webBrowserFixture": [
+      7,
+      7
+    ],
+    "nativeHttpPostgres": [
+      78,
+      78
+    ],
+    "storageUnitAndBoundaries": [
+      23,
+      23
+    ],
+    "realFfmpeg": [
+      9,
+      9
+    ],
+    "androidJvm": [
+      202,
+      202
+    ],
+    "androidLiveContract": [
+      7,
+      7
+    ],
+    "androidDeviceOperations": [
+      10,
+      10
+    ],
+    "androidVisual": "PASS",
+    "apiTypecheckExit": 0,
+    "webProductionBuildExit": 0,
+    "progressReceiptPython": [
+      8,
+      8
+    ]
+  },
+  "countsAreNotAdditive": true,
+  "productionDeployment": false,
+  "nativeProductionIdentityValidated": false,
+  "storagePublicationEnabled": false
+}

@@ -1,0 +1,70 @@
+{
+  "integratedSourceCommit": "3d11130fa2fbb6ad84b95ffce9cf6f0f049cffa8",
+  "checks": [
+    {
+      "originalSourceCommit": "035b3624f8aba093b80d3be829b4fd672d070939",
+      "paths": [
+        "apps/web/components/messages-workspace.tsx",
+        "apps/web/app/communication.css",
+        "tests/r71-messages-browser.cjs"
+      ],
+      "matchesIntegratedSource": true
+    },
+    {
+      "originalSourceCommit": "a7029741d63d46e2fd36ada1f1ab0f498545bd49",
+      "paths": [
+        "apps/storage-pipeline",
+        "tests/storage-transcode-boundaries.test.mjs"
+      ],
+      "matchesIntegratedSource": true
+    },
+    {
+      "originalSourceCommit": "4de6814de495efe936da43fb5d7573822518f7b9",
+      "paths": [
+        "apps/api/src/communication.ts",
+        "apps/api/src/identity.ts",
+        "apps/api/migrations/045-communication-audit.sql",
+        "scripts/communication-http-isolated.sh",
+        "tests/communication-http-fixture.mjs",
+        "tests/communication-transaction.test.mjs"
+      ],
+      "matchesIntegratedSource": true
+    },
+    {
+      "originalSourceCommit": "7505bcbfab27b131f8c38af22eec921eb04a17f3",
+      "paths": [
+        "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/communication",
+        "apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication",
+        "scripts/jvm-regression.sh"
+      ],
+      "matchesIntegratedSource": true
+    },
+    {
+      "originalSourceCommit": "718b01cfe518a4bb2072113dce87e696b4be979b",
+      "paths": [
+        "tests/android-communication"
+      ],
+      "matchesIntegratedSource": true
+    }
+  ],
+  "integratedBuildSourceCommit": "cec1a7663e0beb3d425caefc16771c2dd13048d9",
+  "unchangedSinceIntegratedBuild": [
+    "apps/api",
+    "apps/web",
+    "apps/storage-pipeline",
+    "packages",
+    "package.json",
+    "package-lock.json",
+    "tests/*.test.mjs",
+    "scripts/jvm-regression.sh",
+    "scripts/progress_receipts.py",
+    "scripts/build-progress-manifest.py",
+    "scripts/merge-progress-activity.py"
+  ],
+  "androidProductChangesAfterBuild": [
+    "apps/android/language-core/src/main/kotlin/tw/pinuyumayan/communication/CommunicationScreen.kt"
+  ],
+  "androidBehaviorCoreUnchanged": true,
+  "androidLayoutVerifiedSeparately": true,
+  "androidLayoutEvidence": "docs/verification/20261209-android-communication/visual-artifact-manifest.json"
+}

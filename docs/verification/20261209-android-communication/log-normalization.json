@@ -1,0 +1,33 @@
+{
+  "rule": "Strip trailing whitespace and normalize final newline; raw logs remain in Android validation stage.",
+  "files": {
+    "gradle-final.log": {
+      "rawSha256": "aecbb629eccee78606e6226c897f93760eb1796d310bf4ce9f6c692f19e895e3",
+      "repositorySha256": "41c12514f025b26fb41199485174c447e8a1428664ab86a342a050618e08e577"
+    },
+    "gradle-fresh-accessibility.log": {
+      "rawSha256": "3684f98ceaf552b22e8412c028cc29ea5dc2be091ba48f7718fad8e750dc4f82",
+      "repositorySha256": "5a708fb1785cff942a3f26d60a9140d18ef58a928012e68ee75b3b9ea2abc59f"
+    },
+    "gradle-frozen-proof.log": {
+      "rawSha256": "698d6295d4232d607575d97ad8f63b5c1a3679d6a3638a118785224a93fc6b46",
+      "repositorySha256": "dab020a859456f59ddfa47d2815e51a98314867b2e27e812352159ef70caddec"
+    },
+    "gradle-history.log": {
+      "rawSha256": "3fad9e7d3eabe10aac5f97186c2fdb9cc294d791b79b9b4974d4bdee98e9861b",
+      "repositorySha256": "fe430bf17b204c05e87bcbdba81b4bf5720bd1e7307b5d56ada9345046346302"
+    },
+    "gradle-initial.log": {
+      "rawSha256": "cedded59603cf2178180d7abed6ae6f6a2a6eb3fcd6967dd4d331d1838d0501a",
+      "repositorySha256": "a1eac502b7b6deb68ead150a04eb84aa2058bdfe548c9af06e623663d56b0b13"
+    },
+    "gradle-reviewed.log": {
+      "rawSha256": "7162584eb215b4f96a15a886f89690d6aafc446621a202ce42f445ca18ac4604",
+      "repositorySha256": "5f648e5d41cd80d4754e9f01d9aa77474726963e334b5fd9ffb1f085e6d1b870"
+    },
+    "gradle-timezone.log": {
+      "rawSha256": "2b4c9cbd0f13f523314daf25aca45675fbadb35f083012d2d93a96a155409246",
+      "repositorySha256": "af89b696d187ef72aa32c0239488ac3e9b8caee99df75778181daa44640bdcfe"
+    }
+  }
+}

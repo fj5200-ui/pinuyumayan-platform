@@ -43,8 +43,15 @@ def main():
   r.sql(db,mod.ROLE_SQL,'roles.log');r.provision_runtime_passwords(db)
   r.run(['docker','exec',db,'pg_restore','-U','pinu_owner','-d','pinu_status','--exit-on-error','/input.dump'],log='restore.log')
   r.sql(db,mod.DATABASE_ACL_SQL,'database-acl.log');r.correct_reviewed_legacy_drift(db)
+  r.phase='restored-catalog-comparison'
   catalog=r.catalog(db);catalog_hash=mod.digest(json.dumps(catalog,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
-  assert catalog_hash==verification['canonicalSchemaSha256']
+  mod.json_write(stage/'restored-catalog.json',catalog)
+  canonical=json.loads((args.schema_verification.parent/'canonical-catalog.json').read_text())
+  assert mod.digest(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())==verification['canonicalSchemaSha256']
+  differences={k:{'canonical':canonical[k],'actual':catalog[k]} for k in canonical if canonical[k]!=catalog[k]}
+  mod.json_write(stage/'catalog-differences.json',differences)
+  if catalog_hash!=verification['canonicalSchemaSha256']:
+   raise mod.Failure('restored catalog mismatch in '+','.join(differences))
   runtime=r.runtime_probe(db)
   for name in ['bff','totp']:
    p=r.secrets/name;p.write_text(mod.secrets.token_hex(32)+'\n');p.chmod(0o600)

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "3ee49719854168dd0287e716bef4d29c2f04bc97",
+  "startedAt": "2026-12-09T11:58:43.557290+08:00",
+  "finishedAt": "2026-12-09T11:59:50.732419+08:00",
+  "sourceDatabaseConnected": false,
+  "backupSha256": "1f0f3fef1776fcc5340c947ec309ab64753c01956666f3e440acd8b7792d4980",
+  "referenceMigrations": 42,
+  "reconciliationMigrations": 24,
+  "canonicalSchemaMatches": true,
+  "canonicalSchemaSha256": "10213396ac90d74b7055e7cfa423cb789cf87e34335a2022b7e180cbbbaf1601",
+  "catalogCounts": {
+    "schemas": 17,
+    "relations": 91,
+    "columns": 644,
+    "constraints": 415,
+    "indexes": 133,
+    "functions": 120,
+    "triggers": 17,
+    "sequences": 15,
+    "policies": 0,
+    "customTypes": 0,
+    "roles": 2,
+    "acl": 952,
+    "defaultAcl": 0,
+    "roleMemberships": 0
+  },
+  "originalTablesPreserved": 48,
+  "originalRowsPreserved": 31301,
+  "originalColumnValuesPreserved": true,
+  "functionalTests": [
+    {
+      "file": "data-consistency.sql",
+      "exitCode": 0,
+      "passNotices": 4,
+      "logSha256": "987577d6d89ad96295e9a7ff1fdc0dd67ca3a7ea8bc28535b2c9ff7465aa489f"
+    },
+    {
+      "file": "r60-passkey-login-runtime-database.sql",
+      "exitCode": 0,
+      "passNotices": 6,
+      "logSha256": "03eda8cb1ac17184c8625ae08bcd7f5a1f3a8555d7f73831696c409757921be7"
+    },
+    {
+      "file": "r61-passkey-registration-database.sql",
+      "exitCode": 0,
+      "passNotices": 6,
+      "logSha256": "4fe66e17e22b489b6ca3246b44010f628679be095b83b9ea5c6ec1e432871040"
+    },
+    {
+      "file": "identity-device-revoke-database.sql",
+      "exitCode": 0,
+      "passNotices": 17,
+      "logSha256": "c33b3e1671cc8c12113777e2bfc44d25a8513424575f8939915aae9bc14a4bf0"
+    },
+    {
+      "file": "r57-transaction-authorization-database.sql",
+      "exitCode": 0,
+      "passNotices": 11,
+      "logSha256": "353bbc01e30dca8e85538cf911027e078940adfcff94b083efbdf89a087b9e2d"
+    },
+    {
+      "file": "support-notifications-database.sql",
+      "exitCode": 0,
+      "passNotices": 14,
+      "logSha256": "7877d8a4d416a0aa77ee1badd84893a771db346d80e0606c13a0fc48675ec86a"
+    },
+    {
+      "file": "communication-database.sql",
+      "exitCode": 0,
+      "passNotices": 20,
+      "logSha256": "33b37aaff82d92f7d38e85891471a463e943210ef2f4c6700f45b3a40f21a0de"
+    }
+  ],
+  "originalSequenceValuesPreserved": 11,
+  "runtimeTcpAuthenticationAndBoundaries": [
+    {
+      "role": "status_reader_writer",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "status_reader_writer",
+        "communicationExecute": false,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "pinu_identity_runtime",
+        "communicationExecute": true,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    }
+  ],
+  "sourceAndMigrationHashesUnchanged": true,
+  "reviewedLegacyCorrections": [
+    {
+      "object": "platform_identity_admin.revoke_role(uuid,uuid,uuid,uuid,text)",
+      "action": "drop-restrict",
+      "priorBodySha256": "1d0b5a522d2b0706f6e23d700d2357e1da8ee0f4b0659b0fe700c14454383a54",
+      "reason": "obsolete UUID grant signature; current API and 028/032 use bigint"
+    },
+    {
+      "object": "platform_search.reviewed_aliases.reviewed_aliases_alias_check",
+      "action": "recreate-validated-original-010-definition",
+      "reason": "pg_dump/reparse flattens the equivalent BETWEEN-expanded AND parse tree"
+    }
+  ],
+  "targetSchemaThrough": "045",
+  "excludedLaterMigrations": [],
+  "foreignKeyRegressionTests": [
+    {
+      "case": "valid",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "passed": true,
+      "logSha256": "0735156079f4bc45f98a929f4180327572fd29284e4549e8ad8983017086acec"
+    },
+    {
+      "case": "orphans",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "passed": true,
+      "logSha256": "36760e4b5672aa4de86a2ed647d75b076ed847a649d66e27dbbe483040d6cc37"
+    },
+    {
+      "case": "full-null",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "passed": true,
+      "logSha256": "36b14f4a480d972350bf1e30a9d1acc31ff957140ef3672c55e6a93b1c784a8c"
+    }
+  ],
+  "candidatePrivateDump": {
+    "path": "/srv/pinuyumayan-validation/reconcile.3ralhuz3/reconciled.private.dump",
+    "sha256": "e49ff54f4edca1e0e9f93cdaa10a8ca5491f350cf0ec557c111e3d5fc3938fc0",
+    "bytes": 1932262,
+    "containsValidationData": true,
+    "productionDataMappingVerified": false
+  },
+  "ledger": {
+    "entries": 42,
+    "historicalApplicationClaimed": false
+  },
+  "productionDatabaseModified": false,
+  "publicRoutingModified": false,
+  "completedWorkItems": []
+}

@@ -1,0 +1,17 @@
+NOTICE:  PASS migration 039 functions present
+NOTICE:  PASS cross-account credential denied without mutation or success audit
+NOTICE:  PASS approve pending device request
+NOTICE:  PASS consumed step-up rejected
+NOTICE:  PASS revoke device request transitions status
+NOTICE:  PASS passkey credential revoked via function
+NOTICE:  PASS single audit per decision event
+NOTICE:  PASS missing device not-found
+NOTICE:  PASS cross-account isolation (own account only)
+NOTICE:  PASS invalid actor denied
+NOTICE:  PASS invalid step hash and action rejected
+NOTICE:  PASS rollback removes all eng-devdec fixtures
+NOTICE:  PASS runtime cannot create unbound or change credential source
+NOTICE:  PASS credential source bound at atomic login
+NOTICE:  PASS rollback restores credential and session together
+NOTICE:  PASS removed credential and same-account legacy passkey sessions revoked
+NOTICE:  PASS password, other credential and other-account sessions unaffected

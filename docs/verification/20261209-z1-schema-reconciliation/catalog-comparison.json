@@ -1,0 +1,90 @@
+{
+  "targetSchemaThrough": "045",
+  "categories": {
+    "schemas": {
+      "rows": 17,
+      "canonicalSha256": "138a7836ea98907dc0976b9dbe2f0528492e1abcd72b5b731f788a7e318a8f60",
+      "reconciledSha256": "138a7836ea98907dc0976b9dbe2f0528492e1abcd72b5b731f788a7e318a8f60",
+      "equal": true
+    },
+    "relations": {
+      "rows": 91,
+      "canonicalSha256": "8eb4d671e721033038b72061b52b2c97250014ce5712ac12345843385ff669d5",
+      "reconciledSha256": "8eb4d671e721033038b72061b52b2c97250014ce5712ac12345843385ff669d5",
+      "equal": true
+    },
+    "columns": {
+      "rows": 644,
+      "canonicalSha256": "f582ef2bdbed106a1c6a17b7bd2e06197a0996d09c399789664cc8f7d4983b42",
+      "reconciledSha256": "f582ef2bdbed106a1c6a17b7bd2e06197a0996d09c399789664cc8f7d4983b42",
+      "equal": true
+    },
+    "constraints": {
+      "rows": 415,
+      "canonicalSha256": "759f16a4fcf61f3baad4033bd40c1d7cc4c8dae193e6aa8e52c8e217b7470035",
+      "reconciledSha256": "759f16a4fcf61f3baad4033bd40c1d7cc4c8dae193e6aa8e52c8e217b7470035",
+      "equal": true
+    },
+    "indexes": {
+      "rows": 133,
+      "canonicalSha256": "495152899ffe7c42cf2d833577d22ff62305a5556e8aaf78397c7536a159a36d",
+      "reconciledSha256": "495152899ffe7c42cf2d833577d22ff62305a5556e8aaf78397c7536a159a36d",
+      "equal": true
+    },
+    "functions": {
+      "rows": 120,
+      "canonicalSha256": "688e170f5e10e43e52df02e4c26c0d85f452d401c5b3222c80ce08c693a87b89",
+      "reconciledSha256": "688e170f5e10e43e52df02e4c26c0d85f452d401c5b3222c80ce08c693a87b89",
+      "equal": true
+    },
+    "triggers": {
+      "rows": 17,
+      "canonicalSha256": "ef9ce8bdfd7f5cbf915099a253db3a844a458684f26a402011c9fd9abbd6a661",
+      "reconciledSha256": "ef9ce8bdfd7f5cbf915099a253db3a844a458684f26a402011c9fd9abbd6a661",
+      "equal": true
+    },
+    "sequences": {
+      "rows": 15,
+      "canonicalSha256": "674b0abf181efd232f088b5d57428b69d23ab94678b55297cb2e1f2c04938086",
+      "reconciledSha256": "674b0abf181efd232f088b5d57428b69d23ab94678b55297cb2e1f2c04938086",
+      "equal": true
+    },
+    "policies": {
+      "rows": 0,
+      "canonicalSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reconciledSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "equal": true
+    },
+    "customTypes": {
+      "rows": 0,
+      "canonicalSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reconciledSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "equal": true
+    },
+    "roles": {
+      "rows": 2,
+      "canonicalSha256": "5868b7a4932e31b757e8884319d7e01af84168c0a90c0acf349d66611c9b17e1",
+      "reconciledSha256": "5868b7a4932e31b757e8884319d7e01af84168c0a90c0acf349d66611c9b17e1",
+      "equal": true
+    },
+    "acl": {
+      "rows": 952,
+      "canonicalSha256": "52cb1b74b3aec302a799926a400864387321304e6f03f835beaf840db11a05ec",
+      "reconciledSha256": "52cb1b74b3aec302a799926a400864387321304e6f03f835beaf840db11a05ec",
+      "equal": true
+    },
+    "defaultAcl": {
+      "rows": 0,
+      "canonicalSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reconciledSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "equal": true
+    },
+    "roleMemberships": {
+      "rows": 0,
+      "canonicalSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reconciledSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "equal": true
+    }
+  },
+  "differences": {}
+}

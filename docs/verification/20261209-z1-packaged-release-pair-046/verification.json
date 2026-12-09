@@ -1,0 +1,469 @@
+{
+  "schema": 2,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "2bfbc1153348ab26211ac58ea4a59e042d3fe543",
+  "releaseSourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+  "schemaSourceCommit": "3ee49719854168dd0287e716bef4d29c2f04bc97",
+  "startedAt": "2026-12-09T12:23:35.432074+08:00",
+  "finishedAt": "2026-12-09T12:24:28.241992+08:00",
+  "baseCanonicalThrough": "045",
+  "baseCanonicalSchemaSha256": "10213396ac90d74b7055e7cfa423cb789cf87e34335a2022b7e180cbbbaf1601",
+  "baseCanonicalMatches": true,
+  "baseRuntimeTcp": [
+    {
+      "role": "status_reader_writer",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "status_reader_writer",
+        "communicationExecute": false,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "pinu_identity_runtime",
+        "communicationExecute": true,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    }
+  ],
+  "applied046": {
+    "sourceCommit": "d4d1e9f3a1763c93d05c6cfc07d96c4522fbed90",
+    "path": "apps/api/migrations/046-private-transcode-queue.sql",
+    "sha256": "5a8037cb9cdcb6c72403496bb4d4a9be039475e04c57030c81e5777b288862f7",
+    "appliedAt": "2026-12-09T12:24:02.850760+08:00",
+    "originalTablesPreserved": 61,
+    "originalRowsPreserved": 31301,
+    "originalColumnValuesPreserved": true,
+    "originalSequenceValuesPreserved": 15,
+    "accountRightsCountsBefore": {
+      "grants": 11,
+      "accounts": 5,
+      "rightsRecords": 3605,
+      "languageEntries": 13000,
+      "validationAccounts": 5,
+      "publicLanguageEntries": 0
+    },
+    "accountRightsCountsAfter": {
+      "grants": 11,
+      "accounts": 5,
+      "rightsRecords": 3605,
+      "languageEntries": 13000,
+      "validationAccounts": 5,
+      "publicLanguageEntries": 0
+    },
+    "identityQueuePrivilegesBefore": {
+      "direct": {
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      "sequence": {
+        "usage": false,
+        "select": false,
+        "update": false
+      },
+      "legacyRpc": {
+        "fail": true,
+        "claim": true,
+        "stats": true,
+        "enqueue": true,
+        "complete": true
+      }
+    },
+    "identityQueuePrivilegesAfter": {
+      "direct": {
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false
+      },
+      "sequence": {
+        "usage": false,
+        "select": false,
+        "update": false
+      },
+      "legacyRpc": {
+        "fail": true,
+        "claim": true,
+        "stats": true,
+        "enqueue": true,
+        "complete": true
+      }
+    },
+    "mediaRoles": [
+      {
+        "name": "pinu_media_producer",
+        "login": false,
+        "direct": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false
+        },
+        "connect": true,
+        "sequence": {
+          "usage": false,
+          "select": false,
+          "update": false
+        },
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "schema_usage": true
+      },
+      {
+        "name": "pinu_media_worker",
+        "login": false,
+        "direct": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false
+        },
+        "connect": true,
+        "sequence": {
+          "usage": false,
+          "select": false,
+          "update": false
+        },
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "schema_usage": true
+      }
+    ],
+    "scopedFunctionExecute": [
+      {
+        "name": "claim_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "complete_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "enqueue_transcode",
+        "public_execute": false,
+        "worker_execute": false,
+        "identity_execute": false,
+        "producer_execute": true
+      },
+      {
+        "name": "fail_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "heartbeat_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "transcode_status",
+        "public_execute": false,
+        "worker_execute": false,
+        "identity_execute": false,
+        "producer_execute": true
+      }
+    ],
+    "queueShape": {
+      "newColumns": 5,
+      "validIndexes": 2,
+      "stateConstraints": 1,
+      "legacyRowsWithManagedValues": 0
+    },
+    "preservationMeasuredBeforeHttpFixtures": true,
+    "baseLedgerThrough": "045",
+    "canonicalSchemaThrough046Claimed": false
+  },
+  "pairedSchemaThrough": "046",
+  "pairedSchemaCatalogSha256": "b4b424e1a811f69b2969f3e2cce018aab29a7a9de30f39e8c1b4a7884b2ff937",
+  "privateDumpSha256": "e49ff54f4edca1e0e9f93cdaa10a8ca5491f350cf0ec557c111e3d5fc3938fc0",
+  "images": {
+    "api": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e",
+    "web": "sha256:d42570836b9be145a7c835d1cf477c1603566b62713ed00f1fa59b4be06b1345"
+  },
+  "runtimeTcp": [
+    {
+      "role": "status_reader_writer",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "status_reader_writer",
+        "communicationExecute": false,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "tcpAuthentication": "passed",
+      "incorrectPasswordRejected": true,
+      "directPrivateReadRejected": true,
+      "boundaries": {
+        "database": "pinu_status",
+        "superuser": false,
+        "ledgerRead": false,
+        "currentUser": "pinu_identity_runtime",
+        "communicationExecute": true,
+        "privateMessagesInsert": false,
+        "privateMessagesSelect": false
+      }
+    }
+  ],
+  "http": {
+    "generation": "rebuild-20261206-1820",
+    "passed": 41,
+    "total": 41,
+    "checks": [
+      {
+        "label": "packaged API health with restored database",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged Web health",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged Web status BFF reaches real API",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "restored public configuration contract",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "restored public home contract",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "real language public rights projection",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "language validation route stays disabled",
+        "passed": true,
+        "status": 404
+      },
+      {
+        "label": "API identity keeps trusted BFF boundary",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "label": "BFF key alone is not a session",
+        "passed": true,
+        "status": 401
+      },
+      {
+        "label": "native endpoint requires a real bearer session",
+        "passed": true,
+        "status": 401
+      },
+      {
+        "label": "Web anonymous identity rejected",
+        "passed": true,
+        "status": 401
+      },
+      {
+        "label": "Web anonymous private communication rejected",
+        "passed": true,
+        "status": 401
+      },
+      {
+        "label": "anonymous page navigates to login /messages",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "anonymous page navigates to login /cms/collaboration",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "anonymous page navigates to login /cms/system",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "Web rejects cross-origin login",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "label": "packaged Web→API password login a",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "session stays in HttpOnly Secure host cookie a",
+        "passed": true
+      },
+      {
+        "label": "packaged Web→API password login b",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "session stays in HttpOnly Secure host cookie b",
+        "passed": true
+      },
+      {
+        "label": "packaged Web→API password login admin",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "session stays in HttpOnly Secure host cookie admin",
+        "passed": true
+      },
+      {
+        "label": "authenticated Web identity reads restored runtime",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "strong validation session reads CMS collaboration",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged authenticated CMS page collaboration",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "strong validation session reads CMS system",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged authenticated CMS page system",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF communication settings a",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF commits preferences a",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF communication settings b",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF commits preferences b",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF starts invitation",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF accepts invitation",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF sends real transactional message",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "packaged BFF retries same UUID",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "send plus retry adds exactly one transaction audit",
+        "passed": true
+      },
+      {
+        "label": "native reads same packaged Web conversation",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "native rejects ambient browser cookie",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "label": "API persists operational observation of the paired Web",
+        "passed": true
+      },
+      {
+        "label": "packaged Web logout revokes the real session",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "label": "native rejects same bearer after Web logout",
+        "passed": true,
+        "status": 401
+      }
+    ],
+    "originalLanguageRows": 13000,
+    "originalRightsRows": 3605,
+    "publicLanguageRows": 0,
+    "syntheticValidationFixtures": 3,
+    "client": "Node HTTP; no browser automation",
+    "realHumanAuthentication": false,
+    "publicNetworkExposed": false
+  },
+  "networkInternal": true,
+  "publishedPorts": false,
+  "hostSourceCodeMountedIntoApplications": false,
+  "originalInputDumpUnchanged": true,
+  "productionDatabaseModified": false,
+  "publicRoutingModified": false,
+  "completedWorkItems": []
+}

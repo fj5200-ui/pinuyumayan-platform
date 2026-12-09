@@ -15,13 +15,117 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 spec=importlib.util.spec_from_file_location('reconcile',ROOT/'scripts/reconcile-validation-database.py')
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+MIGRATION_046={
+ 'sourceCommit':'d4d1e9f3a1763c93d05c6cfc07d96c4522fbed90',
+ 'path':'apps/api/migrations/046-private-transcode-queue.sql',
+ 'sha256':'5a8037cb9cdcb6c72403496bb4d4a9be039475e04c57030c81e5777b288862f7',
+}
+
+def read_pinned_046():
+ payload=subprocess.check_output(['git','-C',str(ROOT),'show',MIGRATION_046['sourceCommit']+':'+MIGRATION_046['path']])
+ if mod.digest(payload)!=MIGRATION_046['sha256']:
+  raise mod.Failure('reviewed migration 046 SHA-256 mismatch')
+ return payload
+
+def account_rights_counts(r,db):
+ return r.json_sql(db,"""SELECT jsonb_build_object(
+ 'accounts',(SELECT count(*) FROM identity.accounts),
+ 'validationAccounts',(SELECT count(*) FROM identity.accounts WHERE validation_only),
+ 'grants',(SELECT count(*) FROM identity.grants),
+ 'rightsRecords',(SELECT count(*) FROM platform_heritage.rights_records),
+ 'languageEntries',(SELECT count(*) FROM platform_language.entries),
+ 'publicLanguageEntries',(SELECT count(*) FROM platform_language.public_entries));""")
+
+def identity_queue_privileges(r,db):
+ return r.json_sql(db,"""SELECT jsonb_build_object(
+ 'direct',jsonb_build_object(
+  'select',has_table_privilege('pinu_identity_runtime','platform_jobs.queue','SELECT'),
+  'insert',has_table_privilege('pinu_identity_runtime','platform_jobs.queue','INSERT'),
+  'update',has_table_privilege('pinu_identity_runtime','platform_jobs.queue','UPDATE'),
+  'delete',has_table_privilege('pinu_identity_runtime','platform_jobs.queue','DELETE')),
+ 'sequence',jsonb_build_object(
+  'usage',has_sequence_privilege('pinu_identity_runtime','platform_jobs.queue_id_seq','USAGE'),
+  'select',has_sequence_privilege('pinu_identity_runtime','platform_jobs.queue_id_seq','SELECT'),
+  'update',has_sequence_privilege('pinu_identity_runtime','platform_jobs.queue_id_seq','UPDATE')),
+ 'legacyRpc',jsonb_build_object(
+  'enqueue',has_function_privilege('pinu_identity_runtime','platform_jobs.enqueue(text,jsonb)','EXECUTE'),
+  'claim',has_function_privilege('pinu_identity_runtime','platform_jobs.claim(text,text,integer)','EXECUTE'),
+  'complete',has_function_privilege('pinu_identity_runtime','platform_jobs.complete(bigint)','EXECUTE'),
+  'fail',has_function_privilege('pinu_identity_runtime','platform_jobs.fail(bigint,text)','EXECUTE'),
+  'stats',has_function_privilege('pinu_identity_runtime','platform_jobs.stats()','EXECUTE')));""")
+
+def apply_reviewed_046(r,db,payload):
+ r.phase='migration-046-preservation-before'
+ absent=r.json_sql(db,"""SELECT jsonb_build_object(
+ 'mediaColumns',(SELECT count(*) FROM pg_attribute WHERE attrelid='platform_jobs.queue'::regclass AND attname IN ('media_identity','lease_token','lease_owner','lease_until','delivery') AND NOT attisdropped),
+ 'mediaFunctions',(SELECT count(*) FROM pg_proc WHERE pronamespace='platform_jobs'::regnamespace AND proname IN ('enqueue_transcode','claim_transcode','heartbeat_transcode','complete_transcode','fail_transcode','transcode_status')),
+ 'mediaRoles',(SELECT count(*) FROM pg_roles WHERE rolname IN ('pinu_media_producer','pinu_media_worker')));""")
+ if any(absent.values()):
+  raise mod.Failure('migration 046 objects already present before applying fixed extension')
+ columns=r.original_columns(db);before=r.data_fingerprint(db,columns)
+ sequences_before=r.sequence_values(db);counts_before=account_rights_counts(r,db)
+ privileges_before=identity_queue_privileges(r,db)
+ if not all(privileges_before['direct'].values()) or not all(privileges_before['legacyRpc'].values()):
+  raise mod.Failure('reviewed migration 046 original queue ACL precondition differs')
+ mod.json_write(r.stage/'migration-046-original-columns.json',columns)
+ mod.json_write(r.stage/'migration-046-data-before.json',before)
+ mod.json_write(r.stage/'migration-046-sequences-before.json',sequences_before)
+ r.phase='apply-pinned-migration-046'
+ if mod.digest(payload)!=MIGRATION_046['sha256']:
+  raise mod.Failure('reviewed migration 046 input changed')
+ r.sql(db,payload.decode(),'apply-pinned-046.log')
+ applied_at=mod.stamp();r.phase='migration-046-preservation-after'
+ after=r.data_fingerprint(db,columns);sequences_after=r.sequence_values(db,sequences_before)
+ counts_after=account_rights_counts(r,db);privileges_after=identity_queue_privileges(r,db)
+ mod.json_write(r.stage/'migration-046-data-after.json',after)
+ mod.json_write(r.stage/'migration-046-sequences-after.json',sequences_after)
+ if before!=after or sequences_before!=sequences_after or counts_before!=counts_after:
+  raise mod.Failure('migration 046 changed existing column values, sequences, accounts or rights')
+ if any(privileges_after['direct'].values()) or any(privileges_after['sequence'].values()) or privileges_before['legacyRpc']!=privileges_after['legacyRpc']:
+  raise mod.Failure('migration 046 queue ACL postcondition differs')
+ roles=r.json_sql(db,"""SELECT jsonb_agg(to_jsonb(x)) FROM (
+ SELECT rolname name,rolcanlogin login,rolsuper superuser,rolcreatedb create_db,rolcreaterole create_role,rolreplication replication,rolbypassrls bypass_rls,
+ has_database_privilege(rolname,'pinu_status','CONNECT') connect,has_schema_privilege(rolname,'platform_jobs','USAGE') schema_usage,
+ jsonb_build_object('select',has_table_privilege(rolname,'platform_jobs.queue','SELECT'),'insert',has_table_privilege(rolname,'platform_jobs.queue','INSERT'),
+ 'update',has_table_privilege(rolname,'platform_jobs.queue','UPDATE'),'delete',has_table_privilege(rolname,'platform_jobs.queue','DELETE')) direct,
+ jsonb_build_object('usage',has_sequence_privilege(rolname,'platform_jobs.queue_id_seq','USAGE'),
+ 'select',has_sequence_privilege(rolname,'platform_jobs.queue_id_seq','SELECT'),'update',has_sequence_privilege(rolname,'platform_jobs.queue_id_seq','UPDATE')) sequence
+ FROM pg_roles WHERE rolname IN ('pinu_media_producer','pinu_media_worker') ORDER BY 1) x;""")
+ if not roles or len(roles)!=2 or any(x['login'] or x['superuser'] or x['create_db'] or x['create_role'] or x['replication'] or x['bypass_rls'] or not x['connect'] or not x['schema_usage'] or any(x['direct'].values()) or any(x['sequence'].values()) for x in roles):
+  raise mod.Failure('migration 046 media role boundary mismatch')
+ scoped=r.json_sql(db,"""SELECT jsonb_agg(to_jsonb(x)) FROM (
+ SELECT p.proname name,
+ has_function_privilege('pinu_identity_runtime',p.oid,'EXECUTE') identity_execute,
+ has_function_privilege('pinu_media_producer',p.oid,'EXECUTE') producer_execute,
+ has_function_privilege('pinu_media_worker',p.oid,'EXECUTE') worker_execute,
+ EXISTS(SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') public_execute
+ FROM pg_proc p WHERE p.pronamespace='platform_jobs'::regnamespace AND p.proname IN ('enqueue_transcode','claim_transcode','heartbeat_transcode','complete_transcode','fail_transcode','transcode_status') ORDER BY 1) x;""")
+ producers={'enqueue_transcode','transcode_status'};workers={'claim_transcode','heartbeat_transcode','complete_transcode','fail_transcode'}
+ if not scoped or len(scoped)!=6 or any(x['identity_execute'] or x['public_execute'] or x['producer_execute']!=(x['name'] in producers) or x['worker_execute']!=(x['name'] in workers) for x in scoped):
+  raise mod.Failure('migration 046 scoped function EXECUTE boundary mismatch')
+ shape=r.json_sql(db,"""SELECT jsonb_build_object(
+ 'newColumns',(SELECT count(*) FROM pg_attribute WHERE attrelid='platform_jobs.queue'::regclass AND attname IN ('media_identity','lease_token','lease_owner','lease_until','delivery') AND NOT attisdropped AND NOT attnotnull AND NOT atthasdef),
+ 'legacyRowsWithManagedValues',(SELECT count(*) FROM platform_jobs.queue WHERE media_identity IS NOT NULL OR lease_token IS NOT NULL OR lease_owner IS NOT NULL OR lease_until IS NOT NULL OR delivery IS NOT NULL),
+ 'stateConstraints',(SELECT count(*) FROM pg_constraint WHERE conrelid='platform_jobs.queue'::regclass AND conname='media_job_state' AND convalidated),
+ 'validIndexes',(SELECT count(*) FROM pg_index WHERE indexrelid IN ('platform_jobs.media_job_identity'::regclass,'platform_jobs.media_job_ready'::regclass) AND indisvalid AND indisready));""")
+ if shape!={'newColumns':5,'legacyRowsWithManagedValues':0,'stateConstraints':1,'validIndexes':2}:
+  raise mod.Failure('migration 046 queue shape or legacy row defaults mismatch')
+ result={**MIGRATION_046,'appliedAt':applied_at,'originalTablesPreserved':len(before),'originalRowsPreserved':sum(x['count'] for x in before),
+  'originalColumnValuesPreserved':True,'originalSequenceValuesPreserved':len(sequences_before),
+  'accountRightsCountsBefore':counts_before,'accountRightsCountsAfter':counts_after,
+  'identityQueuePrivilegesBefore':privileges_before,'identityQueuePrivilegesAfter':privileges_after,'mediaRoles':roles,'scopedFunctionExecute':scoped,'queueShape':shape,
+  'preservationMeasuredBeforeHttpFixtures':True,'baseLedgerThrough':'045','canonicalSchemaThrough046Claimed':False}
+ mod.json_write(r.stage/'applied-migration-046.json',result)
+ return result
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--schema-verification',type=Path,required=True)
  ap.add_argument('--release-dir',type=Path,required=True)
  ap.add_argument('--output-parent',type=Path,required=True)
+ ap.add_argument('--apply-046',action='store_true',help='after exact through-045 canonical comparison, apply only the fixed reviewed d4d1e9f3 migration 046 and verify data preservation')
  args=ap.parse_args();os.umask(0o077)
+ migration_046=read_pinned_046() if args.apply_046 else None
  verification=json.loads(args.schema_verification.read_text())
  assert verification['canonicalSchemaMatches'] and verification['targetSchemaThrough']=='045'
  backup=Path(verification['candidatePrivateDump']['path']);expected=verification['candidatePrivateDump']['sha256']
@@ -71,6 +175,12 @@ def main():
   mod.json_write(stage/'catalog-differences.json',differences)
   if catalog_hash!=verification['canonicalSchemaSha256']:
    raise mod.Failure('restored catalog mismatch in '+','.join(differences))
+  base_runtime=r.runtime_probe(db) if migration_046 is not None else None
+  applied_046=apply_reviewed_046(r,db,migration_046) if migration_046 is not None else None
+  paired_catalog=r.catalog(db) if applied_046 else catalog
+  paired_catalog_hash=mod.digest(json.dumps(paired_catalog,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
+  mod.json_write(stage/'paired-catalog.json',paired_catalog)
+  r.phase='paired-runtime-tcp-boundaries'
   runtime=r.runtime_probe(db)
   for name in ['bff','totp']:
    p=r.secrets/name;p.write_text(mod.secrets.token_hex(32)+'\n');p.chmod(0o600)
@@ -103,7 +213,12 @@ def main():
   assert mod.digest(backup.read_bytes())==expected
   assert subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()==source
   assert not subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip()
-  record={'schema':1,'generation':mod.GENERATION,'sourceCommit':source,'releaseSourceCommit':release['sourceCommit'],'schemaSourceCommit':verification['sourceCommit'],'startedAt':started,'finishedAt':mod.stamp(),'schemaThrough':'045','schemaSha256':catalog_hash,'privateDumpSha256':expected,'images':{k:release['roles'][k]['imageId'] for k in ['api','web']},'runtimeTcp':runtime,'http':result,'networkInternal':True,'publishedPorts':False,'hostSourceCodeMountedIntoApplications':False,'originalInputDumpUnchanged':True,'productionDatabaseModified':False,'publicRoutingModified':False,'completedWorkItems':[]}
+  if migration_046 is not None and read_pinned_046()!=migration_046:
+   raise mod.Failure('reviewed migration 046 source changed during validation')
+  record={'schema':2,'generation':mod.GENERATION,'sourceCommit':source,'releaseSourceCommit':release['sourceCommit'],'schemaSourceCommit':verification['sourceCommit'],'startedAt':started,'finishedAt':mod.stamp(),
+   'baseCanonicalThrough':'045','baseCanonicalSchemaSha256':catalog_hash,'baseCanonicalMatches':True,'baseRuntimeTcp':base_runtime,'applied046':applied_046,
+   'pairedSchemaThrough':'046' if applied_046 else '045','pairedSchemaCatalogSha256':paired_catalog_hash,
+   'privateDumpSha256':expected,'images':{k:release['roles'][k]['imageId'] for k in ['api','web']},'runtimeTcp':runtime,'http':result,'networkInternal':True,'publishedPorts':False,'hostSourceCodeMountedIntoApplications':False,'originalInputDumpUnchanged':True,'productionDatabaseModified':False,'publicRoutingModified':False,'completedWorkItems':[]}
   mod.json_write(stage/'verification.json',record);print('RELEASE_DATABASE_PASS '+json.dumps({'checks':result['passed'],'releaseSourceCommit':release['sourceCommit'],'sourceCommit':source}),flush=True)
   return 0
  except Exception as e:

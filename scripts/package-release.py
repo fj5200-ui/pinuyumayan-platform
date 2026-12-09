@@ -19,7 +19,7 @@ import tarfile
 
 GENERATION = "rebuild-20261206-1820"
 INPUTS = ("package.json", "package-lock.json", "apps/web", "apps/api",
-          "packages/platform-contract", "deploy/release")
+          "packages/platform-contract", "packages/pds-foundation", "deploy/release")
 RUNTIME_FILES = {
     "api": ("package.json", "package-lock.json", "apps/api",
             "apps/web/package.json", "packages/platform-contract"),

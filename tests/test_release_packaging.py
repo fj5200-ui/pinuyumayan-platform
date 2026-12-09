@@ -21,7 +21,7 @@ class ReleaseSourceTests(unittest.TestCase):
         for name in ("package.json", "package-lock.json", "apps/web/package.json",
                      "apps/api/package.json", "deploy/release/Dockerfile.web",
                      "deploy/release/Dockerfile.api", "deploy/release/smoke-web.mjs",
-                     "packages/platform-contract/status.ts"):
+                     "packages/platform-contract/status.ts", "packages/pds-foundation/tokens.css"):
             p = self.repo / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("{}\n" if name.endswith(".json") else "fixture\n")
@@ -45,6 +45,7 @@ class ReleaseSourceTests(unittest.TestCase):
         output = self.root / "archive"
         release.export_source(self.repo, self.source, output, self.root / "source.tar")
         self.assertFalse((output / "apps/web/.env.local").exists())
+        self.assertEqual((output / "packages/pds-foundation/tokens.css").read_text(), "fixture\n")
         self.assertEqual((output / "apps/api/package.json").read_text(), "{}\n")
 
     def test_tracked_environment_file_is_rejected(self):

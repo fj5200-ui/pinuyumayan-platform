@@ -1,0 +1,12 @@
+
+> @pinuyumayan/api@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+sh: 1: tsc: not found
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 127
+npm error path /srv/pinuyumayan-validation/main-takeover-z1-communication-20261209/apps/api
+npm error workspace @pinuyumayan/api@0.1.0
+npm error location /srv/pinuyumayan-validation/main-takeover-z1-communication-20261209/apps/api
+npm error command failed
+npm error command sh -c tsc --noEmit -p tsconfig.json

@@ -1,0 +1,100 @@
+✖ communication writes are committed with an actor/session audit that excludes message content (123.216253ms)
+✖ a changed message is rolled back when its audit cannot be written (16.818846ms)
+✖ an invalid database receipt cannot be committed before contract validation (9.816218ms)
+✖ idempotent unchanged retry does not write a duplicate state-change audit (5.713298ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.681831
+
+✖ failing tests:
+
+test at ../main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:13:1
+✖ communication writes are committed with an actor/session audit that excludes message content (123.216253ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result'
+  - 'BEGIN'
+  
+      at file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:14:106
+      at scenario (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:11:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:14:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result',
+    expected: 'BEGIN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:16:1
+✖ a changed message is rolled back when its audit cannot be written (16.818846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 503
+  
+      at file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:17:76
+      at scenario (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:11:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:17:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:19:1
+✖ an invalid database receipt cannot be committed before contract validation (9.816218ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result'
+  - 'ROLLBACK'
+  
+      at file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:20:162
+      at scenario (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:11:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:20:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result',
+    expected: 'ROLLBACK',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:22:1
+✖ idempotent unchanged retry does not write a duplicate state-change audit (5.713298ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result'
+  - 'COMMIT'
+  
+      at file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:23:236
+      at scenario (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:11:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///srv/pinuyumayan-validation/main-takeover-z1-communication-20261209-baseline/tests/communication-transaction.test.mjs:23:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SELECT platform_communication.mutate($1,$2,$3::jsonb) AS result',
+    expected: 'COMMIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

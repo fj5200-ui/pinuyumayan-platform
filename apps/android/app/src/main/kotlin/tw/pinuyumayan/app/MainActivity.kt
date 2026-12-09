@@ -61,10 +61,7 @@ class MainActivity : ComponentActivity() {
 
     private fun seeded(dest: HostDestination): HostBackStack {
         if (dest == HostDestination(HostRoute.Search)) return HostBackStack(dest)
-        return HostBackStack().also {
-            if (dest.route == HostRoute.Dictionary && dest.wordId != null) it.push(HostDestination(HostRoute.Dictionary))
-            it.push(dest)
-        }
+        return HostBackStack().also { it.push(dest) }
     }
 
     private fun navigate(next: HostDestination) {

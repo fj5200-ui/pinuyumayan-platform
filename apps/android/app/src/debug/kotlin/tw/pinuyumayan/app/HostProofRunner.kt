@@ -32,13 +32,16 @@ import com.google.gson.GsonBuilder
 /** Debug instrumentation only. This class is absent from the release APK. No network or real account. */
 class HostProofSessions : NativeSessionProvider {
     override val current = MutableStateFlow<NativeSession?>(null)
-    override fun clear() { current.value = null }
+    override fun clear(expected: NativeSession?) {
+        if (expected == null) current.value = null else current.compareAndSet(expected, null)
+    }
 }
 
 class HostProofApplication : PlatformApplication() {
     companion object {
         @Volatile var active: MainActivity? = null
     }
+    @Volatile var clockOffsetSeconds = 0L
     val nativeCalls = AtomicInteger()
     val searchCalls = AtomicInteger()
     val dictionaryCalls = AtomicInteger()
@@ -86,7 +89,8 @@ class HostProofApplication : PlatformApplication() {
             }
         }
         return PlatformGraph(PublicDictionaryClient(dictionary), PublicSearchClient(search),
-            CommunicationApiClient(HostLinks.apiOrigin.toString(), communication), proofSessions, HostPreferences(this))
+            CommunicationApiClient(HostLinks.apiOrigin.toString(), communication), proofSessions, HostPreferences(this),
+            nowEpochSec = { System.currentTimeMillis()/1000 + clockOffsetSeconds })
     }
 }
 
@@ -239,9 +243,23 @@ class HostProofRunner : Instrumentation() {
             }
             waitFor("existing native component") { visible("沒有對話") && app.nativeCalls.get() >= 1 }
             check(privateFlag())
-            runOnMainSync { app.proofSessions.clear() }
-            waitFor("session invalidated") { visible("尚未登入") && !visible("沒有對話") }
-            checks.add("in-process fixture session mounts existing component then invalidation removes private state")
+            sendKeyDownUpSync(KeyEvent.KEYCODE_HOME)
+            waitFor("host backgrounded") { !activity.hasWindowFocus() }
+            app.clockOffsetSeconds = 600
+            val resumeStart = SystemClock.uptimeMillis()
+            runOnMainSync {
+                targetContext.startActivity(Intent(targetContext,MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+            }
+            waitFor("expired session rejected on resume") {
+                visible("尚未登入") && !visible("沒有對話") && app.proofSessions.current.value == null
+            }
+            val resumeElapsed = SystemClock.uptimeMillis() - resumeStart
+            check(resumeElapsed < 10_000) { "Resume waited for periodic expiry timer" }
+            evidence["backgroundExpiry"] = mapOf("fixtureClockAdvancedSeconds" to 600,
+                "resumeToSignedOutMs" to resumeElapsed, "providerCleared" to true,
+                "waitedForPeriodicTimer" to false)
+            checks.add("background expiry clears provider on resume before the periodic timer")
 
             click("前往網站訊息")
             waitFor("external website outcome") {

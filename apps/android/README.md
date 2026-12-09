@@ -9,14 +9,14 @@
 - API／Web 固定為目前核定 Beta origin；外部 Intent 無法換 origin、帶入 bearer、accountId 或 Cookie。沒有 HTTP fallback、憑證例外、WebView 或自造登入。
 - 搜尋與詞典直接使用原有元件／parser／錯誤處理；非族語搜尋目標只開既有且核對路徑的公開 Web 頁面。
 - 公開畫面使用 saveable state 保存草稿、查詢與位置；私人訊息不進入 SaveableStateProvider，帳號／session 改變會重建獨立 controller，既有加密 outbox 仍依 issuer／account 隔離。
-- 訊息路由在顯示前啟用 `FLAG_SECURE`，離開後才清除；API 33 以上同時關閉最近使用畫面的截圖。這是裝置端防護，不宣稱能防止外部相機或所有裝置廠商行為。
+- 訊息路由在顯示前啟用 `FLAG_SECURE`，離開後等待公開畫面 frame commit，再核對導航世代才清除；API 33 以上同時關閉最近使用畫面的截圖。這是裝置端防護，不宣稱能防止外部相機或所有裝置廠商行為。
 - 外觀可選跟隨系統／淺色／深色；系統列圖示同步，減少動態同時尊重系統動畫開關。此設定只保存於本機非敏感偏好檔。
 
 ## 原生登入的真實界線
 
 正式 graph 使用 `SignedOutNativeSessions`。既有 SessionManager 只接受 validationOnly 收據，SsoBridge 也沒有可信原生 session 發行能力，因此本次沒有將它們包裝成正式登入。
 
-未登入的訊息頁會明示前往網站登入並使用訊息，且網站登入不會自動帶回 App。網站開啟失敗有可理解的錯誤與關閉動作。`NativeSessionProvider` 是未來在驗證 issuer／account／token／session／expiry 後的程序內接點，並無對外 Intent／Cookie／URL 採用入口。正式 native session 發行、撤銷、網站返回 App 授權及 Passkey 真人註冊仍未完成。`clear()` 僅處理本機失效，不假稱已執行伺服器登出。
+未登入的訊息頁會明示前往網站登入並使用訊息，且網站登入不會自動帶回 App。網站開啟失敗有可理解的錯誤與關閉動作。`NativeSessionProvider` 是未來在驗證 issuer／account／token／session／expiry 後的程序內接點，並無對外 Intent／Cookie／URL 採用入口。正式 native session 發行、撤銷、網站返回 App 授權及 Passkey 真人註冊仍未完成。`clear()` 僅處理本機失效；回前景時立即重驗時間與 session，指定原 session 的清除採 compare-and-clear，避免清掉剛切換的新帳號，不假稱已執行伺服器登出。
 
 ## PDS 來源
 
@@ -35,3 +35,5 @@ gradle --no-daemon --max-workers=1 :app:testDebugUnitTest :app:assembleDebug
 本輪裝置支架在 `app/src/debug/`，僅明示啟動 `HostProofRunner` 才以程序內 fixture 替換 graph；一般 debug 啟動與 release 均使用正式 graph。測試類別不進入 release APK。fixture 不連網、不使用真實帳號，也不計真實 API／登入驗收。
 
 收據、固定來源及 APK 雜湊、首次建置失敗與修正、實際 emulator 操作結果保存在 `docs/verification/20261209-android-host/`。本輪未重新跑上一輪 202 項 JVM 或 10 項私訊流程，也未新增 emulator。
+
+平台 API 依據：[FLAG_SECURE](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE)、[最近使用畫面](https://developer.android.com/reference/android/app/Activity#setRecentsScreenshotEnabled(boolean))、[frame commit callback](https://developer.android.com/reference/android/view/ViewTreeObserver#registerFrameCommitCallback(java.lang.Runnable))。frame commit 表示已提交 swap chain，未擴稱所有裝置、顯示時序或截圖途徑的獨立驗收。

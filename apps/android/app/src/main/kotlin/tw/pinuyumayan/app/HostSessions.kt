@@ -31,11 +31,12 @@ class NativeSession internal constructor(
 
 interface NativeSessionProvider {
     val current: StateFlow<NativeSession?>
-    /** Local invalidation; a future issuer must separately revoke its server-side session. */
-    fun clear()
+    /** Compare-and-clear when expected is supplied; never invalidate a newly replaced account/session.
+     * Local invalidation only; a future issuer must separately revoke its server-side session. */
+    fun clear(expected: NativeSession? = null)
 }
 
 class SignedOutNativeSessions : NativeSessionProvider {
     override val current: StateFlow<NativeSession?> = MutableStateFlow(null)
-    override fun clear() = Unit
+    override fun clear(expected: NativeSession?) = Unit
 }

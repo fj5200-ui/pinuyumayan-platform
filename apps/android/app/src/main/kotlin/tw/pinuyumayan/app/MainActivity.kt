@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Build
 import android.view.WindowManager
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -14,6 +15,8 @@ import java.net.URI
 
 class MainActivity : ComponentActivity() {
     private val destination = mutableStateOf(HostDestination(HostRoute.Search))
+    private var privacyEpoch = 0L
+    private var pendingPublicFrame: Pair<ViewTreeObserver, Runnable>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,9 +50,50 @@ class MainActivity : ComponentActivity() {
         destination.value = next
     }
 
+    private fun cancelPublicFrame() {
+        pendingPublicFrame?.let { (observer, callback) ->
+            if (observer.isAlive) observer.unregisterFrameCommitCallback(callback)
+        }
+        pendingPublicFrame = null
+    }
+
     private fun setPrivateWindow(secure: Boolean) {
-        if (secure) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        val epoch = ++privacyEpoch
+        cancelPublicFrame()
+        if (secure) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            return
+        }
+        if (window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE == 0) return
+        val view = window.decorView
+        val observer = view.viewTreeObserver
+        // A committed composition is not yet a rendered public frame. Keep protection until
+        // hardware rendering has submitted the replacement frame; otherwise retain protection.
+        if (!view.isHardwareAccelerated || !observer.isAlive) return
+        val callback = Runnable {
+            view.post {
+                if (!isDestroyed && !isFinishing && epoch == privacyEpoch &&
+                    destination.value.route != HostRoute.Messages) {
+                    pendingPublicFrame = null
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+            }
+        }
+        pendingPublicFrame = observer to callback
+        observer.registerFrameCommitCallback(callback)
+        view.invalidate()
+    }
+
+    override fun onResume() {
+        // Revalidate before resuming the view hierarchy; do not wait for the periodic timer.
+        (application as PlatformApplication).graph.revalidateSession()
+        super.onResume()
+    }
+
+    override fun onDestroy() {
+        privacyEpoch++
+        cancelPublicFrame()
+        super.onDestroy()
     }
 
     private fun openExternal(uri: URI): Boolean {

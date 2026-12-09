@@ -116,13 +116,24 @@ fun PlatformHost(
 private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpenWebsite: () -> Unit) {
     val provided by graph.sessions.current.collectAsStateWithLifecycle()
     var now by remember(provided) { mutableLongStateOf(graph.nowEpochSec()) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, graph) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                now = graph.nowEpochSec()
+                graph.revalidateSession()
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
     LaunchedEffect(provided) {
         val current = provided ?: return@LaunchedEffect
         while (current.validAt(now)) {
             delay(((current.expiresAtEpochSec - now).coerceIn(1, 30)) * 1000)
             now = graph.nowEpochSec()
         }
-        if (graph.sessions.current.value === current) graph.sessions.clear()
+        graph.sessions.clear(current)
     }
     val session = provided?.takeIf { it.validAt(now) }
     if (session == null) {
@@ -153,7 +164,7 @@ private fun NativeMemberSurface(graph: PlatformGraph, onBack: () -> Unit, onOpen
             else -> MemberCommunicationHost(
                 token = session.bearer, sessionKey = session.sessionKey, client = graph.communication,
                 outbox = outbox!!, onBack = onBack,
-                onSignInRequired = { graph.sessions.clear(); onOpenWebsite() })
+                onSignInRequired = { graph.sessions.clear(session); onOpenWebsite() })
         }
     }
 }

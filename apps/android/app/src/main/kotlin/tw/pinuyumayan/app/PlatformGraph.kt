@@ -13,6 +13,14 @@ class PlatformGraph(
     val preferences: HostPreferences,
     val nowEpochSec: () -> Long = { System.currentTimeMillis() / 1000 },
 ) {
+    fun revalidateSession(): NativeSession? {
+        val observed = sessions.current.value ?: return null
+        if (!observed.validAt(nowEpochSec())) {
+            sessions.clear(observed)
+            return null
+        }
+        return observed
+    }
     companion object {
         fun production(context: Context) = PlatformGraph(
             PublicDictionaryClient(HttpsDictionaryTransport(HostLinks.apiOrigin)),

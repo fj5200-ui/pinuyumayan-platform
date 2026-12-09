@@ -1,0 +1,23 @@
+{
+  "recordedAtTaipei": "2026-12-09T12:41:00.601766+08:00",
+  "integrationTestSource": "30503771da0b002ce4d9cec810faf5be9c3adb63",
+  "adoptionCommit": "31fa4a2fd882a5fa6e9504050923cfcb67ddaee9",
+  "androidTestedSource": "5085ed50bcf2e6719531d3479d7dd1448bd6680f",
+  "androidEvidenceCommit": "880547b44e485a8acc3370a1c6eec82b5154806e",
+  "androidInputFiles": 123,
+  "allInputsMatchIntegratedTestSource": true,
+  "copiedEvidenceFilesVerified": 66,
+  "onlyDocumentationChangedAfterIntegratedTests": true,
+  "deviceResultOriginalPath": "docs/verification/20261209-android-host/device/host-runtime.json",
+  "deviceResultSha256": "a3d0dbba5838f4bcaba0043bddc565c2aedea0fa107360d7e561ea5fbe09de50",
+  "hostUnitTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "emulatorFlowChecks": {
+    "passed": 11,
+    "total": 11
+  },
+  "physicalDeviceValidationClaimed": false,
+  "liveAuthenticationClaimed": false
+}

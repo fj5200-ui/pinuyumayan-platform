@@ -1,0 +1,52 @@
+{
+  "light": {
+    "backgroundRgb": "f1f3f8",
+    "lightStatusIcons": true,
+    "lightNavigationIcons": true,
+    "stableScreenshotSamples": 3
+  },
+  "dark": {
+    "backgroundRgb": "15151b",
+    "lightStatusIcons": false,
+    "lightNavigationIcons": false,
+    "stableScreenshotSamples": 3
+  },
+  "motionControl": {
+    "className": "android.view.View",
+    "label": "減少動態效果",
+    "singleCheckableNode": true
+  },
+  "privateScreenshot": "application-area-black",
+  "backgroundExpiry": {
+    "fixtureClockAdvancedSeconds": 600,
+    "resumeToSignedOutMs": 2723,
+    "providerCleared": true,
+    "waitedForPeriodicTimer": false
+  },
+  "externalWindowAtDecision": {
+    "packageName": "org.chromium.webview_shell",
+    "hostHasFocus": false
+  },
+  "externalAction": "external browser or resolver opened",
+  "status": "PASS",
+  "checks": [
+    "launcher loads real product MainActivity and signed-out graph",
+    "public feature navigation preserves search draft and renders dictionary failure",
+    "existing search client parser renders explicit fixture result",
+    "theme changes actual pixels and both system bar icon modes",
+    "route appearance and motion preference survive Activity recreation",
+    "system back restores public search state",
+    "signed-out messages make no member request and block capture",
+    "background expiry clears provider on resume before the periodic timer",
+    "web sign-in action never adopts browser cookies or implies native authentication",
+    "hostile URL and credential extras rejected without session adoption",
+    "allowlisted vocabulary deep link and nested back behavior work"
+  ],
+  "checkCount": 11,
+  "fixture": "explicit in-memory debug instrumentation; no live API or real identity",
+  "counts": {
+    "search": 3,
+    "dictionary": 3,
+    "native": 1
+  }
+}

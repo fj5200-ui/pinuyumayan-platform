@@ -25,3 +25,11 @@ Node、型別與 Python gate 對本次最終合併來源實跑。Web build 由�
 ## 交付界線
 
 本輪隔離 DB 不連來源資料庫；套用 046 前後保留 61 表、31,301 列原欄位指紋及 15 個 sequence 狀態；公開語料仍為 0。正式文化資料映射、真人認證、持久庫遷移與公開入口切換沒有因工程整合通過而自動完成。`completedWorkItems` 保留空陣列，不把此批測試計為全站正式驗收。
+
+## Android 最終交付已接收
+
+已合併收據 `880547b44e485a8acc3370a1c6eec82b5154806e`，其受測程式 `5085ed50bcf2e6719531d3479d7dd1448bd6680f` 已在本份整合受測來源中。根節點逐一核對 **123／123** 建置輸入在整合受測來源與目前工作區的 SHA 相同，並驗證 **65／65** 提交證據副本的 SHA。從本份受測來源到收據合併只有文件變動。
+
+宿主單元 **7／7**，debug 與 unsigned release 建置成功；既有 API 36 模擬器 **11／11** 流程通過。真實 Home／回前景操作將 fixture clock 前移 600 秒後，2723 ms 回到未登入且 provider 清除；單一可操作設定列、擷取保護、外連返回及詞彙詳情→詞典清單→搜尋均已操作。此為明示隔離來源的原生 UI 驗證，不是 live API／真人登入或真機驗收。
+
+裝置原始 JSON 完整複製為 `android-device-result.json` 供既有平面收據格式核對，原路徑及 SHA 記錄於 `android-adoption-verification.json`；沒有改寫測試結果。詳見 [Android 完整收據、APK 與截圖](../20261209-android-host/README.md)。

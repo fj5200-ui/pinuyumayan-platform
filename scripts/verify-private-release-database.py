@@ -76,7 +76,9 @@ def main():
    p=r.secrets/name;p.write_text(mod.secrets.token_hex(32)+'\n');p.chmod(0o600)
   os.chown(r.secrets,1000,1000)
   for p in r.secrets.iterdir():os.chown(p,1000,1000)
+  r.phase='internal-runtime-network'
   r.run(['docker','network','create','--internal','--label','pinu.fixture='+r.tag,network],log='network-create.log');created_network=True
+  r.run(['docker','network','disconnect','none',db],log='network-remove-none.log')
   r.run(['docker','network','connect','--alias','status-db',network,db])
   common=['--pull=never','--label','pinu.fixture='+r.tag,'--network',network,'--cap-drop','ALL','--security-opt','no-new-privileges','--read-only','--tmpfs','/tmp:rw,size=128m','--memory','1g','--cpus','1','--pids-limit','256','--user','1000:1000']
   web=r.tag+'-web';api=r.tag+'-api'

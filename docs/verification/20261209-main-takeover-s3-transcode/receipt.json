@@ -1,0 +1,37 @@
+{
+  "kind": "engineering-validation",
+  "baseCommit": "8104438a77ea4ddf10acdbb4c509c0bbd1b53d94",
+  "sourceCommit": "a7029741d63d46e2fd36ada1f1ab0f498545bd49",
+  "verifiedAt": "2026-12-09T09:24:51.410469+08:00",
+  "host": "S3",
+  "workItem": "eng-30-04",
+  "completedWorkItems": [],
+  "checks": {
+    "storageUnit": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ffmpegE2E": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "evidenceSha256": {
+    "e2e-after.log": "38875d64303c4da1f5a03eecdaf8388dca993c7e7a18167326a51522a8cff8b2",
+    "e2e-demuxer-final.log": "06a94caa3d900c61e58474fb3fca2a409c80b09ff828768a53253e5305dde40c",
+    "e2e-final.log": "033557419f12bb88484ab9660554e05801339366ac6a797bdcd4c42dd28c0bbb",
+    "e2e-initial.log": "4306c2146fa9a3aaba94b13449ad433a9ae81667ff3f88797b7bff7b425ba345",
+    "unit-demuxer-final.log": "ab7523491597ccf7acb72b3a1d7d08b4931a411b078828ad44746c9e83da15e8",
+    "unit-final.log": "e95a159727b7b8cd33afa1805451b678cf4eec6dee78390fe80fba492f73a7e9"
+  },
+  "productionObjectWrites": 0,
+  "publications": 0,
+  "limitations": [
+    "Private local single-source worker only; no object upload or automatic publication.",
+    "Actual upload events, durable queue, quarantine moves and edge revocation are not yet integrated.",
+    "Synthetic WAV tests do not certify rights or cultural content."
+  ],
+  "initialFailure": "Initial FileHandle stream test stalled; own job stopped; replaced with bounded explicit reads/writes and retested successfully."
+}

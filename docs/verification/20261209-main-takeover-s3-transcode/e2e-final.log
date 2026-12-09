@@ -1,0 +1,17 @@
+✔ one real source creates verified AAC/Opus, private receipt and unchanged original (1017.949025ms)
+✔ source checksum mismatch removes incomplete delivery and preserves source (12.66586ms)
+✔ non-WAV bytes cannot masquerade as a WAV object (140.409756ms)
+✔ symlink source and permissive output root are refused (7.152797ms)
+✔ input and duration budgets stop processing before delivery (238.737565ms)
+✔ CLI handles a second-encoder failure without a partial delivery (494.660896ms)
+✔ CLI processes an explicit job and emits a verifiable receipt (733.759613ms)
+✔ concurrent jobs for the same source cannot replace each other's delivery (615.694088ms)
+✔ small derivative budget fails closed without ready receipt (392.156172ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3802.484535

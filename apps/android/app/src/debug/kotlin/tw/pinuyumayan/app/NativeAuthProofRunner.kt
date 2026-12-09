@@ -156,6 +156,7 @@ class NativeAuthProofRunner:Instrumentation(){
     }
     private fun credentials():JSONObject=JSONObject(File(targetContext.filesDir,"native-auth-fixture.json").readText())
     private fun login(){
+        val beforeMe=app.bridge.requests.count{it["path"]=="/api/v1/native/identity/me"}
         waitFor("native sign-in form"){visible("登入卑南族文化")}
         val fixture=credentials()
         val fields=nodes().filter{it.isVisibleToUser && it.isEditable}
@@ -168,6 +169,7 @@ class NativeAuthProofRunner:Instrumentation(){
         click("登入")
         waitFor("real API login and member surface"){app.managed.current.value!=null && visible("驗證帳號")}
         waitFor("real member API inbox"){app.bridge.requests.any{it["path"]=="/api/v1/native/member/communication" && it["status"]==200}}
+        check(app.bridge.requests.count{it["path"]=="/api/v1/native/identity/me"}-beforeMe<=3) { "revalidation feedback loop" }
     }
     private fun cipherOnly(session:NativeSession, name:String="session.sealed"){
         val bytes=File(targetContext.noBackupFilesDir,"native-identity/"+name).readBytes()
@@ -271,10 +273,15 @@ class NativeAuthProofRunner:Instrumentation(){
         checks.add("fresh process treats unfinished .new as logout intent and never restores identity")
         checks.add("recovered interrupted logout revokes real API token before removing intent")
     }
+    private fun cleanupOwnedFixture(){
+        val owned=(app.vault.readRevocations()+listOfNotNull(app.vault.readActive())).distinctBy{it.sessionKey}
+        owned.forEach{app.identity.logout(it)}
+        app.vault.clearActive();app.vault.writeRevocations(emptyList());app.vault.clearLogoutMark()
+    }
     override fun onStart(){
         val bundle=Bundle();val evidence=linkedMapOf<String,Any>()
         try{
-            when(runPhase){"login"->phaseLogin();"restore"->phaseRestore();"revoke"->phaseRevoke();"intent"->phaseInterruptedIntent();"recover"->phaseRecoverIntent();else->error("unknown phase")}
+            when(runPhase){"login"->phaseLogin();"restore"->phaseRestore();"revoke"->phaseRevoke();"intent"->phaseInterruptedIntent();"recover"->phaseRecoverIntent();"cleanup"->cleanupOwnedFixture();else->error("unknown phase")}
             evidence["status"]="PASS";bundle.putString("status","PASS")
         }catch(e:Throwable){
             evidence["status"]="FAIL";evidence["failureClass"]=e.javaClass.simpleName

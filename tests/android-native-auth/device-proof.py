@@ -35,6 +35,9 @@ meta={"sourceCommit":source,"apiSourceCommit":args.api_source,"apkSha256":sha(ap
 try:
     installed=run(base+["shell","pm","path",package],allowed=(0,1)).decode().strip()
     (stage/"installed-before.txt").write_text(installed+"\n")
+    if installed:
+        previous=run(base+["exec-out","run-as",package,"cat","files/native-auth-fixture.json"])
+        if previous!=fixture.read_bytes():raise RuntimeError("existing debug app belongs to another fixture")
     run(base+["install","-r",str(apk)])
     run(base+["shell","am","force-stop",package])
     run(base+["shell","run-as",package,"mkdir","-p","files"])
@@ -44,6 +47,16 @@ try:
     mappings=run(base+["reverse","--list"]).decode()
     if "tcp:28443" in mappings and "tcp:28443 tcp:28443" not in mappings:raise RuntimeError("reverse port already owned")
     run(base+["reverse","tcp:28443","tcp:28443"])
+    if installed:
+        # Only clean a previous run of this same explicit fixture, never an arbitrary app install.
+        previous=run(base+["exec-out","run-as",package,"cat","files/native-auth-fixture.json"])
+        if previous!=fixture.read_bytes():raise RuntimeError("existing debug app belongs to another fixture")
+        log=run(base+["shell","am","instrument","-w","-r","-e","phase","cleanup",
+            package+"/tw.pinuyumayan.app.NativeAuthProofRunner"])
+        (stage/"cleanup-before-instrumentation.log").write_bytes(log)
+        result=json.loads(run(base+["exec-out","run-as",package,"cat","files/native-auth-cleanup.json"]))
+        (stage/"cleanup-before.json").write_text(json.dumps(result,indent=2)+"\n")
+        if result["status"]!="PASS":raise RuntimeError("previous owned fixture cleanup failed")
     for phase in ["login","restore","revoke","intent","recover"]:
         run(base+["shell","am","force-stop",package])
         log=run(base+["shell","am","instrument","-w","-r","-e","phase",phase,

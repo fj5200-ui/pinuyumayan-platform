@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R76",
+  "verifiedAt": "2026-12-09T14:17:06.834167+08:00",
+  "sourceCommit": "0560f9789dc34e79806aef7199b6412e4d8a1407",
+  "evidenceCommit": "2c84fc16c5c1d4c2cfb7c4ce6835433ee7a8dffd",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r76-legacy-beta-lineage/README.md": "3befd2a12d710ee0d1dd1850698d9fafe980fc3bcaf6460de6eaae062ffb7788",
+    "docs/verification/20261209-r76-legacy-beta-lineage/culture-review-summary.json": "7ccc2c91845dd22e166f837b11777a9d219f6040b88f1a17d0a9871e8e40921a",
+    "docs/verification/20261209-r76-legacy-beta-lineage/preflight.json": "cba041ffa04db477450cb00387aa7ddfabb30e6cf7397984a92a1d167ec190ba",
+    "docs/verification/20261209-r76-legacy-beta-lineage/snapshot-receipt.json": "38f43ac5b13785b00eb939fc3532daf5739181c615897983069ed6bf23b6d729"
+  }
+}

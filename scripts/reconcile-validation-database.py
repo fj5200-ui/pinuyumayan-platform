@@ -216,8 +216,13 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
 
     def runtime_probe(self, container: str) -> list[dict]:
         result = []
+        # Resolve catalog OIDs as owner: denied schema USAGE must not turn an
+        # ACL inspection into name-resolution failure under the runtime role.
+        objects = self.json_sql(container, "SELECT jsonb_build_object('messages','platform_communication.messages'::regclass::oid,'read','platform_communication.read(uuid,uuid,jsonb)'::regprocedure::oid,'ledger','platform_migrations.verified_history'::regclass::oid);")
+        if not all(type(v) is int and v > 0 for v in objects.values()):
+            raise Failure("runtime probe object lookup failed")
         for role, secret in [("status_reader_writer", "status"), ("pinu_identity_runtime", "identity")]:
-            query = "BEGIN READ ONLY; SELECT jsonb_build_object('currentUser',current_user,'database',current_database(),'superuser',(SELECT rolsuper FROM pg_roles WHERE rolname=current_user),'privateMessagesSelect',has_table_privilege(current_user,'platform_communication.messages','SELECT'),'privateMessagesInsert',has_table_privilege(current_user,'platform_communication.messages','INSERT'),'communicationExecute',has_function_privilege(current_user,'platform_communication.read(uuid,uuid,jsonb)','EXECUTE'),'ledgerRead',has_table_privilege(current_user,'platform_migrations.verified_history','SELECT')); ROLLBACK;"
+            query = f"BEGIN READ ONLY; SELECT jsonb_build_object('currentUser',current_user,'database',current_database(),'superuser',(SELECT rolsuper FROM pg_roles WHERE rolname=current_user),'privateMessagesSelect',has_table_privilege(current_user,{objects['messages']},'SELECT'),'privateMessagesInsert',has_table_privilege(current_user,{objects['messages']},'INSERT'),'communicationExecute',has_function_privilege(current_user,{objects['read']},'EXECUTE'),'ledgerRead',has_table_privilege(current_user,{objects['ledger']},'SELECT')); ROLLBACK;"
             command = 'export PGPASSWORD="$(cat /run/secrets/' + secret + ')"; exec psql -X -qAt -h 127.0.0.1 -U ' + role + ' -d pinu_status -v ON_ERROR_STOP=1'
             raw = self.run(["docker", "exec", "-i", "--user", "root", container, "sh", "-ec", command], data=query.encode(), log="runtime-tcp-" + role + ".log")
             value = json.loads(raw.decode())
@@ -230,7 +235,12 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
             (self.stage / ("runtime-invalid-password-" + role + ".private.log")).write_bytes(denied.stdout + denied.stderr)
             if denied.returncode == 0 or b"password authentication failed" not in denied.stderr:
                 raise Failure("runtime TCP did not enforce password authentication: " + role)
-            result.append({"role": role, "tcpAuthentication": "passed", "incorrectPasswordRejected": True, "boundaries": value})
+            private_query = subprocess.run(["docker", "exec", "-i", "--user", "root", container, "sh", "-ec", command],
+                                           input=b"BEGIN READ ONLY; SELECT * FROM platform_communication.messages LIMIT 1; ROLLBACK;", stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+            (self.stage / ("runtime-private-read-" + role + ".private.log")).write_bytes(private_query.stdout + private_query.stderr)
+            if private_query.returncode == 0 or b"permission denied" not in private_query.stderr:
+                raise Failure("runtime direct private-table read was not denied: " + role)
+            result.append({"role": role, "tcpAuthentication": "passed", "incorrectPasswordRejected": True, "directPrivateReadRejected": True, "boundaries": value})
         return result
 
     def correct_reviewed_legacy_drift(self, container: str) -> list[dict]:

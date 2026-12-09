@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "asset": 200,
+    "cmsCompiledPages": [
+      {
+        "navigation": "streamed-login-redirect",
+        "route": "/cms/collaboration",
+        "status": 200
+      },
+      {
+        "navigation": "streamed-login-redirect",
+        "route": "/cms/system",
+        "status": 200
+      }
+    ],
+    "disconnectedStatusBff": 503,
+    "health": 200,
+    "home": 200,
+    "login": 200,
+    "privateApi": 401,
+    "privatePage": {
+      "navigation": "streamed-login-redirect",
+      "status": 200
+    },
+    "statusPage": 200
+  },
+  "node": "v24.23.0",
+  "passed": true,
+  "releasePort": 3281,
+  "uid": 1000
+}

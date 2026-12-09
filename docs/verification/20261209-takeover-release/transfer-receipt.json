@@ -1,0 +1,18 @@
+{
+  "receivedAt": "2026-12-09T11:58:05.603441+08:00",
+  "sourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+  "target": "/srv/pinuyumayan-validation/main-release-import-926b948d0562",
+  "verified": {
+    "web": {
+      "sha256": "7ad27c6e8374a7788232bdf1185ee45945af112ab315d156912a9506d0cb320a",
+      "bytes": 178655080,
+      "imageId": "sha256:d42570836b9be145a7c835d1cf477c1603566b62713ed00f1fa59b4be06b1345"
+    },
+    "api": {
+      "sha256": "b92efec45a23f3eeebb492a8d275b812694d69c8c1f891d1984a8a4150951c3e",
+      "bytes": 88295157,
+      "imageId": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e"
+    }
+  },
+  "loaded": false
+}

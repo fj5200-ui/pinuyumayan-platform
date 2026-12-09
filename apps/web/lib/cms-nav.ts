@@ -1,32 +1,46 @@
-// CMS 路由登記（eng-02-04）：以 docs/design-v29/routes.json 為單一事實來源，
-// 提供 83 條 surface=cms 路由的工作區歸類、模組分組與路徑對映；僅供伺服器端使用。
-// 路徑解析：從 cwd 向上搜尋 repo 根（webpack 打包下 import.meta.url 為 webpack:// 不可用）。
+// CMS 路由登記沿用 V2.9 單一來源；JSON 於建置時打包，執行時不讀取專案 docs。
+import allRoutes from "../../../docs/design-v29/routes.json" with {type:"json"};
 import {readFileSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 type RouteEntry={id:string;surface:string;module:string;title:string};
-function walkUp(match:(dir:string)=>string|null):string|null{
- let dir=process.cwd();
+function walkUp(match:(dir:string)=>string|null,start=process.cwd()):string|null{
+ let dir=resolve(start);
  for(let i=0;i<10;i++){
   const hit=match(dir);if(hit)return hit;
   const up=resolve(dir,"..");if(up===dir)return null;dir=up;
  }
  return null;
 }
-const routesPath=walkUp(d=>{const p=resolve(d,"docs/design-v29/routes.json");return existsSync(p)?p:null;})
- ?? walkUp(d=>{const p=resolve(d,"docs/design-v29/routes.json");return p;});
-if(!routesPath)throw new Error("docs/design-v29/routes.json not found from cwd upward walk");
-const allRoutes=JSON.parse(readFileSync(routesPath,"utf8")) as RouteEntry[];
 export const CMS_ROUTES:RouteEntry[]=allRoutes.filter(r=>r.surface==="cms");
 export type WorkspaceSpace="collaboration"|"system";
 const SYSTEM_PATTERN=/系統|搜尋|治理|金鑰|維運|監測/;
 export function workspaceForRoute(r:RouteEntry):WorkspaceSpace{return SYSTEM_PATTERN.test(r.module)?"system":"collaboration";}
 export function pathForRoute(id:string){return "/cms/"+id.replace(/^cms-/,"");}
-export function existsPageForRoute(id:string){
- const dir=walkUp(d=>{
-  const a=resolve(d,"apps/web/app/cms");if(existsSync(a))return a;
-  const b=resolve(d,"app/cms");if(existsSync(b))return b;return null;});
- if(!dir)return false;
- return existsSync(resolve(dir,id.replace(/^cms-/,""),"page.tsx"));
+export function existsPageForRoute(id:string,start=process.cwd()){
+ if(!CMS_ROUTES.some(route=>route.id===id))return false;
+ const slug=id.replace(/^cms-/,"");
+ if(process.env.NODE_ENV!=="production"){
+  const dir=walkUp(d=>{
+   const a=resolve(d,"apps/web/app/cms");if(existsSync(a))return a;
+   const b=resolve(d,"app/cms");if(existsSync(b))return b;return null;
+  },start);
+  if(dir)return existsSync(resolve(dir,slug,"page.tsx"));
+ }
+ // Runtime image contains compiled routes, not app/**/*.tsx.
+ const manifest=walkUp(d=>{
+  for(const rel of [".next/server/app-paths-manifest.json","apps/web/.next/server/app-paths-manifest.json"]){
+   const file=resolve(d,rel);if(existsSync(file))return file;
+  }
+  return null;
+ },start);
+ if(!manifest)return false;
+ try{
+  const parsed:unknown=JSON.parse(readFileSync(manifest,"utf8"));
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return false;
+  const key="/cms/"+slug+"/page";
+  const file=(parsed as Record<string,unknown>)[key];
+  return typeof file==="string"&&file==="app/cms/"+slug+"/page.js";
+ }catch{return false;}
 }
 export const CMS_MODULES:string[]=[...new Set(CMS_ROUTES.map(r=>r.module))];
 export function routesByModule():Map<string,RouteEntry[]>{

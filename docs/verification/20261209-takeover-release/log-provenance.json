@@ -1,0 +1,205 @@
+[
+  {
+    "file": "manifest.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/manifest.json",
+    "rawSha256": "0413e37059dc82a5a7fa92cfff018269cef9c364f2eb1ef1ae9cb58eef13145d",
+    "committedSha256": "0413e37059dc82a5a7fa92cfff018269cef9c364f2eb1ef1ae9cb58eef13145d",
+    "normalization": "none"
+  },
+  {
+    "file": "source-inputs.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/source-inputs.json",
+    "rawSha256": "7626e55c38af4a4c797d18d4173a85a53e5961b4a9d110f24b779cc76e46b911",
+    "committedSha256": "7626e55c38af4a4c797d18d4173a85a53e5961b4a9d110f24b779cc76e46b911",
+    "normalization": "none"
+  },
+  {
+    "file": "web-build.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web-build.log",
+    "rawSha256": "cc3e2426c76752fd001ac27ed4530ff0b3c620758f498024a71655e8fbe2779d",
+    "committedSha256": "7afb969924e8355c58724d93f55185f33b8bafb3b17cf29388fe275ba60ba060",
+    "normalization": "strip ANSI terminal escapes and trailing whitespace"
+  },
+  {
+    "file": "builder-dependencies.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/builder-dependencies.log",
+    "rawSha256": "4796f070983f63398e6bd6f00e1bea1fae88a1b3223be7e3ad0a90ed3e2a8235",
+    "committedSha256": "4796f070983f63398e6bd6f00e1bea1fae88a1b3223be7e3ad0a90ed3e2a8235",
+    "normalization": "none"
+  },
+  {
+    "file": "web-runtime-dependencies.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web-runtime-dependencies.log",
+    "rawSha256": "979d9c88b8ff30ea54e0e102fdaf8e3ae1d4f454504456b7fac8fd9e254e24a7",
+    "committedSha256": "979d9c88b8ff30ea54e0e102fdaf8e3ae1d4f454504456b7fac8fd9e254e24a7",
+    "normalization": "none"
+  },
+  {
+    "file": "api-runtime-dependencies.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api-runtime-dependencies.log",
+    "rawSha256": "b614a298b1271e26bce7bd19a658e8828e30a9807e2be64539c96d95f1a54984",
+    "committedSha256": "b614a298b1271e26bce7bd19a658e8828e30a9807e2be64539c96d95f1a54984",
+    "normalization": "none"
+  },
+  {
+    "file": "web-image-build.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web-image-build.log",
+    "rawSha256": "ce6a425771d1d4caffa9f84c9511fa6cb265744e57530e3f61d7b73fc341f8d4",
+    "committedSha256": "45b82af1c511f6307307302da66dd1492b001e972846122754f8378b93e12570",
+    "normalization": "strip ANSI terminal escapes and trailing whitespace"
+  },
+  {
+    "file": "api-image-build.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api-image-build.log",
+    "rawSha256": "f8fecc3617772ea5c89c21f0657225bbc5ae90c463200509879ab0dd08a1285f",
+    "committedSha256": "d3b8b41d8e0b21bfad1fa636ea92ca9109618b8d4716be9c26f1e34932ba8bd7",
+    "normalization": "strip ANSI terminal escapes and trailing whitespace"
+  },
+  {
+    "file": "release-guard-tests.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/release-guard-tests.log",
+    "rawSha256": "c8656f8710e63dc13fdb4868af5654286a58cf5a1a03738a27c010d17b4f03ae",
+    "committedSha256": "c8656f8710e63dc13fdb4868af5654286a58cf5a1a03738a27c010d17b4f03ae",
+    "normalization": "none"
+  },
+  {
+    "file": "cms-tests.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/cms-tests.log",
+    "rawSha256": "76a7569f4db09a8d6394a89962d2eb429723bcadabbd509373b49444e0ebe2d0",
+    "committedSha256": "76a7569f4db09a8d6394a89962d2eb429723bcadabbd509373b49444e0ebe2d0",
+    "normalization": "none"
+  },
+  {
+    "file": "transfer-receipt.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/transfer-receipt.json",
+    "rawSha256": "50497aa1a70eb78373cabde93b07d481078ee8a93b5090b5ee09b6c3136047a8",
+    "committedSha256": "50497aa1a70eb78373cabde93b07d481078ee8a93b5090b5ee09b6c3136047a8",
+    "normalization": "none"
+  },
+  {
+    "file": "api-context-files.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api/context-files.json",
+    "rawSha256": "5059f22b559d87ab4cd7c37f7e46cb0c36a9c113d92d5b009b9d69935f903981",
+    "committedSha256": "5059f22b559d87ab4cd7c37f7e46cb0c36a9c113d92d5b009b9d69935f903981",
+    "normalization": "none"
+  },
+  {
+    "file": "api-image-files.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api/image-files.json",
+    "rawSha256": "5059f22b559d87ab4cd7c37f7e46cb0c36a9c113d92d5b009b9d69935f903981",
+    "committedSha256": "5059f22b559d87ab4cd7c37f7e46cb0c36a9c113d92d5b009b9d69935f903981",
+    "normalization": "none"
+  },
+  {
+    "file": "api-dependencies.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api/dependencies.json",
+    "rawSha256": "02a9fd003ac0327ae4f38a0f2d3f8a6f1d78593209385d6b68a426f87f483724",
+    "committedSha256": "02a9fd003ac0327ae4f38a0f2d3f8a6f1d78593209385d6b68a426f87f483724",
+    "normalization": "none"
+  },
+  {
+    "file": "api-smoke.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/api/smoke.json",
+    "rawSha256": "cca92612c45b646a3ef8c650de511df0b0aa58f1b1af850d130cd0bd13f86522",
+    "committedSha256": "cca92612c45b646a3ef8c650de511df0b0aa58f1b1af850d130cd0bd13f86522",
+    "normalization": "none"
+  },
+  {
+    "file": "web-context-files.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web/context-files.json",
+    "rawSha256": "71b3fe63017af8186863c260e0b1f30ab3d04f500128b8bf34aa71ca9f4c5562",
+    "committedSha256": "71b3fe63017af8186863c260e0b1f30ab3d04f500128b8bf34aa71ca9f4c5562",
+    "normalization": "none"
+  },
+  {
+    "file": "web-image-files.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web/image-files.json",
+    "rawSha256": "71b3fe63017af8186863c260e0b1f30ab3d04f500128b8bf34aa71ca9f4c5562",
+    "committedSha256": "71b3fe63017af8186863c260e0b1f30ab3d04f500128b8bf34aa71ca9f4c5562",
+    "normalization": "none"
+  },
+  {
+    "file": "web-dependencies.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web/dependencies.json",
+    "rawSha256": "7fade76abd8453fd79af1773d86943ee039f4788b10a671a1189e8fc4a17523a",
+    "committedSha256": "7fade76abd8453fd79af1773d86943ee039f4788b10a671a1189e8fc4a17523a",
+    "normalization": "none"
+  },
+  {
+    "file": "web-smoke.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/web/smoke.json",
+    "rawSha256": "39c482c644498f4bc326bbaa143be99b07c8c99cd2e68e4ad164dc58042773d4",
+    "committedSha256": "39c482c644498f4bc326bbaa143be99b07c8c99cd2e68e4ad164dc58042773d4",
+    "normalization": "none"
+  },
+  {
+    "file": "initial-failure.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-1145/failure.json",
+    "rawSha256": "20cd60fddc183642d72b7acb48eb9296f00adc4757c712be69801f878c5ff31e",
+    "committedSha256": "20cd60fddc183642d72b7acb48eb9296f00adc4757c712be69801f878c5ff31e",
+    "normalization": "none"
+  },
+  {
+    "file": "initial-web-build.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-1145/web-build.log",
+    "rawSha256": "712853ec4a3bcf51172e694f2196a6ee4539b1581a1d376b5adb473857c30525",
+    "committedSha256": "712853ec4a3bcf51172e694f2196a6ee4539b1581a1d376b5adb473857c30525",
+    "normalization": "none"
+  },
+  {
+    "file": "pds-fixed-failure.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun1/failure.json",
+    "rawSha256": "f82ea73ca922ee2515ca894c4c5a0d7f051869b7a3f0b2381bf80a8e3f4a5db6",
+    "committedSha256": "f82ea73ca922ee2515ca894c4c5a0d7f051869b7a3f0b2381bf80a8e3f4a5db6",
+    "normalization": "none"
+  },
+  {
+    "file": "pds-fixed-web-build.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun1/web-build.log",
+    "rawSha256": "c3485c29b31edb7cdc99b16259f84ba6cc66a87e05035750fb4fa50ddfad9ea5",
+    "committedSha256": "c3485c29b31edb7cdc99b16259f84ba6cc66a87e05035750fb4fa50ddfad9ea5",
+    "normalization": "none"
+  },
+  {
+    "file": "streaming-check-failure.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun2/failure.json",
+    "rawSha256": "11ec1707971f25e3403821de210d57385542fd1463821f881b2e3e9dcf600d08",
+    "committedSha256": "11ec1707971f25e3403821de210d57385542fd1463821f881b2e3e9dcf600d08",
+    "normalization": "none"
+  },
+  {
+    "file": "streaming-check-diagnostic.log",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun2/web/smoke-diagnostic.stderr",
+    "rawSha256": "e97a71ac986963003fca3f4041021a1fd4841b1b1c30ce50b1d26c3675bf3c31",
+    "committedSha256": "e97a71ac986963003fca3f4041021a1fd4841b1b1c30ce50b1d26c3675bf3c31",
+    "normalization": "none"
+  },
+  {
+    "file": "streaming-check-redirect.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun2/web/redirect-diagnostic.json",
+    "rawSha256": "d5bae7b4bc9b9ec5a56edabbc480b99a36dcf5b54bc714e8e64acdea88c2fb20",
+    "committedSha256": "d5bae7b4bc9b9ec5a56edabbc480b99a36dcf5b54bc714e8e64acdea88c2fb20",
+    "normalization": "none"
+  },
+  {
+    "file": "public-cms-baseline.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun2/public-cms-baseline.json",
+    "rawSha256": "33e2a50fdc9c8a893f51535f20336d04c9d5566062f6173c7764c1a86d0f438d",
+    "committedSha256": "33e2a50fdc9c8a893f51535f20336d04c9d5566062f6173c7764c1a86d0f438d",
+    "normalization": "none"
+  },
+  {
+    "file": "legacy-fixture-action.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/legacy-fixture/action.json",
+    "rawSha256": "75ffe0579613801ee50724e3dc4d9e2b7a0e14d462f24f848d10ee6f16900b6b",
+    "committedSha256": "75ffe0579613801ee50724e3dc4d9e2b7a0e14d462f24f848d10ee6f16900b6b",
+    "normalization": "none"
+  },
+  {
+    "file": "legacy-fixture-before.json",
+    "sourcePath": "/srv/pinuyumayan-validation/main-release-20261209-rerun3/legacy-fixture/before.json",
+    "rawSha256": "87edbab08c20dfea36e59e1eb551b819b3e17271dc6eb78f709dd4232af23f7b",
+    "committedSha256": "87edbab08c20dfea36e59e1eb551b819b3e17271dc6eb78f709dd4232af23f7b",
+    "normalization": "none"
+  }
+]

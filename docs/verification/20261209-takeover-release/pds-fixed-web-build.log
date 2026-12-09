@@ -1,0 +1,45 @@
+
+> pinuyumayan-platform@0.1.0 build:web
+> npm --workspace apps/web run build
+
+
+> @pinuyumayan/web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 32ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 18.0s
+  Running TypeScript ...
+  Finished TypeScript in 10.9s ...
+  Collecting page data using 2 workers ...
+Error: Failed to collect configuration for /cms/collaboration
+    at ignore-listed frames {
+  [cause]: Error: ENOENT: no such file or directory, open '/srv/pinuyumayan-validation/main-release-20261209-rerun1/build/apps/web/docs/design-v29/routes.json'
+      at 87948 (.next/server/app/cms/collaboration/page.js:1:4190)
+      at g (.next/server/webpack-runtime.js:1:135)
+      at 18185 (.next/server/app/cms/collaboration/page.js:1:437)
+      at g (.next/server/webpack-runtime.js:1:135) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/srv/pinuyumayan-validation/main-release-20261209-rerun1/build/apps/web/docs/design-v29/routes.json'
+  }
+}
+
+> Build error occurred
+Error: Failed to collect page data for /cms/collaboration
+    at ignore-listed frames {
+  type: 'Error'
+}
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /srv/pinuyumayan-validation/main-release-20261209-rerun1/build/apps/web
+npm error workspace @pinuyumayan/web@0.1.0
+npm error location /srv/pinuyumayan-validation/main-release-20261209-rerun1/build/apps/web
+npm error command failed
+npm error command sh -c next build --webpack

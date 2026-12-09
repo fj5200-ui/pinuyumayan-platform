@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-12-09T12:00:49.746316+08:00",
+  "containerId": "d2055b0458a130b36eefdc8a4e06ad7fc6b219cbc9e8a78223a7a74908fbc166",
+  "action": "paused",
+  "reason": "MAIN R13 initial browser fixture retained from 2026-12-07; final R13 receipt and artifacts already committed; no network or published service",
+  "evidenceUnchanged": true,
+  "processStatePreserved": true,
+  "removed": false,
+  "resumeCommand": "docker unpause d2055b0458a130b36eefdc8a4e06ad7fc6b219cbc9e8a78223a7a74908fbc166",
+  "testCompletionClaimed": false
+}

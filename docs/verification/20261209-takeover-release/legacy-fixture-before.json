@@ -1,0 +1,32 @@
+{
+  "id": "d2055b0458a130b36eefdc8a4e06ad7fc6b219cbc9e8a78223a7a74908fbc166",
+  "name": "/sweet_goldstine",
+  "created": "2026-12-07T05:59:14.037069865Z",
+  "command": [
+    "/out/browser-test.mjs"
+  ],
+  "network": "none",
+  "mounts": [
+    {
+      "source": "/srv/pinuyumayan-validation/main-rebuild-20261207-v29-cms-build-r13/work/node_modules",
+      "destination": "/work/node_modules"
+    },
+    {
+      "source": "/srv/pinuyumayan-validation/main-rebuild-20261207-v29-cms-build-r13/browser-evidence",
+      "destination": "/out"
+    },
+    {
+      "source": "/srv/pinuyumayan-validation/main-rebuild-20261207-v29-cms-build-r13/browser-fixture",
+      "destination": "/work"
+    }
+  ],
+  "autoRemove": true,
+  "evidenceSha256": {
+    "browser-results.json": "1bea6bc51e32dc556625a248c9071cbb618d969d2ff99ad62dfc7288f924077a",
+    "browser-results-stale-lock.json": "e5600875a1cb39541ca48e7e885fef0ff65057de829bc5c63d51e42ae439f648",
+    "browser-test-before-unload-fix.mjs": "fc2ff023d34f23fabc3bfbe4cbf735b30076eeec584346ce560e1aa4ee9967dd",
+    "browser-test.cjs": "a622bf9dad0c327a9df059bfab7f45deffc31bab0e29a8e94bfc2ec4719db8b3",
+    "browser-test.mjs": "4cfa6347d80de78f74a1f59f0a3edce28d166037e16e58fc7f213420e61861f9",
+    "browser-results-initial-fail.json": "e5600875a1cb39541ca48e7e885fef0ff65057de829bc5c63d51e42ae439f648"
+  }
+}

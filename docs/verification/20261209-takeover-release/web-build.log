@@ -1,0 +1,112 @@
+
+> pinuyumayan-platform@0.1.0 build:web
+> npm --workspace apps/web run build
+
+
+> @pinuyumayan/web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 38ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 16.8s
+  Running TypeScript ...
+  Finished TypeScript in 12.5s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/4) ...
+  Generating static pages using 2 workers (1/4)
+  Generating static pages using 2 workers (2/4)
+  Generating static pages using 2 workers (3/4)
+✓ Generating static pages using 2 workers (4/4) in 1294ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/cms/content/[kind]
+├ ƒ /api/cms/content/knowledge/history
+├ ƒ /api/cms/home-workflow
+├ ƒ /api/cms/home-workflow/revisions
+├ ƒ /api/communication
+├ ƒ /api/healthz
+├ ƒ /api/identity/[operation]
+├ ƒ /api/knowledge
+├ ƒ /api/knowledge/feedback
+├ ƒ /api/knowledge/suggestions
+├ ƒ /api/member/[operation]
+├ ƒ /api/notifications
+├ ƒ /api/notifications/preferences
+├ ƒ /api/search
+├ ƒ /api/social
+├ ƒ /api/social-reports
+├ ƒ /api/support
+├ ƒ /api/v1/home/assets/[id]
+├ ƒ /api/v1/service-status
+├ ƒ /api/validation/home-assets/[id]
+├ ƒ /api/validation/media/[id]
+├ ƒ /cms/collaboration
+├ ƒ /cms/community
+├ ƒ /cms/community/reports
+├ ƒ /cms/events
+├ ƒ /cms/home-config
+├ ƒ /cms/knowledge
+├ ƒ /cms/news
+├ ƒ /cms/search
+├ ƒ /cms/support
+├ ƒ /cms/support/[id]
+├ ƒ /cms/system
+├ ƒ /community
+├ ƒ /community/mine
+├ ƒ /community/post/[id]
+├ ƒ /community/reports
+├ ƒ /culture
+├ ƒ /culture/article/[id]
+├ ƒ /discover
+├ ƒ /events
+├ ƒ /events/[slug]
+├ ƒ /events/[slug]/calendar.ics
+├ ƒ /events/calendar
+├ ƒ /events/calendar/export.ics
+├ ƒ /learn
+├ ƒ /learn/dictionary
+├ ƒ /learn/dictionary/[id]
+├ ƒ /login
+├ ƒ /map
+├ ƒ /map/[id]
+├ ƒ /media
+├ ƒ /member
+├ ƒ /member/blocked
+├ ƒ /member/collections
+├ ƒ /member/devices
+├ ƒ /member/privacy
+├ ƒ /member/profile
+├ ƒ /member/profile/preview
+├ ƒ /messages
+├ ƒ /messages/requests
+├ ƒ /news
+├ ƒ /news/[slug]
+├ ƒ /news/atom.xml
+├ ƒ /news/rss.xml
+├ ƒ /notifications
+├ ƒ /preferences/appearance
+├ ƒ /preferences/messages
+├ ƒ /preferences/notifications
+├ ƒ /search
+├ ƒ /support
+├ ƒ /support/cases
+├ ƒ /support/cases/[id]
+├ ƒ /support/contact
+├ ƒ /support/faq
+├ ƒ /support/help
+├ ƒ /support/help/[slug]
+├ ƒ /support/status
+├ ƒ /u/[handle]
+└ ƒ /villages
+
+
+ƒ  (Dynamic)  server-rendered on demand

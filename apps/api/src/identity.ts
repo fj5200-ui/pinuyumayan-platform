@@ -12,7 +12,7 @@ import {registerMember} from "./member.ts";
 import {registerNotifications} from "./notifications.ts";
 import {registerNotificationsRealtime} from "./notifications-realtime.ts";
 import {registerNotificationPreferences} from "./notification-preferences.ts";
-import {registerCommunication} from "./communication.ts";
+import {registerCommunication,registerNativeCommunication} from "./communication.ts";
 import {registerSocial} from "./social.ts";
 import {registerModeration} from "./moderation.ts";
 import {registerSearchGovernance} from "./search-governance.ts";
@@ -150,4 +150,5 @@ export async function installIdentity(app:FastifyInstance,publicPool:pg.Pool){
    return readCmsOverview(publicPool,space,x.identity);
   });
  },{prefix:"/api/v1/identity"});
+ await app.register(async native=>{registerNativeCommunication(native,pool,actor,fail);},{prefix:"/api/v1/native"});
 }

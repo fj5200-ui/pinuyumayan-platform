@@ -1,7 +1,7 @@
 import type {FastifyInstance,FastifyRequest,FastifyReply} from "fastify";
 import type pg from "pg";
 import {createHash} from "node:crypto";
-import type {Identity} from "../../../packages/platform-contract/identity.ts";
+import {isToken,type Identity} from "../../../packages/platform-contract/identity.ts";
 import {GENERATION} from "../../../packages/platform-contract/status.ts";
 import {parseCommunicationQuery,isCommunicationEnvelope,isCommunicationMutation,isCommunicationReceipt,type CommunicationMutation} from "../../../packages/platform-contract/communication.ts";
 type Actor={identity:Identity;sessionId:string};
@@ -45,4 +45,18 @@ export function registerCommunication(app:FastifyInstance,pool:pg.Pool,actor:(q:
    }catch(e){await client.query("ROLLBACK");throw e;}finally{client.release();}
   }catch(e){return error(e,q,r);}
  });
+}
+
+// Native resource scope accepts the same revocable identity session bearer. It does
+// not accept browser ambient credentials and does not expose login or CMS routes.
+// The generation header is a compatibility check, never an authentication proof.
+export function registerNativeCommunication(app:FastifyInstance,pool:pg.Pool,actor:(q:FastifyRequest,touch?:boolean)=>Promise<Actor|null>,fail:Fail){
+ app.addHook("onRequest",async(q,r)=>{
+  r.header("cache-control","private, no-store");
+  if(q.headers.cookie!==undefined||q.headers.origin!==undefined||["sec-fetch-site","sec-fetch-dest","sec-fetch-user"].some(h=>q.headers[h]!==undefined))return fail(q,r,403,"FORBIDDEN");
+  const authorization=q.headers.authorization;
+  if(typeof authorization!=="string"||!authorization.startsWith("Bearer ")||!isToken(authorization.slice(7)))return fail(q,r,401,"AUTH_REQUIRED");
+  if(q.headers["x-pinu-generation"]!==GENERATION)return fail(q,r,409,"GENERATION_MISMATCH");
+ });
+ registerCommunication(app,pool,actor,fail);
 }

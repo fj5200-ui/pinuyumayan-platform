@@ -48,7 +48,7 @@ for pattern in [r"ERR_[A-Z_]+",r"EACCES",r"ENOENT",r"ECONNREFUSED",r"SyntaxError
 PYLOG
  exit 1
 fi
-docker run --rm --pull=never --network "$tag-net" --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=128m --memory 512m --cpus 1 --pids-limit 128 --user 1000:1000 --mount type=bind,src=$deps,dst=/work/node_modules,readonly --mount type=bind,src="$stage/secrets",dst=/run/secrets,readonly --mount type=bind,src="$root",dst=/work,readonly "${interop_args[@]}" --entrypoint node "$img" /work/tests/communication-http-fixture.mjs | tee "$stage/http.log" || { rc=$?; docker logs "$tag-api" 2>&1 | grep "^R56_DIAGNOSTIC " | tail -10 || true; exit "$rc"; }
+docker run --rm --pull=never --network "$tag-net" --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=128m --memory 512m --cpus 1 --pids-limit 128 --user 1000:1000 --mount type=bind,src=$deps,dst=/work/node_modules,readonly --mount type=bind,src="$stage/secrets",dst=/run/secrets,readonly --mount type=bind,src="$root",dst=/work,readonly -e PINU_COMMUNICATION_NATIVE="${PINU_COMMUNICATION_NATIVE:-0}" "${interop_args[@]}" --entrypoint node "$img" /work/tests/communication-http-fixture.mjs | tee "$stage/http.log" || { rc=$?; docker logs "$tag-api" 2>&1 | grep "^R56_DIAGNOSTIC " | tail -10 || true; exit "$rc"; }
 sha256sum "$stage/http.log"
 
 if [ "${PINU_COMMUNICATION_INTEROP:-0}" = 1 ]; then

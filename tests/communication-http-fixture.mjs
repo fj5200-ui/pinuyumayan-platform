@@ -4,16 +4,19 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {createHmac,createHash,randomBytes,randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import pg from 'pg';
+import {GENERATION} from '../packages/platform-contract/status.ts';
 import {parseCommunicationQuery,communicationQueryString,isCommunicationEnvelope,isCommunicationReceipt} from '../packages/platform-contract/communication.ts';
 const secret=n=>readFileSync('/run/secrets/'+n,'utf8').trim();
 const db=new pg.Pool({host:'status-db',database:'pinu_status',user:'pinu_owner',password:secret('owner'),max:2});
 const runtime=new pg.Pool({host:'status-db',database:'pinu_status',user:'pinu_identity_runtime',password:secret('identity'),max:1});
-const base='http://r55-api:4281/api/v1/identity',bff=secret('bff');
+const base='http://r55-api:4281/api/v1/identity',nativeBase='http://r55-api:4281/api/v1/native',bff=secret('bff');
+const nativeMode=process.env.PINU_COMMUNICATION_NATIVE==='1';
 let count=0;
 const pass=label=>{console.log('PASS '+label);count++;};
-const req=async(path,method='GET',body,token,bffHeader=true)=>{
- const headers={...(bffHeader?{'x-pinu-bff-key':bff}:{}),...(token?{authorization:'Bearer '+token}:{}),...(body?{'content-type':'application/json'}:{})};
- const r=await fetch(base+path,{method,headers,...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(15000)});
+const req=async(path,method='GET',body,token,bffHeader=true,extraHeaders={},forceWeb=false)=>{
+ const native=nativeMode&&!forceWeb&&path.startsWith('/member/communication');
+ const headers=Object.fromEntries(Object.entries({...(native?{'x-pinu-generation':GENERATION}:bffHeader?{'x-pinu-bff-key':bff}:{}),...(token?{authorization:'Bearer '+token}:{}),...(body?{'content-type':'application/json'}:{}),...extraHeaders}).filter(([,v])=>v!==undefined));
+ const r=await fetch((native?nativeBase:base)+path,{method,headers,...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(15000)});
  let value;try{value=await r.json();}catch{value=null;}
  return {status:r.status,cache:r.headers.get('cache-control'),value};
 };
@@ -49,7 +52,21 @@ async function member(tag){
 }
 try{
  const A=await member('a'),B=await member('b'),C=await member('c'),D=await member('d');
- check(await req(path+'?view=settings','GET',undefined,A.token,false),403,'BFF required');
+ check(await req(path+'?view=settings','GET',undefined,A.token,false,{},true),403,'Web BFF remains required');
+ if(nativeMode){
+  check(await req(path+'?view=settings','GET',undefined,undefined,false,{'x-pinu-bff-key':bff}),401,'forged BFF cannot authenticate native request');
+  check(await req(path+'?view=settings','GET',undefined,'malformed'),401,'malformed native bearer rejected');
+  check(await req(path+'?view=settings','GET',undefined,randomBytes(32).toString('base64url')),401,'unknown native bearer rejected');
+  check(await req(path+'?view=settings','GET',undefined,A.token,false,{'x-pinu-generation':undefined}),409,'native missing generation rejected');
+  check(await req(path+'?view=settings','GET',undefined,A.token,false,{'x-pinu-generation':'wrong-generation'}),409,'native generation mismatch rejected');
+  check(await req(path+'?view=settings','GET',undefined,A.token,false,{cookie:'pinu_session='+A.token}),403,'native rejects ambient browser cookie with valid bearer');
+  check(await req(path+'?view=settings','GET',undefined,undefined,false,{cookie:'pinu_session='+A.token}),403,'native never uses cookie as authentication');
+  check(await req(path+'?view=settings','GET',undefined,A.token,false,{origin:'https://beta.pinuyumayan.tw'}),403,'native refuses browser Origin even with bearer');
+  check(await req(path+'?view=settings','GET',undefined,A.token,false,{'sec-fetch-site':'same-origin'}),403,'native refuses browser fetch metadata');
+  const web=check(await req(path+'?view=settings','GET',undefined,A.token,true,{},true),200,'Web BFF route remains available');
+  const native=await read(A,{view:'settings'},'native bearer succeeds without BFF');
+  assert.deepEqual(native,web);pass('Web and native share account session context and private settings');
+ }
  await read(null,{view:'settings'},'session required',401);
  const settings={discoverable:true,mode:'invite',shareRead:false};
  for(const m of [A,B,C,D])await mutate(m,{action:'preferences',expectedVersion:0,preferences:settings},'enable contact '+m.handle);
@@ -136,8 +153,8 @@ try{
   for(const m of [nativeA,nativeB])await mutate(m,{action:'preferences',expectedVersion:0,preferences:settings},'native fixture consent');
   const nativeThread=await mutate(nativeA,{action:'start',handle:nativeB.handle},'native fixture invitation');
   await mutate(nativeB,{action:'decide',id:nativeThread.conversationId,accept:true},'native fixture acceptance');
-  writeFileSync('/handoff/native-fixture.json',JSON.stringify({base,conversationId:nativeThread.conversationId,accounts:[nativeA,nativeB]}),{mode:0o600});
+  writeFileSync('/handoff/native-fixture.json',JSON.stringify({base:nativeMode?nativeBase:base,conversationId:nativeThread.conversationId,accounts:[nativeA,nativeB]}),{mode:0o600});
   pass('native interop fixture saved to restricted handoff');
  }
- console.log('COMMUNICATION_HTTP_PASS count='+count+' source=existing-communication-service no-external-mail no-production-data');
+ console.log('COMMUNICATION_HTTP_PASS count='+count+' transport='+(nativeMode?'native-bearer-without-bff':'web-bff')+' source=existing-communication-service no-external-mail no-production-data');
 }finally{await Promise.all([runtime.end(),db.end()]);}

@@ -54,7 +54,9 @@ fun MemberCommunicationHost(
         }
     }
     BackHandler(enabled=state.thread != null) { controller.back() }
-    Column(modifier.fillMaxSize().imePadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+    Surface(modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background,
+        contentColor=MaterialTheme.colorScheme.onBackground) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
         PdsTopBar(
             state.thread?.conversation?.peer?.let { "@$it" } ?: "私人訊息",
             navigation={ PdsButton("返回",{
@@ -138,5 +140,6 @@ fun MemberCommunicationHost(
                 }
             }
         }
+    }
     }
 }

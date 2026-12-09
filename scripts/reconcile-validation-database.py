@@ -162,10 +162,11 @@ class Runner:
             "columns": f"SELECT n.nspname schema,c.relname table_name,a.attname name,a.attnum position,format_type(a.atttypid,a.atttypmod) type,a.attnotnull not_null,a.attidentity identity_kind,a.attgenerated generated,pg_get_expr(d.adbin,d.adrelid) default_expression FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum WHERE {SCHEMAS} AND c.relkind IN ('r','p','v','m') AND a.attnum>0 AND NOT a.attisdropped ORDER BY 1,2,4",
             "constraints": f"SELECT n.nspname schema,c.relname table_name,k.conname name,k.contype kind,pg_get_constraintdef(k.oid) definition,k.convalidated validated,k.condeferrable is_deferrable,k.condeferred is_deferred FROM pg_constraint k JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
             "indexes": f"SELECT n.nspname schema,c.relname table_name,i.relname name,pg_get_indexdef(x.indexrelid) definition,x.indisvalid valid,x.indisready ready FROM pg_index x JOIN pg_class c ON c.oid=x.indrelid JOIN pg_class i ON i.oid=x.indexrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
-            "functions": f"SELECT n.nspname schema,p.proname name,pg_get_function_identity_arguments(p.oid) args,pg_get_function_result(p.oid) result,p.prosrc source,pg_get_userbyid(p.proowner) owner,p.prosecdef security_definer,p.proconfig config,p.provolatile volatility,p.proisstrict strict,p.proleakproof leakproof FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
+            "functions": f"SELECT n.nspname schema,p.proname name,pg_get_function_identity_arguments(p.oid) args,pg_get_function_arguments(p.oid) full_args,pg_get_function_result(p.oid) result,p.prosrc source,pg_get_userbyid(p.proowner) owner,p.prosecdef security_definer,p.proconfig config,p.provolatile volatility,p.proisstrict strict,p.proleakproof leakproof,p.proparallel parallel,l.lanname language FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_language l ON l.oid=p.prolang WHERE {SCHEMAS} ORDER BY 1,2,3",
             "triggers": f"SELECT n.nspname schema,c.relname table_name,t.tgname name,pg_get_triggerdef(t.oid,true) definition,t.tgenabled enabled FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND NOT t.tgisinternal ORDER BY 1,2,3",
             "sequences": f"SELECT n.nspname schema,c.relname name,format_type(s.seqtypid,NULL) type,s.seqstart start,s.seqincrement increment,s.seqmax maximum,s.seqmin minimum,s.seqcache cache,s.seqcycle cycle FROM pg_sequence s JOIN pg_class c ON c.oid=s.seqrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2",
             "policies": f"SELECT n.nspname schema,c.relname table_name,p.polname name,p.polpermissive permissive,p.polcmd command,ARRAY(SELECT CASE WHEN x=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x) END FROM unnest(p.polroles) x ORDER BY 1) roles,pg_get_expr(p.polqual,p.polrelid) using_expression,pg_get_expr(p.polwithcheck,p.polrelid) check_expression FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
+            "customTypes": f"SELECT n.nspname schema,t.typname name,t.typtype kind,pg_get_userbyid(t.typowner) owner,format_type(t.typbasetype,t.typtypmod) base_type,t.typnotnull not_null,t.typdefault default_expression,ARRAY(SELECT e.enumlabel FROM pg_enum e WHERE e.enumtypid=t.oid ORDER BY e.enumsortorder) enum_labels,ARRAY(SELECT pg_get_constraintdef(c.oid) FROM pg_constraint c WHERE c.contypid=t.oid ORDER BY c.conname) domain_constraints FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace WHERE {SCHEMAS} AND t.typtype IN ('d','e','r','m') ORDER BY 1,2",
             "roles": "SELECT rolname name,rolsuper superuser,rolinherit inherit,rolcreaterole create_role,rolcreatedb create_db,rolcanlogin login,rolreplication replication,rolbypassrls bypass_rls FROM pg_roles WHERE rolname IN ('status_reader_writer','pinu_identity_runtime') ORDER BY 1",
         }
         for kind, query in selects.items():
@@ -178,7 +179,7 @@ WITH objects AS (
  UNION ALL SELECT 'column',n.nspname||'.'||c.relname||'.'||a.attname,coalesce(a.attacl,'{{}}'::aclitem[]) FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND a.attnum>0 AND NOT a.attisdropped
  UNION ALL SELECT 'database','pinu_status',coalesce(datacl,acldefault('d',datdba)) FROM pg_database WHERE datname='pinu_status'
 ), flattened AS (
- SELECT kind,name,CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END grantee,pg_get_userbyid(a.grantor) grantor,a.privilege_type privilege,a.is_grantable grantable FROM objects CROSS JOIN LATERAL aclexplode(acl) a
+ SELECT kind,name,CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END grantee,pg_get_userbyid(a.grantor) grantor,a.privilege_type privilege,a.is_grantable grantable FROM objects CROSS JOIN LATERAL aclexplode(CASE WHEN cardinality(acl)>0 THEN acl ELSE NULL::aclitem[] END) a
 ) SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (SELECT * FROM flattened ORDER BY kind,name,grantee,grantor,privilege,grantable) x;
 """
         rows["acl"] = self.json_sql(container, acl_sql)
@@ -187,7 +188,7 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
  SELECT pg_get_userbyid(d.defaclrole) owner,coalesce(n.nspname,'GLOBAL') schema,d.defaclobjtype object_type,
  CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END grantee,
  pg_get_userbyid(a.grantor) grantor,a.privilege_type privilege,a.is_grantable grantable
- FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace CROSS JOIN LATERAL aclexplode(d.defaclacl) a
+ FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace CROSS JOIN LATERAL aclexplode(CASE WHEN cardinality(d.defaclacl)>0 THEN d.defaclacl ELSE NULL::aclitem[] END) a
  WHERE pg_get_userbyid(d.defaclrole) IN ('pinu_owner','status_reader_writer','pinu_identity_runtime')
  ORDER BY 1,2,3,4,5,6,7
 ) x;
@@ -201,6 +202,29 @@ SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
 ) x;
 """)
         return rows
+
+    def provision_runtime_passwords(self, container: str) -> None:
+        # Passwords remain inside the fixture secret files and psql variables;
+        # they are not command arguments, source files, Git artifacts or output.
+        sql = "\\getenv status_password PINU_STATUS_ROLE_PASSWORD\n\\getenv identity_password PINU_IDENTITY_DB_PASSWORD\nALTER ROLE status_reader_writer PASSWORD :'status_password';\nALTER ROLE pinu_identity_runtime PASSWORD :'identity_password';\n"
+        self.run(["docker", "exec", "-i", "--user", "root", container, "sh", "-ec",
+                  'export PINU_STATUS_ROLE_PASSWORD="$(cat /run/secrets/status)"; '
+                  'export PINU_IDENTITY_DB_PASSWORD="$(cat /run/secrets/identity)"; '
+                  'exec psql -X -q -U pinu_owner -d pinu_status -v ON_ERROR_STOP=1'],
+                 data=sql.encode(), log="copy-runtime-passwords.private.log")
+
+    def runtime_probe(self, container: str) -> list[dict]:
+        result = []
+        for role, secret in [("status_reader_writer", "status"), ("pinu_identity_runtime", "identity")]:
+            query = "BEGIN READ ONLY; SELECT jsonb_build_object('currentUser',current_user,'database',current_database(),'superuser',(SELECT rolsuper FROM pg_roles WHERE rolname=current_user),'privateMessagesSelect',has_table_privilege(current_user,'platform_communication.messages','SELECT'),'privateMessagesInsert',has_table_privilege(current_user,'platform_communication.messages','INSERT'),'communicationExecute',has_function_privilege(current_user,'platform_communication.read(uuid,uuid,jsonb)','EXECUTE'),'ledgerRead',has_table_privilege(current_user,'platform_migrations.verified_history','SELECT')); ROLLBACK;"
+            command = 'export PGPASSWORD="$(cat /run/secrets/' + secret + ')"; exec psql -X -qAt -h 127.0.0.1 -U ' + role + ' -d pinu_status -v ON_ERROR_STOP=1'
+            raw = self.run(["docker", "exec", "-i", "--user", "root", container, "sh", "-ec", command], data=query.encode(), log="runtime-tcp-" + role + ".log")
+            value = json.loads(raw.decode())
+            expected = {"currentUser": role, "database": "pinu_status", "superuser": False, "privateMessagesSelect": False, "privateMessagesInsert": False, "communicationExecute": role == "pinu_identity_runtime", "ledgerRead": False}
+            if value != expected:
+                raise Failure("actual runtime TCP role boundary mismatch: " + role)
+            result.append({"role": role, "tcpAuthentication": "passed", "boundaries": value})
+        return result
 
     def sequence_values(self, container: str, names: list[dict] | None = None) -> list[dict]:
         if names is None:
@@ -282,6 +306,7 @@ def main() -> int:
     if [int(p.name[:3]) for p in files] != list(range(1, 42)) + [45]:
         raise Failure("migration set changed; review the plan before running")
     migrations = [{"file": p.name, "sha256": digest(p.read_bytes()), "operation": "execute" if int(p.name[:3]) in RECONCILE_NUMBERS else "verify-current-equivalence"} for p in files]
+    runner_sha = digest(Path(__file__).read_bytes())
     plan = {"sourceCommit": source, "generation": GENERATION, "backupSha256": args.backup_sha256, "image": IMAGE,
             "sourceDatabaseConnected": False, "expectedMissingObjects": MISSING, "migrations": migrations}
     json_write(stage / "plan.json", plan)
@@ -296,6 +321,7 @@ def main() -> int:
         runner.phase = "copy-start"
         clone = runner.start("copy")
         runner.sql(clone, ROLE_SQL, "copy-roles.log")
+        runner.provision_runtime_passwords(clone)
         runner.phase = "owner-acl-restore"
         runner.run(["docker", "exec", clone, "pg_restore", "-U", "pinu_owner", "-d", "pinu_status", "--exit-on-error", "/input.dump"], log="copy-restore.log")
         # pg_dump without --create does not restore database-level CONNECT ACL.
@@ -346,6 +372,8 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
             provenance = "executed-in-reconciliation" if m["operation"] == "execute" else "verified-current-equivalence"
             ledger += "INSERT INTO platform_migrations.verified_history(migration,sha256,provenance,source_commit,backup_sha256,canonical_schema_sha256) VALUES(" + ",".join(map(literal, [m["file"], m["sha256"], provenance, source, args.backup_sha256, schema_hash])) + ");\n"
         runner.sql(clone, ledger + "COMMIT;", "verified-history.log")
+        runner.phase = "actual-runtime-tcp-boundaries"
+        runtime_probes = runner.runtime_probe(clone)
         runner.phase = "candidate-snapshot"
         # Freeze before test transactions, since sequence increments do not roll back.
         candidate = runner.run(["docker", "exec", clone, "pg_dump", "-U", "pinu_owner", "-d", "pinu_status", "--format=custom"], timeout=120)
@@ -368,6 +396,10 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
             raise Failure("test transactions changed original table values")
         if digest(backup.read_bytes()) != args.backup_sha256:
             raise Failure("input backup changed")
+        if subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip() != source or subprocess.check_output(["git", "-C", str(repo), "status", "--porcelain"], text=True).strip():
+            raise Failure("source checkout changed during validation")
+        if digest(Path(__file__).read_bytes()) != runner_sha or any(digest((repo / "apps/api/migrations" / m["file"]).read_bytes()) != m["sha256"] for m in migrations):
+            raise Failure("runner or migration bytes changed during validation")
         receipt = {"schema": 1, "generation": GENERATION, "sourceCommit": source, "startedAt": started, "finishedAt": stamp(),
                    "sourceDatabaseConnected": False, "backupSha256": args.backup_sha256,
                    "referenceMigrations": len(files), "reconciliationMigrations": len(RECONCILE_NUMBERS),
@@ -376,6 +408,8 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
                    "originalTablesPreserved": len(before), "originalRowsPreserved": sum(t["count"] for t in before),
                    "originalColumnValuesPreserved": True, "functionalTests": test_results,
                    "originalSequenceValuesPreserved": len(sequences_before),
+                   "runtimeTcpAuthenticationAndBoundaries": runtime_probes,
+                   "sourceAndMigrationHashesUnchanged": True,
                    "candidatePrivateDump": {"path": str(candidate_path), "sha256": digest(candidate), "bytes": len(candidate), "containsValidationData": True, "productionDataMappingVerified": False},
                    "ledger": {"entries": len(files), "historicalApplicationClaimed": False},
                    "productionDatabaseModified": False, "publicRoutingModified": False, "completedWorkItems": []}

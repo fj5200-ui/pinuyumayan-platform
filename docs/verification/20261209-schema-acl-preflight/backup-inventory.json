@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-09T09:51:01.959507+08:00",
+  "scope": "read-only metadata; no restore or migration executed",
+  "backup": {
+    "basename": "pinu_status-20261208-154627.dump",
+    "bytes": 1791494,
+    "sha256": "442036f8a8fc15fe4a92987a7702866094fa4f7bf6c834d5f9426bb197732071",
+    "matchesR63PinnedBackup": true,
+    "archiveEntries": 566,
+    "aclEntries": 135,
+    "defaultAclEntries": 0
+  },
+  "priorRestoredCounts": {
+    "sha256": "0a48d35a135e6730bc30451059e3e6ecec6c004e02efeb313e7bcb1dd0dcd254",
+    "matchesR63ExpectedCounts": true,
+    "tableCount": 50
+  },
+  "priorRestore": {
+    "tables": 50,
+    "foreignKeys": 68,
+    "cleanupExit": 0,
+    "noOwner": true,
+    "noAcl": true
+  },
+  "baseMainCommitObserved": "8104438a77ea4ddf10acdbb4c509c0bbd1b53d94",
+  "candidateMigration045Commit": "65245bc8c1db8496463e58b883dc76446e77b8ec",
+  "legacyRestore": {
+    "container": "pinuyumayan-beta-api-restore-20261206-r01",
+    "networkMode": "none",
+    "publicPorts": false
+  },
+  "validationDatabase": {
+    "container": "pinu-rebuild-status-db-r01",
+    "publicPorts": false
+  },
+  "mutations": {
+    "databaseWrites": false,
+    "restores": false,
+    "migrations": false,
+    "publicSwitch": false,
+    "interopChanged": false
+  }
+}

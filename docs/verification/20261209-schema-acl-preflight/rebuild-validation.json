@@ -1,0 +1,1053 @@
+{
+  "roles": [
+    {
+      "name": "pinu_identity_runtime",
+      "login": true,
+      "createDb": false,
+      "bypassRls": false,
+      "superuser": false,
+      "createRole": false
+    },
+    {
+      "name": "pinu_owner",
+      "login": true,
+      "createDb": true,
+      "bypassRls": true,
+      "superuser": true,
+      "createRole": true
+    },
+    {
+      "name": "status_reader_writer",
+      "login": true,
+      "createDb": false,
+      "bypassRls": false,
+      "superuser": false,
+      "createRole": false
+    }
+  ],
+  "tables": [
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "drafts",
+      "owner": "pinu_owner",
+      "schema": "home_workflow"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "events",
+      "owner": "pinu_owner",
+      "schema": "home_workflow"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=r/pinu_owner"
+      ],
+      "rls": false,
+      "name": "accounts",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=arwd/pinu_owner"
+      ],
+      "rls": false,
+      "name": "attempt_buckets",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "audit",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=r/pinu_owner"
+      ],
+      "rls": false,
+      "name": "grants",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=arwd/pinu_owner"
+      ],
+      "rls": false,
+      "name": "push_tokens",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=r/pinu_owner"
+      ],
+      "rls": false,
+      "name": "sessions",
+      "owner": "pinu_owner",
+      "schema": "identity"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "status_reader_writer=ar/pinu_owner"
+      ],
+      "rls": false,
+      "name": "service_observations",
+      "owner": "pinu_owner",
+      "schema": "monitoring"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "blocks",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "conversations",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "follows",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "messages",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "preferences",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "read_state",
+      "owner": "pinu_owner",
+      "schema": "platform_communication"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "active_revision",
+      "owner": "pinu_owner",
+      "schema": "platform_config"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "versions",
+      "owner": "pinu_owner",
+      "schema": "platform_config"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "audit",
+      "owner": "pinu_owner",
+      "schema": "platform_content"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "documents",
+      "owner": "pinu_owner",
+      "schema": "platform_content"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "publications",
+      "owner": "pinu_owner",
+      "schema": "platform_content"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "revisions",
+      "owner": "pinu_owner",
+      "schema": "platform_content"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=arwd/pinu_owner"
+      ],
+      "rls": false,
+      "name": "places",
+      "owner": "pinu_owner",
+      "schema": "platform_geo"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "publication_versions",
+      "owner": "pinu_owner",
+      "schema": "platform_heritage"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "research_batches",
+      "owner": "pinu_owner",
+      "schema": "platform_heritage"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "rights_records",
+      "owner": "pinu_owner",
+      "schema": "platform_heritage"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "source_records",
+      "owner": "pinu_owner",
+      "schema": "platform_heritage"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "active_revision",
+      "owner": "pinu_owner",
+      "schema": "platform_home"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "hero_assets",
+      "owner": "pinu_owner",
+      "schema": "platform_home"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "revisions",
+      "owner": "pinu_owner",
+      "schema": "platform_home"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "pinu_identity_runtime=arwd/pinu_owner"
+      ],
+      "rls": false,
+      "name": "queue",
+      "owner": "pinu_owner",
+      "schema": "platform_jobs"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "entries",
+      "owner": "pinu_owner",
+      "schema": "platform_language"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "sources",
+      "owner": "pinu_owner",
+      "schema": "platform_language"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "audit",
+      "owner": "pinu_owner",
+      "schema": "platform_member"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "bookmarks",
+      "owner": "pinu_owner",
+      "schema": "platform_member"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "profiles",
+      "owner": "pinu_owner",
+      "schema": "platform_member"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "preferences",
+      "owner": "pinu_owner",
+      "schema": "platform_notifications"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "state",
+      "owner": "pinu_owner",
+      "schema": "platform_notifications"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "reviewed_aliases",
+      "owner": "pinu_owner",
+      "schema": "platform_search"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "reviewed_edges",
+      "owner": "pinu_owner",
+      "schema": "platform_search"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "entries",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "history",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "moderation_holds",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "reactions",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "report_history",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "reports",
+      "owner": "pinu_owner",
+      "schema": "platform_social"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "cases",
+      "owner": "pinu_owner",
+      "schema": "platform_support"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner"
+      ],
+      "rls": false,
+      "name": "history",
+      "owner": "pinu_owner",
+      "schema": "platform_support"
+    },
+    {
+      "acl": [
+        "pinu_owner=arwdDxtm/pinu_owner",
+        "=r/pinu_owner"
+      ],
+      "rls": false,
+      "name": "spatial_ref_sys",
+      "owner": "pinu_owner",
+      "schema": "public"
+    }
+  ],
+  "schemas": [
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "home_workflow",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "identity",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "monitoring",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_communication",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_config",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_content",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_geo",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_heritage",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_home",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_identity_admin",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_jobs",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_language",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_member",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_notifications",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "status_reader_writer=U/pinu_owner"
+      ],
+      "name": "platform_search",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_social",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "pinu_identity_runtime=U/pinu_owner"
+      ],
+      "name": "platform_support",
+      "owner": "pinu_owner"
+    },
+    {
+      "acl": [
+        "pg_database_owner=UC/pg_database_owner",
+        "=U/pg_database_owner"
+      ],
+      "name": "public",
+      "owner": "pg_database_owner"
+    },
+    {
+      "acl": [
+        "pinu_owner=UC/pinu_owner",
+        "=U/pinu_owner"
+      ],
+      "name": "topology",
+      "owner": "pinu_owner"
+    }
+  ],
+  "database": "pinu_status",
+  "readOnly": "on",
+  "functions": [
+    {
+      "acl": [
+        "pinu_owner=X/pinu_owner",
+        "pinu_identity_runtime=X/pinu_owner"
+      ],
+      "args": "a uuid, s uuid, q jsonb",
+      "name": "mutate",
+      "owner": "pinu_owner",
+      "schema": "platform_communication",
+      "bodyMd5": "1c23384218787d5a1f7fadef9528d287",
+      "supportCursor": false,
+      "securityDefiner": true,
+      "credentialSource": false
+    },
+    {
+      "acl": [
+        "pinu_owner=X/pinu_owner",
+        "pinu_identity_runtime=X/pinu_owner"
+      ],
+      "args": "a uuid, s uuid, q jsonb",
+      "name": "read",
+      "owner": "pinu_owner",
+      "schema": "platform_communication",
+      "bodyMd5": "f4c5bddb7f9736cd2c8feaaa1763dae6",
+      "supportCursor": false,
+      "securityDefiner": true,
+      "credentialSource": false
+    },
+    {
+      "acl": [
+        "pinu_owner=X/pinu_owner"
+      ],
+      "args": "a uuid, s uuid",
+      "name": "require_self",
+      "owner": "pinu_owner",
+      "schema": "platform_member",
+      "bodyMd5": "61707fcd1c44b93eade549fb83870b98",
+      "supportCursor": false,
+      "securityDefiner": true,
+      "credentialSource": false
+    },
+    {
+      "acl": [
+        "=X/pinu_owner",
+        "pinu_owner=X/pinu_owner",
+        "pinu_identity_runtime=X/pinu_owner"
+      ],
+      "args": "a uuid, s uuid, after_at timestamp with time zone, after_id text, n integer",
+      "name": "poll",
+      "owner": "pinu_owner",
+      "schema": "platform_notifications",
+      "bodyMd5": "b7f7b355292650f17b10ff7ba3906806",
+      "supportCursor": false,
+      "securityDefiner": true,
+      "credentialSource": false
+    }
+  ],
+  "schemaUsage": [
+    {
+      "role": "pinu_identity_runtime",
+      "usage": true,
+      "schema": "identity"
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "usage": true,
+      "schema": "platform_communication"
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "usage": true,
+      "schema": "platform_notifications"
+    },
+    {
+      "role": "status_reader_writer",
+      "usage": false,
+      "schema": "identity"
+    },
+    {
+      "role": "status_reader_writer",
+      "usage": false,
+      "schema": "platform_communication"
+    },
+    {
+      "role": "status_reader_writer",
+      "usage": false,
+      "schema": "platform_notifications"
+    }
+  ],
+  "allFunctions": [
+    "home_workflow.apply_home",
+    "home_workflow.list_home",
+    "home_workflow.roles_for",
+    "platform_communication.blocked",
+    "platform_communication.discoverable",
+    "platform_communication.live_member",
+    "platform_communication.mutate",
+    "platform_communication.pair_lock",
+    "platform_communication.read",
+    "platform_communication.settings",
+    "platform_communication.summary",
+    "platform_config.reject_version_change",
+    "platform_content.apply_document",
+    "platform_content.event_state",
+    "platform_content.instant",
+    "platform_content.keys",
+    "platform_content.list_documents",
+    "platform_content.private_item",
+    "platform_content.protect_publication",
+    "platform_content.registration_state",
+    "platform_content.roles_for",
+    "platform_content.safe_text",
+    "platform_content.safe_url",
+    "platform_content.utc",
+    "platform_content.valid_payload",
+    "platform_content.valid_window",
+    "platform_content.window_active",
+    "platform_heritage.protect_version",
+    "platform_identity_admin.admin_audit",
+    "platform_identity_admin.assign_role",
+    "platform_identity_admin.get_member_detail",
+    "platform_identity_admin.list_members",
+    "platform_identity_admin.live_admin",
+    "platform_identity_admin.live_target",
+    "platform_identity_admin.member_exists",
+    "platform_identity_admin.member_grants",
+    "platform_identity_admin.revoke_role",
+    "platform_identity_admin.revoke_role",
+    "platform_identity_admin.set_member_active",
+    "platform_identity_admin.valid_role_scope",
+    "platform_jobs.claim",
+    "platform_jobs.complete",
+    "platform_jobs.enqueue",
+    "platform_jobs.fail",
+    "platform_jobs.stats",
+    "platform_member.bookmark_status",
+    "platform_member.get_profile",
+    "platform_member.list_bookmarks",
+    "platform_member.mutate_bookmarks",
+    "platform_member.preview_profile",
+    "platform_member.require_self",
+    "platform_member.safe_text",
+    "platform_member.save_profile",
+    "platform_member.valid_handle",
+    "platform_member.valid_target",
+    "platform_notifications.eligible",
+    "platform_notifications.get_preferences",
+    "platform_notifications.inbox",
+    "platform_notifications.mutate",
+    "platform_notifications.poll",
+    "platform_notifications.preference_snapshot",
+    "platform_notifications.push_list",
+    "platform_notifications.push_register",
+    "platform_notifications.push_revoke",
+    "platform_notifications.save_preferences",
+    "platform_search.excerpt",
+    "platform_search.hit",
+    "platform_search.lookup",
+    "platform_search.norm",
+    "platform_search.related",
+    "platform_social.eligible_post",
+    "platform_social.live_report_reviewer",
+    "platform_social.mutate",
+    "platform_social.pending_eligible",
+    "platform_social.project",
+    "platform_social.public_profile",
+    "platform_social.read",
+    "platform_social.report_mutate",
+    "platform_social.report_projection",
+    "platform_social.report_read",
+    "platform_social.require_reviewer",
+    "platform_social.valid_post",
+    "platform_social.visible_comment",
+    "platform_support.actions",
+    "platform_support.can_view",
+    "platform_support.live_agent",
+    "platform_support.mutate",
+    "platform_support.project",
+    "platform_support.read",
+    "platform_support.require_agent",
+    "platform_support.valid_detail"
+  ],
+  "serverVersion": "170012",
+  "tablePrivileges": [
+    {
+      "role": "pinu_identity_runtime",
+      "table": "identity.accounts",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "identity.audit",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "identity.grants",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "identity.sessions",
+      "delete": false,
+      "insert": false,
+      "select": true,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.blocks",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.conversations",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.follows",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.messages",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.preferences",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.read_state",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "identity.accounts",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "identity.audit",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "identity.grants",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "identity.sessions",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.blocks",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.conversations",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.follows",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.messages",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.preferences",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.read_state",
+      "delete": false,
+      "insert": false,
+      "select": false,
+      "update": false
+    }
+  ],
+  "migrationLedgers": [],
+  "functionPrivileges": [
+    {
+      "role": "pinu_identity_runtime",
+      "execute": true,
+      "function": "platform_communication.mutate"
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "execute": true,
+      "function": "platform_communication.read"
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "execute": true,
+      "function": "platform_notifications.poll"
+    },
+    {
+      "role": "status_reader_writer",
+      "execute": false,
+      "function": "platform_communication.mutate"
+    },
+    {
+      "role": "status_reader_writer",
+      "execute": false,
+      "function": "platform_communication.read"
+    },
+    {
+      "role": "status_reader_writer",
+      "execute": true,
+      "function": "platform_notifications.poll"
+    }
+  ],
+  "passkeySourceColumn": false,
+  "auditColumnPrivileges": [
+    {
+      "role": "pinu_identity_runtime",
+      "column": "account_id",
+      "insert": true
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "column": "event",
+      "insert": true
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "column": "request_id",
+      "insert": true
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "column": "session_id",
+      "insert": true
+    },
+    {
+      "role": "status_reader_writer",
+      "column": "account_id",
+      "insert": false
+    },
+    {
+      "role": "status_reader_writer",
+      "column": "event",
+      "insert": false
+    },
+    {
+      "role": "status_reader_writer",
+      "column": "request_id",
+      "insert": false
+    },
+    {
+      "role": "status_reader_writer",
+      "column": "session_id",
+      "insert": false
+    }
+  ],
+  "passkeySourceTriggers": [],
+  "auditCommunicationEvents": []
+}

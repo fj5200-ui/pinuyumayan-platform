@@ -1,0 +1,2863 @@
+{
+  "mainCommitObserved": "8104438a77ea4ddf10acdbb4c509c0bbd1b53d94",
+  "candidateSourceCommit": "4de6814de495efe936da43fb5d7573822518f7b9",
+  "note": "Object presence is not a full migration ledger. 045 is candidate, not yet observed on origin/main.",
+  "databases": {
+    "legacy-restore": [
+      {
+        "migration": "001-monitoring.sql",
+        "sha256": "fad28562b1386e6707ad257b2fd48bf728138bcc7acd75701b2822240a4ad924",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "monitoring",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "monitoring.service_observations",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "002-monitoring-grants.sql",
+        "sha256": "2dba7eb24d2c08538d772a8e1b0d3472bff71a0a16228f16dcbeb5a00c13bdd6",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      },
+      {
+        "migration": "003-public-configuration.sql",
+        "sha256": "1dbb80aaf69a8da2e14187269a790a716a1ca17c6216ee1169bea5ce2cb1ab54",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_config",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_config.versions",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_config.active_revision",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_config.reject_version_change",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "004-home-publication.sql",
+        "sha256": "3ce5cfd5d184e08bfd3ed57efd8bcd7ef3a63c76397d26d58e92af64fe3abb0e",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_home",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.revisions",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.active_revision",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.hero_assets",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "005-identity.sql",
+        "sha256": "31e268f46e106172928bf658aa7cade1d7e6398cbf22a59decdf8eb26971c524",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "identity",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.accounts",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.grants",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.sessions",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.attempt_buckets",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.audit",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "006-home-workflow.sql",
+        "sha256": "f998ad03d6752c52adf815967f1f8a9d26071ac576dda08177d8a0bd9a2ad803",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "home_workflow",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "home_workflow.drafts",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "home_workflow.events",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.roles_for",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.list_home",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.apply_home",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "007-language.sql",
+        "sha256": "ae1340ce5db472c32e5948357ed9f5b21efe12d53ec14937f7d2b5958bff85d5",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_language",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_language.sources",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_language.entries",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "008-content-publication.sql",
+        "sha256": "c8b6d59d01d9715f10a79abab36287a04d7ac56b29e26f746bfff11463bea20b",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_content",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.documents",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.revisions",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.publications",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.audit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.safe_text",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.keys",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.instant",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.safe_url",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_window",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_payload",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.protect_publication",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.utc",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.window_active",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.event_state",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.registration_state",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.roles_for",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.private_item",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.list_documents",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.apply_document",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "009-heritage-rights.sql",
+        "sha256": "ee5844388e0a9b37f7393af103732b576031464799b018f3d7617dad2fcf9f68",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_heritage",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.research_batches",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.source_records",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.rights_records",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.publication_versions",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.protect_version",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "010-public-search.sql",
+        "sha256": "2b66420ebb9559ca7431f923a30444ba0b97cb4127c2292b641ad66fd9167f57",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_search",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_search.reviewed_aliases",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_search.reviewed_edges",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.norm",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.excerpt",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.hit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.lookup",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "011-member-workspace.sql",
+        "sha256": "ea3dbe3a0d85e6239d938cdc8c8421d032c9c377f3b69a2450e8f83732939c8d",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_member",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.profiles",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.bookmarks",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.audit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.safe_text",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_handle",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_target",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.require_self",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.get_profile",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.preview_profile",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.save_profile",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.bookmark_status",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.list_bookmarks",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.mutate_bookmarks",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "012-notification-inbox.sql",
+        "sha256": "a437505abace3a6f4845df7d3c9afe442741a659941d3d3cfc56aa5301f45d2b",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_notifications",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_notifications.state",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.eligible",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.inbox",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.mutate",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "013-notification-preferences.sql",
+        "sha256": "385909f64c23197d405876a3e36d35219effefe2d20f02c9823d300f0331f8ca",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_notifications.preferences",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.preference_snapshot",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.get_preferences",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.save_preferences",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "014-private-communication.sql",
+        "sha256": "001064db45dd95869d8ea04f75b90113487b399ea6f5dcd8f2639ee892c32fa8",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_communication",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.preferences",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.follows",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.blocks",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.conversations",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.messages",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.read_state",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.require_self",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.live_member",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.blocked",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.pair_lock",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.settings",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.discoverable",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.summary",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.read",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.mutate",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "015-private-inbox-search.sql",
+        "sha256": "ffb0ee993d0312c80d0a553d4e4bfee104f78cb5de6fd972f1bb610e49ed0541",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_communication.read",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "016-social-text-discussion.sql",
+        "sha256": "04d4f2cce3bf7f88179c7efe77c2250c25803b72c19e0805b52e59636d4e37df",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_social",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.entries",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.history",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.reactions",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.public_profile",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.eligible_post",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.visible_comment",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.require_reviewer",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.valid_post",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.pending_eligible",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.project",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.read",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.mutate",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "017-social-report-governance.sql",
+        "sha256": "e7e516d5f8b6fe417c266c36a0fe939155dbe13c59941904a8afe6c629553e64",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_social.reports",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.moderation_holds",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.report_history",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.eligible_post",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.visible_comment",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.pending_eligible",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.live_report_reviewer",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_projection",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_read",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_mutate",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "018-support-cases.sql",
+        "sha256": "38b4d772b73d7a01474122b514664e6cb0bd8727e25011111b91e6f7aa9f8238",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_support",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_support.cases",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_support.history",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.valid_detail",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.live_agent",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.require_agent",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.can_view",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.actions",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.project",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.read",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.mutate",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "019-support-notifications.sql",
+        "sha256": "cac383c023c2ae8e35f2ded73d36437865e0f75cf436aea23486b3f9c0311379",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_notifications.valid_id",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.eligible",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.inbox",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.mutate",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.preference_snapshot",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.get_preferences",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.save_preferences",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "020-knowledge-center.sql",
+        "sha256": "b3162d8a06de1843ee6b8f645e731d6ae2fc031fd77e96e9e4761b6f61e421a0",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_content.knowledge_feedback",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_knowledge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_payload",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.roles_for",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.apply_document",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_history",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_feedback_get",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_feedback_save",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_function_label",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_terms",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.lookup",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_target",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.list_bookmarks",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "021-home-restoration.sql",
+        "sha256": "d9a47a4e0d688410d216b470a27e5d57c1c60cf75a7a252ce7a9de03c65cd7f9",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "home_workflow.list_home_revisions",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.create_restore_draft",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.read_restore_source",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "022-heritage-viewport.sql",
+        "sha256": "7c24ff45e1549a466db39018f8b87153ec63101ea020105b15cab8dbfd81775b",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_places_in_viewport",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "023-search-knowledge-relationships.sql",
+        "sha256": "99b83be3451be467a685fa3ef02a8613e4eb0dc48aa828fafe61c3379ea5bc09",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "024-search-governance.sql",
+        "sha256": "ba29a717b3871a732037aa07e4a31deeafc11082988b4b0c7fdf963c749f583c",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_search.governance_summary",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "025-identity-registration.sql",
+        "sha256": "537bab392ac2cb9a8e53b1be35cd0c1f3dda8ca5f8fd8b9156a0aca57f080c3c",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.pending_registrations",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.mail_deliveries",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "026-identity-recovery.sql",
+        "sha256": "61ead568ad3958ff4b0e382e0b647c3b6214010a8b7506f093ecfa87ba9677ae",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.recovery_codes",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.step_ups",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "027-identity-passkey-devices.sql",
+        "sha256": "469a58c517193a4148829e475bb643fc40ce2b8d88a05076b91596bf4794ec2c",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.passkey_credentials",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.passkey_challenges",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.device_requests",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "028-identity-admin.sql",
+        "sha256": "229feddfa70f9241314815579ad1f513507d85c4d96679e6748b8d978a061323",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_identity_admin",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.live_admin",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.live_target",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.member_exists",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.member_grants",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.valid_role_scope",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.list_members",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.get_member_detail",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.set_member_active",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.assign_role",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.revoke_role",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.admin_audit",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "029-notification-realtime.sql",
+        "sha256": "e8efe3675788ef3755ff70f701467bb70c55e4fb28b5e087d9562d0d874d1352",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.push_tokens",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.poll",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_register",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_revoke",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_list",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "030-geo-search-jobs.sql",
+        "sha256": "0d7cc0731b6d98db31d9669ec89e2b4c3921223f68e6e645600ab787dc52a398",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_geo",
+            "present": false
+          },
+          {
+            "kind": "schema",
+            "name": "platform_jobs",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.places",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_jobs.queue",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.claim",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.complete",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.fail",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.enqueue",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.stats",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "031-geo-tribes-layers.sql",
+        "sha256": "1858d0730c26a398fedac6de61b31917594aff59006039513ae8045e539b4947",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_geo.tribes",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.layers",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.audit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_geo.public_read",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "032-transaction-authorization.sql",
+        "sha256": "8067ee237e71c340faaea534277e9e77d3933452f71e23851e8a8c90b7829ec0",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.require_admin",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.list_members",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.get_member_detail",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.set_member_active",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.assign_role",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.revoke_role",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.admin_audit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_register",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_list",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "033-registration-guard.sql",
+        "sha256": "aadbb0aef8b8158fb6d8054d7566f0065bd3d803189c5ea3f34d72512dfadd12",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_registration",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "034-geo-public-boundaries.sql",
+        "sha256": "ffe9b9294c6e372309eab2bd522edaa42ed2477cdd95a676a57d64430f451e32",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_geo.public_read",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "035-geo-place-private-default.sql",
+        "sha256": "cc51be73643ad10d53bb9aac81279b197158aedc976832c1dec1254388414db8",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      },
+      {
+        "migration": "036-heritage-official-badges.sql",
+        "sha256": "5ae602703f03f58e0afc53e2c9091a7e6465d1bf7188078e873bb3c25fdd3cab",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_heritage.official_badges",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.badge_grants",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.badge_grant_gate",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.create_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.list_badges",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.grant_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.revoke_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_badges",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_index",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "037-passkey-login-runtime.sql",
+        "sha256": "a428c3a0780d31ac99641d9d19e41c7cc2ea3677ea8cd761f0fb8d9530179fdc",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_login",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "038-passkey-registration-runtime.sql",
+        "sha256": "926699b69b9e2722e92feb74d7ff0d0202368c1fc5fbeb508b23f3463da5d57c",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_registration",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "039-passkey-device-revoke.sql",
+        "sha256": "99468d7e86f5811631b6bc025b3e7a2c60bb3f85e8f703ea31da3e38bdf9299d",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.device_actor_valid",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.member_device_inventory",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.request_member_device",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.decide_member_device",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "040-passkey-session-source.sql",
+        "sha256": "4bb93223b7c61e2bac3b17b8b859cf6d636296854eef9bc49344926a1b6804d6",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.require_passkey_session_source",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.revoke_sessions_for_removed_passkey",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_login",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "041-notification-support-cursor.sql",
+        "sha256": "40ed5fc118664d814780f30684e19049cf4f4c0a689dc092ce0cf62b988d0306",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_notifications.poll",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "045-communication-audit.sql",
+        "sha256": "eaee563e8a4a1249d654c0316885538e0bcb0b362fe08f0e9126d47f662edd51",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      }
+    ],
+    "rebuild-validation": [
+      {
+        "migration": "001-monitoring.sql",
+        "sha256": "fad28562b1386e6707ad257b2fd48bf728138bcc7acd75701b2822240a4ad924",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "monitoring",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "monitoring.service_observations",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "002-monitoring-grants.sql",
+        "sha256": "2dba7eb24d2c08538d772a8e1b0d3472bff71a0a16228f16dcbeb5a00c13bdd6",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      },
+      {
+        "migration": "003-public-configuration.sql",
+        "sha256": "1dbb80aaf69a8da2e14187269a790a716a1ca17c6216ee1169bea5ce2cb1ab54",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_config",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_config.versions",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_config.active_revision",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_config.reject_version_change",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "004-home-publication.sql",
+        "sha256": "3ce5cfd5d184e08bfd3ed57efd8bcd7ef3a63c76397d26d58e92af64fe3abb0e",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_home",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.revisions",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.active_revision",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_home.hero_assets",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "005-identity.sql",
+        "sha256": "31e268f46e106172928bf658aa7cade1d7e6398cbf22a59decdf8eb26971c524",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "identity",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "identity.accounts",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "identity.grants",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "identity.sessions",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "identity.attempt_buckets",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "identity.audit",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "006-home-workflow.sql",
+        "sha256": "f998ad03d6752c52adf815967f1f8a9d26071ac576dda08177d8a0bd9a2ad803",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "home_workflow",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "home_workflow.drafts",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "home_workflow.events",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.roles_for",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.list_home",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.apply_home",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "007-language.sql",
+        "sha256": "ae1340ce5db472c32e5948357ed9f5b21efe12d53ec14937f7d2b5958bff85d5",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_language",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_language.sources",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_language.entries",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "008-content-publication.sql",
+        "sha256": "c8b6d59d01d9715f10a79abab36287a04d7ac56b29e26f746bfff11463bea20b",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_content",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.documents",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.revisions",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.publications",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_content.audit",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.safe_text",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.keys",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.instant",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.safe_url",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_window",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_payload",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.protect_publication",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.utc",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.window_active",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.event_state",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.registration_state",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.roles_for",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.private_item",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.list_documents",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.apply_document",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "009-heritage-rights.sql",
+        "sha256": "ee5844388e0a9b37f7393af103732b576031464799b018f3d7617dad2fcf9f68",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_heritage",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.research_batches",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.source_records",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.rights_records",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.publication_versions",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.protect_version",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "010-public-search.sql",
+        "sha256": "2b66420ebb9559ca7431f923a30444ba0b97cb4127c2292b641ad66fd9167f57",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_search",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_search.reviewed_aliases",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_search.reviewed_edges",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.norm",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.excerpt",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.hit",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.lookup",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "011-member-workspace.sql",
+        "sha256": "ea3dbe3a0d85e6239d938cdc8c8421d032c9c377f3b69a2450e8f83732939c8d",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_member",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.profiles",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.bookmarks",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_member.audit",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.safe_text",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_handle",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_target",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.require_self",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.get_profile",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.preview_profile",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.save_profile",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.bookmark_status",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.list_bookmarks",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.mutate_bookmarks",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "012-notification-inbox.sql",
+        "sha256": "a437505abace3a6f4845df7d3c9afe442741a659941d3d3cfc56aa5301f45d2b",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_notifications",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_notifications.state",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.eligible",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.inbox",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.mutate",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "013-notification-preferences.sql",
+        "sha256": "385909f64c23197d405876a3e36d35219effefe2d20f02c9823d300f0331f8ca",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_notifications.preferences",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.preference_snapshot",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.get_preferences",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.save_preferences",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "014-private-communication.sql",
+        "sha256": "001064db45dd95869d8ea04f75b90113487b399ea6f5dcd8f2639ee892c32fa8",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_communication",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.preferences",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.follows",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.blocks",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.conversations",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.messages",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_communication.read_state",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.require_self",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.live_member",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.blocked",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.pair_lock",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.settings",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.discoverable",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.summary",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.read",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_communication.mutate",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "015-private-inbox-search.sql",
+        "sha256": "ffb0ee993d0312c80d0a553d4e4bfee104f78cb5de6fd972f1bb610e49ed0541",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_communication.read",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "016-social-text-discussion.sql",
+        "sha256": "04d4f2cce3bf7f88179c7efe77c2250c25803b72c19e0805b52e59636d4e37df",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_social",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.entries",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.history",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.reactions",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.public_profile",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.eligible_post",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.visible_comment",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.require_reviewer",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.valid_post",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.pending_eligible",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.project",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.read",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.mutate",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "017-social-report-governance.sql",
+        "sha256": "e7e516d5f8b6fe417c266c36a0fe939155dbe13c59941904a8afe6c629553e64",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_social.reports",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.moderation_holds",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_social.report_history",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.eligible_post",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.visible_comment",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.pending_eligible",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.live_report_reviewer",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_projection",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_read",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_social.report_mutate",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "018-support-cases.sql",
+        "sha256": "38b4d772b73d7a01474122b514664e6cb0bd8727e25011111b91e6f7aa9f8238",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_support",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_support.cases",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_support.history",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.valid_detail",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.live_agent",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.require_agent",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.can_view",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.actions",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.project",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.read",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_support.mutate",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "019-support-notifications.sql",
+        "sha256": "cac383c023c2ae8e35f2ded73d36437865e0f75cf436aea23486b3f9c0311379",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_notifications.valid_id",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.eligible",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.inbox",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.mutate",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.preference_snapshot",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.get_preferences",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.save_preferences",
+            "present": true
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "020-knowledge-center.sql",
+        "sha256": "b3162d8a06de1843ee6b8f645e731d6ae2fc031fd77e96e9e4761b6f61e421a0",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_content.knowledge_feedback",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_knowledge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.valid_payload",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.roles_for",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.apply_document",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_history",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_feedback_get",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_feedback_save",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_function_label",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_content.knowledge_terms",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.lookup",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.valid_target",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_member.list_bookmarks",
+            "present": true
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "021-home-restoration.sql",
+        "sha256": "d9a47a4e0d688410d216b470a27e5d57c1c60cf75a7a252ce7a9de03c65cd7f9",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "home_workflow.list_home_revisions",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.create_restore_draft",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "home_workflow.read_restore_source",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "022-heritage-viewport.sql",
+        "sha256": "7c24ff45e1549a466db39018f8b87153ec63101ea020105b15cab8dbfd81775b",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_places_in_viewport",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "023-search-knowledge-relationships.sql",
+        "sha256": "99b83be3451be467a685fa3ef02a8613e4eb0dc48aa828fafe61c3379ea5bc09",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_search.related",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "024-search-governance.sql",
+        "sha256": "ba29a717b3871a732037aa07e4a31deeafc11082988b4b0c7fdf963c749f583c",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_search.governance_summary",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "025-identity-registration.sql",
+        "sha256": "537bab392ac2cb9a8e53b1be35cd0c1f3dda8ca5f8fd8b9156a0aca57f080c3c",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.pending_registrations",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.mail_deliveries",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "026-identity-recovery.sql",
+        "sha256": "61ead568ad3958ff4b0e382e0b647c3b6214010a8b7506f093ecfa87ba9677ae",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.recovery_codes",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.step_ups",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "027-identity-passkey-devices.sql",
+        "sha256": "469a58c517193a4148829e475bb643fc40ce2b8d88a05076b91596bf4794ec2c",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.passkey_credentials",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.passkey_challenges",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "identity.device_requests",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "028-identity-admin.sql",
+        "sha256": "229feddfa70f9241314815579ad1f513507d85c4d96679e6748b8d978a061323",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_identity_admin",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.live_admin",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.live_target",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.member_exists",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.member_grants",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.valid_role_scope",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.list_members",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.get_member_detail",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.set_member_active",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.assign_role",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.revoke_role",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.admin_audit",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "029-notification-realtime.sql",
+        "sha256": "e8efe3675788ef3755ff70f701467bb70c55e4fb28b5e087d9562d0d874d1352",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "identity.push_tokens",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.poll",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_register",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_revoke",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_list",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "030-geo-search-jobs.sql",
+        "sha256": "0d7cc0731b6d98db31d9669ec89e2b4c3921223f68e6e645600ab787dc52a398",
+        "checks": [
+          {
+            "kind": "schema",
+            "name": "platform_geo",
+            "present": true
+          },
+          {
+            "kind": "schema",
+            "name": "platform_jobs",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.places",
+            "present": true
+          },
+          {
+            "kind": "table",
+            "name": "platform_jobs.queue",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.claim",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.complete",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.fail",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.enqueue",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_jobs.stats",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "031-geo-tribes-layers.sql",
+        "sha256": "1858d0730c26a398fedac6de61b31917594aff59006039513ae8045e539b4947",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_geo.tribes",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.layers",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_geo.audit",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_geo.public_read",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "032-transaction-authorization.sql",
+        "sha256": "8067ee237e71c340faaea534277e9e77d3933452f71e23851e8a8c90b7829ec0",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.require_admin",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.list_members",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.get_member_detail",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.set_member_active",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.assign_role",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.revoke_role",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_identity_admin.admin_audit",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_register",
+            "present": true
+          },
+          {
+            "kind": "function",
+            "name": "platform_notifications.push_list",
+            "present": true
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "033-registration-guard.sql",
+        "sha256": "aadbb0aef8b8158fb6d8054d7566f0065bd3d803189c5ea3f34d72512dfadd12",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_registration",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "034-geo-public-boundaries.sql",
+        "sha256": "ffe9b9294c6e372309eab2bd522edaa42ed2477cdd95a676a57d64430f451e32",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_geo.public_read",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "035-geo-place-private-default.sql",
+        "sha256": "cc51be73643ad10d53bb9aac81279b197158aedc976832c1dec1254388414db8",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      },
+      {
+        "migration": "036-heritage-official-badges.sql",
+        "sha256": "5ae602703f03f58e0afc53e2c9091a7e6465d1bf7188078e873bb3c25fdd3cab",
+        "checks": [
+          {
+            "kind": "table",
+            "name": "platform_heritage.official_badges",
+            "present": false
+          },
+          {
+            "kind": "table",
+            "name": "platform_heritage.badge_grants",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.badge_grant_gate",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.create_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.list_badges",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.grant_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.revoke_badge",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_badges",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "platform_heritage.public_index",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "037-passkey-login-runtime.sql",
+        "sha256": "a428c3a0780d31ac99641d9d19e41c7cc2ea3677ea8cd761f0fb8d9530179fdc",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_login",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "038-passkey-registration-runtime.sql",
+        "sha256": "926699b69b9e2722e92feb74d7ff0d0202368c1fc5fbeb508b23f3463da5d57c",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_registration",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "039-passkey-device-revoke.sql",
+        "sha256": "99468d7e86f5811631b6bc025b3e7a2c60bb3f85e8f703ea31da3e38bdf9299d",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.device_actor_valid",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.member_device_inventory",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.request_member_device",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.decide_member_device",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "040-passkey-session-source.sql",
+        "sha256": "4bb93223b7c61e2bac3b17b8b859cf6d636296854eef9bc49344926a1b6804d6",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "identity.require_passkey_session_source",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.revoke_sessions_for_removed_passkey",
+            "present": false
+          },
+          {
+            "kind": "function",
+            "name": "identity.complete_passkey_login",
+            "present": false
+          }
+        ],
+        "status": "missing_structural_markers"
+      },
+      {
+        "migration": "041-notification-support-cursor.sql",
+        "sha256": "40ed5fc118664d814780f30684e19049cf4f4c0a689dc092ce0cf62b988d0306",
+        "checks": [
+          {
+            "kind": "function",
+            "name": "platform_notifications.poll",
+            "present": true
+          }
+        ],
+        "status": "objects_present_not_full_version_proof"
+      },
+      {
+        "migration": "045-communication-audit.sql",
+        "sha256": "eaee563e8a4a1249d654c0316885538e0bcb0b362fe08f0e9126d47f662edd51",
+        "checks": [],
+        "status": "no_create_marker_checked"
+      }
+    ]
+  }
+}

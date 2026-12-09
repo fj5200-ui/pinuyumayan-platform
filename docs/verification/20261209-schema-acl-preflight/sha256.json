@@ -1,0 +1,8 @@
+{
+  "README.md": "8f74148f7412a314fdb0627fa6b267beb21402f41d748bed7d1f4f1cc302a1a9",
+  "backup-inventory.json": "af9df966e913ebd86676320702dc9ac8ddb7d0f045d7f0ec80ca298b443c15e6",
+  "inventory.sql": "58f766b819d44caf8962fcc12d0b6df6dcd5871e14d6db31bd4323b65c305a80",
+  "legacy-restore.json": "7bca9d45e4d89037656d5479dfa5173d71eaddba953320679ccc949e830fb256",
+  "migration-markers.json": "1f0bce61f131405a71dd063f238b7b646650a786c8f8120ba147580cafcec6b0",
+  "rebuild-validation.json": "346c0549816b779dd14eec5a720c5ec5331dd5f67c595c7c808f855a83bf8ea2"
+}

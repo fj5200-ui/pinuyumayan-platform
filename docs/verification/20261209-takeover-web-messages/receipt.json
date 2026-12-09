@@ -1,0 +1,45 @@
+{
+  "kind": "engineering-validation",
+  "host": "W1",
+  "baseCommit": "8104438a77ea4ddf10acdbb4c509c0bbd1b53d94",
+  "sourceCommit": "035b3624f8aba093b80d3be829b4fd672d070939",
+  "verifiedAt": "2026-12-09T09:30:52.300468+08:00",
+  "checks": {
+    "browser": {
+      "passed": 7,
+      "total": 7
+    },
+    "node": {
+      "passed": 9,
+      "total": 9
+    },
+    "typecheck": "PASS"
+  },
+  "completedWorkItems": [],
+  "baseline": {
+    "passed": 2,
+    "failed": 5
+  },
+  "evidenceSha256": {
+    "before-browser.json": "137ea82da48667554d5935cc181905f5b153ff8a5e9f7778e73ee6aa5957df22",
+    "after-browser.json": "eadef11ed7a9c7254281cf697be1378ced484ccb1da6d9209c48fd2482aa8fb0",
+    "communication-node.log": "ce23454512d51ef75662cf3616b0424479b63fc4910dd4e4d2ca89bf7a7af1c1",
+    "web-types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "web-build.log": "eb1cd203d13f3e28d2e56c9d439ba405afbc4bef46342af624dbdfd27b43564a",
+    "harness-initial-before.json": "ebb5b5dd46c934380a736ef199a50e35d7ab550b6b2e5b31b79f57007ab0df9f",
+    "harness-initial-after.json": "c863d021c44331c2ce6db8dd8ea1dae1aa0baacb1a0293cf52e2bd06d33aaf47"
+  },
+  "limits": [
+    "Per-conversation drafts are in memory for this mounted page only; not persistent or cross-device drafts.",
+    "Browser uses actual React component and communication hook with synthetic HTTP fixtures, not a production API.",
+    "web-build.log precedes final small race/cache guard changes; final integrated build is required.",
+    "Initial harness omitted the viewport meta tag; corrected before/after runs use the original/current stylesheet respectively."
+  ],
+  "logNormalization": {
+    "web-build.log": {
+      "originalSha256": "464f85f6af86dbd4c196d1b0499e46199def29a10e49fdc5fb6e73b298af1ac4",
+      "repositorySha256": "eb1cd203d13f3e28d2e56c9d439ba405afbc4bef46342af624dbdfd27b43564a",
+      "rule": "Remove trailing whitespace and normalize final newline; raw remains in W1 validation stage."
+    }
+  }
+}

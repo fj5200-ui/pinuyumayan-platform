@@ -1,0 +1,33 @@
+{
+  "scope": "Actual production React component and communication hook in Chromium with isolated HTTP contract fixtures; not deployment or live API acceptance",
+  "checks": [
+    {
+      "name": "separate conversation drafts survive switching without confirmation",
+      "status": "FAIL",
+      "message": "Expected values to be strictly equal:\n\n'' !== '第一個對話未送草稿'\n",
+      "errors": []
+    },
+    {
+      "name": "uncertain send keeps its client id and content across conversations",
+      "status": "FAIL",
+      "message": "Expected values to be strictly equal:\n\n'' !== '請保留同一份重試'\n",
+      "errors": []
+    },
+    {
+      "name": "loading earlier messages preserves the current reading position",
+      "status": "FAIL",
+      "message": "reader moved 1470px",
+      "errors": []
+    },
+    {
+      "name": "session change clears all drafts, retries and leave-page warning",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile return to inbox keeps the unfinished draft",
+      "status": "FAIL",
+      "message": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: '返回對話', exact: true })\n",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "6b5814fcd1de28da39829ca0930d95e3a3327fc6",
+  "apiSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "apkSha256": "ae5f0c57976c74d90f5e647e97f11766e7607b7626e7a1274d8e2a3f865b3af8",
+  "startedAt": "2026-12-09T14:50:14.853938+08:00",
+  "device": "emulator-5554",
+  "fixture": "private validation account; real API/PG",
+  "transport": "debug-only loopback TLS with explicit CA and default hostname verification",
+  "phases": [
+    {
+      "phase": "login",
+      "status": "FAIL",
+      "checkCount": 1,
+      "pid": 4898
+    }
+  ],
+  "status": "FAIL",
+  "failure": "device phase login failed at real API login and member surface",
+  "cleanup": {
+    "retainedForDiagnosis": true
+  },
+  "finishedAt": "2026-12-09T14:50:52.468526+08:00"
+}

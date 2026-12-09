@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "PASS",
+  "recordedAt": "2026-12-09T15:06:55.762209+08:00",
+  "sourceCommit": "7087a1d4f1f3d06bc2db3474b3a5171171a5fb29",
+  "apiSourceCommit": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "branch": "main-takeover/20261209-android-auth",
+  "build": {
+    "job": "ze42hj178l",
+    "exitCode": 0,
+    "startedAt": "2026-12-09T14:53:42.059862+08:00",
+    "finishedAt": "2026-12-09T14:56:46.685521+08:00",
+    "log": "build-final.log",
+    "result": "build-result.json",
+    "inputManifest": "source-inputs.json",
+    "inputParity": "source-parity.json"
+  },
+  "unit": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newNativeCases": 24,
+    "existingHostCases": 7,
+    "suites": [
+      {
+        "suite": "tw.pinuyumayan.app.NativeIdentityClientTest",
+        "tests": 10,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-09T06:55:18.992Z",
+        "evidence": "unit-native-client.xml"
+      },
+      {
+        "suite": "tw.pinuyumayan.app.ManagedNativeSessionsTest",
+        "tests": 14,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-09T06:55:18.762Z",
+        "evidence": "unit-managed-sessions.xml"
+      },
+      {
+        "suite": "tw.pinuyumayan.app.HostPolicyTest",
+        "tests": 7,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-09T06:55:18.565Z",
+        "evidence": "unit-host-policy.xml"
+      }
+    ]
+  },
+  "device": {
+    "device": "emulator-5554",
+    "physicalDevice": false,
+    "apiLevel": 36,
+    "status": "PASS",
+    "checkCount": 18,
+    "phases": [
+      {
+        "phase": "login",
+        "checkCount": 8,
+        "pid": 5045,
+        "evidence": "device-login.json"
+      },
+      {
+        "phase": "restore",
+        "checkCount": 4,
+        "pid": 5120,
+        "evidence": "device-restore.json"
+      },
+      {
+        "phase": "revoke",
+        "checkCount": 3,
+        "pid": 5183,
+        "evidence": "device-revoke.json"
+      },
+      {
+        "phase": "intent",
+        "checkCount": 1,
+        "pid": 5243,
+        "evidence": "device-intent.json"
+      },
+      {
+        "phase": "recover",
+        "checkCount": 2,
+        "pid": 5307,
+        "evidence": "device-recover.json"
+      }
+    ],
+    "startedAt": "2026-12-09T14:56:47.077613+08:00",
+    "finishedAt": "2026-12-09T14:58:12.081395+08:00",
+    "result": "device-result.json",
+    "actualApiAndPostgreSql": true,
+    "validationFixture": true,
+    "formalHumanAccountAcceptance": false,
+    "transport": "debug-only loopback TLS with explicit CA and default hostname verification",
+    "tlsEvidence": "tls-boundary.json",
+    "loginPhaseRequestCounts": {
+      "login200": 2,
+      "me200": 4,
+      "me401": 2
+    },
+    "perLoginMeLimitAssertion": 3,
+    "noDuplicateProvenanceCount": true
+  },
+  "artifacts": [
+    {
+      "variant": "debug",
+      "path": "/srv/pinuyumayan-validation/takeover-android-auth-20261209/artifacts/pinuyumayan-native-auth-7087a1d-debug.apk",
+      "size": 31999038,
+      "sha256": "7d54068a169a483c3798cff760be39b06728ecaf8b37f0433d22f3217fb277da",
+      "signed": true,
+      "published": false
+    },
+    {
+      "variant": "release",
+      "path": "/srv/pinuyumayan-validation/takeover-android-auth-20261209/artifacts/pinuyumayan-native-auth-7087a1d-release-unsigned.apk",
+      "size": 23641990,
+      "sha256": "05f1d2045f0ca220cd1d611021beeffed301f66202d4d230fe6cfcf28a8e4bff",
+      "signed": false,
+      "published": false
+    }
+  ],
+  "releaseGate": {
+    "evidence": "release-boundaries.json",
+    "manifest": "release-manifest.txt",
+    "debugBridgeAndFixtureMarkersAbsent": true,
+    "instrumentationAbsent": true,
+    "officialSigning": false,
+    "published": false
+  },
+  "cleanup": {
+    "evidence": "cleanup.json",
+    "androidOwnedTlsAndFixtureRemoved": true,
+    "debugPackageRemoved": true,
+    "adbReverseRemoved": true,
+    "existingEmulatorPreserved": true,
+    "w1CleanupOwner": "MAIN; separate integration evidence"
+  },
+  "independentReview": {
+    "reviewer": "MAIN/S3 integration line",
+    "method": "read-only source and existing evidence review; no new tests",
+    "evidence": [
+      "independent-source-review-s3.md",
+      "independent-review-s3-lifecycle-final.md"
+    ]
+  },
+  "historicalFailuresPreserved": [
+    "history-unit-phase-failure.xml",
+    "history-build-unit-failure.log",
+    "history-build-atomic-sdk-failure.log",
+    "history-build-backup-sdk-failure.log",
+    "history-device-login-failure.json",
+    "history-device-failure-result.json",
+    "history-device-login-failure.log"
+  ],
+  "limits": [
+    "validationOnly native identity; public enablement requires separate deployment proof",
+    "no human Email/TOTP/Passkey acceptance",
+    "no physical device or hardware attestation acceptance",
+    "unsigned release is not a formal release",
+    "process interruption is not hardware power-loss proof",
+    "old checks and read-only reviews are not added to the final test count"
+  ]
+}

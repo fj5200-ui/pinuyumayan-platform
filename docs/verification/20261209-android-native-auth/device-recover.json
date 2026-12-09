@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "runPhase": "recover",
+  "checks": [
+    "fresh process treats unfinished .new as logout intent and never restores identity",
+    "recovered interrupted logout revokes real API token before removing intent"
+  ],
+  "checkCount": 2,
+  "pid": 5307,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "\/api\/v1\/native\/identity\/logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "\/api\/v1\/native\/identity\/me",
+      "status": 401
+    }
+  ],
+  "transport": "debug-only certificate-validated loopback TLS -> SSH tunnel -> real isolated API\/PG; no production account"
+}

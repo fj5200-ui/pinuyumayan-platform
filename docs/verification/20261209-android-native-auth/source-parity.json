@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-09T15:06:55.762209+08:00",
+  "sourceCommit": "7087a1d4f1f3d06bc2db3474b3a5171171a5fb29",
+  "inputFileCount": 131,
+  "allFilesMatchBuildInput": true,
+  "allFilesMatchGitSourceBlob": true,
+  "noProductChangeAfterFinalBuild": true,
+  "manifest": "source-inputs.json"
+}

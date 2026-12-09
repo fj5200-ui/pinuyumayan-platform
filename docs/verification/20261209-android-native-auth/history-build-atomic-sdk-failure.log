@@ -1,0 +1,76 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :language-core:preBuild UP-TO-DATE
+> Task :language-core:preDebugBuild UP-TO-DATE
+> Task :language-core:writeDebugAarMetadata UP-TO-DATE
+> Task :pds-native:preBuild UP-TO-DATE
+> Task :pds-native:preDebugBuild UP-TO-DATE
+> Task :pds-native:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :language-core:processDebugNavigationResources UP-TO-DATE
+> Task :pds-native:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :language-core:generateDebugResValues UP-TO-DATE
+> Task :language-core:generateDebugResources UP-TO-DATE
+> Task :language-core:packageDebugResources UP-TO-DATE
+> Task :pds-native:generateDebugResValues UP-TO-DATE
+> Task :pds-native:generateDebugResources UP-TO-DATE
+> Task :pds-native:packageDebugResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :language-core:extractDeepLinksDebug UP-TO-DATE
+> Task :language-core:processDebugManifest UP-TO-DATE
+> Task :pds-native:extractDeepLinksDebug UP-TO-DATE
+> Task :pds-native:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :language-core:compileDebugLibraryResources UP-TO-DATE
+> Task :language-core:parseDebugLocalResources UP-TO-DATE
+> Task :language-core:generateDebugRFile UP-TO-DATE
+> Task :pds-native:compileDebugLibraryResources UP-TO-DATE
+> Task :pds-native:parseDebugLocalResources UP-TO-DATE
+> Task :pds-native:generateDebugRFile UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :language-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:compileDebugKotlin UP-TO-DATE
+> Task :pds-native:javaPreCompileDebug UP-TO-DATE
+> Task :pds-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :language-core:compileDebugKotlin UP-TO-DATE
+> Task :language-core:javaPreCompileDebug UP-TO-DATE
+> Task :language-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :language-core:bundleLibCompileToJarDebug UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+e: file:///srv/pinuyumayan/worktrees/main-takeover-android-auth/apps/android/app/src/main/kotlin/tw/pinuyumayan/app/NativeSessionVault.kt:40:75 Unresolved reference 'O_DIRECTORY'.
+
+> Task :app:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 59s
+42 actionable tasks: 1 executed, 41 up-to-date

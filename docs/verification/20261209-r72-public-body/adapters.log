@@ -1,0 +1,8 @@
+PASS heritage oversize cancelled at 4 MiB supplied
+PASS knowledge oversize cancelled at 4 MiB supplied
+PASS search oversize cancelled at 2 MiB supplied
+PASS language oversize cancelled at 2 MiB supplied
+PASS home oversize cancelled at 2 MiB supplied
+PASS 404 status preserved and body cancelled
+PASS valid contract preserved
+ADAPTER_PASS=7

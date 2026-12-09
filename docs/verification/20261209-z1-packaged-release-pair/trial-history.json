@@ -1,0 +1,96 @@
+[
+  {
+    "job": "yp8x2gyj7l",
+    "sourceCommit": "7f814db3463beb8c2faeccf0a2190464a5e21855",
+    "stage": "/srv/pinuyumayan-validation/release-database.ap1l6aa1",
+    "exitCode": 1,
+    "reason": "Initial restored catalog hash assertion; this first version did not retain the detailed catalog delta. Diagnostic rerun isolated the sequence owner ACL difference.",
+    "cleanup": {
+      "at": "2026-12-09T12:09:35.251792+08:00",
+      "ownedContainersRemoved": true,
+      "problems": [],
+      "secretsRemoved": true
+    },
+    "releaseCleanup": {
+      "at": "2026-12-09T12:09:35.252059+08:00",
+      "networkRemoved": false,
+      "containersRemoved": true,
+      "secretsRemoved": true
+    },
+    "failure": {
+      "at": "2026-12-09T12:09:35.004406+08:00",
+      "phase": "private-copy-restore",
+      "type": "AssertionError",
+      "reason": "private validation failure; inspect stage"
+    }
+  },
+  {
+    "job": "vnumdjzphs",
+    "sourceCommit": "359e692f28f90074460f8fb4d314f73a1c0209ec",
+    "stage": "/srv/pinuyumayan-validation/release-database.2d4ss7s9",
+    "exitCode": 1,
+    "reason": "Only platform_geo.audit_id_seq owner SELECT and UPDATE were absent after restore; exact diagnostic delta retained.",
+    "cleanup": {
+      "at": "2026-12-09T12:12:38.145076+08:00",
+      "ownedContainersRemoved": true,
+      "problems": [],
+      "secretsRemoved": true
+    },
+    "releaseCleanup": {
+      "at": "2026-12-09T12:12:38.145451+08:00",
+      "networkRemoved": false,
+      "containersRemoved": true,
+      "secretsRemoved": true
+    },
+    "failure": {
+      "at": "2026-12-09T12:12:37.892855+08:00",
+      "phase": "restored-catalog-comparison",
+      "type": "Failure",
+      "reason": "restored catalog mismatch in acl"
+    }
+  },
+  {
+    "job": "b9s7hy70kt",
+    "sourceCommit": "ebabea90d405748fa2b5887b42649272c6e173d4",
+    "stage": "/srv/pinuyumayan-validation/release-database.0rcizxtb",
+    "exitCode": 1,
+    "reason": "Catalog and runtime TCP passed; Docker rejected connecting none-mode database directly to internal application network. The recorded phase still named catalog comparison.",
+    "cleanup": {
+      "at": "2026-12-09T12:14:07.768638+08:00",
+      "ownedContainersRemoved": true,
+      "problems": [],
+      "secretsRemoved": true
+    },
+    "releaseCleanup": {
+      "at": "2026-12-09T12:14:07.910239+08:00",
+      "networkRemoved": true,
+      "containersRemoved": true,
+      "secretsRemoved": true
+    },
+    "failure": {
+      "at": "2026-12-09T12:14:07.520136+08:00",
+      "phase": "restored-catalog-comparison",
+      "type": "Failure",
+      "reason": "restored-catalog-comparison: command exited 1; private log retained"
+    }
+  },
+  {
+    "job": "6l7y3ulbfq",
+    "sourceCommit": "41931496ede35c3763ae0b78a7eef8986d93b9d2",
+    "stage": "/srv/pinuyumayan-validation/release-database.ckupdthj",
+    "exitCode": 0,
+    "reason": "Strict catalog equality, actual runtime TCP, and 41 HTTP checks passed.",
+    "cleanup": {
+      "at": "2026-12-09T12:15:30.503341+08:00",
+      "ownedContainersRemoved": true,
+      "problems": [],
+      "secretsRemoved": true
+    },
+    "releaseCleanup": {
+      "at": "2026-12-09T12:15:30.627761+08:00",
+      "networkRemoved": true,
+      "containersRemoved": true,
+      "secretsRemoved": true
+    }
+  }
+]

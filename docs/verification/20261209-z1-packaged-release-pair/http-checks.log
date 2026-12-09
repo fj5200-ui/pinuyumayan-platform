@@ -1,0 +1,42 @@
+PASS packaged API health with restored database
+PASS packaged Web health
+PASS packaged Web status BFF reaches real API
+PASS restored public configuration contract
+PASS restored public home contract
+PASS real language public rights projection
+PASS language validation route stays disabled
+PASS API identity keeps trusted BFF boundary
+PASS BFF key alone is not a session
+PASS native endpoint requires a real bearer session
+PASS Web anonymous identity rejected
+PASS Web anonymous private communication rejected
+PASS anonymous page navigates to login /messages
+PASS anonymous page navigates to login /cms/collaboration
+PASS anonymous page navigates to login /cms/system
+PASS Web rejects cross-origin login
+PASS packaged Web→API password login a
+PASS session stays in HttpOnly Secure host cookie a
+PASS packaged Web→API password login b
+PASS session stays in HttpOnly Secure host cookie b
+PASS packaged Web→API password login admin
+PASS session stays in HttpOnly Secure host cookie admin
+PASS authenticated Web identity reads restored runtime
+PASS strong validation session reads CMS collaboration
+PASS packaged authenticated CMS page collaboration
+PASS strong validation session reads CMS system
+PASS packaged authenticated CMS page system
+PASS packaged BFF communication settings a
+PASS packaged BFF commits preferences a
+PASS packaged BFF communication settings b
+PASS packaged BFF commits preferences b
+PASS packaged BFF starts invitation
+PASS packaged BFF accepts invitation
+PASS packaged BFF sends real transactional message
+PASS packaged BFF retries same UUID
+PASS send plus retry adds exactly one transaction audit
+PASS native reads same packaged Web conversation
+PASS native rejects ambient browser cookie
+PASS API persists operational observation of the paired Web
+PASS packaged Web logout revokes the real session
+PASS native rejects same bearer after Web logout
+RELEASE_DATABASE_HTTP_RESULT {"generation":"rebuild-20261206-1820","passed":41,"total":41,"checks":[{"label":"packaged API health with restored database","passed":true,"status":200},{"label":"packaged Web health","passed":true,"status":200},{"label":"packaged Web status BFF reaches real API","passed":true,"status":200},{"label":"restored public configuration contract","passed":true,"status":200},{"label":"restored public home contract","passed":true,"status":200},{"label":"real language public rights projection","passed":true,"status":200},{"label":"language validation route stays disabled","passed":true,"status":404},{"label":"API identity keeps trusted BFF boundary","passed":true,"status":403},{"label":"BFF key alone is not a session","passed":true,"status":401},{"label":"native endpoint requires a real bearer session","passed":true,"status":401},{"label":"Web anonymous identity rejected","passed":true,"status":401},{"label":"Web anonymous private communication rejected","passed":true,"status":401},{"label":"anonymous page navigates to login /messages","passed":true,"status":200},{"label":"anonymous page navigates to login /cms/collaboration","passed":true,"status":200},{"label":"anonymous page navigates to login /cms/system","passed":true,"status":200},{"label":"Web rejects cross-origin login","passed":true,"status":403},{"label":"packaged Web→API password login a","passed":true,"status":200},{"label":"session stays in HttpOnly Secure host cookie a","passed":true},{"label":"packaged Web→API password login b","passed":true,"status":200},{"label":"session stays in HttpOnly Secure host cookie b","passed":true},{"label":"packaged Web→API password login admin","passed":true,"status":200},{"label":"session stays in HttpOnly Secure host cookie admin","passed":true},{"label":"authenticated Web identity reads restored runtime","passed":true,"status":200},{"label":"strong validation session reads CMS collaboration","passed":true,"status":200},{"label":"packaged authenticated CMS page collaboration","passed":true,"status":200},{"label":"strong validation session reads CMS system","passed":true,"status":200},{"label":"packaged authenticated CMS page system","passed":true,"status":200},{"label":"packaged BFF communication settings a","passed":true,"status":200},{"label":"packaged BFF commits preferences a","passed":true,"status":200},{"label":"packaged BFF communication settings b","passed":true,"status":200},{"label":"packaged BFF commits preferences b","passed":true,"status":200},{"label":"packaged BFF starts invitation","passed":true,"status":200},{"label":"packaged BFF accepts invitation","passed":true,"status":200},{"label":"packaged BFF sends real transactional message","passed":true,"status":200},{"label":"packaged BFF retries same UUID","passed":true,"status":200},{"label":"send plus retry adds exactly one transaction audit","passed":true},{"label":"native reads same packaged Web conversation","passed":true,"status":200},{"label":"native rejects ambient browser cookie","passed":true,"status":403},{"label":"API persists operational observation of the paired Web","passed":true},{"label":"packaged Web logout revokes the real session","passed":true,"status":200},{"label":"native rejects same bearer after Web logout","passed":true,"status":401}],"originalLanguageRows":13000,"originalRightsRows":3605,"publicLanguageRows":0,"syntheticValidationFixtures":3,"client":"Node HTTP; no browser automation","realHumanAuthentication":false,"publicNetworkExposed":false}

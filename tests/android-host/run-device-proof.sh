@@ -31,7 +31,7 @@ set +e
 timeout 180 "$adb" -s "$serial" shell am instrument -w -r "$pkg/tw.pinuyumayan.app.HostProofRunner" > "$out/instrumentation.log" 2>&1
 status=$?
 set -e
-for name in host-runtime.json host-dark.png host-light.png host-failure.png; do
+for name in host-runtime.json host-dark.png host-light.png host-dark-recreated.png host-failure.png; do
   if "$adb" -s "$serial" exec-out run-as "$pkg" cat "files/$name" > "$out/$name.tmp" 2> "$out/$name.read.log"; then
     mv "$out/$name.tmp" "$out/$name"
   else

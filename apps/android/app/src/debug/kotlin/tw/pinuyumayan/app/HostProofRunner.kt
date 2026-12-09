@@ -159,13 +159,35 @@ class HostProofRunner : Instrumentation() {
     private fun save(name: String, image: Bitmap) {
         File(targetContext.filesDir,name).outputStream().use { image.compress(Bitmap.CompressFormat.PNG,100,it) }
     }
+    private fun motionControl(): AccessibilityNodeInfo? {
+        var node = nodes().firstOrNull { it.isVisibleToUser &&
+            it.contentDescription?.toString() == "減少動態效果" }
+        while (node != null && (!node.isClickable || !node.isCheckable)) node = node.parent
+        return node
+    }
+    private fun settledScreenshot(): Bitmap {
+        var previous: Bitmap? = null
+        var same = 0
+        repeat(20) {
+            val next = checkNotNull(uiAutomation.takeScreenshot())
+            same = if (previous?.sameAs(next) == true) same + 1 else 0
+            previous?.recycle()
+            if (same >= 2) return next
+            previous = next
+            Thread.sleep(200)
+        }
+        previous?.recycle()
+        error("Public screenshot did not settle")
+    }
     private fun actualBackground(dark: Boolean) {
         val expected = if (dark) 0x15151B else 0xF1F3F8
         waitFor("actual theme background") {
             uiAutomation.takeScreenshot()?.let { (it.getPixel(5,it.height/2) and 0xFFFFFF) == expected } == true
         }
-        val image = checkNotNull(uiAutomation.takeScreenshot())
-        save(if(dark) "host-dark.png" else "host-light.png",image)
+        val image = settledScreenshot()
+        val name = if (!dark) "host-light.png" else if (app.graph.preferences.current.value.reduceMotion)
+            "host-dark-recreated.png" else "host-dark.png"
+        save(name,image)
         var lightStatus = false
         var lightNavigation = false
         runOnMainSync {
@@ -175,7 +197,7 @@ class HostProofRunner : Instrumentation() {
         }
         check(lightStatus == !dark && lightNavigation == !dark)
         evidence[if(dark) "dark" else "light"] = mapOf("backgroundRgb" to expected.toString(16),
-            "lightStatusIcons" to lightStatus, "lightNavigationIcons" to lightNavigation)
+            "lightStatusIcons" to lightStatus, "lightNavigationIcons" to lightNavigation, "stableScreenshotSamples" to 3)
     }
     private fun privateFlag(): Boolean {
         var secure = false
@@ -216,18 +238,17 @@ class HostProofRunner : Instrumentation() {
             click("深色"); actualBackground(true)
             checks.add("theme changes actual pixels and both system bar icon modes")
 
-            // Compose exposes a semantic control; its Android class name is not a public API.
-            waitFor("labelled reduced motion control") {
-                nodes().any { it.isVisibleToUser && it.isClickable && it.isEnabled &&
-                    it.contentDescription?.toString() == "減少動態效果" }
-            }
-            val switch = nodes().first { it.isVisibleToUser && it.isClickable &&
-                it.contentDescription?.toString() == "減少動態效果" }
+            // A label can belong to a semantic child; operate its checkable ancestor.
+            waitFor("labelled reduced motion control") { motionControl()?.isEnabled == true }
+            val switch = checkNotNull(motionControl())
+            check(!switch.isChecked && nodes().count { it.isVisibleToUser && it.isCheckable } == 1)
             evidence["motionControl"] = mapOf("className" to switch.className.toString(),
-                "contentDescription" to switch.contentDescription.toString())
+                "label" to "減少動態效果", "singleCheckableNode" to true)
             val switchBounds = Rect().also { switch.getBoundsInScreen(it) }
             tap(switchBounds.exactCenterX(), switchBounds.exactCenterY())
-            waitFor("reduced motion") { app.graph.preferences.current.value.reduceMotion }
+            waitFor("reduced motion") {
+                app.graph.preferences.current.value.reduceMotion && motionControl()?.isChecked == true
+            }
             val old = activity
             runOnMainSync { old.recreate() }
             waitFor("activity recreation") { HostProofApplication.active != null && HostProofApplication.active !== old && visible("外觀設定") }

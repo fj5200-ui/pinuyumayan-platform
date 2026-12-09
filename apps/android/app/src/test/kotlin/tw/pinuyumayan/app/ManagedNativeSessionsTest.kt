@@ -69,8 +69,9 @@ class ManagedNativeSessionsTest {
         api.verifyGate=CountDownLatch(1);provider.foreground()
         assertNull(provider.current.value)
         api.verifyFailure=NativeAuthFailure("AUTH_REQUIRED",401);api.verifyGate!!.countDown()
-        waitFor{provider.status.value.phase==NativeAuthPhase.Failed}
-        assertNull(vault.active);assertNull(provider.current.value)
+        waitFor{vault.active==null && api.logoutCount.get()==1}
+        assertNull(provider.current.value);assertNull(vault.active)
+        assertFalse(vault.marked)
     }
     @Test fun expiredAndBackwardClockDoNotContactPrivateApi() {
         val vault=Vault().apply{active=session()};now+=1801

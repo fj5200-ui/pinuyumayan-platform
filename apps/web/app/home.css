@@ -4,3 +4,38 @@
 @media(max-width:340px){.gallery-footer{grid-template-columns:auto 1fr 44px;padding-inline:9px}.gallery-dots button{width:44px;min-width:44px}.portal-tile{padding:9px;gap:6px}.portal-icon{width:22px;height:22px;flex-basis:22px}}
 
 .gallery-footer{background:#263b44d9;border-radius:10px 10px 0 0}.gallery-count{color:white}.gallery-dots button:before{border-color:white}.gallery-more{background:#13212b}
+
+/* V2.9 index.html webHome / portalTile; photo-v26, unified-v28 responsive spacing.
+   Original theme SVGs copied byte-for-byte from the locked design archive. */
+.portal-quick{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.portal-tile{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:98px;padding:12px 3px 10px;text-align:center;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 0 var(--line);transition:transform 140ms ease,box-shadow 140ms ease}
+.portal-tile strong{font-size:.875rem;line-height:1.2;overflow-wrap:anywhere}
+.portal-tile small{font-size:.6875rem;line-height:1.3}
+.portal-icon-pair{display:grid;place-items:center;width:43px;height:43px;flex:none}
+.portal-icon-pair img{width:100%;height:100%;object-fit:contain}
+.portal-icon-pair .portal-icon-dark{display:none}
+[data-theme=dark] .portal-icon-pair .portal-icon-light{display:none}
+[data-theme=dark] .portal-icon-pair .portal-icon-dark{display:block}
+.portal-tile[aria-disabled=true]{cursor:default}
+.portal-tile-unavailable{font-size:.6875rem;color:var(--muted)}
+a.portal-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(hover:hover){a.portal-tile:hover{transform:translateY(-2px)}}
+a.portal-tile:active{transform:translateY(2px);box-shadow:none}
+.portal-today-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.portal-home-panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px}
+.portal-feed-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line)}
+.portal-feed-tabs button{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:7px 2px;overflow-wrap:anywhere;cursor:pointer}
+.portal-feed-tabs button[aria-selected=true]{color:var(--link);box-shadow:inset 0 -2px currentColor}
+.portal-feed-body{min-height:175px;padding:18px 0 5px}
+.portal-feed-body[hidden]{display:none}
+.portal-feed-list{display:grid;gap:10px;padding-left:18px;margin:12px 0}
+.portal-feed-action{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--link)}
+.portal-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}
+.portal-cal-grid>a,.portal-cal-grid>span{min-width:0;min-height:32px;display:grid;place-items:center;font-size:.75rem;position:relative;padding:3px}
+.portal-cal-grid>a{border:1px solid var(--line);border-radius:5px}
+.portal-cal-grid>a[aria-current=date]{outline:2px solid var(--focus);outline-offset:-2px;font-weight:750}
+.portal-cal-grid .cal-week{font-weight:700;color:var(--muted)}
+.portal-cal-dot{position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:currentColor}
+@container(max-width:700px){.portal-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}.portal-tile{min-height:86px;padding:8px 2px;gap:4px}.portal-tile strong{font-size:.75rem}.portal-icon-pair{width:35px;height:35px}.portal-tile small{display:none}.portal-today-grid{grid-template-columns:1fr}.portal-home-panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){.portal-tile{transition:none!important;transform:none!important}}
+[data-motion=reduce] .portal-tile{transition:none!important;transform:none!important}

@@ -31,7 +31,7 @@
 
 單靠公開 API edge 封鎖無法阻止 Web BFF 轉送測試身分。因此在持久副本完成資料保存驗證後，另以五個精確帳號 ID、全列 SHA、表鎖及交易內筆數 guard，將 **5 個 validation 帳號的 active 從 true 改為 false**。所有其他欄位、grants、歷史及其他表均逐指紋不變，來源原庫的五個帳號仍維持原狀。
 
-HTTP 證據逐個確認五個既有密碼仍匹配原 password hash，再使用真實 BFF key 呼叫 login，**5／5 為 401、未發出 token**。測試不輸出密碼、token、帳號識別或金鑰。新 native login flag 沒有設定，直接 private API 也回 404。
+HTTP 證據逐個確認五個既有密碼仍匹配原 password hash，並為四個需要 TOTP 的帳號確認當下 OTP 有效且符合原 counter，再使用真實 BFF key 呼叫 login，**5／5 為 401、未發出 token**。測試不輸出密碼、token、帳號識別或金鑰。新 native login flag 沒有設定，直接 private API 也回 404。
 
 Caddy 僅允許明確列舉的公開 GET／HEAD 路由，移除 Authorization、Cookie、BFF key、generation 及 proxy authorization header。未列舉路徑與寫入方法一律在 edge 回 404；公開會員檔案在本階段也未開。涵蓋 URL encoding、double encoding、路徑跳脫、重複 slash、private query 切換等 **46／46 真 HTTP 檢查**，最終 a494 映像全部通過。
 

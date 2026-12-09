@@ -1,4 +1,5 @@
 import "server-only";
+import {discardResponse,readBoundedJson} from "./bounded-json.ts";
 import {isPublicItem,isPublicResult,type PublicItem,type PublicResult} from "../../../packages/platform-contract/content.ts";
 import {knowledgeQueryString,isKnowledgeSuggestions,isKnowledgeRelated,type KnowledgeQuery} from "../../../packages/platform-contract/knowledge.ts";
 
@@ -6,9 +7,8 @@ async function get(path:string){
  const origin=new URL(process.env.STATUS_API_ORIGIN??"");
  if(!["http:","https:"].includes(origin.protocol)||origin.username||origin.password||origin.pathname!=="/"||origin.search||origin.hash)throw Error("invalid origin");
  const response=await fetch(new URL(path,origin),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000),headers:{accept:"application/json"}});
- if(!response.ok)return {status:response.status,value:null};
- const raw=await response.text();if(raw.length>3000000)throw Error("oversized result");
- return {status:response.status,value:JSON.parse(raw) as unknown};
+ if(!response.ok){await discardResponse(response);return {status:response.status,value:null};}
+ return {status:response.status,value:await readBoundedJson(response,3000000)};
 }
 export async function readKnowledge(query:KnowledgeQuery):Promise<PublicResult|null>{
  try{const r=await get("/api/v1/content/knowledge?"+knowledgeQueryString(query));return r.status===200&&isPublicResult(r.value)&&r.value.kind==="knowledge"&&r.value.page===query.page&&r.value.limit===query.limit&&r.value.items.length===Math.min(query.limit,Math.max(0,r.value.total-(query.page-1)*query.limit))?r.value:null;}catch{return null;}

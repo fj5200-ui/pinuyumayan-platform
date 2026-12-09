@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-09T14:34:33.797393+08:00",
+  "origin": "https://beta-api.pinuyumayan.tw",
+  "userAgent": "MAIN-Integration-Verify",
+  "tlsVerification": true,
+  "passed": 9,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "ad4d81e9-81ca-40e3-a9b7-484cca6a1285",
+      "contentSha256": "2ae9013c68a4f711b0a00bcecbd66187437521a97ae4bbd0cb50a55ba9a5c0de"
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "bdfaea92-0333-4d5e-8b93-109f0651ee1a",
+      "contentSha256": "2ae9013c68a4f711b0a00bcecbd66187437521a97ae4bbd0cb50a55ba9a5c0de"
+    },
+    {
+      "path": "/api/v1/config/public",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "9f7a7eda-e4cc-4093-9bb3-ace3f2f7059a",
+      "contentSha256": "7d82eede21594796a818a1027f81e621b624acdf0ba006f73412916fc83c2a35"
+    },
+    {
+      "path": "/api/v1/home/public",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "732b2fba-dff8-4282-8728-1db998e7d564",
+      "contentSha256": "7a9a7665351394a072dc489aba53c165e38fcb8c3bfcbe6b33d54b236ad0fdcb"
+    },
+    {
+      "path": "/api/v1/language/public",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "6bef0214-f8f3-4bf7-a956-8b6e35eb7599",
+      "contentSha256": "38cb951435229a03258cac25f7df9a5e38896e3faf1ad367863aebb4fbc72311"
+    },
+    {
+      "path": "/api/v1/search/public",
+      "status": 200,
+      "expected": 200,
+      "xRequestId": "f0c36c96-1f08-4a7e-9849-38fe4156495b",
+      "contentSha256": "e9485ba8399606245a2895778596afe91cda14e3cc5c18955c5bc11e4302d416"
+    },
+    {
+      "path": "/api/v1/identity/me",
+      "status": 404,
+      "expected": 404,
+      "xRequestId": null,
+      "contentSha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+    },
+    {
+      "path": "/api/v1/native/identity/login",
+      "status": 404,
+      "expected": 404,
+      "xRequestId": null,
+      "contentSha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+    },
+    {
+      "path": "/api/v1/language/validation",
+      "status": 404,
+      "expected": 404,
+      "xRequestId": null,
+      "contentSha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+    }
+  ]
+}

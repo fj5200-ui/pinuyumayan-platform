@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "origin": "http://beta-proof-edge:8080",
+  "checkedAt": "2026-12-09T06:31:10.665Z",
+  "passed": 46,
+  "total": 46,
+  "checks": [
+    {
+      "name": "root maps actual readiness",
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "health reaches candidate",
+      "path": "/healthz",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "HEAD readiness has no body",
+      "path": "/healthz",
+      "method": "HEAD",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "published service/config /api/v1/service-status",
+      "path": "/api/v1/service-status",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "published service/config /api/v1/config/public",
+      "path": "/api/v1/config/public",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "published service/config /api/v1/home/public",
+      "path": "/api/v1/home/public",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/language/public",
+      "path": "/api/v1/language/public",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/content/news",
+      "path": "/api/v1/content/news",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/content/events",
+      "path": "/api/v1/content/events",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/content/knowledge",
+      "path": "/api/v1/content/knowledge",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/heritage/culture",
+      "path": "/api/v1/heritage/culture",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/heritage/places",
+      "path": "/api/v1/heritage/places",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /api/v1/search/public",
+      "path": "/api/v1/search/public",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /geo/tribes",
+      "path": "/geo/tribes",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /geo/places",
+      "path": "/geo/places",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /geo/layers",
+      "path": "/geo/layers",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "rights-filtered empty projection /heritage/index",
+      "path": "/heritage/index",
+      "method": "GET",
+      "status": 200,
+      "proxied": true
+    },
+    {
+      "name": "missing public item remains API404 /api/v1/language/public/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "/api/v1/language/public/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "method": "GET",
+      "status": 404,
+      "proxied": true
+    },
+    {
+      "name": "missing public item remains API404 /api/v1/content/news/absent-reviewed-route",
+      "path": "/api/v1/content/news/absent-reviewed-route",
+      "method": "GET",
+      "status": 404,
+      "proxied": true
+    },
+    {
+      "name": "missing public item remains API404 /api/v1/heritage/culture/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "/api/v1/heritage/culture/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "method": "GET",
+      "status": 404,
+      "proxied": true
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/identity/login",
+      "path": "/api/v1/identity/login",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/identity/me",
+      "path": "/api/v1/identity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/identity/member/profile",
+      "path": "/api/v1/identity/member/profile",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/native/identity/login",
+      "path": "/api/v1/native/identity/login",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/native/member/communication?view=settings",
+      "path": "/api/v1/native/member/communication?view=settings",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/language/validation",
+      "path": "/api/v1/language/validation",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/language/validation/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "/api/v1/language/validation/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/media/validation",
+      "path": "/api/v1/media/validation",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /heritage/admin/badges",
+      "path": "/heritage/admin/badges",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/members/public/test-user",
+      "path": "/api/v1/members/public/test-user",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/language/public/../../identity/me",
+      "path": "/api/v1/language/public/../../identity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/language/public/%2e%2e/%2e%2e/identity/me",
+      "path": "/api/v1/language/public/%2e%2e/%2e%2e/identity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/language/public%2f..%2fvalidation",
+      "path": "/api/v1/language/public%2f..%2fvalidation",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/%69dentity/me",
+      "path": "/api/v1/%69dentity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/%2569dentity/me",
+      "path": "/api/v1/%2569dentity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path //api/v1/identity/me",
+      "path": "//api/v1/identity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/identity%2fme",
+      "path": "/api/v1/identity%2fme",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/config/public;../identity/me",
+      "path": "/api/v1/config/public;../identity/me",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /api/v1/config/public/",
+      "path": "/api/v1/config/public/",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "closed sensitive or ambiguous path /unknown",
+      "path": "/unknown",
+      "method": "GET",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "public mutation method blocked POST",
+      "path": "/api/v1/config/public",
+      "method": "POST",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "public mutation method blocked PUT",
+      "path": "/api/v1/config/public",
+      "method": "PUT",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "public mutation method blocked PATCH",
+      "path": "/api/v1/config/public",
+      "method": "PATCH",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "public mutation method blocked DELETE",
+      "path": "/api/v1/config/public",
+      "method": "DELETE",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "public mutation method blocked OPTIONS",
+      "path": "/api/v1/config/public",
+      "method": "OPTIONS",
+      "status": 404,
+      "proxied": false
+    },
+    {
+      "name": "private query cannot switch language scope",
+      "path": "/api/v1/language/public?scope=validation",
+      "method": "GET",
+      "status": 400,
+      "proxied": true
+    }
+  ]
+}

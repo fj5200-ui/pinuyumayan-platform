@@ -1,0 +1,46 @@
+{
+  "passed": 5,
+  "total": 5,
+  "checks": [
+    {
+      "accountSlot": 1,
+      "passwordMatchesStoredHash": true,
+      "active": false,
+      "validBffKeyUsed": true,
+      "httpStatus": 401,
+      "tokenIssued": false
+    },
+    {
+      "accountSlot": 2,
+      "passwordMatchesStoredHash": true,
+      "active": false,
+      "validBffKeyUsed": true,
+      "httpStatus": 401,
+      "tokenIssued": false
+    },
+    {
+      "accountSlot": 3,
+      "passwordMatchesStoredHash": true,
+      "active": false,
+      "validBffKeyUsed": true,
+      "httpStatus": 401,
+      "tokenIssued": false
+    },
+    {
+      "accountSlot": 4,
+      "passwordMatchesStoredHash": true,
+      "active": false,
+      "validBffKeyUsed": true,
+      "httpStatus": 401,
+      "tokenIssued": false
+    },
+    {
+      "accountSlot": 5,
+      "passwordMatchesStoredHash": true,
+      "active": false,
+      "validBffKeyUsed": true,
+      "httpStatus": 401,
+      "tokenIssued": false
+    }
+  ]
+}

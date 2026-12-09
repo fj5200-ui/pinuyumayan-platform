@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "sourceCommit": "a66a5ccaa5469ef41a0a55a303cdf05fe59eb656",
+  "releaseSourceCommit": "926b948d05625a2d784ef32c81da0e5b6a44bb98",
+  "apiImage": "sha256:8df9a2de59ab3092d683fbc80038361a00ec0c119fad91e39fdaee59b760eb2e",
+  "databaseImage": "sha256:6a01569e512c9a8650b51b60f167fbccc05f3604078f646b26162bddb77bcdc8",
+  "startedAt": "2026-12-09T14:20:10.255775+08:00",
+  "finishedAt": "2026-12-09T14:21:43.964902+08:00",
+  "baseCanonicalThrough": "045",
+  "baseCanonicalSha256": "10213396ac90d74b7055e7cfa423cb789cf87e34335a2022b7e180cbbbaf1601",
+  "applied046": {
+    "sourceCommit": "d4d1e9f3a1763c93d05c6cfc07d96c4522fbed90",
+    "path": "apps/api/migrations/046-private-transcode-queue.sql",
+    "sha256": "5a8037cb9cdcb6c72403496bb4d4a9be039475e04c57030c81e5777b288862f7",
+    "appliedAt": "2026-12-09T14:20:37.084678+08:00",
+    "originalTablesPreserved": 61,
+    "originalRowsPreserved": 31665,
+    "originalColumnValuesPreserved": true,
+    "originalSequenceValuesPreserved": 15,
+    "accountRightsCountsBefore": {
+      "grants": 11,
+      "accounts": 5,
+      "rightsRecords": 3605,
+      "languageEntries": 13000,
+      "validationAccounts": 5,
+      "publicLanguageEntries": 0
+    },
+    "accountRightsCountsAfter": {
+      "grants": 11,
+      "accounts": 5,
+      "rightsRecords": 3605,
+      "languageEntries": 13000,
+      "validationAccounts": 5,
+      "publicLanguageEntries": 0
+    },
+    "identityQueuePrivilegesBefore": {
+      "direct": {
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      "sequence": {
+        "usage": false,
+        "select": false,
+        "update": false
+      },
+      "legacyRpc": {
+        "fail": true,
+        "claim": true,
+        "stats": true,
+        "enqueue": true,
+        "complete": true
+      }
+    },
+    "identityQueuePrivilegesAfter": {
+      "direct": {
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false
+      },
+      "sequence": {
+        "usage": false,
+        "select": false,
+        "update": false
+      },
+      "legacyRpc": {
+        "fail": true,
+        "claim": true,
+        "stats": true,
+        "enqueue": true,
+        "complete": true
+      }
+    },
+    "mediaRoles": [
+      {
+        "name": "pinu_media_producer",
+        "login": false,
+        "direct": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false
+        },
+        "connect": true,
+        "sequence": {
+          "usage": false,
+          "select": false,
+          "update": false
+        },
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "schema_usage": true
+      },
+      {
+        "name": "pinu_media_worker",
+        "login": false,
+        "direct": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false
+        },
+        "connect": true,
+        "sequence": {
+          "usage": false,
+          "select": false,
+          "update": false
+        },
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "schema_usage": true
+      }
+    ],
+    "scopedFunctionExecute": [
+      {
+        "name": "claim_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "complete_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "enqueue_transcode",
+        "public_execute": false,
+        "worker_execute": false,
+        "identity_execute": false,
+        "producer_execute": true
+      },
+      {
+        "name": "fail_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "heartbeat_transcode",
+        "public_execute": false,
+        "worker_execute": true,
+        "identity_execute": false,
+        "producer_execute": false
+      },
+      {
+        "name": "transcode_status",
+        "public_execute": false,
+        "worker_execute": false,
+        "identity_execute": false,
+        "producer_execute": true
+      }
+    ],
+    "queueShape": {
+      "newColumns": 5,
+      "validIndexes": 2,
+      "stateConstraints": 1,
+      "legacyRowsWithManagedValues": 0
+    },
+    "preservationMeasuredBeforeHttpFixtures": true,
+    "baseLedgerThrough": "045",
+    "canonicalSchemaThrough046Claimed": false
+  },
+  "sourceDumpSha256": "81661d92eb3877f77457ea6c14c373f6814686643ed1ec2461935f2857df9707",
+  "through046PrivateDump": {
+    "path": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/through-046.private.dump",
+    "sha256": "147c55fe0fa5578559c2e989a7ef8a89df09ecd3077af80efa2c74d64fc6246e"
+  },
+  "runtime": {
+    "apiContainer": "pinu-rebuild-beta-20261209t1414-api",
+    "databaseContainer": "pinu-rebuild-beta-20261209t1414-db",
+    "databaseVolume": "pinu-rebuild-beta-20261209t1414-pgdata",
+    "dataNetwork": "pinu-rebuild-beta-20261209t1414-data",
+    "edgeNetwork": "pinu_next_beta_api_edge",
+    "edgeAlias": "pinu-beta-read-api",
+    "privateApiOrigin": "http://10.77.64.12:4282",
+    "privateDatabaseAddress": "10.77.64.12:5433",
+    "secretsDirectory": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/secrets"
+  },
+  "mediaRoles": {
+    "producer": {
+      "role": "pinu_media_producer_beta",
+      "parent": "pinu_media_producer",
+      "credentialFile": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/secrets/media-producer.json"
+    },
+    "worker": {
+      "role": "pinu_media_worker_beta",
+      "parent": "pinu_media_worker",
+      "credentialFile": "/srv/pinuyumayan-runtime/rebuild-20261206-1820/beta-public-20261209-1414/secrets/media-worker.json"
+    }
+  },
+  "persistentRestart": {
+    "sameOriginalColumnValues": true,
+    "tables": 61,
+    "rows": 31665,
+    "sequences": 15
+  },
+  "containsValidationAccounts": true,
+  "validationAccountQuarantine": {
+    "table": "identity.accounts",
+    "field": "active",
+    "changedRows": 5,
+    "beforeActive": 5,
+    "afterActive": 0,
+    "beforeFullRowsSha256": "bb91029745f4fe0f048a67f4647b66e0cfd04d4679d69cc207f4cdf914e93ea2",
+    "afterFullRowsSha256": "ede94ac4ff7a726e8c7707fcddf485b7ef619bbbbe901eb47c467a2613b8f623",
+    "exactAccountIdsMatched": true,
+    "allOtherTableColumnsPreserved": true,
+    "existingGrantsAndHistoryPreserved": true,
+    "sourceDatabaseWritten": false
+  },
+  "productionIdentityMapping": false,
+  "sourceDatabaseWritten": false,
+  "publicRoutingChanged": false,
+  "originalServiceContainersPreserved": true,
+  "createdResources": [
+    {
+      "kind": "network",
+      "name": "pinu-rebuild-beta-20261209t1414-data"
+    },
+    {
+      "kind": "volume",
+      "name": "pinu-rebuild-beta-20261209t1414-pgdata"
+    },
+    {
+      "kind": "container",
+      "name": "pinu-rebuild-beta-20261209t1414-db"
+    },
+    {
+      "kind": "container",
+      "name": "pinu-rebuild-beta-20261209t1414-api"
+    }
+  ],
+  "completedWorkItems": []
+}

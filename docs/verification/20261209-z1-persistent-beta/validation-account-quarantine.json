@@ -1,0 +1,13 @@
+{
+  "table": "identity.accounts",
+  "field": "active",
+  "changedRows": 5,
+  "beforeActive": 5,
+  "afterActive": 0,
+  "beforeFullRowsSha256": "bb91029745f4fe0f048a67f4647b66e0cfd04d4679d69cc207f4cdf914e93ea2",
+  "afterFullRowsSha256": "ede94ac4ff7a726e8c7707fcddf485b7ef619bbbbe901eb47c467a2613b8f623",
+  "exactAccountIdsMatched": true,
+  "allOtherTableColumnsPreserved": true,
+  "existingGrantsAndHistoryPreserved": true,
+  "sourceDatabaseWritten": false
+}

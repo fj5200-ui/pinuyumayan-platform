@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "sourceCommit": "55d30f15706c27257bd485519cbb90592b16874a",
+  "databaseContainer": "pinu-rebuild-beta-20261209t1414-db",
+  "network": "pinu-rebuild-beta-20261209t1414-media",
+  "existingWireGuardPeer": "10.77.64.13",
+  "address": "10.77.64.12:5433",
+  "beforeHbaSha256": "45b68cd420caab6d19725857c309871880a66a4c195bcd7e1604e7c334b6be82",
+  "afterHbaSha256": "c87071c34ad55b603928dbbc80e0be20fc34dfd9ac67690c5d099bf947db8658",
+  "hbaParseErrors": 0,
+  "authentication": "SCRAM-SHA-256 inside existing WireGuard",
+  "allowedRemoteRoles": [
+    "pinu_media_producer_beta",
+    "pinu_media_worker_beta"
+  ],
+  "allOtherWireguardRoles": "rejected",
+  "sourceDatabaseWritten": false,
+  "publicAddressBound": false
+}

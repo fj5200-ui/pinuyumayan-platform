@@ -1,0 +1,65 @@
+{
+  "originalQueueBefore": {
+    "table": "platform_jobs.queue",
+    "count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "originalQueueAfterExcludingSingleSyntheticJob": {
+    "count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "allOriginalQueueRowsUnchanged": true,
+  "managedJob": {
+    "id": 13,
+    "kind": "transcode",
+    "status": "done",
+    "managed": true,
+    "receipt": {
+      "state": "ready",
+      "schema": 1,
+      "source": {
+        "key": "validation/synthetic-private-fixture/20261209-service.wav",
+        "bytes": 96044,
+        "codec": "pcm_s16le",
+        "bucket": "private-media",
+        "format": "wav",
+        "sha256": "0a8f76d89c709043814cb74f331a4578d17ff61256303bd0019a263d053f86e8",
+        "channels": 1,
+        "sampleRate": 48000,
+        "durationSeconds": 1
+      },
+      "outputs": [
+        {
+          "key": "validation/synthetic-private-fixture/20261209-service.m4a",
+          "file": "audio.m4a",
+          "bytes": 1208,
+          "codec": "aac",
+          "format": "mov,mp4,m4a,3gp,3g2,mj2",
+          "sha256": "02c05f38df56a7e0da57e824bb4fd0d966666f10854da8a4b339483869042191",
+          "channels": 1,
+          "sampleRate": 48000,
+          "contentType": "audio/mp4",
+          "durationSeconds": 1
+        },
+        {
+          "key": "validation/synthetic-private-fixture/20261209-service.opus",
+          "file": "audio.opus",
+          "bytes": 395,
+          "codec": "opus",
+          "format": "ogg",
+          "sha256": "ca485276e17658765ff18afe1ff0a11e35f9e633a97f13b6004b99a8ef342900",
+          "channels": 1,
+          "sampleRate": 48000,
+          "contentType": "audio/ogg",
+          "durationSeconds": 1.0065
+        }
+      ],
+      "createdAt": "2026-12-09T06:28:20.194Z",
+      "keepOriginal": true,
+      "publishAllowed": false
+    },
+    "attempts": 1,
+    "receiptSha256": "44bb55c6b813c1033f661d93589843722b05c5581873eb49ed60f9289b6d603b"
+  },
+  "material": "explicit synthetic private fixture; not approved cultural media"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "sourceCommit": "00bdc4481e1c6cd6e7fb6e571de4999d1c964ca3",
+  "at": "2026-12-09T14:27:30.169739+08:00",
+  "beforeConfigSha256": "6e127d22fd82def9190a9df1d6a1b2627e29c6bb9686f465d9f8b47c69091447",
+  "afterConfigSha256": "af465176c5ee6e8cf59d13f16a6dce9d41a4f2de49ebaae615c0b12a64cb18b3",
+  "formalApiRouteExactlyPreserved": true,
+  "tlsAndAdminExactlyPreserved": true,
+  "rollbackProof": [
+    {
+      "transition": "prior",
+      "expected": 502,
+      "actual": 502
+    },
+    {
+      "transition": "candidate",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "transition": "rollback",
+      "expected": 502,
+      "actual": 502
+    },
+    {
+      "transition": "candidate-again",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "betaBeforeStatus": 502,
+  "publicChecks": [
+    {
+      "url": "https://beta-api.pinuyumayan.tw/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/healthz",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/language/public",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/identity/login",
+      "method": "POST",
+      "status": 404
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/native/member/communication",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/language/validation",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/config/public",
+      "method": "POST",
+      "status": 404
+    }
+  ],
+  "formalProbeBeforeStatus": 404,
+  "formalProbeAfterStatus": 404,
+  "backupPath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/caddy-before.private",
+  "liveCaddyContainer": "pinuyumayan-next-beta-z1-caddy-1",
+  "privateApiContainer": "pinu-rebuild-beta-20261209t1414-api",
+  "publicIdentityEnabled": false,
+  "sourceDatabaseWritten": false
+}

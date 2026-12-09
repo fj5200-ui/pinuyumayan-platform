@@ -1,0 +1,63 @@
+{
+  "checkedAtTaipei": "2026-12-09T15:09:32.949587+08:00",
+  "integrationSource": "4e97c93bd04c382b43db79360034feb95f3b432b",
+  "androidProductSource": "7087a1d4f1f3d06bc2db3474b3a5171171a5fb29",
+  "androidEvidenceCommit": "078301db16ad6d7c87d8e105d5cd7e6aedbd5a8d",
+  "buildInputsVerified": 131,
+  "evidenceCopiesVerified": 37,
+  "unitSuites": [
+    {
+      "file": "unit-native-client.xml",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "unit-managed-sessions.xml",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "unit-host-policy.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unitTotal": 31,
+  "deviceChecks": 18,
+  "distinctProcessCount": 5,
+  "deviceResult": "docs/verification/20261209-android-native-auth/device-result.json",
+  "noSourceChangeAfterActualBuild": true,
+  "reviewReadOnlyNotRetest": true,
+  "limits": [
+    "validationOnly native identity; public enablement requires separate deployment proof",
+    "no human Email/TOTP/Passkey acceptance",
+    "no physical device or hardware attestation acceptance",
+    "unsigned release is not a formal release",
+    "process interruption is not hardware power-loss proof",
+    "old checks and read-only reviews are not added to the final test count"
+  ],
+  "artifacts": [
+    {
+      "variant": "debug",
+      "path": "/srv/pinuyumayan-validation/takeover-android-auth-20261209/artifacts/pinuyumayan-native-auth-7087a1d-debug.apk",
+      "size": 31999038,
+      "sha256": "7d54068a169a483c3798cff760be39b06728ecaf8b37f0433d22f3217fb277da",
+      "signed": true,
+      "published": false
+    },
+    {
+      "variant": "release",
+      "path": "/srv/pinuyumayan-validation/takeover-android-auth-20261209/artifacts/pinuyumayan-native-auth-7087a1d-release-unsigned.apk",
+      "size": 23641990,
+      "sha256": "05f1d2045f0ca220cd1d611021beeffed301f66202d4d230fe6cfcf28a8e4bff",
+      "signed": false,
+      "published": false
+    }
+  ]
+}

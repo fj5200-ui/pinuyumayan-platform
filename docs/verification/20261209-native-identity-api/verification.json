@@ -56,5 +56,8 @@
       "bytes": 186,
       "sha256": "f5181ef378beda3c47c081d51b34b635ddaa210fdd5c4763e290456bdc1e45c7"
     }
-  }
+  },
+  "interopClosure": "interop-cleanup.json",
+  "httpRepeatCountsNotAdded": true,
+  "harnessFinalSource": "97b1764d88cb4570a8b4ff50972501a81db42ff8"
 }

@@ -1,0 +1,8 @@
+docs/verification/20261209-native-identity-api/typecheck.log:4: new blank line at EOF.
+docs/verification/20261209-w1-persistent-web/release-web-build.log:21: trailing whitespace.
++  Generating static pages using 2 workers (1/4) 
+docs/verification/20261209-w1-persistent-web/release-web-build.log:22: trailing whitespace.
++  Generating static pages using 2 workers (2/4) 
+docs/verification/20261209-w1-persistent-web/release-web-build.log:23: trailing whitespace.
++  Generating static pages using 2 workers (3/4) 
+docs/verification/20261209-w1-persistent-web/release-web-build.log:113: new blank line at EOF.

@@ -1,0 +1,30 @@
+HTTP_STAGE=/srv/pinuyumayan-validation/native-auth-cleanup-recheck-20261209/http.jS06PfDN
+HTTP_MIGRATIONS=43
+API_STATE=running API_EXIT=0
+PASS native password login returns exact versioned session receipt
+PASS opaque session is persisted only as SHA256
+PASS native session validation returns same identity without token
+PASS native issuance interoperates with trusted Web BFF identity
+PASS native login bearer authorizes the existing shared communication service
+PASS native bearer does not bypass Web BFF key
+PASS browser ambient credentials and misplaced BFF keys rejected before authentication
+PASS generation compatibility required
+PASS query-string credentials never adopted
+PASS native login excludes recovery and actor injection
+PASS unknown account and wrong password share generic failure
+PASS account deactivation revokes effective native access
+PASS member grant revocation is enforced
+PASS idle timeout rejected without client timer
+PASS absolute expiry rejected
+PASS administrator TOTP required and used step cannot replay
+PASS native login rolls back session when audit fails
+PASS logout audit failure rolls back revocation instead of false success
+PASS native logout atomically revokes native and Web communication access with one audit
+PASS Web logout also revokes the native session view
+PASS native and Web share account rate-limit budget
+PASS native scope does not expose registration recovery Passkey or CMS
+PASS separate private device account handoff created without publishing credentials
+NATIVE_IDENTITY_HTTP_PASSED=23
+79938f1fa43a61e8e56d5ebbf5b1a1934b4a9fc7e0da6c6c81f0758cc289bf9a  /srv/pinuyumayan-validation/native-auth-cleanup-recheck-20261209/http.jS06PfDN/http.log
+INTEROP_READY=/srv/pinuyumayan-validation/native-auth-cleanup-recheck-20261209/http.jS06PfDN/handoff PORT=127.0.0.1:4285
+INTEROP_CLOSED

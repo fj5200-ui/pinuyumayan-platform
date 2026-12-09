@@ -1,0 +1,16 @@
+{
+  "checkedAtTaipei": "2026-12-09T14:57:14.699735+08:00",
+  "integrationSource": "9834682540df6bd6bf0f43bb2078af2589bd18f6",
+  "nodeApiReceiptPackagingTestSource": "a551593941dc2305138057a1dca064aba95ad325",
+  "deltaPaths": [
+    "apps/android/app/src/debug/kotlin/tw/pinuyumayan/app/NativeAuthProofRunner.kt",
+    "apps/android/app/src/main/kotlin/tw/pinuyumayan/app/PlatformHost.kt",
+    "tests/android-native-auth/device-proof.py"
+  ],
+  "androidSource": "7087a1d4f1f3d06bc2db3474b3a5171171a5fb29",
+  "androidSourceExact": true,
+  "webApiInputsMatched": 345,
+  "nodeApiContractTestSourcesUnchanged": true,
+  "nodeSuiteReplayed": false,
+  "scope": "Android lifecycle fix and its device proof only. Final Android build/device evidence is independently supplied for the new source; Node suite remains attributed to its actual tested source."
+}

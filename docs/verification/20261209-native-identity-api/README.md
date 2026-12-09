@@ -8,3 +8,9 @@
 首次unit預期null注入的錯誤code不符，修正測試預期為實際定義的INVALID_INPUT；400拒絕條件維持。初次完整Node指令錯傳tests目錄，MODULE_NOT_FOUND退出，改用既有*.test.mjs清單後407全過。失敗紀錄保留，未計入成功。
 
 Android首次連線遇Docker internal network未建立port listener，修正測試接線為有界loopback TCP bridge至核對過的容器IP，再用既有SSH key及嚴格核對hostkey的reverse連線。沒有開公網、取消TLS或新增SSH key。測試支援修正commit7a042d6不影響已封裝產品來源。裝置採自己的臨時CA、標準hostname驗證與真API；詳見Android線證據，不能把此處的HTTP檢查當裝置驗收。
+
+## 最終跨機驗證與清理
+
+Android 7087a1d 已在同一私有真 API／PostgreSQL 上完成五個不同程序、18 項裝置檢查。該 API 沒有公開到網際網路。原 interop 長任務的23項已先通過；收尾時因執行期間支援修正改到同一 shell 檔，未讀尾段出現 EOF、job exit2，原始失敗保留。EXIT trap 仍已移除所有自有容器、網路與秘密；獨立 loopback／SSH bridge jobs 均 exit0，兩端4285已無 listener。
+
+已在97b1764把整段 main 與呼叫先解析，再開始長任務，避免同類尾段變更。針對這個實際失敗重驗一次相同23項與實際 loopback 啟閉，job na27flnpsr exit0、fixture_exit=0，自有容器／網路／秘密／listener全數清除。這是同組檢查的收尾回歸，不累加成46項。

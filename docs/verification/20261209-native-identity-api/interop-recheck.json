@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "97b1764d88cb4570a8b4ff50972501a81db42ff8",
+  "startedAt": "2026-12-09T15:02:00.346794+08:00",
+  "recheckReason": "Earlier running script support edit changed the unread Bash tail; original cleanup trap removed all owned resources. This run verifies the corrected parsed-before-run harness and real interop shutdown.",
+  "countsAreRepeatNotAdditional": true,
+  "status": "passed",
+  "exitCode": 0,
+  "httpChecks": 23,
+  "realLoopbackStatus": 401,
+  "containersRemoved": true,
+  "networkRemoved": true,
+  "secretsRemoved": true,
+  "loopbackRemoved": true,
+  "httpLogSha256": "79938f1fa43a61e8e56d5ebbf5b1a1934b4a9fc7e0da6c6c81f0758cc289bf9a",
+  "fixtureStage": "/srv/pinuyumayan-validation/native-auth-cleanup-recheck-20261209/http.jS06PfDN",
+  "finishedAt": "2026-12-09T15:02:26.748954+08:00"
+}

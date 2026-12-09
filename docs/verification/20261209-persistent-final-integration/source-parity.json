@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-09T14:49:54.272193+08:00",
+  "integrationSource": "a551593941dc2305138057a1dca064aba95ad325",
+  "deployedWebApiSource": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "releaseInputCount": 345,
+  "releaseInputsMatched": 345,
+  "inventorySha256": "10c24943cc493cd23bd56cefca7ba137251e093d915b93842be94f97ec42b7ce",
+  "runtimePathsUnchanged": true,
+  "additionalDeploymentFiles": [
+    "deploy/release/beta-public-api.caddy",
+    "deploy/release/persistent-beta.md"
+  ],
+  "buildReusedAfterExactParity": true,
+  "artifactLabelsUnchanged": true,
+  "adoptedUpstreamMain": "161691e6705528eeb956eedc1436f035a7958af0",
+  "specialistSources": {
+    "z1": {
+      "source": "e136a8995d966d50e4fac3dc178f152f8c8d8115",
+      "paths": [
+        "scripts/stage-persistent-beta-api.py",
+        "scripts/connect-media-queue-wireguard.py",
+        "scripts/stage-beta-api-revision.py",
+        "scripts/publish-beta-public-edge.py",
+        "scripts/promote-beta-api-canary.py",
+        "deploy/release/beta-public-api.caddy",
+        "deploy/release/persistent-beta.md",
+        "tests/beta-public-edge.mjs",
+        "tests/beta-quarantine.mjs"
+      ],
+      "changed": [],
+      "exactSourcePreserved": true
+    },
+    "s3": {
+      "source": "714f3bc6e86e102832325b3651e346b712720db1",
+      "paths": [
+        "apps/storage-pipeline",
+        "deploy/media-worker",
+        "tests/storage-service.test.mjs"
+      ],
+      "changed": [],
+      "exactSourcePreserved": true
+    },
+    "android": {
+      "source": "6b5814fcd1de28da39829ca0930d95e3a3327fc6",
+      "paths": [
+        "apps/android"
+      ],
+      "changed": [],
+      "exactSourcePreserved": true
+    }
+  }
+}

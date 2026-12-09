@@ -1,0 +1,94 @@
+{
+  "reviewer": "z1_api_persistence",
+  "reviewedAtTaipei": "2026-12-09T15:05:00+08:00",
+  "scope": "Read-only evidence, Git source attribution, hash comparison, and completed job readback",
+  "verdict": "accepted_with_explicit_scope",
+  "blockingFindings": [],
+  "mutationsPerformed": false,
+  "testsExecutedByReviewer": false,
+  "sources": {
+    "nodeApiReceiptPackaging": "a551593941dc2305138057a1dca064aba95ad325",
+    "androidIntegration": "9834682540df6bd6bf0f43bb2078af2589bd18f6",
+    "latestObservedIntegration": "70bd01d8551b4441f2a826862233f87b34e2a993",
+    "deployedRuntimeArtifacts": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+    "android": "7087a1d4f1f3d06bc2db3474b3a5171171a5fb29",
+    "interopHarnessCorrection": "97b1764d88cb4570a8b4ff50972501a81db42ff8"
+  },
+  "integrationGates": {
+    "node": {
+      "passed": 411,
+      "total": 411,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "topLevelTestFiles": 69
+    },
+    "apiTypecheckExitCode": 0,
+    "receiptTests": {
+      "passed": 8,
+      "total": 8
+    },
+    "releaseGuardTests": {
+      "passed": 11,
+      "total": 11
+    },
+    "originalFourStepRecordsExactlyRetained": true,
+    "provenanceEntriesVerified": 13,
+    "releaseInputHashesMatched": 345,
+    "releaseInputHashMismatches": [],
+    "runtimeAndBuildSourceDelta": []
+  },
+  "initialGateFailure": {
+    "job": "x2zmr4ux44",
+    "exitCode": 1,
+    "failedStep": "committed-diff-check",
+    "failedStepExitCode": 2,
+    "cause": "Whitespace in two preserved raw compiler/build logs",
+    "exactRawLogExclusions": 2,
+    "excludedLogsByteEqualToTestSource": true,
+    "correctedGateExitCode": 0,
+    "nodeSummaryParserCorrection": "Accept both # and ℹ summary prefixes",
+    "testStepsReplayed": false
+  },
+  "android": {
+    "deltaFromTestSourceTo9834682Files": 3,
+    "sourceParityDifferences": [],
+    "job": "ze42hj178l",
+    "jobExitCode": 0,
+    "buildExitCode": 0,
+    "deviceChecks": 18,
+    "deviceStatus": "PASS",
+    "device": "emulator-5554",
+    "finishedAtTaipei": "2026-12-09T14:58:12.081395+08:00",
+    "validationScope": "Private validation account with real API/PostgreSQL"
+  },
+  "interopHarness": {
+    "deltaFrom9834682Files": [
+      "scripts/native-identity-http-isolated.sh"
+    ],
+    "originalJob": "xzs6inynwi",
+    "originalJobExitCode": 2,
+    "originalFailureHistoryPreserved": true,
+    "recheckJob": "na27flnpsr",
+    "recheckJobExitCode": 0,
+    "httpChecks": 23,
+    "countsAreRepeatNotAdditional": true,
+    "realLoopbackStatus": 401,
+    "fixtureExitReceipt": "fixture_exit=0",
+    "cleanupReceiptReportsOwnedContainersNetworkSecretsAndListenerRemoved": true,
+    "fixtureSecretsIndependentlyReadBackAbsent": true,
+    "handoffSecretIndependentlyReadBackAbsent": true,
+    "httpLogSha256": "79938f1fa43a61e8e56d5ebbf5b1a1934b4a9fc7e0da6c6c81f0758cc289bf9a",
+    "httpLogHashVerified": true,
+    "outerRunLogSha256": "115f18c250fd1ab3e595f6310d4e793ddc1748c59ec6c325685f668112fe933b",
+    "outerRunLogCopyByteEqual": true
+  },
+  "limitations": [
+    "Node/API/receipt/packaging pass belongs to a551593; subsequent source attribution uses bounded Git and hash comparisons.",
+    "Historical Android 6b5814f is superseded by separately verified 7087a1d.",
+    "Android evidence is emulator/private validation, not formal identity or physical handset acceptance.",
+    "Four-host prepublication records 161691e; final synchronization will have its own readback.",
+    "Media remains HTTP 525; matched observation is not recovery.",
+    "Root was still assembling final evidence at review time."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "checkedAtTaipei": "2026-12-09T14:54:10.810462+08:00",
+  "method": "GET; TLS certificate and hostname verification enabled; existing MAIN-Integration-Verify monitor user agent",
+  "readOnly": true,
+  "observations": [
+    {
+      "name": "web",
+      "url": "https://beta.pinuyumayan.tw/",
+      "status": 200,
+      "expected": 200,
+      "matched": true,
+      "responseSha256": "026e4dcb102b1cbb66074f8684bceeb252691bb52ea37359927ac0e151658c56",
+      "bytes": 22868,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    },
+    {
+      "name": "web-health",
+      "url": "https://beta.pinuyumayan.tw/api/healthz",
+      "status": 200,
+      "expected": 200,
+      "matched": true,
+      "responseSha256": "8d8ac6b86f5793492848eb20febe397cb7fc47f3d9f32ce4c16ac033bf99307c",
+      "bytes": 67,
+      "cacheControl": "no-store",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    },
+    {
+      "name": "web-identity",
+      "url": "https://beta.pinuyumayan.tw/api/identity/me",
+      "status": 401,
+      "expected": 401,
+      "matched": true,
+      "responseSha256": "4be50c1eed292ed60e739889827c53504f270e5794e9a321f2fc9deed959da4e",
+      "bytes": 75,
+      "cacheControl": "private, no-store",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    },
+    {
+      "name": "api-health",
+      "url": "https://beta-api.pinuyumayan.tw/healthz",
+      "status": 200,
+      "expected": 200,
+      "matched": true,
+      "responseSha256": "2ae9013c68a4f711b0a00bcecbd66187437521a97ae4bbd0cb50a55ba9a5c0de",
+      "bytes": 100,
+      "cacheControl": "no-store",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    },
+    {
+      "name": "api-native-closed",
+      "url": "https://beta-api.pinuyumayan.tw/api/v1/native/identity/me",
+      "status": 404,
+      "expected": 404,
+      "matched": true,
+      "responseSha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+      "bytes": 9,
+      "cacheControl": "no-store",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    },
+    {
+      "name": "media",
+      "url": "https://media.pinuyumayan.tw/",
+      "status": 525,
+      "expected": 525,
+      "matched": true,
+      "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "cacheControl": "private, no-store",
+      "date": "Wed, 09 Dec 2026 06:54:10 GMT"
+    }
+  ],
+  "deployedWebSource": "a494cfe40d18b8e652999e2bf2973da7f42c91f5",
+  "deployedWebImage": "sha256:eceb0126eaf268c9f1356f45005c7fc1e5570d03b42f65bac40002e5f0c733f9",
+  "deployedWebState": "running",
+  "w1CaddySha256": "2cd661a2550c193f02c76791ae7451488bb601d305bf3b92cf6a2f98f7ab99a1",
+  "mediaRecovered": false,
+  "note": "These are final readbacks, not an additional pass count for previously completed suites."
+}

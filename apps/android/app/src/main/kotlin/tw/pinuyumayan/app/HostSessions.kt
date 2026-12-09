@@ -1,0 +1,41 @@
+package tw.pinuyumayan.app
+
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import tw.pinuyumayan.identity.IdentityContract
+import tw.pinuyumayan.communication.CommunicationContract
+
+/**
+ * Only a trusted in-process identity provider may supply this value after server verification.
+ * No Intent, deep-link, Cookie string or saved-state adoption is provided by the host.
+ * The release graph stays signed out until native identity issuance is connected.
+ */
+class NativeSession internal constructor(
+    val accountId: String,
+    val sessionKey: String,
+    internal val bearer: String,
+    val expiresAtEpochSec: Long,
+    val verifiedAtEpochSec: Long,
+    val issuer: String = HostLinks.apiOrigin.toString(),
+) {
+    init {
+        require(issuer == HostLinks.apiOrigin.toString())
+        require(CommunicationContract.isUuid(accountId) && CommunicationContract.isUuid(sessionKey))
+        require(IdentityContract.isToken(bearer))
+        require(verifiedAtEpochSec >= 0 && expiresAtEpochSec > verifiedAtEpochSec &&
+            expiresAtEpochSec - verifiedAtEpochSec <= 28_800)
+    }
+    fun validAt(nowEpochSec: Long) = nowEpochSec >= verifiedAtEpochSec && nowEpochSec < expiresAtEpochSec
+    override fun toString() = "NativeSession(redacted)"
+}
+
+interface NativeSessionProvider {
+    val current: StateFlow<NativeSession?>
+    /** Local invalidation; a future issuer must separately revoke its server-side session. */
+    fun clear()
+}
+
+class SignedOutNativeSessions : NativeSessionProvider {
+    override val current: StateFlow<NativeSession?> = MutableStateFlow(null)
+    override fun clear() = Unit
+}

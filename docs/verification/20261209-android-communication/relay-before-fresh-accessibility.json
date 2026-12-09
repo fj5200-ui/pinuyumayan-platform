@@ -1,0 +1,195 @@
+{
+  "drop_next": false,
+  "requests": [
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1112
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1167
+    },
+    {
+      "actor": 0,
+      "method": "POST",
+      "action": "send",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1144
+    },
+    {
+      "actor": 0,
+      "method": "POST",
+      "action": "send",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1216
+    },
+    {
+      "actor": 1,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1253
+    },
+    {
+      "actor": 1,
+      "method": "POST",
+      "action": "read",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1218
+    },
+    {
+      "actor": 1,
+      "method": "GET",
+      "action": null,
+      "status": 404,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1218
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1071
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1116
+    },
+    {
+      "actor": 0,
+      "method": "POST",
+      "action": "send",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1105
+    },
+    {
+      "actor": 0,
+      "method": "POST",
+      "action": "send",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1191
+    },
+    {
+      "actor": 1,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1232
+    },
+    {
+      "actor": 1,
+      "method": "POST",
+      "action": "read",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1197
+    },
+    {
+      "actor": 1,
+      "method": "GET",
+      "action": null,
+      "status": 404,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1194
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1134
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1496
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1152
+    },
+    {
+      "actor": 0,
+      "method": "GET",
+      "action": null,
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": false,
+      "durationMs": 1056
+    },
+    {
+      "actor": 0,
+      "method": "POST",
+      "action": "send",
+      "status": 200,
+      "nativeWithoutBff": true,
+      "validatedNativeHeaders": true,
+      "droppedAfterCommit": true,
+      "durationMs": 1061
+    }
+  ]
+}

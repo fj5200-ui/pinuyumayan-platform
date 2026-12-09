@@ -1,0 +1,108 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :lab:preBuild UP-TO-DATE
+> Task :lab:preDebugBuild UP-TO-DATE
+> Task :lab:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :language-core:preBuild UP-TO-DATE
+> Task :language-core:preDebugBuild UP-TO-DATE
+> Task :language-core:writeDebugAarMetadata
+> Task :pds-native:preBuild UP-TO-DATE
+> Task :pds-native:preDebugBuild UP-TO-DATE
+> Task :pds-native:writeDebugAarMetadata
+> Task :lab:checkDebugAarMetadata
+> Task :language-core:processDebugNavigationResources
+> Task :pds-native:processDebugNavigationResources
+> Task :lab:processDebugNavigationResources
+> Task :lab:compileDebugNavigationResources
+> Task :lab:generateDebugResValues
+> Task :language-core:generateDebugResValues
+> Task :language-core:generateDebugResources
+> Task :language-core:packageDebugResources
+> Task :pds-native:generateDebugResValues
+> Task :pds-native:generateDebugResources
+> Task :pds-native:packageDebugResources
+> Task :lab:mapDebugSourceSetPaths
+> Task :lab:generateDebugResources
+> Task :lab:mergeDebugResources
+> Task :lab:packageDebugResources
+> Task :lab:parseDebugLocalResources
+> Task :lab:createDebugCompatibleScreenManifests
+> Task :lab:extractDeepLinksDebug
+> Task :language-core:extractDeepLinksDebug
+> Task :language-core:processDebugManifest
+> Task :pds-native:extractDeepLinksDebug
+> Task :pds-native:processDebugManifest
+> Task :lab:processDebugMainManifest
+> Task :lab:processDebugManifest
+> Task :lab:processDebugManifestForPackage
+> Task :language-core:compileDebugLibraryResources
+> Task :language-core:parseDebugLocalResources
+> Task :language-core:generateDebugRFile
+> Task :pds-native:compileDebugLibraryResources
+> Task :pds-native:parseDebugLocalResources
+> Task :pds-native:generateDebugRFile
+> Task :lab:processDebugResources
+> Task :language-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:compileDebugKotlin
+> Task :pds-native:javaPreCompileDebug
+> Task :pds-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibCompileToJarDebug
+> Task :language-core:compileDebugKotlin
+> Task :language-core:javaPreCompileDebug
+> Task :language-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :language-core:bundleLibCompileToJarDebug
+> Task :lab:compileDebugKotlin
+> Task :lab:javaPreCompileDebug
+> Task :lab:compileDebugJavaWithJavac NO-SOURCE
+> Task :lab:mergeDebugShaders
+> Task :lab:compileDebugShaders NO-SOURCE
+> Task :lab:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugShaders
+> Task :language-core:compileDebugShaders NO-SOURCE
+> Task :language-core:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugAssets
+> Task :pds-native:mergeDebugShaders
+> Task :pds-native:compileDebugShaders NO-SOURCE
+> Task :pds-native:generateDebugAssets UP-TO-DATE
+> Task :pds-native:mergeDebugAssets
+> Task :lab:mergeDebugAssets
+> Task :lab:compressDebugAssets
+> Task :language-core:bundleLibRuntimeToJarDebug
+> Task :pds-native:bundleLibRuntimeToJarDebug
+> Task :lab:desugarDebugFileDependencies
+> Task :lab:dexBuilderDebug
+> Task :lab:mergeDebugGlobalSynthetics
+> Task :lab:processDebugJavaRes
+> Task :language-core:processDebugJavaRes
+> Task :pds-native:processDebugJavaRes
+> Task :lab:mergeDebugJavaResource
+> Task :lab:checkDebugDuplicateClasses
+> Task :lab:mergeExtDexDebug
+> Task :language-core:bundleLibRuntimeToDirDebug
+> Task :pds-native:bundleLibRuntimeToDirDebug
+> Task :lab:mergeLibDexDebug
+> Task :lab:mergeProjectDexDebug
+> Task :lab:mergeDebugJniLibFolders
+> Task :language-core:mergeDebugJniLibFolders
+> Task :language-core:mergeDebugNativeLibs NO-SOURCE
+> Task :language-core:copyDebugJniLibsProjectOnly
+> Task :pds-native:mergeDebugJniLibFolders
+> Task :pds-native:mergeDebugNativeLibs NO-SOURCE
+> Task :pds-native:copyDebugJniLibsProjectOnly
+> Task :lab:mergeDebugNativeLibs
+
+> Task :lab:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :lab:validateSigningDebug
+> Task :lab:writeDebugAppMetadata
+> Task :lab:writeDebugSigningConfigVersions
+> Task :lab:packageDebug
+> Task :lab:createDebugApkListingFileRedirect
+> Task :lab:assembleDebug
+
+BUILD SUCCESSFUL in 13m 22s
+77 actionable tasks: 77 executed

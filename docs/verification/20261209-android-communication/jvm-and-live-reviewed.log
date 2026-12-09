@@ -1,0 +1,32 @@
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:173:31: warning: the corresponding parameter in the supertype 'SyncJournalPersistence' is named 'snapshot'. This may cause problems when calling this function with named arguments.
+            override fun save(value:tw.pinuyumayan.sync.SyncJournalSnapshot){snapshot=value}
+                              ^^^^^
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:193:56: warning: unnecessary non-null assertion (!!) on a non-null receiver of type 'SyncJournalSnapshot'.
+        assertEquals(ids[0],ids[1]);assertTrue(snapshot!!.pending.isEmpty())
+                                                       ^^
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:199:31: warning: the corresponding parameter in the supertype 'SyncJournalPersistence' is named 'snapshot'. This may cause problems when calling this function with named arguments.
+            override fun save(value:tw.pinuyumayan.sync.SyncJournalSnapshot){throw IOException("synthetic disk failure")}
+                              ^^^^^
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:212:31: warning: the corresponding parameter in the supertype 'SyncJournalPersistence' is named 'snapshot'. This may cause problems when calling this function with named arguments.
+            override fun save(value:tw.pinuyumayan.sync.SyncJournalSnapshot){
+                              ^^^^^
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:233:100: warning: unnecessary non-null assertion (!!) on a non-null receiver of type 'SyncJournalSnapshot'.
+        assertEquals(listOf(savedId),sentIds);assertNull(c.state.value.pending);assertTrue(snapshot!!.pending.isEmpty())
+                                                                                                   ^^
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/identity/KeystoreBoxTest.kt:16:128: warning: check for instance is always 'true'.
+  try { k.open("a2", blob); fail("不同 alias 不應可解") } catch (e: Exception) { assertTrue(e is javax.crypto.AEADBadTagException || e is Exception) }
+                                                                                                                               ^^^^^^^^^^^^^^
+JUnit version 4.13.2
+.........................................................................................................................................................................................................
+Time: 1.616
+
+OK (201 tests)
+
+PASS native inbox typed envelope
+PASS native thread and session-bound context
+PASS native idempotent send uses single stored sequence
+PASS other synthetic account reads one committed message
+PASS native read receipt contract
+PASS unavailable conversation remains inaccessible
+PASS every proxied request used native route without BFF
+NATIVE_LIVE_PROBE_PASS checks=7

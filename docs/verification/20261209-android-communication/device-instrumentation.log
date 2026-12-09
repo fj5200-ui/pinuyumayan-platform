@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: checks={"passed":["native inbox opens existing authorized communication thread","conversation draft survives back navigation","Android Keystore journal stores pending message without plaintext","encrypted pending message survives activity and controller recreation","actual server commit plus connection loss retries same clientId without duplicate","native earlier-page control renders this run's first of 22 actual server messages","native viewport read action obtains server receipt","same native surface renders in PDS light and dark themes","native block action immediately disables server sending","native unblock respects existing closed-conversation consent policy"],"count":10}
+INSTRUMENTATION_RESULT: status=PASS
+INSTRUMENTATION_CODE: -1

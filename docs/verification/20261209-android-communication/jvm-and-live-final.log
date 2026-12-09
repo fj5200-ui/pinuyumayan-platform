@@ -1,0 +1,3 @@
+apps/android/language-core/src/test/kotlin/tw/pinuyumayan/communication/CommunicationClientTest.kt:202:75: error: unresolved reference 'journal'.
+        val c=CommunicationController(api,"synthetic",CommunicationOutbox(journal()))
+                                                                          ^^^^^^^

@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "failure": "IllegalStateException: Timeout: native inbox",
+  "visible": [
+    "System UI isn't responding",
+    "Close app",
+    "Wait"
+  ]
+}

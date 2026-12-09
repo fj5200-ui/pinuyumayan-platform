@@ -1,0 +1,105 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :lab:preBuild UP-TO-DATE
+> Task :lab:preDebugBuild UP-TO-DATE
+> Task :lab:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :lab:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :language-core:preBuild UP-TO-DATE
+> Task :language-core:preDebugBuild UP-TO-DATE
+> Task :language-core:writeDebugAarMetadata UP-TO-DATE
+> Task :pds-native:preBuild UP-TO-DATE
+> Task :pds-native:preDebugBuild UP-TO-DATE
+> Task :pds-native:writeDebugAarMetadata UP-TO-DATE
+> Task :lab:checkDebugAarMetadata UP-TO-DATE
+> Task :language-core:processDebugNavigationResources UP-TO-DATE
+> Task :pds-native:processDebugNavigationResources UP-TO-DATE
+> Task :lab:processDebugNavigationResources UP-TO-DATE
+> Task :lab:compileDebugNavigationResources UP-TO-DATE
+> Task :lab:generateDebugResValues UP-TO-DATE
+> Task :language-core:generateDebugResValues UP-TO-DATE
+> Task :language-core:generateDebugResources UP-TO-DATE
+> Task :language-core:packageDebugResources UP-TO-DATE
+> Task :pds-native:generateDebugResValues UP-TO-DATE
+> Task :pds-native:generateDebugResources UP-TO-DATE
+> Task :pds-native:packageDebugResources UP-TO-DATE
+> Task :lab:mapDebugSourceSetPaths UP-TO-DATE
+> Task :lab:generateDebugResources UP-TO-DATE
+> Task :lab:mergeDebugResources UP-TO-DATE
+> Task :lab:packageDebugResources UP-TO-DATE
+> Task :lab:parseDebugLocalResources UP-TO-DATE
+> Task :lab:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :lab:extractDeepLinksDebug UP-TO-DATE
+> Task :language-core:extractDeepLinksDebug UP-TO-DATE
+> Task :language-core:processDebugManifest UP-TO-DATE
+> Task :pds-native:extractDeepLinksDebug UP-TO-DATE
+> Task :pds-native:processDebugManifest UP-TO-DATE
+> Task :lab:processDebugMainManifest UP-TO-DATE
+> Task :lab:processDebugManifest UP-TO-DATE
+> Task :lab:processDebugManifestForPackage UP-TO-DATE
+> Task :language-core:compileDebugLibraryResources UP-TO-DATE
+> Task :language-core:parseDebugLocalResources UP-TO-DATE
+> Task :language-core:generateDebugRFile UP-TO-DATE
+> Task :pds-native:compileDebugLibraryResources UP-TO-DATE
+> Task :pds-native:parseDebugLocalResources UP-TO-DATE
+> Task :pds-native:generateDebugRFile UP-TO-DATE
+> Task :lab:processDebugResources UP-TO-DATE
+> Task :language-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pds-native:compileDebugKotlin UP-TO-DATE
+> Task :pds-native:javaPreCompileDebug UP-TO-DATE
+> Task :pds-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :pds-native:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :language-core:compileDebugKotlin UP-TO-DATE
+> Task :language-core:javaPreCompileDebug UP-TO-DATE
+> Task :language-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :language-core:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :lab:compileDebugKotlin
+> Task :lab:javaPreCompileDebug UP-TO-DATE
+> Task :lab:compileDebugJavaWithJavac NO-SOURCE
+> Task :lab:mergeDebugShaders UP-TO-DATE
+> Task :lab:compileDebugShaders NO-SOURCE
+> Task :lab:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugShaders UP-TO-DATE
+> Task :language-core:compileDebugShaders NO-SOURCE
+> Task :language-core:generateDebugAssets UP-TO-DATE
+> Task :language-core:mergeDebugAssets UP-TO-DATE
+> Task :pds-native:mergeDebugShaders UP-TO-DATE
+> Task :pds-native:compileDebugShaders NO-SOURCE
+> Task :pds-native:generateDebugAssets UP-TO-DATE
+> Task :pds-native:mergeDebugAssets UP-TO-DATE
+> Task :lab:mergeDebugAssets UP-TO-DATE
+> Task :lab:compressDebugAssets UP-TO-DATE
+> Task :language-core:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :pds-native:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :lab:desugarDebugFileDependencies UP-TO-DATE
+> Task :lab:dexBuilderDebug
+> Task :lab:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :lab:processDebugJavaRes UP-TO-DATE
+> Task :language-core:processDebugJavaRes UP-TO-DATE
+> Task :pds-native:processDebugJavaRes UP-TO-DATE
+> Task :lab:mergeDebugJavaResource UP-TO-DATE
+> Task :lab:checkDebugDuplicateClasses UP-TO-DATE
+> Task :lab:mergeExtDexDebug UP-TO-DATE
+> Task :language-core:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :pds-native:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :lab:mergeLibDexDebug UP-TO-DATE
+> Task :lab:mergeProjectDexDebug
+> Task :lab:mergeDebugJniLibFolders UP-TO-DATE
+> Task :language-core:mergeDebugJniLibFolders UP-TO-DATE
+> Task :language-core:mergeDebugNativeLibs NO-SOURCE
+> Task :language-core:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :pds-native:mergeDebugJniLibFolders UP-TO-DATE
+> Task :pds-native:mergeDebugNativeLibs NO-SOURCE
+> Task :pds-native:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :lab:mergeDebugNativeLibs UP-TO-DATE
+> Task :lab:stripDebugDebugSymbols UP-TO-DATE
+> Task :lab:validateSigningDebug UP-TO-DATE
+> Task :lab:writeDebugAppMetadata UP-TO-DATE
+> Task :lab:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :lab:packageDebug
+> Task :lab:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :lab:assembleDebug
+
+BUILD SUCCESSFUL in 55s
+77 actionable tasks: 4 executed, 73 up-to-date

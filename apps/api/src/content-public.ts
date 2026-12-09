@@ -83,8 +83,7 @@ export function registerContentPublic(app:FastifyInstance,pool:pg.Pool){
  // Candidate (V3.2 Batch 3, Z1): news village facet, mirroring /api/v1/events/villages
  // exactly — same published-only public_items source, same query filters
  // (q/category/from/to/page/limit), same label/count result shape, same
- // cache-control and fail-closed behaviour. NOT in the frozen OpenAPI contract;
- // see the allowlist entry in tests/openapi-drift.test.mjs (MAIN decision).
+ // cache-control and fail-closed behaviour; documented in the shared OpenAPI.
  app.get("/api/v1/news/villages",async(req,reply)=>{
   reply.header("cache-control","no-store");
   const q=parseNewsVillagesQuery(req.query);

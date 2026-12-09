@@ -1105,6 +1105,108 @@
         }
       }
     },
+    "/api/v1/news/villages": {
+      "get": {
+        "operationId": "listPublicNewsVillageLabels",
+        "summary": "Page published news source labels by filtered news count",
+        "description": "Counts published news for each nonempty normalized source label. Sort by count descending and then label. A source label does not assert a canonical community identifier.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "all",
+                "village",
+                "culture",
+                "language",
+                "ritual",
+                "public",
+                "platform"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "enum": [
+                "all"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned content response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventVillages"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Permission or publication condition denied"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Version or state conflict"
+          },
+          "503": {
+            "description": "Content unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/identity/content/{kind}": {
       "get": {
         "operationId": "listContentWorkflow",

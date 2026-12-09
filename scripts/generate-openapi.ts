@@ -71,6 +71,13 @@ Object.assign(doc.paths,{
  {in:"query",name:"state",schema:{enum:["all","pending","upcoming","ongoing","ended","postponed","cancelled"]}},
  {in:"query",name:"from",schema:{type:"string",format:"date"}},{in:"query",name:"to",schema:{type:"string",format:"date"}},
 ],responses:{"200":contentResponse("EventVillages"),...contentErrors}}},
+"/api/v1/news/villages":{get:{operationId:"listPublicNewsVillageLabels",summary:"Page published news source labels by filtered news count",description:"Counts published news for each nonempty normalized source label. Sort by count descending and then label. A source label does not assert a canonical community identifier.",parameters:[
+ ...pageParams,
+ {in:"query",name:"q",schema:{type:"string",maxLength:100}},
+ {in:"query",name:"category",schema:{enum:["all",...Object.keys(CATEGORIES.news)]}},
+ {in:"query",name:"state",schema:{enum:["all"]}},
+ {in:"query",name:"from",schema:{type:"string",format:"date"}},{in:"query",name:"to",schema:{type:"string",format:"date"}},
+],responses:{"200":contentResponse("EventVillages"),...contentErrors}}},
 "/api/v1/identity/content/{kind}":{get:{operationId:"listContentWorkflow",parameters:[contentKind,...pageParams,{in:"query",name:"id",schema:{type:"string",format:"uuid"}}],security:[{InternalBff:[],MemberSession:[]}],responses:{"200":contentResponse("ContentWorkflowResult"),...contentErrors,...authResponses}},post:{operationId:"mutateContentWorkflow",parameters:[contentKind],security:[{InternalBff:[],MemberSession:[]}],requestBody:{required:true,content:{"application/json":{schema:{$ref:"#/components/schemas/ContentMutation"}}}},responses:{"200":contentResponse("ContentMutationReceipt"),...contentErrors,...authResponses}}}
 });
 Object.assign(doc.components.schemas,heritageSchemas);

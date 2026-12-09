@@ -1,6 +1,6 @@
 // Z1-01 (V3.2 Batch 2): frozen OpenAPI contract vs actual Fastify route registrations.
 // Frozen contract: contracts/openapi.json — OpenAPI 3.1.0, info.version 1.0.0,
-// 49 paths / 61 operations. server.ts boots a DB-backed Fastify app, so this test
+// 50 paths / 62 operations. server.ts boots a DB-backed Fastify app, so this test
 // parses the registration call sites (server.ts + the identity.ts mount blocks)
 // instead of importing the server. It fails loudly on any unmapped register
 // function, any unaccounted route literal, any missing contract operation, and any
@@ -26,7 +26,7 @@ const OTHER_RE = new RegExp(`\\b(?!app\\b|a\\b)(\\w+)\\.(${METHOD_ALT})\\(\\s*"(
 // registerNativeCommunication just re-uses registerCommunication under /api/v1/native.
 const DELEGATES = {registerNativeCommunication: ["registerCommunication"]};
 
-// Routes registered in code but deliberately NOT in the frozen 49-path public
+// Routes registered in code but deliberately NOT in the frozen 50-path public
 // contract. Each entry needs a reason; an unlisted extra fails the test.
 // Genuine design decision (Batch 2 finding) — flagged for MAIN, code left as-is.
 const EXTRA = new Map([
@@ -63,11 +63,7 @@ const EXTRA = new Map([
   ["POST /api/v1/native/identity/login", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
   ["GET /api/v1/native/identity/me", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
   ["POST /api/v1/native/identity/logout", "Native login, conditional on IDENTITY_NATIVE_LOGIN_GENERATION; not in frozen contract."],
-  // Candidate (V3.2 Batch 3, Z1): news village facet mirroring GET /api/v1/events/villages
-  // over the same published-only public_items view. NOT in the frozen contract —
-  // flagged for MAIN contract decision: add to contracts/openapi.json (50 paths,
-  // 62 ops) via scripts/generate-openapi.ts, or remove the route.
-  ["GET /api/v1/news/villages", "Candidate news village facet (Batch 3, Z1); mirrors events/villages; NOT in frozen contract — MAIN contract decision pending."],
+
 ]);
 
 const normalize = (prefix, path) => {
@@ -196,18 +192,18 @@ function collectRegistered() {
   return registered;
 }
 
-test("frozen OpenAPI contract (49 paths, v1.0.0, 61 ops) matches registered routes", () => {
+test("frozen OpenAPI contract (50 paths, v1.0.0, 62 ops) matches registered routes", () => {
   const doc = JSON.parse(read("contracts/openapi.json"));
   assert.equal(doc.openapi, "3.1.0");
   assert.equal(doc.info.version, "1.0.0");
-  assert.equal(Object.keys(doc.paths).length, 49, "frozen contract must keep 49 paths");
+  assert.equal(Object.keys(doc.paths).length, 50, "frozen contract must keep 50 paths");
   const contract = new Set();
   for (const [path, ops] of Object.entries(doc.paths)) {
     for (const method of Object.keys(ops)) {
       if (METHODS.includes(method)) contract.add(`${method.toUpperCase()} ${path}`);
     }
   }
-  assert.equal(contract.size, 61, "frozen contract must keep 61 operations");
+  assert.equal(contract.size, 62, "frozen contract must keep 62 operations");
   assert.match(read("packages/platform-contract/status.ts"), /CONTRACT_VERSION\s*=\s*"1\.0\.0"/);
   assert.match(read("packages/platform-contract/home.ts"), /HOME_VERSION\s*=\s*"1\.0\.0"/);
 

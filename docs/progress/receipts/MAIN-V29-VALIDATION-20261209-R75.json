@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R75",
+  "verifiedAt": "2026-12-09T13:12:20.415642+08:00",
+  "sourceCommit": "fa8b49c302fd9eacfbbe2123d4fce84a49ab0730",
+  "evidenceCommit": "00ac20e27c9011fc03971f50484cbc4183baaea0",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r75-private-edge/README.md": "592c3bab3b72c356ddc0ad459e30b8261da06c3df280e9878216e14042a653f4",
+    "docs/verification/20261209-r75-private-edge/verification.json": "046014e83b00b81fa6929b37a751fe3cea9f27df91fe98f8727a1a381c228438"
+  },
+  "testCounts": {
+    "httpBoundaryPassed": 10,
+    "httpBoundaryTotal": 10
+  }
+}

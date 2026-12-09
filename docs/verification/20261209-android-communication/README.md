@@ -8,7 +8,7 @@
 - 功能程式：`ba30c7df8956a88e9d7cb7a4599230d3a960648d`。
 - 固定裝置測試支架：`c3d3e632a0385cedf1c64d5df9ab799357a1aeed`。
 - 原生 API 相依：`4de6814de495efe936da43fb5d7573822518f7b9`，沿用 communication JSON 契約、資料表、會員 Session、封鎖與聊天同意政策；不是 Z.ai 的另一套 /dm 資料層。
-- 人工視覺複核後的最小修正：`7505bcbfab27b131f8c38af22eec921eb04a17f3`，僅新增 Surface 的 background/onBackground 與 safeDrawing padding。以下真實 API 裝置功能證據屬於前一功能版本；視覺修正的獨立裝置證據將另附，不能把前一版深色截圖宣稱合格。
+- 人工視覺複核後的最小修正：`7505bcbfab27b131f8c38af22eec921eb04a17f3`，僅新增 Surface 的 background/onBackground 與 safeDrawing padding。以下真實 API 裝置功能證據屬於前一功能版本；視覺修正的獨立裝置證據見本文件末節與 visual-artifact-manifest.json，不能把前一版深色截圖宣稱合格。
 
 Android VPS：`vps3628187`。工作分支：
 `main-takeover/20261209-android-communication`；
@@ -69,7 +69,7 @@ APK SHA-256：
 
 - `72wi8xuqm8`：既有 emulator 的「System UI isn't responding」彈窗擋住畫面；API inbox 已回 200。保存 device-initial-system-ui-anr.json/log。在兩把既有裝置鎖內選擇 Wait，保留 emulator 資料，僅移除本輪驗證包；沒有 wipe 或另開 emulator。
 - `0v3tfd8gdp`：已通過收件與草稿返回；服務端只收到一次 send 200，proxy 確實丟回覆，UI 已出現連線中斷及 pending 說明，但 UiAutomation 讀到舊按鈕文字。保存 device-stale-accessibility.json/log 及 relay-before-fresh-accessibility.json。改為 SDK 36 的 clearCache 再取新 root，並使用每輪唯一合成文字後，同一產品程式完成全部操作。
-- 原始 communication-dark.png 人工複核發現正文黑字、畫面底仍白，以及底部系統列與按鈕重疊。原 10 項操作成功不能抵銷這個視覺缺口。已追加上述 Surface／insets 修正；原 PNG 保留供前後比對，視覺重驗另用明確的合成 transport，不能混入真 HTTP/DB 次數。
+- 原始 communication-dark.png 人工複核發現正文黑字、畫面底仍白，以及底部系統列與按鈕重疊。原 10 項操作成功不能抵銷這個視覺缺口。已追加上述 Surface／insets 修正並通過下列獨立視覺重驗；原 PNG 保留供前後比對。視覺重驗使用明確的合成 transport，不混入真 HTTP/DB 次數。
 - communication-pending.png 拍攝於 pending label 出現時，當下仍可見 busy 狀態；它證明新 label 已渲染，不單憑此張圖聲稱按鈕當時可按。真正同 UUID 重試由後續 UI 操作與伺服器唯一性檢查證明。
 
 ## 安全傳輸與清理
@@ -83,3 +83,33 @@ App 只使用 synthetic-actor-0/1 placeholder。Android loopback adapter 經 W1 
 已核對原始 `dev/android` 的 `6bd5d275b24c90767113306c99c2f9a149ebdf94`：僅有 library manifest／Gradle，無已接好的 Application、Activity、NavHost。SessionManager 的採用條件仍是 validationOnly；SsoBridge 只是注入 CookieJar 的字串介面。因此本輪不能宣稱已完成正式 App 導航、真實原生登入／SSO／Passkey。
 
 正式宿主仍需供應已驗證 issuer／account ID／token／session、登出與重新登入、正式導航，以及截圖／最近使用畫面隱私政策；公開 TLS 路徑、正式帳號、正式發布、完整無障礙／裝置矩陣與 FPS 也未在本收據驗收。搜尋與邀請控制已實作，但不把本輪已接受對話的裝置流程擴稱涵蓋所有邀請／搜尋操作。
+
+## Surface／安全區修正後的裝置視覺結果
+
+產品程式 `7505bcbfab27b131f8c38af22eec921eb04a17f3`；最後視覺 fixture `718b01cfe518a4bb2072113dce87e696b4be979b`。最後建置 `x02hs2lk5u` exit 0；裝置 `x3j6txabpb` 於10:30開始、exit 0，`communication-visual-runtime.json` 為 PASS。
+
+這次只用明示記憶體 visual transport，沒有網路、真實帳號或新的 API/PG 次數。同一正式 Composable、PDS、Android Keystore 與既有 emulator 完成：
+
+| 檢查 | 實測 |
+| --- | --- |
+| 明色背景／正文 | 實際像素背景 `#F1F3F8`；正文區4331個深色前景像素 |
+| 深色背景／正文 | 實際像素背景 `#15151B`；正文區4738個亮色前景像素 |
+| 非空草稿傳送按鈕 | enabled，兩色 bounds 均為 `[44,2024,1036,2156]` |
+| 系統列避讓 | 畫面高2340px，bottom inset132px，系統列上緣2208px；按鈕底2156px，保留52px |
+| 真實座標點擊 | Touchscreen `(540,2090)` down/up；本機 fixture 接受一次 send、畫面顯示收據且 Activity 保持焦點 |
+
+已人工檢視 `communication-visual-light.png` 與 `communication-visual-dark.png`：正文與背景跟隨 PDS；enabled 傳送按鈕完整位於系統列上方。`communication-visual-tap.png` 保存點擊後畫面。這是本畫面顏色與幾何的驗證，未擴稱正式宿主、系統列圖示樣式、所有字級／裝置矩陣或完整無障礙驗收。
+
+視覺支架早期兩次 FAIL 也保存：`mahgo9v1hj` 與 `0h32guhvy9`。真正原因是本機 mock 把 POST 請求的 `id` 誤讀成 `conversationId`；實際座標點擊已觸發 pending，正式 client 正確拒絕錯誤回覆。`SOURCE_TOUCHSCREEN` 的追加只是明確指定事件來源，不是這兩次逾時的根因。修正只改 mock 讀 `id`，回覆的 `conversationId`／`messageSeq` 保持原正確契約，沒有放寬正式 client。失敗資料分別為 `visual-initial-mock-field.*`、`visual-mock-request-field.*`，以及各自 build input manifest。
+
+94份視覺建置輸入在建置至裝置結束期間保持完全不變；全部正式私訊 Kotlin 檔也與工作區逐byte一致。`visual-artifact-manifest.json` 保存來源、APK與證據hash。三份新視覺 Gradle log 只正規化行尾空白，原始VPS路徑／原始SHA／版本庫SHA見 `visual-log-provenance.json`，不因日誌格式重新建置。
+
+功能APK已封存：
+`/srv/pinuyumayan-validation/takeover-android-communication-20261209/artifacts/communication-native-ba30c7d.apk`
+，重新校驗仍為 `bc427f0638e83aeaaa64765d42b832eb8e64eb15b1bcdf3c655868cc420dfb79`。原 `artifact-manifest.json` 已改指向此固定檔案。
+
+視覺APK另封存：
+`/srv/pinuyumayan-validation/takeover-android-communication-20261209/artifacts/communication-visual-7505bcb-718b01c.apk`
+，SHA-256 `a3fd5b3e1b47df4be5d76013f271193ecd3e0106cdfdfb71336b31e5cb1b452c`。不把可被後續build覆寫的輸出路徑當唯一產物。
+
+最終再次確認測試package、adb reverse、19717/18792 listener均已移除；原main及dev/android工作區乾淨。保留單一既有emulator、來源worktree與可重現證據。

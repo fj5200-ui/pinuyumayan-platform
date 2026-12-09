@@ -5,7 +5,7 @@
   "deviceJob": "9qdecebo0e",
   "buildInputsUnchanged": true,
   "buildInputFiles": 93,
-  "apkPath": "/srv/pinuyumayan-validation/takeover-android-communication-20261209/lab/build/outputs/apk/debug/lab-debug.apk",
+  "apkPath": "/srv/pinuyumayan-validation/takeover-android-communication-20261209/artifacts/communication-native-ba30c7d.apk",
   "apkSha256": "bc427f0638e83aeaaa64765d42b832eb8e64eb15b1bcdf3c655868cc420dfb79",
   "apkBytes": 31899011,
   "evidenceSha256": {

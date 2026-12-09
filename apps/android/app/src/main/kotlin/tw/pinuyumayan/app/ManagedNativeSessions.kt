@@ -27,6 +27,7 @@ class ManagedNativeSessions(
     private var epoch = 0L
     private var verifying = false
     private var flushing = false
+    private var revocationSaveFailed = false
 
     init {
         synchronized(lock) {
@@ -135,8 +136,8 @@ class ManagedNativeSessions(
         ++epoch; verifying = false; mutableCurrent.value = null; retained = null
         val cleared = runCatching { vault.clearActive() }.isSuccess
         mutableStatus.value = NativeAuthStatus(
-            if (code == null && cleared) NativeAuthPhase.SignedOut else NativeAuthPhase.Failed,
-            if (cleared) code else "STORAGE_UNAVAILABLE",pending.isNotEmpty())
+            if (code == null && cleared && !revocationSaveFailed) NativeAuthPhase.SignedOut else NativeAuthPhase.Failed,
+            if (cleared && !revocationSaveFailed) code else "STORAGE_UNAVAILABLE",pending.isNotEmpty())
     }
     override fun clear(expected: NativeSession?) {
         synchronized(lock) {
@@ -156,7 +157,7 @@ class ManagedNativeSessions(
         if (pending.size > 8) {
             mutableStatus.value = NativeAuthStatus(NativeAuthPhase.Failed,"REVOCATION_QUEUE_FULL",true)
         }
-        runCatching { vault.writeRevocations(pending) }
+        revocationSaveFailed = runCatching { vault.writeRevocations(pending) }.isFailure
     }
     private fun flushRevocations() {
         val entries = synchronized(lock) {
@@ -170,7 +171,7 @@ class ManagedNativeSessions(
                     val done = !session.validAt(now()) || runCatching { api.logout(session) }.isSuccess
                     if (done) synchronized(lock) {
                         pending = pending.filterNot { it.sessionKey == session.sessionKey }
-                        runCatching { vault.writeRevocations(pending) }
+                        revocationSaveFailed = runCatching { vault.writeRevocations(pending) }.isFailure
                         mutableStatus.value = mutableStatus.value.copy(pendingRevocation=pending.isNotEmpty())
                     }
                 }

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
  <instrumentation android:name="tw.pinuyumayan.app.HostProofRunner"
   android:targetPackage="tw.pinuyumayan.platform.debug" android:functionalTest="true" />
+ <instrumentation android:name="tw.pinuyumayan.app.NativeAuthProofRunner"
+  android:targetPackage="tw.pinuyumayan.platform.debug" android:functionalTest="true" />
 </manifest>

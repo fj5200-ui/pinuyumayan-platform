@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "runPhase": "intent",
+  "checks": [
+    "actual AtomicFile startWrite leaves durable unfinished logout intent before process death"
+  ],
+  "checkCount": 1,
+  "pid": 5243,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "\/api\/v1\/native\/identity\/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "\/api\/v1\/native\/identity\/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "\/api\/v1\/native\/member\/communication",
+      "status": 200
+    }
+  ],
+  "transport": "debug-only certificate-validated loopback TLS -> SSH tunnel -> real isolated API\/PG; no production account"
+}

@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-09T14:34:43.476770+08:00",
+  "defaultTrust": {
+    "errorClass": "SSLCertVerificationError"
+  },
+  "explicitPrivateCA": {
+    "status": 401
+  }
+}

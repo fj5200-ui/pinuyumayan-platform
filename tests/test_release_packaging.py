@@ -55,6 +55,12 @@ class ReleaseSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "credential/backup"):
             release.check_source(self.repo, self.source)
 
+    def test_tracked_package_manager_credentials_are_rejected(self):
+        (self.repo / "apps/web/.npmrc").write_text("isolated fixture\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "credential/backup"):
+            release.check_source(self.repo, self.source)
+
     def test_tracked_source_symlink_is_rejected(self):
         (self.repo / "apps/api/link").symlink_to(self.root / "outside")
         self.commit()

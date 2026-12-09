@@ -18,15 +18,31 @@ assert.equal(status.status, 200);
 assert.ok((await status.text()).includes("目前狀態未知"));
 const login = await get("/login");
 assert.equal(login.status, 200);
-const privatePage = await get("/messages");
-assert.ok([302,303,307,308].includes(privatePage.status));
-assert.equal(new URL(privatePage.headers.get("location"), base).pathname, "/login");
-assert.match(privatePage.headers.get("cache-control"), /no-store/);
+async function verifyLoginBoundary(route){
+ const response=await get(route);
+ let location=response.headers.get("location"),navigation="http-redirect";
+ if(response.status===200){
+  const html=await response.text();
+  const refresh=html.match(/<meta id="__next-page-redirect" http-equiv="refresh" content="[0-9]+;url=([^"]+)"\/?>/);
+  assert.ok(refresh,"streaming response must contain Next's login redirect metadata");
+  location=refresh[1];
+  assert.ok(html.includes("NEXT_REDIRECT;replace;"+location+";307;"));
+  assert.equal(html.includes('class="content communication-page"'),false);
+  assert.equal(html.includes('class="admin-frame"'),false);
+  navigation="streamed-login-redirect";
+ }else assert.ok([302,303,307,308].includes(response.status));
+ assert.ok(location);
+ const target=new URL(location,base);
+ assert.equal(target.origin,base);
+ assert.equal(target.pathname,"/login");
+ assert.equal(target.searchParams.get("next"),route);
+ assert.match(response.headers.get("cache-control"),/no-store/);
+ return {status:response.status,navigation};
+}
+const privatePage=await verifyLoginBoundary("/messages");
+const cmsChecks=[];
 for(const route of ["/cms/collaboration","/cms/system"]){
- const cms=await get(route);
- assert.ok([302,303,307,308].includes(cms.status),"CMS compiled route must redirect unauthenticated requests");
- assert.equal(new URL(cms.headers.get("location"),base).pathname,"/login");
- assert.match(cms.headers.get("cache-control"),/no-store/);
+ cmsChecks.push({route,...await verifyLoginBoundary(route)});
 }
 const privateApi = await get("/api/communication?view=settings");
 assert.equal(privateApi.status, 401);
@@ -41,4 +57,4 @@ assert.equal(failure.requestId, upstreamUnavailable.headers.get("x-request-id"))
 const svg = await get("/pds/message.svg");
 assert.equal(svg.status, 200);
 assert.match(await svg.text(), /<svg/);
-console.log(JSON.stringify({passed:true,uid:process.getuid(),node:process.version,releasePort:3281,checks:{health:200,home:200,statusPage:200,login:200,privatePage:privatePage.status,privateApi:401,disconnectedStatusBff:503,asset:200,cmsCompiledPages:2}}));
+console.log(JSON.stringify({passed:true,uid:process.getuid(),node:process.version,releasePort:3281,checks:{health:200,home:200,statusPage:200,login:200,privatePage,privateApi:401,disconnectedStatusBff:503,asset:200,cmsCompiledPages:cmsChecks}}));

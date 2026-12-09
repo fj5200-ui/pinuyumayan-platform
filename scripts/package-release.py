@@ -62,7 +62,7 @@ def check_source(repo, source):
             raise ValueError("release inputs cannot contain symlinks or submodules: " + path)
         if any(p in {".git", "node_modules", ".next", "__pycache__"} for p in parts):
             raise ValueError("generated or repository internals in release inputs: " + path)
-        if any(p.startswith(".env") for p in parts) or Path(path).suffix.lower() in {
+        if any(p.startswith(".env") or p in {".npmrc", ".pypirc", ".yarnrc", ".yarnrc.yml"} for p in parts) or Path(path).suffix.lower() in {
             ".pem", ".key", ".p12", ".pfx", ".dump", ".bak"
         }:
             raise ValueError("credential/backup-shaped file in release inputs: " + path)
@@ -268,7 +268,14 @@ def run(args):
                 step = "web-runtime-smoke"
                 result = subprocess.run(["docker", "exec", "-i", container, "node", "--input-type=module", "-"],
                                         input=smoke_script, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                        env=SAFE_ENV, check=True)
+                                        env=SAFE_ENV, check=False)
+                (root / "smoke.stdout.log").write_bytes(result.stdout)
+                (root / "smoke.stderr.log").write_bytes(result.stderr)
+                if result.returncode:
+                    runtime_log = subprocess.run(["docker", "logs", container], stdout=subprocess.PIPE,
+                                                 stderr=subprocess.PIPE, env=SAFE_ENV)
+                    (root / "runtime.log").write_bytes(runtime_log.stdout + runtime_log.stderr)
+                    raise subprocess.CalledProcessError(result.returncode, "web-runtime-smoke")
                 smoke = json.loads(result.stdout)
                 capture(["docker", "rm", "-f", container])
                 container = None

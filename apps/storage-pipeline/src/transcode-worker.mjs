@@ -20,7 +20,8 @@ function checkJob(job){
  if(job.limits!==undefined&&(!job.limits||typeof job.limits!=="object"||Array.isArray(job.limits)))fail("invalid-limit");
  const limits={...DEFAULT_LIMITS,...job.limits};
  for(const [key,value]of Object.entries(limits)){
-  if(!(key in DEFAULT_LIMITS)||!Number.isSafeInteger(value)||value<1)fail("invalid-limit");
+  // Per-job overrides may tighten resource limits but never raise the worker ceiling.
+  if(!Object.hasOwn(DEFAULT_LIMITS,key)||!Number.isSafeInteger(value)||value<1||value>DEFAULT_LIMITS[key])fail("invalid-limit");
  }
  return {plan,limits};
 }

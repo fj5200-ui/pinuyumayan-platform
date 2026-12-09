@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {executeTranscodeJob} from "../src/transcode-worker.mjs";
+import {executeTranscodeJob,DEFAULT_LIMITS} from "../src/transcode-worker.mjs";
 let workspace,source,sha;
 const hash=data=>createHash("sha256").update(data).digest("hex");
 const run=(command,args,options={})=>{
@@ -123,4 +123,13 @@ test("small derivative budget fails closed without ready receipt",async()=>{
  await assert.rejects(executeTranscodeJob(input),/output-size-limit|output-probe-mismatch|process-failed|invalid-audio/);
  assert.deepEqual(await readdir(input.outputRoot),[]);
  assert.equal(hash(await readFile(source)),sha);
+});
+
+test("untrusted job cannot raise worker ceilings or use inherited limit keys",async()=>{
+ for(const [key,max] of Object.entries(DEFAULT_LIMITS)){
+  const input={...job("oversize-"+key),limits:{[key]:max+1}};
+  await assert.rejects(executeTranscodeJob(input),/invalid-limit/);
+  await assert.rejects(stat(input.outputRoot),{code:"ENOENT"});
+ }
+ await assert.rejects(executeTranscodeJob({...job("inherited-limit"),limits:{constructor:1}}),/invalid-limit/);
 });

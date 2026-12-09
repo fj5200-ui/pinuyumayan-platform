@@ -39,3 +39,18 @@ a.portal-tile:active{transform:translateY(2px);box-shadow:none}
 @container(max-width:700px){.portal-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}.portal-tile{min-height:86px;padding:8px 2px;gap:4px}.portal-tile strong{font-size:.75rem}.portal-icon-pair{width:35px;height:35px}.portal-tile small{display:none}.portal-today-grid{grid-template-columns:1fr}.portal-home-panel{padding:12px}}
 @media(prefers-reduced-motion:reduce){.portal-tile{transition:none!important;transform:none!important}}
 [data-motion=reduce] .portal-tile{transition:none!important;transform:none!important}
+
+/* V2.9 home culture/village discovery: real published records, responsive cards. */
+.portal-discovery{min-width:0}
+.portal-category-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.portal-category-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.portal-culture-cards,.portal-village-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pds-card-gap)}
+.portal-discovery-card{min-width:0;padding:var(--pds-card-gap);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow-wrap:anywhere}
+.portal-discovery-card h3{margin:0 0 8px;font-size:1rem}
+.portal-discovery-card p{margin:4px 0;color:var(--muted)}
+.portal-discovery-card a:focus-visible,.portal-category-links a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@container(max-width:700px){.portal-culture-cards,.portal-village-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:380px){.portal-culture-cards,.portal-village-cards{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){[data-theme=system] .portal-icon-pair .portal-icon-light{display:none}[data-theme=system] .portal-icon-pair .portal-icon-dark{display:block}}
+.gallery-dots{flex-wrap:wrap;min-width:0}
+.gallery-footer{grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr)}

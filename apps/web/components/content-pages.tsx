@@ -29,7 +29,7 @@ export async function ContentList({kind,searchParams,subscriptions,baseHref,fixe
  const villagePage=kind==="events"?eventVillagePage(raw.villagePage):1;
  if(kind==="events")delete raw.villagePage;
  if(kind==="events"&&fixedState)raw.state=fixedState;
- const q=parsePublicQuery(kind,raw),filter=q??parsePublicQuery(kind,{})!;
+ const q=parsePublicQuery(kind,raw),filter=q??parsePublicQuery(kind,fixedState?{state:fixedState}:{})!;
  const [data,villages]=await Promise.all([q?readContent(q):null,q?.kind==="events"?readEventVillages(q,villagePage):null]);
  const listHref=base+"?"+queryString(filter);
  return <main id="main" className="content editorial-page"><div className="heading"><div><nav className="crumb" aria-label="目前位置"><Link href="/">首頁</Link>{heading?.parentHref?<> / <Link href={heading.parentHref}>{heading.parentLabel}</Link></>:null} / {heading?.title??names[kind]}</nav><h1>{heading?.title??names[kind]}</h1><p>{heading?.description??(kind==="news"?"正式公告、部落資訊與文化報導。":"活動時間、地點、參與資訊及文化行事曆。")}</p></div>{kind==="events"&&<><Link className="auth-secondary" href={"/events/calendar?"+new URLSearchParams(calendarLinkFilters(filter))}>文化行事曆</Link>{base==="/events/archive"?<Link className="auth-secondary" href="/events">返回活動消息</Link>:<Link className="auth-secondary" href="/events/archive">歷史活動紀錄</Link>}</>}</div>

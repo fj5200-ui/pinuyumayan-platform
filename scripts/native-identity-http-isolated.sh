@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Parse the complete job before starting it: a later support edit must not alter
+# the unread tail of a long-running interoperability session.
+main() {
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 d="${PINU_FIXTURE_OUTPUT_DIR:-$(mktemp -d /tmp/pinu-native-identity.XXXXXXXX)}"
@@ -64,3 +67,5 @@ if [ "${PINU_NATIVE_IDENTITY_INTEROP:-0}" = 1 ]; then
  echo "INTEROP_CLOSED"
  rm -f "$stage/handoff/native-fixture.json"
 fi
+}
+main "$@"; exit $?

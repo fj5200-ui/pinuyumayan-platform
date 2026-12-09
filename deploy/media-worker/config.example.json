@@ -1,0 +1,9 @@
+{
+  "sourceRoot": "/var/lib/pinuyumayan-media-worker/incoming",
+  "outputRoot": "/var/lib/pinuyumayan-media-worker/derived",
+  "stateRoot": "/run/pinuyumayan-media-worker",
+  "workerId": "s3-private-transcode-1",
+  "idleDelayMs": 5000,
+  "failureDelayMs": 10000,
+  "leaseSeconds": 120
+}

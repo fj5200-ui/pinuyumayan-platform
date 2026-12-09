@@ -1,0 +1,42 @@
+[
+  {
+    "object": "platform_geo.audit_id_seq",
+    "action": "restore-owner-select-update",
+    "before": [
+      {
+        "kind": "relation",
+        "name": "platform_geo.audit_id_seq",
+        "grantee": "pinu_owner",
+        "grantor": "pinu_owner",
+        "grantable": false,
+        "privilege": "USAGE"
+      }
+    ],
+    "after": [
+      {
+        "kind": "relation",
+        "name": "platform_geo.audit_id_seq",
+        "grantee": "pinu_owner",
+        "grantor": "pinu_owner",
+        "grantable": false,
+        "privilege": "SELECT"
+      },
+      {
+        "kind": "relation",
+        "name": "platform_geo.audit_id_seq",
+        "grantee": "pinu_owner",
+        "grantor": "pinu_owner",
+        "grantable": false,
+        "privilege": "UPDATE"
+      },
+      {
+        "kind": "relation",
+        "name": "platform_geo.audit_id_seq",
+        "grantee": "pinu_owner",
+        "grantor": "pinu_owner",
+        "grantable": false,
+        "privilege": "USAGE"
+      }
+    ]
+  }
+]

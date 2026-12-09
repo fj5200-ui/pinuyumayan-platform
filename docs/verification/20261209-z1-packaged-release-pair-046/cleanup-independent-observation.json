@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-09T12:26:12.314269+08:00",
+  "containers": [
+    {
+      "resource": "database",
+      "containerId": "841a592da213fd121c60dc0d87b1e9735b2055095ea9a897d41f8cb075fe31e0",
+      "absent": true
+    },
+    {
+      "resource": "api",
+      "containerId": "90acd128bdce07a9cdd2b3b11a11a426e7334074c5b70d7068bd20e58249676d",
+      "absent": true
+    },
+    {
+      "resource": "web",
+      "containerId": "266deb28b10a5a5b6ba1cd3f73b99eafa076fa900b54bc281b7092ff0ee1f705",
+      "absent": true
+    }
+  ],
+  "networkId": "acfa2b09734aa9fd7ea7363a27c0551cba2d6ada63dae0f8b1b652b1397e2175",
+  "networkAbsent": true,
+  "secretsDirectoryAbsent": true
+}

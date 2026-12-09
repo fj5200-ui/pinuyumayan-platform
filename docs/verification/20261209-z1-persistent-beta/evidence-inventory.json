@@ -99,8 +99,8 @@
     {
       "file": "identity-quarantine-http.json",
       "sourcePath": "/srv/pinuyumayan-validation/main-takeover-z1-persistent-20261209/inactive-identity-a494cfe.json",
-      "sha256": "be7e202017da8cb601d4242bd57ca52081eba8905b8620a64d58e9bc47c205a2",
-      "bytes": 970
+      "sha256": "a7acd09795f47763e6632e80289ff5b42c587c842da685d2fbf12bfd183a5649",
+      "bytes": 1312
     },
     {
       "file": "edge-rollback-proof.json",

@@ -5,6 +5,8 @@
     {
       "accountSlot": 1,
       "passwordMatchesStoredHash": true,
+      "totpRequired": false,
+      "validCurrentTotpIncluded": false,
       "active": false,
       "validBffKeyUsed": true,
       "httpStatus": 401,
@@ -13,6 +15,8 @@
     {
       "accountSlot": 2,
       "passwordMatchesStoredHash": true,
+      "totpRequired": true,
+      "validCurrentTotpIncluded": true,
       "active": false,
       "validBffKeyUsed": true,
       "httpStatus": 401,
@@ -21,6 +25,8 @@
     {
       "accountSlot": 3,
       "passwordMatchesStoredHash": true,
+      "totpRequired": true,
+      "validCurrentTotpIncluded": true,
       "active": false,
       "validBffKeyUsed": true,
       "httpStatus": 401,
@@ -29,6 +35,8 @@
     {
       "accountSlot": 4,
       "passwordMatchesStoredHash": true,
+      "totpRequired": true,
+      "validCurrentTotpIncluded": true,
       "active": false,
       "validBffKeyUsed": true,
       "httpStatus": 401,
@@ -37,6 +45,8 @@
     {
       "accountSlot": 5,
       "passwordMatchesStoredHash": true,
+      "totpRequired": true,
+      "validCurrentTotpIncluded": true,
       "active": false,
       "validBffKeyUsed": true,
       "httpStatus": 401,

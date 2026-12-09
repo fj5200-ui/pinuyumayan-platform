@@ -31,13 +31,15 @@ import tw.pinuyumayan.communication.CommunicationOutbox
 import tw.pinuyumayan.communication.MemberCommunicationHost
 import java.net.URI
 
-private val topRoutes = listOf(HostRoute.Search, HostRoute.Dictionary, HostRoute.Messages, HostRoute.Settings)
+private val topRoutes = listOf(HostRoute.Search, HostRoute.Dictionary, HostRoute.Learn, HostRoute.Messages, HostRoute.Settings)
 
 @Composable
 fun PlatformHost(
     graph: PlatformGraph,
     destination: HostDestination,
     navigate: (HostDestination) -> Unit,
+    navigateBack: () -> Unit,
+    canGoBack: Boolean,
     openExternal: (URI) -> Boolean,
     onWindowAppearance: (Boolean) -> Unit,
     onPrivateCommitted: (Boolean) -> Unit,
@@ -70,11 +72,10 @@ fun PlatformHost(
         onWindowAppearance(dark)
         onPrivateCommitted(destination.route == HostRoute.Messages)
     }
-    BackHandler(enabled = destination != HostDestination(HostRoute.Search)) {
-        // The dictionary delegates its top deep-linked detail back to its host.
-        val parent = if (destination.route == HostRoute.Dictionary && destination.wordId != null)
-            HostRoute.Dictionary else HostRoute.Search
-        navigate(HostDestination(parent))
+    BackHandler(enabled = canGoBack) {
+        // The back stack owns the parent: a deep-linked word pops to the dictionary list,
+        // a learn detail pops to its parent, a top tab pops to the previous destination.
+        navigateBack()
     }
     PdsTheme(dark = dark, motionEnabled = !appearance.reduceMotion && systemMotion) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,
@@ -99,6 +100,12 @@ fun PlatformHost(
                                     navigate(HostDestination(HostRoute.Dictionary))
                                 }))
                         }
+                        HostRoute.Learn, HostRoute.Courses, HostRoute.Course,
+                        HostRoute.Lesson, HostRoute.Practice, HostRoute.Review -> LearnPendingScreen(
+                            destination,
+                            onOpenDictionary = { navigate(HostDestination(HostRoute.Dictionary)) },
+                            onBack = { navigate(HostDestination(HostRoute.Search)) },
+                        )
                         HostRoute.Messages -> NativeMemberSurface(graph,
                             onBack = { navigate(HostDestination(HostRoute.Search)) },
                             onOpenWebsite = { open(HostLinks.messageWeb()) })
@@ -115,6 +122,32 @@ fun PlatformHost(
                 text = { Text("請確認裝置有可用的瀏覽器，再重新開啟。") },
                 confirmButton = { PdsButton("關閉", { externalFailure = false }) })
         }
+    }
+}
+
+/**
+ * V2.9 族語學習路由的真實目的地：顯示設計路由本身的標題與請求的公開課程／逐句鍵，
+ * 並如實說明課程目錄尚未提供。OpenAPI v1.0.0 沒有課程／逐句端點，LearnHost 需要非空
+ * 課程清單，因此完整課程畫面仍待課程目錄合約（MAIN 待決），此處不編造課程資料。
+ * LearnHost 的課程／逐句／練習／複習畫面本身已存在（language-core，引擎有單測），
+ * 待真實課程目錄接上後改為以該資料渲染。
+ */
+@Composable
+private fun LearnPendingScreen(
+    destination: HostDestination,
+    onOpenDictionary: () -> Unit,
+    onBack: () -> Unit,
+) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        PdsTopBar(destination.route.label)
+        Text("V2.9 ${destination.route.routeId}", color = LocalPds.current.muted)
+        destination.courseId?.let { Text("課程：$it", style = MaterialTheme.typography.titleMedium) }
+        destination.lessonId?.let { Text("逐句：$it", style = MaterialTheme.typography.titleMedium) }
+        PdsStatus("課程目錄尚未提供",
+            "族語課程需要課程目錄；OpenAPI v1.0.0 目前沒有課程端點，無法載入真實課程。詞典內容已經可以查詢。",
+            actionLabel = "前往詞典", onAction = onOpenDictionary)
+        PdsButton("返回搜尋", onBack, kind = PdsButtonKind.Secondary)
     }
 }
 

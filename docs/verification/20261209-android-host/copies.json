@@ -1,0 +1,466 @@
+[
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/artifact-manifest.json",
+    "repositoryPath": "docs/verification/20261209-android-host/artifact-manifest.json",
+    "rawSha256": "2d5caf1f77f1a158ab34a1cfae1eea2e3d3a58aaef878e270a50d8c10af15383",
+    "committedSha256": "2d5caf1f77f1a158ab34a1cfae1eea2e3d3a58aaef878e270a50d8c10af15383",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/final-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/final-build-inputs.json",
+    "rawSha256": "b44d5ca7abd0fa3923b9c3098d06a8baaa84bd6ea2f1c6776b38c9d158a7ef0e",
+    "committedSha256": "b44d5ca7abd0fa3923b9c3098d06a8baaa84bd6ea2f1c6776b38c9d158a7ef0e",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/unit-final.xml",
+    "repositoryPath": "docs/verification/20261209-android-host/unit-final.xml",
+    "rawSha256": "a63f2d3c7cc9f7d2a7e16d509fdd9bd683faa1e02fdcb30adfd6ab44294179d3",
+    "committedSha256": "a63f2d3c7cc9f7d2a7e16d509fdd9bd683faa1e02fdcb30adfd6ab44294179d3",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/release-merged-manifest.xml",
+    "repositoryPath": "docs/verification/20261209-android-host/release-merged-manifest.xml",
+    "rawSha256": "66820776800542f82da889e37b3e9a952295a68694a0034b9902476fd5a0a579",
+    "committedSha256": "143161d421f8c2cf8b283ffe2b0c65e5dcf8bd68c5f53fffe01d11b02535a9a4",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-final.sh",
+    "repositoryPath": "docs/verification/20261209-android-host/build-final.sh",
+    "rawSha256": "0fc1c6b19a87df3d5aa1fa2d55bc60785d298a331750faff85e21b3205a192bf",
+    "committedSha256": "0fc1c6b19a87df3d5aa1fa2d55bc60785d298a331750faff85e21b3205a192bf",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/freeze-artifacts.py",
+    "repositoryPath": "docs/verification/20261209-android-host/freeze-artifacts.py",
+    "rawSha256": "dff4d957dee7762f863372344043815919f1227cbca554fa9ecc86f970c83b08",
+    "committedSha256": "dff4d957dee7762f863372344043815919f1227cbca554fa9ecc86f970c83b08",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/closure.json",
+    "repositoryPath": "docs/verification/20261209-android-host/closure.json",
+    "rawSha256": "242953779e033bb2775de445730344456182e984c87fc85d4ccf6d67a8c2047a",
+    "committedSha256": "242953779e033bb2775de445730344456182e984c87fc85d4ccf6d67a8c2047a",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-initial.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-initial.log",
+    "rawSha256": "eb71bbc946f225f00a32af26c239fb379d1f4fe39a6d52b21873c3b7d86e7253",
+    "committedSha256": "19ba3724da2bd219d494cec620ceeabee0cad8789b1e933f81da3186d12f5f56",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-sdk-corrected.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-sdk-corrected.log",
+    "rawSha256": "3515263d4f49f2762f0a644009ad7daf5c797ef4e95a898fa1f8dff593ecf182",
+    "committedSha256": "e83211be21eb2553a2906645cb5014dc37521f32f3f69382498da1b134b96bb3",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-host-proof.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-host-proof.log",
+    "rawSha256": "51a0b1b34f0d79b333b03a7d6b7f7ea9f1d4cb0d2966ae65fa15ff1af03dd424",
+    "committedSha256": "91a0e98b00adafb70607581ca73e4cb8dd198a5136a4ee3ddd3d80c9cc0bee64",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-before-lifecycle.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-before-lifecycle.log",
+    "rawSha256": "6d520e7174b7680234d3614a11bae353c333f00f7545bbc18c28c25b38ff66e7",
+    "committedSha256": "80c4a1403adcf9b62fcfde9bd3e6cb6b3fa6d39a636bc4b6394a9e514e66da0d",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-lifecycle-reviewed.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-lifecycle-reviewed.log",
+    "rawSha256": "95655a372dfb54ccc149b2004d9711d2e57226b51ca8db8ff623617e88c297f2",
+    "committedSha256": "6e0412a6140e2fcf59d6a5373c71aaf972e9c359c031d1e503dbc6c55ff633f9",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-before-device-locator.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-before-device-locator.log",
+    "rawSha256": "f2d6f56511e3299c9dce3cc88d6fc513846899a84aa852658125623b6c78beed",
+    "committedSha256": "de14840f21929070a5df2ea3404eae5605a0d577639c8bc885bfae3bf1d7bb15",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-before-motion-row.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-before-motion-row.log",
+    "rawSha256": "61cb975d3065ce22d4ccaa31177cba45e0ce5a510b5217284d6db24a36410b09",
+    "committedSha256": "e5f255600fcff3152cabdc0ee7381ac4da5d8c533f4615ca46a2605687670c7f",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-before-external-diagnostic.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-before-external-diagnostic.log",
+    "rawSha256": "8c9d8d4502f73c75e0beae1060d7d40f163b795d7653ab6b69f54965084ad746",
+    "committedSha256": "c7e39646a79bced71ca97ae09e409f86af91b90ad56cbb59e28001f16789cd1a",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-before-navigation-fix.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-before-navigation-fix.log",
+    "rawSha256": "a3b056225ddb4812e55453cd37a487874924d866e079fb251450be7774525948",
+    "committedSha256": "5c455dc92cce435878d6871b8a6aed86b7345e44dd7e28286089e56be652fc0b",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/build-final.log",
+    "repositoryPath": "docs/verification/20261209-android-host/build/build-final.log",
+    "rawSha256": "e9afd25893afacd6ebcbbb84365ec21eab380bc254b8b452e0b6c5cb64cb4c65",
+    "committedSha256": "3bd2aa7d3defb0df877935feab087abe21390ca3d0f2b477d0a315ab9a2406fa",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-lifecycle-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-lifecycle-build-inputs.json",
+    "rawSha256": "e0093f9be97d1624b2e0ac3591ebed20c9851acd3f3e4df586385cb0e649e3f5",
+    "committedSha256": "e0093f9be97d1624b2e0ac3591ebed20c9851acd3f3e4df586385cb0e649e3f5",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/lifecycle-reviewed-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/lifecycle-reviewed-build-inputs.json",
+    "rawSha256": "f25049ee8dccc53e49ecfa62ae6447c62d10f9e6cd17e4f5bd498d32e071ce22",
+    "committedSha256": "f25049ee8dccc53e49ecfa62ae6447c62d10f9e6cd17e4f5bd498d32e071ce22",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-device-locator-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-device-locator-build-inputs.json",
+    "rawSha256": "f2721b43904fa5a7b0634c10130be151e184bad2e0456d5fce504efcf10131fb",
+    "committedSha256": "f2721b43904fa5a7b0634c10130be151e184bad2e0456d5fce504efcf10131fb",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-motion-row-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-motion-row-build-inputs.json",
+    "rawSha256": "2292ede2d99b028607b25e32997e8d1336f91fae2cab5fed026e7d5a641d8f3f",
+    "committedSha256": "2292ede2d99b028607b25e32997e8d1336f91fae2cab5fed026e7d5a641d8f3f",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-device-locator-artifact-manifest.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-device-locator-artifact-manifest.json",
+    "rawSha256": "31774a4f328deac1f598a89c04c58c4e0d73097a685ce018d63519014803a6b8",
+    "committedSha256": "31774a4f328deac1f598a89c04c58c4e0d73097a685ce018d63519014803a6b8",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-motion-row-artifact-manifest.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-motion-row-artifact-manifest.json",
+    "rawSha256": "693f4fbb71bd35b6dfea45f323a13291477c323bcd845902eec435e10f95559f",
+    "committedSha256": "693f4fbb71bd35b6dfea45f323a13291477c323bcd845902eec435e10f95559f",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-external-diagnostic-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-external-diagnostic-build-inputs.json",
+    "rawSha256": "ad673521f0c14a7715299539892dc7bed9db166722928d9a04bf8736ca3d321e",
+    "committedSha256": "ad673521f0c14a7715299539892dc7bed9db166722928d9a04bf8736ca3d321e",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-external-diagnostic-artifact-manifest.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-external-diagnostic-artifact-manifest.json",
+    "rawSha256": "7565f8a07f9c4c1925a6a2dcde2441f41edca706ba00bfc76a95ebf51e1758da",
+    "committedSha256": "7565f8a07f9c4c1925a6a2dcde2441f41edca706ba00bfc76a95ebf51e1758da",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-navigation-fix-build-inputs.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-navigation-fix-build-inputs.json",
+    "rawSha256": "b6bb9e726f7e850a9b72d4450c9df4f227e06f1fa5a1fc0821a4afce7edf90f3",
+    "committedSha256": "b6bb9e726f7e850a9b72d4450c9df4f227e06f1fa5a1fc0821a4afce7edf90f3",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/before-navigation-fix-artifact-manifest.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/before-navigation-fix-artifact-manifest.json",
+    "rawSha256": "1a22c83526204f1d16f7df4296412011b54fd51c4591eb3ee01131f665d988de",
+    "committedSha256": "1a22c83526204f1d16f7df4296412011b54fd51c4591eb3ee01131f665d988de",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/apk.sha256",
+    "repositoryPath": "docs/verification/20261209-android-host/device/apk.sha256",
+    "rawSha256": "68a91db527b7308dd5f1f6b49d374fca1aed1767ac84b56be367a0d7ed91fc02",
+    "committedSha256": "68a91db527b7308dd5f1f6b49d374fca1aed1767ac84b56be367a0d7ed91fc02",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/device-api.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/device/device-api.txt",
+    "rawSha256": "a4b2c5db15348c29451e18b8307e5ef81625ea638e807935f39ceaa8d9ac7758",
+    "committedSha256": "a4b2c5db15348c29451e18b8307e5ef81625ea638e807935f39ceaa8d9ac7758",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/finished-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/device/finished-at.txt",
+    "rawSha256": "459d01a2d2b7f2a6ce84b84e2793c42187626fc5774858f78d403f6489c3c391",
+    "committedSha256": "459d01a2d2b7f2a6ce84b84e2793c42187626fc5774858f78d403f6489c3c391",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/host-dark-recreated.png",
+    "repositoryPath": "docs/verification/20261209-android-host/device/host-dark-recreated.png",
+    "rawSha256": "bdd6888e3005baf4e077e43b7cad0e50438e970e2235c0723aaade393fe70f0c",
+    "committedSha256": "bdd6888e3005baf4e077e43b7cad0e50438e970e2235c0723aaade393fe70f0c",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/host-dark.png",
+    "repositoryPath": "docs/verification/20261209-android-host/device/host-dark.png",
+    "rawSha256": "ad01855d6fade50464b19ab1f55666ebfce28d90b7449efab7fa1f2a1a8abd8c",
+    "committedSha256": "ad01855d6fade50464b19ab1f55666ebfce28d90b7449efab7fa1f2a1a8abd8c",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/host-failure.png",
+    "repositoryPath": "docs/verification/20261209-android-host/device/host-failure-read-error.txt",
+    "rawSha256": "eb8f35d293052ad9930d3ee921cf1a1384c933d905bccfbef96b1da80f469d5f",
+    "committedSha256": "eb8f35d293052ad9930d3ee921cf1a1384c933d905bccfbef96b1da80f469d5f",
+    "normalization": "none",
+    "observedType": "adb missing optional file error text, not an image"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/host-light.png",
+    "repositoryPath": "docs/verification/20261209-android-host/device/host-light.png",
+    "rawSha256": "196fa16d3535897c6e3c45c71f194eaa9e38e8233fc49565a4d21edcf3a8e59e",
+    "committedSha256": "196fa16d3535897c6e3c45c71f194eaa9e38e8233fc49565a4d21edcf3a8e59e",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/host-runtime.json",
+    "repositoryPath": "docs/verification/20261209-android-host/device/host-runtime.json",
+    "rawSha256": "38e1dde371e18fc13a789d58a225f509bd3c8e918f232cc90025445f37eeef63",
+    "committedSha256": "a3d0dbba5838f4bcaba0043bddc565c2aedea0fa107360d7e561ea5fbe09de50",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/install.log",
+    "repositoryPath": "docs/verification/20261209-android-host/device/install.log",
+    "rawSha256": "56f1fa2417810fb7bc3168d5a14e4dea3b40d6d288200f2ff755bd447ffa0aa7",
+    "committedSha256": "56f1fa2417810fb7bc3168d5a14e4dea3b40d6d288200f2ff755bd447ffa0aa7",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/instrumentation.log",
+    "repositoryPath": "docs/verification/20261209-android-host/device/instrumentation.log",
+    "rawSha256": "c427310abe8cb92e9b2162f9644240f58b2aca5ba6fa6f2de2bfef9735078941",
+    "committedSha256": "c427310abe8cb92e9b2162f9644240f58b2aca5ba6fa6f2de2bfef9735078941",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/started-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/device/started-at.txt",
+    "rawSha256": "e1e0cd33b153acd4941fc9fd4a825f872267af4f51eddc34fee43f1ba3aed3b2",
+    "committedSha256": "e1e0cd33b153acd4941fc9fd4a825f872267af4f51eddc34fee43f1ba3aed3b2",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-05/uninstall.log",
+    "repositoryPath": "docs/verification/20261209-android-host/device/uninstall.log",
+    "rawSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "committedSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/host-runtime.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/host-runtime.json",
+    "rawSha256": "c89f7f4eab5fd0e526364e906b43e90776c0ae4a86130e528ded8993cce2a8e2",
+    "committedSha256": "cefcde62cb26f62ac5864db6f44b6b659a10f2fc2665bd34e7112a36e9e87e45",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/instrumentation.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/instrumentation.log",
+    "rawSha256": "3f577e3d5f8c3b061a13e7f41aec40ba7c2846b34777572101c0a65701c3decc",
+    "committedSha256": "3f577e3d5f8c3b061a13e7f41aec40ba7c2846b34777572101c0a65701c3decc",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/apk.sha256",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/apk.sha256",
+    "rawSha256": "1775b660e56f392b958fb55a4dc84a62e0c503d62fb805321436363d689da71c",
+    "committedSha256": "1775b660e56f392b958fb55a4dc84a62e0c503d62fb805321436363d689da71c",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/started-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/started-at.txt",
+    "rawSha256": "feb39fad8c06885bb52046f94a5f96e61472faeb6758a2c12007f41e55f29759",
+    "committedSha256": "feb39fad8c06885bb52046f94a5f96e61472faeb6758a2c12007f41e55f29759",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/uninstall.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/uninstall.log",
+    "rawSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "committedSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final/host-failure.png",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-01-class/host-failure.png",
+    "rawSha256": "994192ac3028d59dc687c2282adea20fac50f9a4dccc2c11d3310eaa0a23aafd",
+    "committedSha256": "994192ac3028d59dc687c2282adea20fac50f9a4dccc2c11d3310eaa0a23aafd",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/host-runtime.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/host-runtime.json",
+    "rawSha256": "5429f7d1bffe82a5e601227b5e497a7f39c527c9db243307a52614d0bbaca004",
+    "committedSha256": "ed4ad5d45c83192eeda8aa52dde44bddea79607b7944f51c0e36d02e29cbbf1b",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/instrumentation.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/instrumentation.log",
+    "rawSha256": "ca60981145c02a8af1d2fb189e97bbf5a7a1162c0b7d226b93e03d81bbf6de6b",
+    "committedSha256": "ca60981145c02a8af1d2fb189e97bbf5a7a1162c0b7d226b93e03d81bbf6de6b",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/apk.sha256",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/apk.sha256",
+    "rawSha256": "3994c7b33e57dd3d67a77a1b9e4258f14980eb4e223175ba952753201f852559",
+    "committedSha256": "3994c7b33e57dd3d67a77a1b9e4258f14980eb4e223175ba952753201f852559",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/started-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/started-at.txt",
+    "rawSha256": "ecf06665029d3789affb07f0b851243c15fc1b278ebfadc0d1a13c03adc0ab66",
+    "committedSha256": "ecf06665029d3789affb07f0b851243c15fc1b278ebfadc0d1a13c03adc0ab66",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/uninstall.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/uninstall.log",
+    "rawSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "committedSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-02/host-failure.png",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-02-label-child/host-failure.png",
+    "rawSha256": "8e423c49856670681694948b4b1ded26c5a733cc32b8858502eb96262378a946",
+    "committedSha256": "8e423c49856670681694948b4b1ded26c5a733cc32b8858502eb96262378a946",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/host-runtime.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/host-runtime.json",
+    "rawSha256": "2396f68b0452cff9b7bc3a237404a630318eb62c5a0d761452fe90f0fce99c0e",
+    "committedSha256": "b78e37f0bc155459eb64856e7cb475c4e1d053cabf07d25f22ccf5fbe83f771d",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/instrumentation.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/instrumentation.log",
+    "rawSha256": "a5981ef55818b29642817765496c81d7d5f98eb8d419f0b572ceec22a8f2da9c",
+    "committedSha256": "a5981ef55818b29642817765496c81d7d5f98eb8d419f0b572ceec22a8f2da9c",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/apk.sha256",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/apk.sha256",
+    "rawSha256": "2bb5a4d0b4d154917a7af4b508589b8f94eb0a30d3683449bb72bf6f8f93c8b1",
+    "committedSha256": "2bb5a4d0b4d154917a7af4b508589b8f94eb0a30d3683449bb72bf6f8f93c8b1",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/started-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/started-at.txt",
+    "rawSha256": "dfca0690eb58272e8950cd0e2fcf450884e42cdb33059347dcd7c44ed0b931fb",
+    "committedSha256": "dfca0690eb58272e8950cd0e2fcf450884e42cdb33059347dcd7c44ed0b931fb",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/uninstall.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/uninstall.log",
+    "rawSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "committedSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-03/host-failure.png",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-03-external-input/host-failure-read-error.txt",
+    "rawSha256": "eb8f35d293052ad9930d3ee921cf1a1384c933d905bccfbef96b1da80f469d5f",
+    "committedSha256": "eb8f35d293052ad9930d3ee921cf1a1384c933d905bccfbef96b1da80f469d5f",
+    "normalization": "none",
+    "observedType": "adb missing optional file error text, not an image"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/host-runtime.json",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/host-runtime.json",
+    "rawSha256": "080571eddac98a023d4aba7290af79040ca19a0e35090081d154e44d421ba197",
+    "committedSha256": "d2080ec1dcc36719bb27ee634597b07c85fa168a8351e2cc68ed7b1eb5f94e8e",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/instrumentation.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/instrumentation.log",
+    "rawSha256": "3540aaf1f43035f9bd605fa95bdb3047132f82507ca5bdc99918361e5cf4b58b",
+    "committedSha256": "3540aaf1f43035f9bd605fa95bdb3047132f82507ca5bdc99918361e5cf4b58b",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/apk.sha256",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/apk.sha256",
+    "rawSha256": "eafd53b6948efd9a0d23454e74489c3d58aa75838daeb8f09a863c324bfae76e",
+    "committedSha256": "eafd53b6948efd9a0d23454e74489c3d58aa75838daeb8f09a863c324bfae76e",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/started-at.txt",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/started-at.txt",
+    "rawSha256": "941b7b63bf3f079782646361728a210e1645554c2ba36112aa2d60dc9cee8eac",
+    "committedSha256": "941b7b63bf3f079782646361728a210e1645554c2ba36112aa2d60dc9cee8eac",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/uninstall.log",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/uninstall.log",
+    "rawSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "committedSha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/device-final-04/host-failure.png",
+    "repositoryPath": "docs/verification/20261209-android-host/history/attempt-04-dictionary-parent/host-failure.png",
+    "rawSha256": "d0f30ba9fe968db64d16b4abd0666132bab3ca624c1301bbc2765583486433c4",
+    "committedSha256": "d0f30ba9fe968db64d16b4abd0666132bab3ca624c1301bbc2765583486433c4",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/switch-accessibility.xml",
+    "repositoryPath": "docs/verification/20261209-android-host/history/switch-diagnostic/switch-accessibility.xml",
+    "rawSha256": "4e6928654441a694e16b533a22ebfd746d63419e2bb2c1fd6ff158d849389d0c",
+    "committedSha256": "c76da5df8059ee94ab8062e2fdc2186f65c166072b9247984673c45ef92958e3",
+    "normalization": "trailing line whitespace and final newline only"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/switch-settled-light.png",
+    "repositoryPath": "docs/verification/20261209-android-host/history/switch-diagnostic/switch-settled-light.png",
+    "rawSha256": "ed99926f20209553ede9825b83bd49ff6e6c4f7410bfa7e84ce27a48438cefe2",
+    "committedSha256": "ed99926f20209553ede9825b83bd49ff6e6c4f7410bfa7e84ce27a48438cefe2",
+    "normalization": "none"
+  },
+  {
+    "rawPath": "/srv/pinuyumayan-validation/takeover-android-host-20261209/workspace-observations.json",
+    "repositoryPath": "docs/verification/20261209-android-host/workspace-observations.json",
+    "rawSha256": "b6b7cde0fd3c5d08e949e5c0e20e4266073d8cc5aa0f5dabb38c0b6694141bda",
+    "committedSha256": "b6b7cde0fd3c5d08e949e5c0e20e4266073d8cc5aa0f5dabb38c0b6694141bda",
+    "normalization": "none"
+  }
+]

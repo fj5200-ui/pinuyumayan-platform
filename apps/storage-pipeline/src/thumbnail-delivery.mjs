@@ -10,10 +10,10 @@
 // the only index entry. A directory without receipt.json is incomplete
 // and never deliverable.
 //
-// Public delivery goes through the existing authorizeRead fail-closed
-// check: the receipt records the source object's visibility and the
-// thumbnail inherits it, so a private object's thumbnail is 403 to an
-// unauthorised caller. A missing or malformed receipt is 404 for
+// Delivery goes through the existing authorizeRead fail-closed check.
+// Source visibility alone never grants publication: an unpublished or
+// private thumbnail is 403 to an unauthorised caller.
+// A missing or malformed receipt is 404 for
 // everyone, leaking no existence. A stored thumbnail whose bytes no
 // longer match the receipt is an integrity failure, never served.
 //

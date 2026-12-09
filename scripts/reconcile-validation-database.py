@@ -302,6 +302,22 @@ SELECT jsonb_agg(to_jsonb(x)) FROM (
         if self.sql(container, "SELECT to_regnamespace('platform_migrations') IS NULL;") != "t":
             raise Failure("existing migration history requires a separate reviewed upgrade plan")
 
+    def foreign_key_regression(self, container: str) -> list[dict]:
+        validator = (self.repo / "tests/data-consistency.sql").read_text()
+        outcomes = []
+        cases = [("valid", 0, None), ("orphans", 3, b" : 2 rows"), ("full-null", 3, b" : 1 rows")]
+        for name, expected_code, expected_error in cases:
+            self.phase = "foreign-key-regression:" + name
+            fixture = (self.repo / ("tests/data-consistency-fk-" + name + ".sql")).read_text()
+            result = subprocess.run(["docker", "exec", "-i", container, "psql", "-X", "-qAt", "-U", "pinu_owner", "-d", "pinu_status", "-v", "ON_ERROR_STOP=1"],
+                                    input=(fixture + "\n" + validator).encode(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+            log = self.stage / ("fk-regression-" + name + ".log")
+            log.write_bytes(result.stdout + result.stderr)
+            if result.returncode != expected_code or (expected_error is not None and (b"fk orphans reconciliation_fk_" not in result.stderr or expected_error not in result.stderr)):
+                raise Failure("foreign-key regression did not produce the expected actual database result: " + name)
+            outcomes.append({"case": name, "expectedExitCode": expected_code, "actualExitCode": result.returncode, "passed": True, "logSha256": digest(log.read_bytes())})
+        return outcomes
+
     def cleanup(self) -> None:
         problems = []
         for name in reversed(self.containers):
@@ -326,6 +342,8 @@ def main() -> int:
     ap.add_argument("--backup", type=Path, required=True)
     ap.add_argument("--backup-sha256", required=True)
     ap.add_argument("--output-parent", type=Path, required=True)
+    ap.add_argument("--through", choices=["045"], required=True,
+                    help="explicit reviewed target; later migrations are recorded as excluded, never claimed applied")
     args = ap.parse_args()
     os.umask(0o077)
     repo = Path(__file__).resolve().parents[1]
@@ -344,13 +362,16 @@ def main() -> int:
     dirty = subprocess.check_output(["git", "-C", str(repo), "status", "--porcelain"], text=True).strip()
     if dirty:
         raise Failure("commit the exact reconciliation source before executing")
-    files = sorted((repo / "apps/api/migrations").glob("*.sql"))
+    all_files = sorted((repo / "apps/api/migrations").glob("*.sql"))
+    files = [p for p in all_files if int(p.name[:3]) <= int(args.through)]
+    excluded = [{"file": p.name, "sha256": digest(p.read_bytes())} for p in all_files if p not in files]
     if [int(p.name[:3]) for p in files] != list(range(1, 42)) + [45]:
         raise Failure("migration set changed; review the plan before running")
     migrations = [{"file": p.name, "sha256": digest(p.read_bytes()), "operation": "execute" if int(p.name[:3]) in RECONCILE_NUMBERS else "verify-current-equivalence"} for p in files]
     runner_sha = digest(Path(__file__).read_bytes())
     plan = {"sourceCommit": source, "generation": GENERATION, "backupSha256": args.backup_sha256, "image": IMAGE,
-            "sourceDatabaseConnected": False, "expectedMissingObjects": MISSING, "migrations": migrations}
+            "sourceDatabaseConnected": False, "expectedMissingObjects": MISSING, "migrations": migrations,
+            "targetSchemaThrough": args.through, "excludedLaterMigrations": excluded}
     json_write(stage / "plan.json", plan)
     runner = Runner(repo, stage, backup, args.backup_sha256)
     started = stamp()
@@ -434,6 +455,7 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
             runner.sql(clone, (repo / "tests" / name).read_text(), log)
             raw = (stage / log).read_bytes()
             test_results.append({"file": name, "exitCode": 0, "passNotices": raw.count(b"PASS "), "logSha256": digest(raw)})
+        fk_regressions = runner.foreign_key_regression(clone)
         runner.phase = "final-data-preservation"
         final = runner.data_fingerprint(clone, columns)
         json_write(stage / "data-after-tests.json", final)
@@ -456,6 +478,8 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
                    "runtimeTcpAuthenticationAndBoundaries": runtime_probes,
                    "sourceAndMigrationHashesUnchanged": True,
                    "reviewedLegacyCorrections": known_corrections,
+                   "targetSchemaThrough": args.through, "excludedLaterMigrations": excluded,
+                   "foreignKeyRegressionTests": fk_regressions,
                    "candidatePrivateDump": {"path": str(candidate_path), "sha256": digest(candidate), "bytes": len(candidate), "containsValidationData": True, "productionDataMappingVerified": False},
                    "ledger": {"entries": len(files), "historicalApplicationClaimed": False},
                    "productionDatabaseModified": False, "publicRoutingModified": False, "completedWorkItems": []}

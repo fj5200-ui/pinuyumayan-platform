@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R74",
+  "verifiedAt": "2026-12-09T12:16:05.220037+08:00",
+  "sourceCommit": "f6eedcf212931880ac044d11095c9bb31db21f97",
+  "evidenceCommit": "79174292ebacc15463a54a6f1cb35c79c0ae08cf",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r74-fk/verification.json": "8edf570446ce78e764e610f8c37fe739a971f1e67d71fcdc3f20e53bca2de723"
+  },
+  "testCounts": {
+    "databasePassed": 3,
+    "databaseTotal": 3
+  }
+}

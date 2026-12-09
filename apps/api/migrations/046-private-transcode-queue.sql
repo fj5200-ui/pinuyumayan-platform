@@ -6,6 +6,10 @@ DO $$ BEGIN
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='pinu_media_producer') THEN CREATE ROLE pinu_media_producer NOLOGIN; END IF;
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='pinu_media_worker') THEN CREATE ROLE pinu_media_worker NOLOGIN; END IF;
 END $$;
+-- Migration 002 revokes PUBLIC CONNECT; service role members need an explicit grant.
+DO $$ BEGIN
+ EXECUTE format('GRANT CONNECT ON DATABASE %I TO pinu_media_producer,pinu_media_worker',current_database());
+END $$;
 GRANT USAGE ON SCHEMA platform_jobs TO pinu_media_producer,pinu_media_worker;
 ALTER TABLE platform_jobs.queue
  ADD COLUMN media_identity text,

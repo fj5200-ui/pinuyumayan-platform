@@ -29,7 +29,9 @@ before(async()=>{
  assert.ok(process.env.PINU_QUEUE_FIXTURE_CONFIG,"explicit fixture configuration required");
  config=JSON.parse(await readFile(process.env.PINU_QUEUE_FIXTURE_CONFIG,"utf8"));
  assert.equal(config.onlyFixture,true);
- admin=await connect("admin");assert.equal((await admin.query("SELECT current_database() AS db")).rows[0].db,"pinu_queue_e2e");
+ const databaseName=config.databaseName??"pinu_queue_e2e";
+ assert.ok(["pinu_queue_e2e","pinu_status"].includes(databaseName));
+ admin=await connect("admin");assert.equal((await admin.query("SELECT current_database() AS db")).rows[0].db,databaseName);
  producer=await connect("producer");worker=await connect("worker");second=await connect("worker");
  identity=await connect("identity");unknown=await connect("unknown");
  qProducer=transcodeQueue(producer);qWorker=transcodeQueue(worker);qSecond=transcodeQueue(second);

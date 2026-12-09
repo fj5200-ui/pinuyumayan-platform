@@ -59,7 +59,7 @@ Migration `046-private-transcode-queue.sql` 擴充既有 `platform_jobs.queue`�
 
 - `pinu_media_producer`：只能 `enqueue_transcode` 與 `transcode_status`。
 - `pinu_media_worker`：只能領取、續租、完成及回報失敗。
-- 兩個角色均為 `NOLOGIN`，部署時由既有安全憑證機制授予實際服務帳號角色；程式不建立正式登入憑證。
+- 兩個角色均為 `NOLOGIN`，具有目前資料庫的明確 CONNECT 權限（migration 002 已撤回 PUBLIC CONNECT）；部署時由既有安全憑證機制授予實際服務帳號角色；程式不建立正式登入憑證。
 - `pinu_identity_runtime` 仍可用既有函式處理其他工作種類與既有舊版 transcode 列，但不能直接讀寫佇列表、領取或完成新 lease 工作。新的 transcode 提交必須走專用 producer。
 - SQL 值透過 `pg` 的參數綁定傳遞；`pg` 沿用平台現有 API 的固定相依版本。
 
@@ -95,3 +95,17 @@ python3 apps/storage-pipeline/scripts/queue-e2e.py /existing/private/validation-
 整合驗證 stage 須已有與平台相同版本的 `pg` 相依套件。本機須有固定 PostgreSQL／PostGIS 映像（預設 `postgis-verify:local`，可用 `PINU_QUEUE_POSTGIS_IMAGE` 指定已存在映像）、Docker、FFmpeg／FFprobe。腳本只建立自己的限量容器、loopback port 及合成音訊，結束時刪除容器與暫時憑證。測試採用實際 migration 030 與 046，030 的非佇列前置表使用明示的最小 fixture；此結果不是全站 001–046 遷移或正式資料匯入驗收。
 
 驗證涵蓋實際兩 worker 競爭、producer 冪等與衝突、最小角色權限、舊工作種類相容、雙輸出收據限制、過期 token、編碼失敗後新程序重試、SIGKILL 後恢復、續租失敗取消 FFmpeg、產物被改寫、真實提交後模擬回覆遺失、重試耗盡與來源根限制。
+
+### 完整 schema 相容驗證
+
+`queue-full-schema-e2e.py` 另提供完整空白 schema 驗證。它以獨有 internal Docker network、無公開 port 的 PostgreSQL 與工具容器，順序執行目前完整 `001–041`、`045`、`046` 共 43 份 migration。角色／表／函式均來自正式 migration，沒有最小前置表替代。再執行原 030 的六項資料庫回歸、真實 LOGIN 服務角色的權限測試及相同 FFmpeg 佇列 E2E。
+
+```sh
+python3 apps/storage-pipeline/scripts/queue-full-schema-e2e.py \
+  --stage /private/full-schema-queue-validation \
+  --dependencies /existing/locked/node_modules \
+  --database-image sha256:已核對的PostGIS映像ID \
+  --tool-image sha256:已核對含FFmpeg的工具映像ID
+```
+
+映像必須預先存在且為完整 SHA-256 ID，不自動拉取。工具容器使用已有 Node 執行檔、鎖定的 pg 相依套件、非 root UID、read-only 檔案系統、tmpfs 與限量 CPU／RAM，不安裝主機套件。僅使用合成音訊與測資，完整 schema 相容結果仍不等於正式資料匯入、API 部署或公開媒體發布。

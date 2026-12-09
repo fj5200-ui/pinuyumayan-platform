@@ -1019,6 +1019,16 @@
     },
     {
       "role": "pinu_identity_runtime",
+      "column": "id",
+      "insert": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "column": "occurred_at",
+      "insert": false
+    },
+    {
+      "role": "pinu_identity_runtime",
       "column": "request_id",
       "insert": true
     },
@@ -1039,6 +1049,16 @@
     },
     {
       "role": "status_reader_writer",
+      "column": "id",
+      "insert": false
+    },
+    {
+      "role": "status_reader_writer",
+      "column": "occurred_at",
+      "insert": false
+    },
+    {
+      "role": "status_reader_writer",
       "column": "request_id",
       "insert": false
     },
@@ -1049,5 +1069,91 @@
     }
   ],
   "passkeySourceTriggers": [],
+  "privateColumnPrivileges": [
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.blocks",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.conversations",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.follows",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.messages",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.preferences",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "pinu_identity_runtime",
+      "table": "platform_communication.read_state",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.blocks",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.conversations",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.follows",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.messages",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.preferences",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    },
+    {
+      "role": "status_reader_writer",
+      "table": "platform_communication.read_state",
+      "insertAnyColumn": false,
+      "selectAnyColumn": false,
+      "updateAnyColumn": false
+    }
+  ],
   "auditCommunicationEvents": []
 }

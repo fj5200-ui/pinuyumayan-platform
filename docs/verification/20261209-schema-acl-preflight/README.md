@@ -79,7 +79,8 @@ identity.passkey_challenges／passkey_credentials，但這兩張表都不存在�
 - identity runtime 有 identity、communication、notifications 的 schema usage。
 - communication.read／mutate 只讓 identity runtime 執行；
   status_reader_writer 沒有執行權。
-- 兩個 runtime 都不能直接 SELECT／INSERT／UPDATE／DELETE 通訊私有表。
+- 兩個 runtime 都不能直接 SELECT／INSERT／UPDATE／DELETE 通訊私有表；
+  另以 has_any_column_privilege 核對沒有 SELECT／INSERT／UPDATE 欄位授權。
 - identity runtime 僅具有 audit 的 event、account_id、session_id、request_id
   欄位 INSERT 權；status_reader_writer 沒有這些權限。
 

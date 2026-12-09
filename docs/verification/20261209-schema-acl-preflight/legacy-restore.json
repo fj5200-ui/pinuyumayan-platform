@@ -2432,5 +2432,6 @@
   "passkeySourceColumn": false,
   "auditColumnPrivileges": [],
   "passkeySourceTriggers": [],
+  "privateColumnPrivileges": [],
   "auditCommunicationEvents": []
 }

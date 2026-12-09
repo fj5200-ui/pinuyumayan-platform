@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "generation": "rebuild-20261206-1820",
+  "receiptId": "MAIN-V29-VALIDATION-20261209-R70",
+  "verifiedAt": "2026-12-09T09:12:31.911064+08:00",
+  "sourceCommit": "db827113deb2ec137ecedb3eaf3ebe3aaa51e46f",
+  "evidenceCommit": "5918159888835e432f45f1528320354f0978bcc0",
+  "completedWorkItems": [],
+  "evidenceFiles": {
+    "docs/verification/20261209-r70-video/after.log": "af2df8c68ca053b5ab8ec64633639cdd4d37ba5c46ac5ea245268aa43ce84146",
+    "docs/verification/20261209-r70-video/before.log": "1335eebbd8ecc1c62c273cd31ec0314d8a2ff896d6e7d583bd0679aa4bb607d0",
+    "docs/verification/20261209-r70-video/candidate.log": "4384adef4c76034e3c7904d7360765ca023f8076a359bc3e4dbf6599a96c2093",
+    "docs/verification/20261209-r70-video/harness-initial.log": "790c706c4f5da31888adcac30bcc7fa2747e307e66ccfc441f9649ebbf1bd443",
+    "docs/verification/20261209-r70-video/lightbox.log": "bd9bc96f30850e487695127dbe0ff39aebfcd4f715a2a0631dc91747046536df",
+    "docs/verification/20261209-r70-video/node.log": "a155238adc6c203ba8d53ec5ed5d42aafde1b89e93f012bbcdcddd98cd7865c1",
+    "docs/verification/20261209-r70-video/receipts.log": "c22e4353ea9b5913c652fbb202c328e697b41e7685668e3fc0f5f650074d33cd",
+    "docs/verification/20261209-r70-video/scope.txt": "802b300f2cfd762ae545e72f8e0c3ed3eea11e9444d0d9cfa8225798758342bc",
+    "docs/verification/20261209-r70-video/tsc.log": "fe0fab8563be5623656a0764cebc91aecac2e75c351a4bd5330ba396ccc6d47f",
+    "docs/verification/20261209-r70-video/web-build.log": "cd726251fcb95cbd1f787c45e3b3d20b071ffaedeba24203ad600cd8faf5822d"
+  },
+  "testCounts": {
+    "unitPassed": 36,
+    "unitTotal": 36
+  }
+}

@@ -1,0 +1,5 @@
+Fixed source: dev/android 55ad315363c445fec5e6bd483da36666c3979bd7, exact current main a2d60a3332f4 plus two reviewed files. Existing API contract notifications.ts count 0..8, exact fields, canonical UTC timestamps. Original specialized JVM 9/12 (3 failures), repaired 12/12; full main source plus repair 180/180. No live FCM, APK or hardware validation; no other dev changes adopted.
+Evidence text canonicalized for git whitespace checks; exact original bytes retained on Android /srv/pinuyumayan-validation/main-r69-push.9ve8zDhQ.
+after.log: raw SHA256 27bd31a2156ae8c99efe37ecf19adcff111d4c0eb7cf5a4c399cea5f4d5556b4; canonical SHA256 87c529e4b6f1cfc789addf6d88dc7be09a742141a98c96b0e8e7e71e70f04d99
+before.log: raw SHA256 a613353b2676465e2d0a0f4b1f0da6fd11c1cb810a03f1f72ed46124c1aa94c8; canonical SHA256 c69e953560ec44f6da900737be58f9eed176867befdf965437bea55e45dcbd32
+full.log: raw SHA256 8520950855449ed089c60a2f4fde941cdc291df16be5ff860cb31d3ad0cf76b5; canonical SHA256 8520950855449ed089c60a2f4fde941cdc291df16be5ff860cb31d3ad0cf76b5

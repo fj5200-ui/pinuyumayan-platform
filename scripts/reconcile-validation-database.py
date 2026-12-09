@@ -104,6 +104,10 @@ class Runner:
         if result.returncode:
             # PostgreSQL errors can contain private row values. They stay in the
             # 0700 stage, never in stdout, a public receipt or an exception text.
+            if not log:
+                private_log = self.stage / "failed-command.private.log"
+                private_log.write_bytes(result.stdout + result.stderr)
+                private_log.chmod(0o600)
             raise Failure(f"{self.phase}: command exited {result.returncode}; private log retained")
         return result.stdout
 
@@ -156,10 +160,12 @@ class Runner:
             "schemas": f"SELECT n.nspname name,pg_get_userbyid(n.nspowner) owner FROM pg_namespace n WHERE {SCHEMAS} ORDER BY 1",
             "relations": f"SELECT n.nspname schema,c.relname name,c.relkind kind,pg_get_userbyid(c.relowner) owner,c.relrowsecurity rls,c.relforcerowsecurity force_rls,c.reloptions options,CASE WHEN c.relkind IN ('v','m') THEN pg_get_viewdef(c.oid,true) END view FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND c.relkind IN ('r','p','v','m','S') ORDER BY 1,2",
             "columns": f"SELECT n.nspname schema,c.relname table_name,a.attname name,a.attnum position,format_type(a.atttypid,a.atttypmod) type,a.attnotnull not_null,a.attidentity identity_kind,a.attgenerated generated,pg_get_expr(d.adbin,d.adrelid) default_expression FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum WHERE {SCHEMAS} AND c.relkind IN ('r','p','v','m') AND a.attnum>0 AND NOT a.attisdropped ORDER BY 1,2,4",
-            "constraints": f"SELECT n.nspname schema,c.relname table_name,k.conname name,k.contype kind,pg_get_constraintdef(k.oid) definition,k.convalidated validated,k.condeferrable deferrable,k.condeferred deferred FROM pg_constraint k JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
+            "constraints": f"SELECT n.nspname schema,c.relname table_name,k.conname name,k.contype kind,pg_get_constraintdef(k.oid) definition,k.convalidated validated,k.condeferrable is_deferrable,k.condeferred is_deferred FROM pg_constraint k JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
             "indexes": f"SELECT n.nspname schema,c.relname table_name,i.relname name,pg_get_indexdef(x.indexrelid) definition,x.indisvalid valid,x.indisready ready FROM pg_index x JOIN pg_class c ON c.oid=x.indrelid JOIN pg_class i ON i.oid=x.indexrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
             "functions": f"SELECT n.nspname schema,p.proname name,pg_get_function_identity_arguments(p.oid) args,pg_get_function_result(p.oid) result,p.prosrc source,pg_get_userbyid(p.proowner) owner,p.prosecdef security_definer,p.proconfig config,p.provolatile volatility,p.proisstrict strict,p.proleakproof leakproof FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
             "triggers": f"SELECT n.nspname schema,c.relname table_name,t.tgname name,pg_get_triggerdef(t.oid,true) definition,t.tgenabled enabled FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} AND NOT t.tgisinternal ORDER BY 1,2,3",
+            "sequences": f"SELECT n.nspname schema,c.relname name,format_type(s.seqtypid,NULL) type,s.seqstart start,s.seqincrement increment,s.seqmax maximum,s.seqmin minimum,s.seqcache cache,s.seqcycle cycle FROM pg_sequence s JOIN pg_class c ON c.oid=s.seqrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2",
+            "policies": f"SELECT n.nspname schema,c.relname table_name,p.polname name,p.polpermissive permissive,p.polcmd command,ARRAY(SELECT CASE WHEN x=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x) END FROM unnest(p.polroles) x ORDER BY 1) roles,pg_get_expr(p.polqual,p.polrelid) using_expression,pg_get_expr(p.polwithcheck,p.polrelid) check_expression FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE {SCHEMAS} ORDER BY 1,2,3",
             "roles": "SELECT rolname name,rolsuper superuser,rolinherit inherit,rolcreaterole create_role,rolcreatedb create_db,rolcanlogin login,rolreplication replication,rolbypassrls bypass_rls FROM pg_roles WHERE rolname IN ('status_reader_writer','pinu_identity_runtime') ORDER BY 1",
         }
         for kind, query in selects.items():
@@ -176,7 +182,31 @@ WITH objects AS (
 ) SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (SELECT * FROM flattened ORDER BY kind,name,grantee,grantor,privilege,grantable) x;
 """
         rows["acl"] = self.json_sql(container, acl_sql)
+        rows["defaultAcl"] = self.json_sql(container, """
+SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
+ SELECT pg_get_userbyid(d.defaclrole) owner,coalesce(n.nspname,'GLOBAL') schema,d.defaclobjtype object_type,
+ CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END grantee,
+ pg_get_userbyid(a.grantor) grantor,a.privilege_type privilege,a.is_grantable grantable
+ FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid=d.defaclnamespace CROSS JOIN LATERAL aclexplode(d.defaclacl) a
+ WHERE pg_get_userbyid(d.defaclrole) IN ('pinu_owner','status_reader_writer','pinu_identity_runtime')
+ ORDER BY 1,2,3,4,5,6,7
+) x;
+""")
+        rows["roleMemberships"] = self.json_sql(container, """
+SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (
+ SELECT pg_get_userbyid(roleid) granted_role,pg_get_userbyid(member) member,pg_get_userbyid(grantor) grantor,
+ admin_option,inherit_option,set_option FROM pg_auth_members
+ WHERE pg_get_userbyid(member) IN ('pinu_owner','status_reader_writer','pinu_identity_runtime')
+ ORDER BY 1,2,3
+) x;
+""")
         return rows
+
+    def sequence_values(self, container: str, names: list[dict] | None = None) -> list[dict]:
+        if names is None:
+            names = self.json_sql(container, "SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) FROM (SELECT n.nspname schema,c.relname name FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relkind='S' AND " + SCHEMAS + " ORDER BY 1,2) x;")
+        return [{"schema": x["schema"], "name": x["name"], **self.json_sql(container,
+                 "SELECT jsonb_build_object('lastValue',last_value,'isCalled',is_called) FROM " + identifier(x["schema"]) + "." + identifier(x["name"]) + ";")} for x in names]
 
     def original_columns(self, container: str) -> list[dict]:
         return self.json_sql(container, """
@@ -274,8 +304,10 @@ def main() -> int:
         runner.preconditions(clone)
         columns = runner.original_columns(clone)
         before = runner.data_fingerprint(clone, columns)
+        sequences_before = runner.sequence_values(clone)
         json_write(stage / "original-columns.json", columns)
         json_write(stage / "data-before.json", before)
+        json_write(stage / "sequences-before.json", sequences_before)
         for file in files:
             if int(file.name[:3]) in RECONCILE_NUMBERS:
                 runner.migration(clone, file, "reconcile")
@@ -292,6 +324,10 @@ def main() -> int:
         json_write(stage / "data-after.json", after)
         if before != after:
             raise Failure("original table values changed during reconciliation")
+        sequences_after = runner.sequence_values(clone, sequences_before)
+        json_write(stage / "sequences-after.json", sequences_after)
+        if sequences_before != sequences_after:
+            raise Failure("original sequence values changed during reconciliation")
         schema_hash = digest(json.dumps(canonical, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode())
         runner.phase = "verified-history"
         ledger = """BEGIN;
@@ -339,6 +375,7 @@ REVOKE ALL ON platform_migrations.verified_history FROM PUBLIC,status_reader_wri
                    "catalogCounts": {k: len(v) for k, v in canonical.items()},
                    "originalTablesPreserved": len(before), "originalRowsPreserved": sum(t["count"] for t in before),
                    "originalColumnValuesPreserved": True, "functionalTests": test_results,
+                   "originalSequenceValuesPreserved": len(sequences_before),
                    "candidatePrivateDump": {"path": str(candidate_path), "sha256": digest(candidate), "bytes": len(candidate), "containsValidationData": True, "productionDataMappingVerified": False},
                    "ledger": {"entries": len(files), "historicalApplicationClaimed": False},
                    "productionDatabaseModified": False, "publicRoutingModified": False, "completedWorkItems": []}

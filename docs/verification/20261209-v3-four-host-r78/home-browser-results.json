@@ -1,0 +1,85 @@
+{
+  "passed": 10,
+  "results": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 8,
+      "icons": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 8,
+      "icons": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 8,
+      "icons": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 8,
+      "icons": true
+    },
+    {
+      "width": 700,
+      "theme": "light",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    },
+    {
+      "width": 700,
+      "theme": "dark",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "dayCount": 31,
+      "overflow": 0,
+      "cols": 4,
+      "icons": true
+    }
+  ]
+}

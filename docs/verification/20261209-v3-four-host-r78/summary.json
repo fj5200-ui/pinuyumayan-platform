@@ -1,0 +1,99 @@
+{
+  "verifiedAt": "2026-12-09T16:28:46.939209+08:00",
+  "generation": "rebuild-20261206-1820",
+  "directive": "MAIN V3.0 2026-12-09",
+  "designZipSha256": "a8deae66d3de39e29fe5f7611d34268f8ef2ce410ca40c9cd8d862dbce15b05a",
+  "base": "4f5c88d3fa579dd3c0ccf8a22453f3187346f731",
+  "sourceCandidate": "baf9371b98b2a057fcfc126aa5006cc3bfb558d6",
+  "sourceTreeParity": true,
+  "lanes": [
+    {
+      "host": "W1",
+      "source": "846dba77f4d6d1e5323ec8fc960406ed8c51a802",
+      "checks": {
+        "contractPassed": 10,
+        "contractTotal": 10,
+        "chromiumConfigurationsPassed": 10,
+        "chromiumConfigurationsTotal": 10,
+        "productionBuild": true
+      },
+      "scope": [
+        "web-home: eight design entry tiles (seven enabled, media withheld)",
+        "today: real published content tabs, Taipei month calendar, date navigation",
+        "16 original theme SVGs"
+      ],
+      "remaining": [
+        "all remaining home design sections",
+        "approved public media",
+        "full visual comparison and independent acceptance"
+      ]
+    },
+    {
+      "host": "Z1",
+      "source": "1bbc3985d4862d29902a51b38f979bfe472e288e",
+      "checks": {
+        "httpPassed": 5,
+        "httpTotal": 5,
+        "typecheck": true
+      },
+      "scope": [
+        "bounded private catalog reads, digest and generation checks"
+      ],
+      "remaining": [
+        "production publication workflow and actual approved catalog"
+      ]
+    },
+    {
+      "host": "S3",
+      "source": "b0f5df95977a84e2cd8d118db51c4dc6a2957d8b",
+      "checks": {
+        "focusedPassed": 12,
+        "focusedTotal": 12
+      },
+      "scope": [
+        "FFmpeg/ffprobe synthetic AAC/Opus validation and strict resource ceilings"
+      ],
+      "remaining": [
+        "actual approved media and full persistent pipeline acceptance"
+      ]
+    },
+    {
+      "host": "Android",
+      "source": "4f60075e7b4e19709e553ad329b3ceb92eedf533",
+      "adoptedZai": "55ad315",
+      "checks": {
+        "jvmPassed": 74,
+        "jvmTotal": 74
+      },
+      "scope": [
+        "Media3 playback contract, queue HTTPS validation, foreground-service policy"
+      ],
+      "remaining": [
+        "real Media3 playback service, native UI, emulator/device integration, release signing"
+      ]
+    }
+  ],
+  "browserScreenshots": {
+    "1024-dark.png": "63678b2667d1a2bd910c7bf336f0390047eca5f15b182747b1fd5ed881cc87f7",
+    "1024-light.png": "95aa024a731cd10af2f195ef0beec12932f22cb29cde52f10d7975f3ccdc8271",
+    "1440-dark.png": "61e161cf062856ff89502d7ef131205b7278081c2f1c4b9f50ea53fcb410efe0",
+    "1440-light.png": "44c07e04bf46ae5ecc20b362e4faed39f71a9471180febf8b99761888743e22f",
+    "320-dark.png": "5a25ecbb43fbc966117f1bf211221f48e54df28faab2c93f0e8886b24ea8c94f",
+    "320-light.png": "abb67334d697694643211bc165d89283de7b4e0ae41a5d7150a5f3014bd9e245",
+    "390-dark.png": "0ad013c414b6830a20245ee52ab91b5f3a9dc5f54fb396fe8b2bbaca57ee8ed1",
+    "390-light.png": "a0e1b3d24f8f21ac8866c2f6fa86cef9904fa442ef166ced02a1650ac7d9aec8",
+    "700-dark.png": "0dee3c607b754672fefa127d9b2a0a19ba75f1443e850465c3a373d1a866c6e4",
+    "700-light.png": "7436bf98ffcccd349db4d463412990ad3650fe4aa507b7676e6f56d01c7edf07"
+  },
+  "browserEvidenceHost": "W1",
+  "browserEvidenceDirectory": "/srv/pinuyumayan-validation/main-v3-home-20261209.UNlMht",
+  "newFormalCompletedItems": [],
+  "independentManagerAcceptance": false,
+  "deployed": false,
+  "publicDataChanged": false,
+  "notes": [
+    "Tests ran on the four isolated source branches; integrated changed source trees match their tested tips. No full combined runtime deployment has been tested.",
+    "Browser verification directly queried existing read-only API; empty published event/news feeds are genuine. Theme attribute was set for CSS checks, not a complete preferences-flow test.",
+    "Z1 reused an existing matching locked Passkey dependency after resolving a missing dependency in the isolated worktree."
+  ]
+}

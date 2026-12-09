@@ -62,3 +62,9 @@ Z1持久candidate只在WireGuard `10.77.64.12:5433`接收S3來源 `10.77.64.13` 
 現有worker已idle待核定上游提交明確來源。下一步是授權後的上傳事件→私人快照→producer入列、交付採用／撤權；沒有因文化內容待核定而停掉工程。
 
 停止：`systemctl stop pinuyumayan-media-worker.service`。程式回滾需先停止服務，再將current切回已驗證版本；保留incoming／derived與資料庫queue，不倒回或清空資料來配合程式回滾。這是首次部署daemon，尚無上一個daemon runtime可直接切回；停服務就是本次新增consumer的安全回退，既有儲存與API不需一起停。
+
+## Z1公開讀投影的獨立小範圍複核
+
+14:35由S3線唯讀核對Z1實際Caddy檔SHA、執行中API映像及固定證據；確認GET／HEAD精確路徑允許、預設404、移除Authorization／Cookie／BFF／Generation／Proxy-Authorization，未開native／identity／validation／會員公開檔案。五個validation帳號active5→0的其他欄位指紋檔逐位元一致。46項路由與5次正確密碼拒絕是Z1線實測，本次只複核原證據，沒有重跑或增加登入attempt。
+
+從S3用既有監測識別User-Agent: MAIN-Integration-Verify實際讀回3項：healthz200／ready=true、language/public200／scope=public且total0、identity/me404，全為no-store。此獨立讀回與現場設定相符；沒有把這3項視作完整正式驗收。原queue空表與唯一新增合成job13的Z1獨立回執也已讀回，收據及來源SHA與S3實檔相同。詳見z1-independent-review.json。
